@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dificultades de las redes neuronales · Contexto M1 U2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  .ctl select,.ctl input[type=number]{font:600 16px var(--text);padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);width:100%}
+  :root {
+    --bg: #EFEADF;
+    --paper: #FFFDF8;
+    --paper-2: #F3EEE2;
+    --fg: #1A1D3B;
+    --muted: #4F5380;
+    --line: rgba(26, 29, 59, .13);
+    --grid: rgba(26, 29, 59, .09);
+    --axis: #7A7EA6;
+    --indigo: #3A47B5;
+    --teal: #0B8570;
+    --amber: #B86A00;
+    --coral: #C03F32;
+    --teal-soft: #D3F0E8;
+    --amber-soft: #F8E5C2;
+    --coral-soft: #F8D9D4;
+    --indigo-soft: #DDE0F7;
+    --shadow: 0 1px 2px rgba(26,29,59,.06), 0 8px 24px rgba(26,29,59,.07);
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #090B1C;
+    --paper: #151834;
+    --paper-2: #1C2043;
+    --fg: #F3EFE6;
+    --muted: #AEB4E2;
+    --line: rgba(243, 239, 230, .14);
+    --grid: rgba(243, 239, 230, .09);
+    --axis: #8B91C4;
+    --indigo: #8E9BFF;
+    --teal: #4FE3C8;
+    --amber: #FFB547;
+    --coral: #FF7F70;
+    --teal-soft: #103A36;
+    --amber-soft: #3A2B12;
+    --coral-soft: #3F1F23;
+    --indigo-soft: #22275A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--text); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+  /* escenario 16:9 escalado a la ventana */
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: 0 0; background: var(--bg); overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 50px 80px 70px; display: none; flex-direction: column;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide::before {            /* franja de color a la izquierda */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: linear-gradient(180deg, var(--teal), var(--indigo) 55%, var(--amber));
+  }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; color: var(--fg); }
+  p { margin: 0; }
+  .eyebrow {
+    font: 700 15px var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--amber);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 3px; border-radius: 2px; background: currentColor; }
+  h2 { font-size: 40px; line-height: 1.12; letter-spacing: -.01em; margin-bottom: 10px; }
+  .lead { font-size: 23px; line-height: 1.5; color: var(--muted); max-width: 900px; }
+  .lead b, .txt b { color: var(--fg); font-weight: 600; }
+  .txt { font-size: 21px; line-height: 1.55; color: var(--fg); }
+  .bd { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; min-height: 0; }
+  .row2.wide-l { grid-template-columns: 1.05fr 1fr; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .grow { flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .card h3 { font-size: 26px; margin-bottom: 8px; }
+  .card p { font-size: 19px; line-height: 1.5; color: var(--muted); }
+  .chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
+  .chartbox .cap { font-size: 16px; color: var(--muted); padding: 4px 10px 8px; line-height: 1.4; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .chart .gr { stroke: var(--grid); stroke-width: 1; }
+  .chart .ax { stroke: var(--axis); stroke-width: 1.6; }
+  .chart text { font-family: var(--text); }
+  .chart .tk { fill: var(--muted); font-size: 16px; font-weight: 500; }
+  .chart .lb { fill: var(--fg); font-size: 18px; font-weight: 500; }
+  .chart .lg { fill: var(--fg); font-size: 17px; font-weight: 500; }
+  .chart .an { fill: var(--fg); font-size: 18px; font-weight: 600; }
+  .chart .an-teal { fill: var(--teal); font-size: 18px; font-weight: 700; }
+  .chart .lgbg { fill: var(--paper); stroke: var(--line); }
+  .s-indigo { stroke: var(--indigo); } .s-teal { stroke: var(--teal); } .s-amber { stroke: var(--amber); }
+  .s-coral { stroke: var(--coral); } .s-muted { stroke: var(--axis); }
+  .f-indigo { fill: var(--indigo); } .f-teal { fill: var(--teal); } .f-amber { fill: var(--amber); } .f-coral { fill: var(--coral); }
+  .chart circle.f-teal, .chart circle.f-coral, .chart circle.f-amber { stroke: var(--paper); stroke-width: 2; }
+
+  /* ecuaciones */
+  .eq {
+    background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--indigo);
+    border-radius: 16px; padding: 14px 26px 16px; box-shadow: var(--shadow);
+  }
+  .eq .lbl { font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+  .eq .math { font-size: 27px; text-align: center; color: var(--fg); overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .eq .note { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+  .eq .note .katex { font-size: 1.05em; }
+  .katex { color: inherit; }
+  .katex-display { margin: .15em 0 !important; }
+  .defs3 { display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .defs3 div { padding: 11px 22px; font-size: 18px; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--line); }
+  .defs3 div:first-child { border-top: none; }
+  .defs3 b { font-family: var(--display); font-size: 21px; color: var(--fg); margin-right: 6px; }
+  .defs3 i { font-size: 15px; }
+  .hl-c { color: var(--coral); } .hl-t { color: var(--teal); } .hl-a { color: var(--amber); } .hl-i { color: var(--indigo); }
+  .tag {
+    display: inline-block; font: 700 14px var(--text); letter-spacing: .09em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .t-teal { background: var(--teal-soft); color: var(--teal); } .t-coral { background: var(--coral-soft); color: var(--coral); }
+  .t-amber { background: var(--amber-soft); color: var(--amber); } .t-indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* piezas específicas */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .big-num { font-family: var(--display); font-size: 54px; line-height: 1; font-weight: 600; }
+  sub { font-size: 0.6em; line-height: 0; vertical-align: -0.35em; }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 12px 22px; box-shadow: var(--shadow); }
+  .kpi .k { font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .kpi .v { font-family: var(--display); font-size: 36px; font-weight: 600; margin-top: 4px; line-height: 1.1; }
+  .kpi .s { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  /* portada */
+  .cover { justify-content: center; }
+  .cover h1 { font-size: 84px; line-height: 1.02; letter-spacing: -.02em; max-width: 700px; }
+  .cover h1 em { font-style: italic; color: var(--teal); font-weight: 500; }
+  .cover .lead { margin-top: 26px; max-width: 600px; font-size: 25px; }
+  .cover .meta { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cover .meta span { font: 600 16px var(--text); padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+  svg.chart.cover-art { position: absolute; right: 0; bottom: 0; width: 720px; height: auto; opacity: .95;
+    -webkit-mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); }
+
+  /* agenda */
+  .agenda { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 16px 24px; flex: 1; margin-bottom: 8px; }
+  .ag { display: flex; align-items: center; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow); }
+  .ag .n { font-family: var(--display); font-size: 44px; color: var(--amber); width: 38px; text-align: center; font-weight: 600; }
+  .ag b { display: block; font-size: 23px; font-weight: 600; margin-bottom: 2px; }
+  .ag span { font-size: 18px; color: var(--muted); }
+
+  /* idea central */
+  .big-idea { font-family: var(--display); font-size: 50px; line-height: 1.18; max-width: 1000px; font-weight: 500; }
+  .big-idea span { color: var(--teal); }
+  .steps-v { display: flex; gap: 14px; align-items: stretch; }
+  .steps-v .card { flex: 1; padding: 18px 22px; }
+  .steps-v .arrow { align-self: center; font-size: 28px; color: var(--amber); }
+
+  /* ciclo */
+  .cycle { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+  .cycle .link { align-self: center; text-align: center; font-size: 28px; color: var(--amber); }
+  .cycle .card { padding: 22px 20px; display: flex; flex-direction: column; }
+  .cycle .card p { margin-bottom: 14px; }
+  .cycle .n { font-family: var(--display); font-size: 46px; line-height: 1; color: var(--amber); display: block; margin-bottom: 8px; }
+  .loopback { width: 100%; height: 60px; display: block; margin-top: -6px; }
+  .loopback path { stroke: var(--teal); }
+  .loopback text { fill: var(--teal); font: 600 18px var(--text); }
+
+  /* lr */
+  .lrcard { padding: 16px 20px 18px; }
+  .lrcard .tag { margin-bottom: 8px; }
+  .lrcard h3 { font-size: 24px; margin-bottom: 6px; }
+  .lrcard p { font-size: 17px; }
+  .lrcard svg.chart { margin: 2px 0 8px; }
+
+  /* batches */
+  .blocks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .blocks div {
+    border-radius: 12px; padding: 16px 0 12px; text-align: center; background: var(--teal-soft); color: var(--teal);
+    border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  }
+  .blocks div:nth-child(even) { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 35%, transparent); }
+  .blocks b { display: block; font: 700 22px var(--text); }
+  .blocks small { font: 500 13px var(--text); opacity: .85; }
+  .epoch-br { height: 16px; border: 2px solid var(--amber); border-top: none; border-radius: 0 0 12px 12px; margin: 0 2px; }
+  .epoch-cap { text-align: center; font-size: 19px; color: var(--amber); font-weight: 600; margin-top: 8px; }
+  .def { border-left: 5px solid var(--amber); padding: 4px 0 4px 18px; }
+  .def h3 { font-size: 28px; margin-bottom: 6px; }
+  .def p { font-size: 19px; line-height: 1.45; color: var(--muted); }
+
+  /* tabla */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  th { text-align: left; font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 12px 22px; background: var(--paper-2); }
+  td { padding: 9px 22px; border-top: 1px solid var(--line); line-height: 1.35; color: var(--fg); }
+  td:first-child { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--amber); white-space: nowrap; width: 250px; }
+
+  /* preguntas */
+  .qs { display: grid; gap: 10px; counter-reset: q; padding: 0; margin: 0; list-style: none; }
+  .qs li {
+    counter-increment: q; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    padding: 12px 24px 12px 78px; position: relative; font-size: 21px; line-height: 1.45;
+  }
+  .qs details { margin-top: 8px; }
+  .qs summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 17px; }
+  .qs details p { font-size: 17px; margin-top: 6px; color: var(--muted); line-height: 1.45; }
+  .qs li::before { content: counter(q); position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-family: var(--display); font-size: 40px; color: var(--teal); font-weight: 600; }
+
+  .ctl { padding: 12px 20px; display: grid; gap: 8px; }
+  .ctl label { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; font: 600 20px var(--display); }
+  .ctl label small { font: 500 13px var(--text); color: var(--muted); display: block; }
+  .ctl output { font: 600 18px var(--text); text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .ctl input[type=range] { width: 100%; accent-color: var(--amber); height: 26px; }
+  .btns { display: flex; gap: 10px; margin-top: 2px; }
+  .btns button { flex: 1; font: 600 16px var(--text); padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); cursor: pointer; }
+  .btns button:hover { border-color: var(--amber); } .btns button.on { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btns button:focus-visible, .ctl input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  /* pie, controles */
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font: 500 14px var(--text); color: var(--muted); }
+  .foot .pg { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--teal), var(--indigo), var(--amber)); transition: width .35s ease; z-index: 5; }
+  .ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 50; opacity: .0; transition: opacity .25s; }
+  body:hover .ui, .ui:focus-within { opacity: 1; }
+  .ui button {
+    border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 999px; height: 38px; min-width: 38px;
+    padding: 0 14px; font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow);
+  }
+  .ui button:hover { border-color: var(--amber); }
+  .ui button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  /* animación de entrada */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.active .hd, .slide.active .bd > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .slide.active .bd > *:nth-child(2) { animation-delay: .07s; }
+    .slide.active .bd > *:nth-child(3) { animation-delay: .14s; }
+    .slide.active .bd > *:nth-child(4) { animation-delay: .21s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* impresión / PDF: una diapositiva por página */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: none; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
+    .slide .hd, .slide .bd > * { animation: none !important; }
+    .ui, .bar { display: none; }
+  }
+
+  /* laboratorio 2 */
+  .pg-bar { display: flex; gap: 16px; align-items: flex-end; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px 14px; }
+  .pg-bar .f { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .pg-bar .f > span { font: 600 13px var(--text); color: var(--muted); height: 20px; line-height: 20px; white-space: nowrap; }
+  .pg-bar select { width: 100%; height: 38px; font: 600 15px var(--text); padding: 5px 4px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); }
+  .pg-bar .rb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); font: 600 16px var(--text); cursor: pointer; padding: 0; }
+  .pg-bar .rb.play { background: var(--amber); color: #fff; border-color: var(--amber); width: 46px; height: 46px; }
+  .pg-bar .rb:hover { border-color: var(--amber); }
+  .pg-bar .ep { font: 600 26px var(--display); min-width: 74px; line-height: 1.1; }
+  .pg-mini { position: absolute; top: 0; display: flex; align-items: center; gap: 4px; font: 600 15px var(--text); color: var(--fg); }
+  .pg-mini button, .pg-lay button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); cursor: pointer; font: 700 15px var(--text); color: var(--fg); line-height: 1; padding: 0; }
+  .pg-mini button:hover, .pg-lay button:hover { border-color: var(--amber); }
+  .pg-lay { display: flex; align-items: center; gap: 6px; font: 600 15px var(--text); }
+  .pg-thumb { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--line); cursor: pointer; background: var(--paper); }
+  .pg-thumb.on { border-color: var(--amber); }
+  .pg-side label { font: 600 13px var(--text); color: var(--muted); display: block; }
+  .pg-side input[type=range] { width: 100%; accent-color: var(--amber); }
+  .pg-bar .ep input { width: 78px; height: 34px; font: 600 18px var(--text); padding: 2px 6px; border-radius: 9px; border: 2px solid var(--amber); background: var(--paper-2); color: var(--fg); vertical-align: middle; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide cover" data-title="Portada">
+  <svg class="chart cover-art" id="drCover" viewBox="0 0 720 520" role="img" aria-label="Curvas de pérdida de entrenamiento y validación que se separan"></svg>
+  <div class="hd" style="position:relative">
+    <p class="eyebrow">Unidad 2 · Buenas prácticas · Contexto</p>
+    <h1>Dificultades de <em>las redes neuronales</em></h1>
+    <p class="lead">Por qué una red puede aprender poco, aprender de más o dejar de aprender, y cómo reconocer cada caso antes de intentar arreglarlo.</p>
+    <div class="meta"><span>Deep Learning</span><span>Contexto · Dificultades de las redes neuronales</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Ruta">
+  <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Tres etapas, tres preguntas</h2>
+    <p class="lead" style="font-size:20px">Ya sabemos construir y entrenar una red. Pero que el entrenamiento termine no garantiza que la red funcione bien: hay componentes que, mal ajustados, la arruinan. Esta presentación muestra los <b>cuatro problemas más comunes</b>; en la Experiencia veremos cómo corregirlos.</p></div>
+  <div class="bd">
+    <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
+      <div class="ag"><span class="n">1</span><div><b>Ajuste del modelo</b><span>¿La red aprendió lo justo, muy poco o demasiado? (subajuste y sobreajuste)</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>Gradientes inestables</b><span>¿Qué le pasa al gradiente cuando la red tiene muchas capas? (gradientes que explotan y que se desvanecen)</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Diagnóstico</b><span>¿Cómo reconocer cada problema y qué conviene probar?</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Entrenamiento y validación">
+  <div class="hd"><p class="eyebrow">Etapa 1 · Ajuste del modelo</p><h2>¿Cómo saber si la red aprendió bien?</h2>
+    <p class="lead" style="font-size:20px">Una pérdida baja en los datos de entrenamiento no basta: la red podría haberlos <b>memorizado</b>. Lo que importa es cómo le va con muestras que <b>nunca vio</b>. Por eso los datos se separan en dos grupos.</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:12px 16px">
+      <svg class="chart" id="drSplit" viewBox="0 0 1080 120" role="img" aria-label="División del conjunto de datos en entrenamiento y validación"></svg>
+    </div>
+    <div class="grid2" style="gap:20px">
+      <div class="card" style="padding:14px 22px"><span class="tag t-indigo">Datos de entrenamiento</span><p style="font-size:18px">Con ellos se calcula el gradiente y se actualizan los parámetros. Su pérdida, la <b>pérdida de entrenamiento</b>, dice qué tan bien la red se ajusta a lo que ya vio.</p></div>
+      <div class="card" style="padding:14px 22px"><span class="tag t-teal">Datos de validación</span><p style="font-size:18px">Se apartan antes de entrenar y la red nunca aprende de ellos. Su pérdida, la <b>pérdida de validación</b>, estima qué tan bien le irá con datos nuevos.</p></div>
+    </div>
+    <p class="txt" style="font-size:19px;color:var(--muted)">Comparar estas dos pérdidas es la herramienta principal de esta etapa. En la siguiente actividad verás cómo cambian cuando el modelo es más o menos flexible.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Actividad: cuánto se dobla el modelo">
+  <div class="hd"><p class="eyebrow">Etapa 1 · Actividad</p><h2>¿Cuánto debe doblarse el modelo?</h2>
+    <p class="lead" style="font-size:20px">Un modelo con más parámetros puede formar curvas más complicadas. Aquí ajustamos modelos cada vez más flexibles a los mismos datos y miramos las dos pérdidas.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:1.25fr .75fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:10px 14px 4px">
+        <div class="cap">Índigo: datos de entrenamiento. Verde: datos de validación. Ámbar: curva del modelo.</div>
+        <svg class="chart" id="drFit" viewBox="0 0 640 360" role="img" aria-label="Ajuste del modelo a los datos"></svg>
+      </div>
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 18px"><p style="font-size:17px;color:var(--fg)"><b>Objetivo:</b> encontrar la flexibilidad que mejor predice los datos de validación.</p>
+          <p style="font-size:15px;margin-top:6px;color:var(--muted)">1. Empieza con 2 parámetros (una recta).<br>2. Súbelos con «+» y mira las dos pérdidas.<br>3. Busca dónde la de validación es menor.</p></div>
+        <div class="card ctl" style="padding:10px 18px">
+          <div style="display:flex;align-items:center;gap:10px;font:600 17px var(--text)"><span style="flex:1">Parámetros del modelo</span>
+            <div class="btns" style="margin:0;flex:0 0 auto"><button type="button" id="drFitM" style="width:40px">−</button></div>
+            <select id="drFitSel" style="width:auto;flex:0 0 70px" aria-label="Número de parámetros"></select>
+            <div class="btns" style="margin:0;flex:0 0 auto"><button type="button" id="drFitP" style="width:40px">+</button></div></div>
+        </div>
+        <div class="grid2" style="gap:10px">
+          <div class="kpi" style="padding:8px 14px"><div class="k">Pérdida entren.</div><div class="v" id="drFitTr" style="font-size:28px;color:var(--indigo)"></div></div>
+          <div class="kpi" style="padding:8px 14px"><div class="k">Pérdida valid.</div><div class="v" id="drFitVa" style="font-size:28px;color:var(--teal)"></div></div>
+        </div>
+        <div class="card" style="padding:10px 18px"><span class="tag" id="drFitTag" style="margin-bottom:6px"></span><p style="font-size:15px" id="drFitTxt"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tres resultados posibles">
+  <div class="hd"><p class="eyebrow">Etapa 1 · Ajuste del modelo</p><h2>Subajuste, ajuste adecuado y sobreajuste</h2>
+    <p class="lead" style="font-size:20px">La actividad mostró tres situaciones. Con una red real no podemos dibujar la curva del modelo, pero sí las <b>curvas de pérdida</b> a lo largo de las épocas: ellas delatan cada caso.</p></div>
+  <div class="bd">
+    <div class="grid3" style="gap:18px">
+      <div class="card" style="padding:12px 18px"><span class="tag t-amber">Subajuste</span>
+        <svg class="chart" id="drLc0" viewBox="0 0 300 150" aria-hidden="true"></svg>
+        <p style="font-size:16px;margin-top:6px">El modelo es <b>demasiado simple</b> para la estructura de los datos. Las dos pérdidas se quedan <b>altas</b>, por encima de lo que la aplicación necesita.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-teal">Ajuste adecuado</span>
+        <svg class="chart" id="drLc1" viewBox="0 0 300 150" aria-hidden="true"></svg>
+        <p style="font-size:16px;margin-top:6px">No pasa por todos los puntos, pero <b>captura la estructura</b>. Las dos pérdidas bajan y terminan <b>bajas y cercanas</b> entre sí.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-coral">Sobreajuste</span>
+        <svg class="chart" id="drLc2" viewBox="0 0 300 150" aria-hidden="true"></svg>
+        <p style="font-size:16px;margin-top:6px">El modelo <b>memoriza el ruido</b> de los datos de entrenamiento. Su pérdida sigue bajando, pero la de validación <b>deja de bajar y sube</b>.</p></div>
+    </div>
+    <p class="txt" style="font-size:18px;color:var(--muted)">En las tres gráficas el eje horizontal son las épocas y el vertical la pérdida. Índigo: entrenamiento. Verde: validación. La línea punteada marca el nivel de pérdida que la aplicación considera aceptable.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Qué hacer en cada caso">
+  <div class="hd"><p class="eyebrow">Etapa 1 · Ajuste del modelo</p><h2>Qué hacer en cada caso</h2>
+    <p class="lead" style="font-size:20px">Los dos problemas van en direcciones opuestas: el subajuste pide un modelo <b>más capaz</b> y el sobreajuste pide <b>frenar</b> al modelo para que no memorice.</p></div>
+  <div class="bd">
+    <div class="grid2" style="gap:20px">
+      <div class="card" style="padding:14px 22px"><span class="tag t-amber">Contra el subajuste</span>
+        <p style="font-size:17px;margin-bottom:8px">Dar al modelo más capacidad para capturar la estructura de los datos:</p>
+        <p style="font-size:17px">• Agregar <b>capas ocultas</b> o más <b>neuronas por capa</b>.<br>• Entrenar <b>más épocas</b> si la pérdida aún venía bajando.</p>
+        <p style="font-size:16px;margin-top:10px">Ojo: «rendimiento esperado» no es un número universal. Se define según la aplicación o con el consejo de un experto.</p></div>
+      <div class="card" style="padding:14px 22px"><span class="tag t-coral">Contra el sobreajuste</span>
+        <p style="font-size:17px;margin-bottom:8px">Impedir que el modelo memorice el ruido:</p>
+        <p style="font-size:17px">• <b>Regularización</b>: castiga los pesos muy grandes.<br>• <b>Dropout</b>: apaga neuronas al azar mientras entrena.<br>• <b>Parada temprana</b> (early stopping): detiene el entrenamiento cuando la pérdida de validación deja de bajar.<br>• Una red más <b>simple</b>: menos capas o neuronas.</p></div>
+    </div>
+    <p class="txt" style="font-size:19px;color:var(--muted)">Regularización, dropout y parada temprana se estudian en la Experiencia. Antes, la segunda etapa: un problema que aparece cuando la red tiene <b>muchas capas</b>.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="El gradiente viaja hacia atrás">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Gradientes inestables</p><h2>El gradiente viaja hacia atrás, capa por capa</h2>
+    <p class="lead" style="font-size:20px">En el backward el gradiente va de la salida hacia la entrada. En cada capa, su tamaño queda <b>multiplicado por un factor</b> que depende de los pesos y de la activación de esa capa.</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:10px 16px 4px">
+      <div class="cap">Ámbar: el gradiente sale de la pérdida y recorre la red hacia atrás. En cada capa se multiplica por un factor \(a\).</div>
+      <svg class="chart" id="drBack" viewBox="0 0 1080 170" role="img" aria-label="El gradiente recorre las capas hacia atrás"></svg>
+    </div>
+    <div class="eq"><div class="lbl">Tamaño del gradiente en la primera capa</div>
+      <div class="math">\[ \text{gradiente en la capa 1} \;\approx\; a^{\,c} \times \text{gradiente en la salida} \]</div>
+      <div class="note">\(a\): factor por el que se multiplica el gradiente en cada capa. \(c\): número de capas que atraviesa. Si \(a\) es <b>menor que 1</b>, multiplicarlo muchas veces lo encoge hacia cero; si es <b>mayor que 1</b>, lo agranda sin control. Con pocas capas no se nota; con <b>muchas</b>, la diferencia es enorme.</div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Actividad: el gradiente a través de las capas">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Actividad</p><h2>¿Cuánto gradiente llega a la primera capa?</h2>
+    <p class="lead" style="font-size:20px">Cada barra es el tamaño del gradiente al llegar a una capa (escala logarítmica: cada línea es 100 veces la anterior). La salida recibe un gradiente de tamaño 1.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:1.3fr .7fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:10px 14px 4px">
+        <div class="cap" id="drGrCap">Verde: el gradiente tiene un tamaño útil. Coral: se desvaneció (casi cero) o explotó (enorme).</div>
+        <svg class="chart" id="drGr" viewBox="0 0 640 350" role="img" aria-label="Tamaño del gradiente por capa"></svg>
+      </div>
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 18px"><p style="font-size:17px;color:var(--fg)"><b>Objetivo:</b> ver cómo crece o se encoge el gradiente con el número de capas.</p>
+          <p style="font-size:15px;margin-top:6px;color:var(--muted)">1. Elige el factor \(a\) y el número de capas.<br>2. Pulsa «Propagar» para ver el backward.<br>3. Compara 3 capas con 20 capas.</p></div>
+        <div class="card ctl" style="padding:10px 18px;gap:8px">
+          <div style="display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font:600 17px var(--text)"><span>Factor \(a\)</span><select id="drGrA" aria-label="Factor por capa"></select></div>
+          <div style="display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font:600 17px var(--text)"><span>Capas</span><input type="number" id="drGrC" min="1" max="20" step="1" value="10" aria-label="Número de capas"></div>
+          <div class="btns"><button type="button" id="drGrGo" class="on">Propagar</button><button type="button" id="drGrRe">Reiniciar</button></div>
+        </div>
+        <div class="kpi" style="padding:8px 16px"><div class="k">Gradiente en la capa 1</div><div class="v" id="drGrV" style="font-size:28px"></div><div class="s" id="drGrS"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Gradientes que explotan">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Gradientes inestables</p><h2>Gradientes que explotan</h2>
+    <p class="lead" style="font-size:20px">Cuando el factor es mayor que 1, el gradiente crece capa tras capa. Con un gradiente enorme, cada step mueve los parámetros <b>demasiado lejos</b> y el entrenamiento se descontrola.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:10px 14px 4px">
+        <div class="cap">Pérdida de entrenamiento por iteración en una red con gradientes que explotan (ilustración).</div>
+        <svg class="chart" id="drExp" viewBox="0 0 600 300" role="img" aria-label="Pérdida inestable que termina en NaN"></svg>
+      </div>
+      <div class="col" style="gap:14px">
+        <div class="card" style="padding:12px 20px"><span class="tag t-coral">Cómo reconocerlo</span>
+          <p style="font-size:17px">• La pérdida <b>salta bruscamente</b> de una iteración a otra.<br>• La pérdida termina en <b>NaN</b> («no es un número»): los valores crecieron tanto que el computador ya no puede representarlos.</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-teal">Qué probar</span>
+          <p style="font-size:17px">• <b>Replantear el modelo</b>: con menos capas hay menos multiplicaciones y el gradiente se mantiene estable.<br>• <b>Inicializar bien los parámetros</b>: elegir los pesos iniciales para que el factor quede cerca de 1.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Gradientes que se desvanecen">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Gradientes inestables</p><h2>Gradientes que se desvanecen</h2>
+    <p class="lead" style="font-size:20px">Cuando el factor es menor que 1, el gradiente se encoge capa tras capa. A las primeras capas llega casi cero, así que sus parámetros <b>casi no cambian</b>: esas capas dejan de aprender.</p></div>
+  <div class="bd">
+    <div class="grid3" style="gap:18px">
+      <div class="card" style="padding:12px 18px"><span class="tag t-coral">Cómo reconocerlo</span>
+        <svg class="chart" id="drVan" viewBox="0 0 300 140" aria-hidden="true"></svg>
+        <p style="font-size:16px;margin-top:6px">La red no logra aprender de los datos: la pérdida <b>casi no cambia</b> al pasar las iteraciones.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-amber">Una causa frecuente</span>
+        <svg class="chart" id="drSig" viewBox="0 0 300 140" aria-hidden="true"></svg>
+        <p style="font-size:16px;margin-top:6px">La pendiente de la <b>sigmoide</b> (verde) nunca pasa de 0,25. Usada en las capas ocultas, encoge el gradiente en cada una; con la <b>tanh</b> pasa algo parecido.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-teal">Qué probar</span>
+        <p style="font-size:16px">• <b>Replantear el modelo</b> con menos capas.<br><br>• <b>Inicializar bien</b> los parámetros.<br><br>• Usar <b>ReLU</b> (o una de sus variantes) en las capas ocultas en lugar de sigmoide o tanh. La sigmoide sí es adecuada en la <b>capa de salida</b> de una clasificación binaria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Guía de diagnóstico">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Diagnóstico</p><h2>Guía rápida: lo que ves, lo que pasa, qué probar</h2>
+    <p class="lead" style="font-size:20px">Durante el entrenamiento, mira siempre las curvas de pérdida de entrenamiento y de validación. Casi todo empieza por ahí.</p></div>
+  <div class="bd">
+    <table>
+      <tr><th>Problema</th><th>Lo que ves en la pérdida</th><th>Qué probar</th></tr>
+      <tr><td>Subajuste</td><td>Entrenamiento y validación altas, por encima de lo esperado</td><td>Más capas o neuronas; más épocas</td></tr>
+      <tr><td>Sobreajuste</td><td>Entrenamiento baja; validación deja de bajar y sube</td><td>Regularización, dropout, parada temprana, red más simple</td></tr>
+      <tr><td>Explotan</td><td>Saltos bruscos entre iteraciones; aparece NaN</td><td>Menos capas; buena inicialización</td></tr>
+      <tr><td>Se desvanecen</td><td>La pérdida casi no cambia con las iteraciones</td><td>Menos capas; buena inicialización; ReLU en capas ocultas</td></tr>
+    </table>
+    <p class="txt" style="font-size:19px;color:var(--muted)">Los dos primeros problemas tienen que ver con <b>cuánto</b> aprende el modelo; los dos últimos, con <b>si puede</b> aprender: el gradiente no llega en buen estado a todas las capas.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Resumen">
+  <div class="hd"><p class="eyebrow">Resumen</p><h2>Las tres preguntas, respondidas</h2></div>
+  <div class="bd">
+    <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
+      <div class="ag"><span class="n">1</span><div><b>Ajuste del modelo</b><span>Se juzga con datos de validación. Subajuste: las dos pérdidas altas (modelo demasiado simple). Sobreajuste: la de entrenamiento baja y la de validación sube (el modelo memoriza el ruido).</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>Gradientes inestables</b><span>En el backward el gradiente se multiplica por un factor en cada capa. Con muchas capas, si el factor es menor que 1 se desvanece y si es mayor que 1 explota.</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Diagnóstico</b><span>Las curvas de pérdida delatan cada problema. En la Experiencia estudiaremos las soluciones: regularización, dropout, parada temprana y la inicialización de los parámetros.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><span>Deep Learning · Unidad 2 · Buenas prácticas · Dificultades de las redes neuronales</span><span class="pg" id="pg"></span></div>
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="ui">
+  <button id="bPrev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="bNext" type="button" aria-label="Diapositiva siguiente">→</button>
+  <button id="bFs" type="button" aria-label="Pantalla completa (F)">Pantalla</button>
+  <button id="bTheme" type="button" aria-label="Cambiar tema (T)">Tema</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var AMB = "var(--amber)", IND = "var(--indigo)", TEA = "var(--teal)", COR = "var(--coral)", MUT = "var(--axis)";
+  var defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.style.position = "absolute";
+  defs.innerHTML = ["Amb:var(--amber)", "Mut:var(--axis)", "Tea:var(--teal)", "Ind:var(--indigo)", "Cor:var(--coral)"].map(function (d) {
+    var p = d.split(":");
+    return '<defs><marker id="dk' + p[0] + '" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" style="fill:' + p[1] + '"/></marker></defs>';
+  }).join("");
+  document.body.appendChild(defs);
+  function rect(x, y, w, h, fill, stroke, sw, rx, op) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx === undefined ? 8 : rx) + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (sw || 1.5) + (op !== undefined ? ';opacity:' + op : '') + '"/>';
+  }
+  function text(x, y, t, cls, anchor, fill, size, weight) {
+    return '<text x="' + x + '" y="' + y + '" class="' + (cls || "lb") + '" text-anchor="' + (anchor || "middle") + '" style="' + (fill ? 'fill:' + fill + ';' : '') + (size ? 'font-size:' + size + 'px;' : '') + (weight ? 'font-weight:' + weight + ';' : '') + '">' + t + '</text>';
+  }
+  function line(x1, y1, x2, y2, color, mk, w, dash, op) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" style="stroke:' + color + ';stroke-width:' + (w || 2) + (dash ? ';stroke-dasharray:' + dash : '') + (op !== undefined ? ';opacity:' + op : '') + '"' + (mk ? ' marker-end="url(#dk' + mk + ')"' : '') + '/>';
+  }
+  function poly(pts, color, w, dash) {
+    return '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" style="fill:none;stroke:' + color + ';stroke-width:' + (w || 3) + ';stroke-linejoin:round;stroke-linecap:round' + (dash ? ';stroke-dasharray:' + dash : '') + '"/>';
+  }
+  function circ(x, y, r, fill, stroke, sw) {
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (sw || 1.5) + '"/>';
+  }
+  function fmt(v, d) { return v.toFixed(d === undefined ? 2 : d).replace(".", ","); }
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function gauss() { var u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  /* curvas de pérdida genéricas (épocas 0..1) */
+  function lossCurves(kind, n) {
+    var tr = [], va = [], k, t;
+    for (k = 0; k <= n; k++) {
+      t = k / n;
+      if (kind === 0) { tr.push(0.62 + 0.33 * Math.exp(-t * 6)); va.push(0.68 + 0.3 * Math.exp(-t * 6)); }
+      else if (kind === 1) { tr.push(0.12 + 0.83 * Math.exp(-t * 5)); va.push(0.17 + 0.8 * Math.exp(-t * 5)); }
+      else { tr.push(0.04 + 0.91 * Math.exp(-t * 4.5)); va.push(0.22 + 0.75 * Math.exp(-t * 6) + 0.55 * Math.max(0, t - 0.32) * Math.max(0, t - 0.32) * 2.2); }
+    }
+    return [tr, va];
+  }
+  function miniLoss(id, kind) {
+    var W = 300, H = 150, x0 = 30, y0 = 128, w = 258, h = 112, n = 60, c = lossCurves(kind, n), s = "";
+    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - Math.min(v, 1.05) * h; }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.4) + line(x0, y0, x0, y0 - h - 6, MUT, null, 1.4);
+    s += line(x0, Y(0.3), x0 + w, Y(0.3), MUT, null, 1.5, "5 5", .9);
+    s += text(x0 + w / 2, 146, "épocas", "tk", "middle", null, 13);
+    s += '<text x="14" y="' + (y0 - h / 2) + '" class="tk" text-anchor="middle" transform="rotate(-90 14 ' + (y0 - h / 2) + ')" style="font-size:13px">pérdida</text>';
+    s += poly(c[0].map(function (v, k) { return [X(k), Y(v)]; }), IND, 3);
+    s += poly(c[1].map(function (v, k) { return [X(k), Y(v)]; }), TEA, 3);
+    if (kind === 2) {
+      var kb = 0; c[1].forEach(function (v, k) { if (v < c[1][kb]) kb = k; });
+      s += circ(X(kb), Y(c[1][kb]), 5, COR, "var(--paper)", 2);
+    }
+    $(id).innerHTML = s;
+  }
+
+  /* ---------- portada ---------- */
+  (function () {
+    var x0 = 150, y0 = 420, w = 520, h = 300, n = 80, c = lossCurves(2, n), s = "";
+    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - Math.min(v, 1.05) * h; }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 2) + line(x0, y0, x0, y0 - h - 10, MUT, null, 2);
+    s += poly(c[0].map(function (v, k) { return [X(k), Y(v)]; }), IND, 5);
+    s += poly(c[1].map(function (v, k) { return [X(k), Y(v)]; }), TEA, 5);
+    $("drCover").innerHTML = s;
+  })();
+
+  /* ---------- división de los datos ---------- */
+  (function () {
+    var s = "", k, n = 40, x0 = 20, dx = 26, ntr = 32;
+    s += line(x0, 26, x0 + n * dx - 4, 26, MUT, null, 1.5) + line(x0, 20, x0, 32, MUT, null, 1.5) + line(x0 + n * dx - 4, 20, x0 + n * dx - 4, 32, MUT, null, 1.5);
+    s += '<rect x="' + (x0 + n * dx / 2 - 170) + '" y="12" width="340" height="28" style="fill:var(--paper)"/>';
+    s += text(x0 + n * dx / 2, 32, "Conjunto de datos: N muestras", "lb", "middle", null, 17, 600);
+    for (k = 0; k < n; k++) {
+      var tr = k < ntr;
+      s += rect(x0 + k * dx, 50, dx - 4, 34, tr ? "var(--indigo-soft)" : "var(--teal-soft)", tr ? IND : TEA, 1.3, 5);
+    }
+    s += text(x0 + ntr * dx / 2, 108, "Entrenamiento (la mayoría): la red aprende de estas muestras", "lb", "middle", IND, 16, 600);
+    s += text(x0 + ntr * dx + (n - ntr) * dx / 2, 108, "Validación: solo se evalúa", "lb", "middle", TEA, 16, 600);
+    $("drSplit").innerHTML = s;
+  })();
+
+  /* ---------- actividad: flexibilidad del modelo ---------- */
+  (function () {
+    seed = 15;
+    var NTR = 14, NVA = 14, xs = [], ys = [], xv = [], yv = [], k;
+    function f(x) { return Math.sin(2 * Math.PI * x); }
+    for (k = 0; k < NTR; k++) { var x = (k + 0.15 + 0.7 * rnd()) / NTR; xs.push(x); ys.push(f(x) + 0.28 * gauss()); }
+    for (k = 0; k < NVA; k++) { var z = (k + 0.15 + 0.7 * rnd()) / NVA; xv.push(z); yv.push(f(z) + 0.28 * gauss()); }
+    function basis(x, p) { var t = 2 * x - 1, b = [1, t], j; for (j = 2; j < p; j++) b.push(((2 * j - 1) * t * b[j - 1] - (j - 1) * b[j - 2]) / j); return b.slice(0, p); }
+    function solve(A, b) {
+      var n = b.length, i, j, r, M = A.map(function (row, i) { return row.concat([b[i]]); });
+      for (i = 0; i < n; i++) {
+        var piv = i; for (r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
+        var tmp = M[i]; M[i] = M[piv]; M[piv] = tmp;
+        for (r = i + 1; r < n; r++) { var fct = M[r][i] / M[i][i]; for (j = i; j <= n; j++) M[r][j] -= fct * M[i][j]; }
+      }
+      var c = new Array(n);
+      for (i = n - 1; i >= 0; i--) { var sum = M[i][n]; for (j = i + 1; j < n; j++) sum -= M[i][j] * c[j]; c[i] = sum / M[i][i]; }
+      return c;
+    }
+    function fit(p) {
+      var A = [], b = [], i, j, r;
+      for (i = 0; i < p; i++) { A.push(new Array(p).fill(0)); b.push(0); }
+      for (r = 0; r < NTR; r++) { var B = basis(xs[r], p); for (i = 0; i < p; i++) { b[i] += B[i] * ys[r]; for (j = 0; j < p; j++) A[i][j] += B[i] * B[j]; } }
+      for (i = 0; i < p; i++) A[i][i] += 1e-10;
+      var c = solve(A, b);
+      return function (x) { var B = basis(x, p), s = 0; for (var i = 0; i < p; i++) s += c[i] * B[i]; return s; };
+    }
+    function mse(m, X, Y) { var s = 0; for (var i = 0; i < X.length; i++) s += Math.pow(m(X[i]) - Y[i], 2); return s / X.length; }
+    var PMIN = 2, PMAX = NTR, models = {}, best = PMIN, p;
+    for (p = PMIN; p <= PMAX; p++) { var m = fit(p); models[p] = { m: m, tr: mse(m, xs, ys), va: mse(m, xv, yv) }; if (models[p].va < models[best].va) best = p; }
+    window.__drFit = { models: models, best: best };
+    var sel = $("drFitSel");
+    for (p = PMIN; p <= PMAX; p++) sel.innerHTML += '<option value="' + p + '">' + p + '</option>';
+    var cur = PMIN;
+    var W = 640, H = 360, x0 = 50, y0 = 330, w = 570, h = 300, ymin = -2, ymax = 2;
+    function X(x) { return x0 + x * w; } function Y(y) { return y0 - (y - ymin) / (ymax - ymin) * h; }
+    function fv(v) { return v >= 100 ? "> 100" : fmt(v, v >= 10 ? 1 : 3); }
+    function draw() {
+      sel.value = cur;
+      var md = models[cur], s = "", t, pts = [];
+      s += '<defs><clipPath id="drClip"><rect x="' + x0 + '" y="' + (y0 - h) + '" width="' + w + '" height="' + h + '"/></clipPath></defs>';
+      [-2, -1, 0, 1, 2].forEach(function (v) { s += line(x0, Y(v), x0 + w, Y(v), "var(--grid)", null, 1); s += text(x0 - 10, Y(v) + 5, String(v).replace("-", "−"), "tk", "end", null, 14); });
+      s += line(x0, y0, x0 + w, y0, MUT, null, 1.6);
+      s += text(x0 + w / 2, y0 + 24, "variable de entrada x", "tk", "middle", null, 14);
+      for (t = 0; t <= 300; t++) pts.push([X(t / 300), Y(Math.max(-9, Math.min(9, md.m(t / 300))))]);
+      s += '<g clip-path="url(#drClip)">' + poly(pts, AMB, 3.5) + '</g>';
+      xs.forEach(function (x, i) { s += circ(X(x), Y(ys[i]), 6, IND, "var(--paper)", 2); });
+      xv.forEach(function (x, i) { s += '<rect x="' + (X(x) - 5.5).toFixed(1) + '" y="' + (Y(yv[i]) - 5.5).toFixed(1) + '" width="11" height="11" transform="rotate(45 ' + X(x).toFixed(1) + ' ' + Y(yv[i]).toFixed(1) + ')" style="fill:var(--teal);stroke:var(--paper);stroke-width:2"/>'; });
+      $("drFit").innerHTML = s;
+      $("drFitTr").textContent = fv(md.tr); $("drFitVa").textContent = fv(md.va);
+      var tag = $("drFitTag"), tx = $("drFitTxt"), rb = md.va / models[best].va;
+      if (cur < best && rb > 1.25) { tag.className = "tag t-amber"; tag.textContent = "Subajuste"; tx.textContent = "La curva es demasiado rígida: no sigue la forma de los datos. Las dos pérdidas son altas."; }
+      else if (cur > best && rb > 1.25) { tag.className = "tag t-coral"; tag.textContent = "Sobreajuste"; tx.textContent = "La curva persigue cada punto de entrenamiento, ruido incluido. Su pérdida baja, pero la de validación sube."; }
+      else { tag.className = "tag t-teal"; tag.textContent = "Ajuste adecuado"; tx.textContent = "La curva sigue la forma general sin pasar por todos los puntos. La pérdida de validación está cerca de su mínimo."; }
+      $("drFitM").disabled = cur <= PMIN; $("drFitP").disabled = cur >= PMAX;
+    }
+    sel.onchange = function () { cur = +sel.value; draw(); };
+    $("drFitM").onclick = function () { if (cur > PMIN) { cur--; draw(); } };
+    $("drFitP").onclick = function () { if (cur < PMAX) { cur++; draw(); } };
+    draw();
+  })();
+
+  /* ---------- curvas de pérdida de los tres casos ---------- */
+  miniLoss("drLc0", 0); miniLoss("drLc1", 1); miniLoss("drLc2", 2);
+
+  /* ---------- esquema: el gradiente viaja hacia atrás ---------- */
+  (function () {
+    var B = [["Entrada", "x"], ["Capa 1", ""], ["Capa 2", ""], ["…", ""], ["Capa c", ""], ["Salida", "ŷ"], ["Pérdida", "L"]];
+    var s = "", k, x0 = 16, bw = 120, gap = 34, y = 52, bh = 52;
+    for (k = 0; k < B.length; k++) {
+      var x = x0 + k * (bw + gap), dots = B[k][0] === "…";
+      if (!dots) s += rect(x, y, bw, bh, k === 6 ? "var(--coral-soft)" : (k === 0 ? "var(--paper-2)" : "var(--indigo-soft)"), k === 6 ? COR : (k === 0 ? MUT : IND), 1.6, 10);
+      s += text(x + bw / 2, y + bh / 2 + 6, B[k][0] + (B[k][1] ? " " + B[k][1] : ""), "lb", "middle", null, dots ? 26 : 17, 600);
+      if (k < B.length - 1) {
+        s += line(x + bw + 3, y + 14, x + bw + gap - 4, y + 14, IND, "Ind", 2);
+        if (k >= 1) {
+          s += line(x + bw + gap - 3, y + bh - 12, x + bw + 4, y + bh - 12, AMB, "Amb", 3);
+        }
+      }
+      if (k >= 1 && k <= 4 && !dots) s += text(x + bw / 2, y + bh + 30, "× a", "lb", "middle", AMB, 19, 700);
+    }
+    s += text(x0 + 3 * (bw + gap) + bw / 2, y + bh + 30, "× a  × a", "lb", "middle", AMB, 19, 700);
+    s += text(x0 + 3.5 * (bw + gap), 26, "forward: de la entrada a la pérdida", "lb", "middle", IND, 16, 600);
+    s += text(x0 + 3.5 * (bw + gap), 158, "backward: el gradiente vuelve de la pérdida a la entrada", "lb", "middle", AMB, 16, 600);
+    $("drBack").innerHTML = s;
+  })();
+
+  /* ---------- actividad: gradiente por capa ---------- */
+  (function () {
+    var A = [["0.25", "0,25 (sigmoide)"], ["0.5", "0,5"], ["0.8", "0,8"], ["1", "1"], ["1.2", "1,2"], ["1.5", "1,5"], ["2", "2"]];
+    var sa = $("drGrA"), sc = $("drGrC");
+    sa.innerHTML = A.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join("");
+    sa.value = "0.5";
+    var W = 640, H = 350, x0 = 70, y0 = 20, w = 550, h = 290, LMIN = -14, LMAX = 8, prog = 1, raf = null;
+    function Y(l) { return y0 + (LMAX - l) / (LMAX - LMIN) * h; }
+    function sci(v) {
+      if (v >= 0.01 && v < 1000) return fmt(v, v < 1 ? 3 : 1);
+      var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+      return fmt(m, 1) + " × 10<sup>" + String(e).replace("-", "−") + "</sup>";
+    }
+    function draw() {
+      var a = +sa.value, c = Math.max(1, Math.min(20, Math.round(+sc.value) || 1)), s = "", l;
+      var bw = Math.min(40, w / (c + 1) - 6), dx = w / (c + 1);
+      for (l = LMIN; l <= LMAX; l += 2) {
+        s += line(x0, Y(l), x0 + w, Y(l), l === 0 ? MUT : "var(--grid)", null, l === 0 ? 1.6 : 1);
+        s += text(x0 - 8, Y(l) + 5, l === 0 ? "1" : "10<tspan dy='-7' style='font-size:10px'>" + String(l).replace("-", "−") + "</tspan>", "tk", "end", null, 13);
+      }
+      s += line(x0, Y(-2), x0 + w, Y(-2), TEA, null, 1.2, "4 5", .7) + line(x0, Y(2), x0 + w, Y(2), TEA, null, 1.2, "4 5", .7);
+      /* la salida está a la derecha; la capa 1 a la izquierda */
+      var shown = prog * (c + 1);
+      for (l = 0; l <= c; l++) {
+        var idx = c - l, xc = x0 + (l + 0.5) * dx;  /* idx: capas atravesadas hasta llegar aquí */
+        var lab = l === c ? "salida" : (c > 12 && (l + 1) % 2 === 0 && l !== 0 ? "" : String(l + 1));
+        s += text(xc, y0 + h + 22, lab, "tk", "middle", null, 13);
+        var vis = Math.max(0, Math.min(1, shown - idx));
+        if (vis <= 0) continue;
+        var lg = idx * Math.log10(a), v = Math.pow(a, idx), ok = lg >= -2 && lg <= 2;
+        var lgc = Math.max(LMIN, Math.min(LMAX, lg)) * vis;
+        var ya = Y(0), yb = Y(lgc);
+        if (idx === 0) s += circ(xc, ya, 6, AMB, "var(--paper)", 2);
+        else s += rect(xc - bw / 2, Math.min(ya, yb), bw, Math.max(1.5, Math.abs(yb - ya)), ok ? TEA : COR, ok ? TEA : COR, 1, 3, .85);
+      }
+      s += text(x0 + w / 2, H - 2, "capa (la primera está a la izquierda)", "tk", "middle", null, 13);
+      $("drGr").innerHTML = s;
+      var v1 = Math.pow(a, c), lg1 = c * Math.log10(a);
+      $("drGrV").innerHTML = prog >= 1 ? sci(v1) : "…";
+      $("drGrV").style.color = prog >= 1 ? (lg1 < -2 || lg1 > 2 ? "var(--coral)" : "var(--teal)") : "var(--muted)";
+      $("drGrS").textContent = prog === 0 ? "Pulsa «Propagar» para enviar el gradiente." : prog < 1 ? "El gradiente va en camino…" : lg1 < -2 ? "Se desvaneció: la capa 1 casi no aprende." : lg1 > 2 ? "Explotó: los steps de la capa 1 serán enormes." : "Tamaño útil: la capa 1 aprende bien.";
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+    function animate() {
+      stop(); prog = 0; var t0 = null, c = Math.max(1, Math.min(20, +sc.value || 1)), dur = 900 + 300 * c;
+      function fr(t) { if (t0 === null) t0 = t; prog = Math.min(1, (t - t0) / dur); draw(); if (prog < 1) raf = requestAnimationFrame(fr); else raf = null; }
+      raf = requestAnimationFrame(fr);
+    }
+    sa.onchange = function () { stop(); prog = 1; draw(); };
+    sc.onchange = sc.oninput = function () { stop(); prog = 1; draw(); };
+    sc.onblur = function () { sc.value = Math.max(1, Math.min(20, Math.round(+sc.value) || 1)); draw(); };
+    $("drGrGo").onclick = animate;
+    $("drGrRe").onclick = function () { stop(); sa.value = "0.5"; sc.value = 10; prog = 0; draw(); };
+    draw();
+  })();
+
+  /* ---------- pérdida con gradientes que explotan ---------- */
+  (function () {
+    var W = 600, H = 300, x0 = 50, y0 = 260, w = 520, h = 230, n = 60, nan = 44, s = "", pts = [], k, v = 1.0;
+    seed = 21;
+    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - Math.min(v, 3) / 3 * h; }
+    for (k = 0; k < nan; k++) {
+      if (k < 22) v = 0.4 + 0.6 * Math.exp(-k / 8) + 0.05 * rnd();
+      else v = Math.min(3, 0.45 + (k - 21) * 0.04 + (rnd() < 0.5 ? 1 : 0.15) * (0.4 + 2.2 * rnd()) * Math.min(1, (k - 21) / 10));
+      pts.push([X(k), Y(v)]);
+    }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.6) + line(x0, y0, x0, y0 - h - 6, MUT, null, 1.6);
+    s += text(x0 + w / 2, y0 + 26, "iteraciones", "tk", "middle", null, 14);
+    s += '<text x="20" y="' + (y0 - h / 2) + '" class="tk" text-anchor="middle" transform="rotate(-90 20 ' + (y0 - h / 2) + ')" style="font-size:14px">pérdida</text>';
+    s += poly(pts, IND, 2.6);
+    s += line(X(nan), y0, X(nan), y0 - h, COR, null, 2, "6 5");
+    s += text(X(nan) + 10, y0 - h + 22, "NaN", "an", "start", COR, 20, 700);
+    s += text(X(nan) + 10, y0 - h + 44, "ya no es un número", "tk", "start", COR, 13);
+    s += text(X(11), Y(0.5) - 36, "baja con normalidad", "tk", "middle", null, 13);
+    s += text(X(23), y0 - h + 50, "saltos bruscos →", "tk", "end", COR, 14, 700);
+    $("drExp").innerHTML = s;
+  })();
+
+  /* ---------- pérdida estancada ---------- */
+  (function () {
+    var x0 = 30, y0 = 118, w = 258, h = 100, n = 60, s = "", a = [], b = [], k;
+    seed = 5;
+    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - v * h; }
+    for (k = 0; k <= n; k++) { a.push([X(k), Y(0.82 - 0.04 * k / n + 0.02 * (rnd() - 0.5))]); b.push([X(k), Y(0.12 + 0.72 * Math.exp(-k / 12))]); }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.4) + line(x0, y0, x0, y0 - h - 6, MUT, null, 1.4);
+    s += text(x0 + w / 2, 136, "iteraciones", "tk", "middle", null, 13);
+    s += '<text x="14" y="' + (y0 - h / 2) + '" class="tk" text-anchor="middle" transform="rotate(-90 14 ' + (y0 - h / 2) + ')" style="font-size:13px">pérdida</text>';
+    s += poly(b, MUT, 2, "5 5") + poly(a, COR, 3);
+    s += text(x0 + w - 4, Y(0.86) - 6, "se desvanece", "tk", "end", COR, 13, 700);
+    s += text(x0 + w - 4, Y(0.12) - 8, "red sana", "tk", "end", null, 13, 600);
+    $("drVan").innerHTML = s;
+  })();
+
+  /* ---------- sigmoide y su pendiente ---------- */
+  (function () {
+    var x0 = 20, y0 = 116, w = 268, h = 96, s = "", sg = [], dg = [], k;
+    function X(z) { return x0 + (z + 6) / 12 * w; } function Y(v) { return y0 - v * h; }
+    for (k = 0; k <= 120; k++) { var z = -6 + k / 10, g = 1 / (1 + Math.exp(-z)); sg.push([X(z), Y(g)]); dg.push([X(z), Y(g * (1 - g))]); }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.4) + line(X(0), y0, X(0), y0 - h - 6, MUT, null, 1.2);
+    s += line(x0, Y(0.25), x0 + w, Y(0.25), AMB, null, 1.4, "5 5");
+    s += text(x0 + w, Y(0.25) - 6, "0,25", "tk", "end", AMB, 13, 700);
+    s += text(X(0) - 6, Y(1) + 4, "1", "tk", "end", null, 13);
+    s += poly(sg, IND, 3) + poly(dg, TEA, 3);
+    s += text(x0 + 4, Y(0.88), "sigmoide", "tk", "start", IND, 13, 700);
+    s += text(x0 + w / 2, 134, "z", "tk", "middle", null, 13);
+    $("drSig").innerHTML = s;
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  var stage = document.getElementById("stage"), slides = [].slice.call(document.querySelectorAll(".slide"));
+  var pg = document.getElementById("pg"), bar = document.getElementById("bar"), cur = 0;
+  var root = document.documentElement;
+
+  try { var t = localStorage.getItem("deck-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = "scale(" + s + ") translate(-50%, -50%)";
+    stage.style.left = "50%"; stage.style.top = "50%";
+  }
+  function show(i, noHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); });
+    pg.textContent = (cur + 1) + " / " + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    document.querySelector(".foot").style.display = cur === 0 ? "none" : "flex";
+    if (!noHash) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  function go(d) { show(cur + d); }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (e.target && e.target.tagName === "INPUT" && k.indexOf("Arrow") === 0) return;
+    if (e.target && e.target.tagName === "BUTTON" && (k === " " || k === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(k) > -1) { e.preventDefault(); go(1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(k) > -1) { e.preventDefault(); go(-1); }
+    else if (k === "Home") show(0); else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") toggleFs(); else if (k === "t" || k === "T") toggleTheme();
+  });
+  stage.addEventListener("click", function (e) {
+    if (e.target.closest("a,button,input,summary,.noclick")) return;
+    var r = stage.getBoundingClientRect();
+    (e.clientX - r.left) / r.width < 0.25 ? go(-1) : go(1);
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+  function toggleFs() { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen && root.requestFullscreen(); }
+  function toggleTheme() {
+    var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", n); try { localStorage.setItem("deck-theme", n); } catch (e) {}
+  }
+  document.getElementById("bPrev").onclick = function (e) { e.stopPropagation(); go(-1); };
+  document.getElementById("bNext").onclick = function (e) { e.stopPropagation(); go(1); };
+  document.getElementById("bFs").onclick = toggleFs;
+  document.getElementById("bTheme").onclick = toggleTheme;
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", function () { var n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1, true); });
+
+  function typeset() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, { delimiters: [
+        { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }
+      ], throwOnError: false });
+    }
+  }
+
+
+
+
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+  window.addEventListener("load", typeset);
+  if (document.readyState === "complete") typeset();
+})();
+</script>
+</body>
+</html>
