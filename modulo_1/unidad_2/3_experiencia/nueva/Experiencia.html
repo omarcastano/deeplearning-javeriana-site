@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiencia · M1 U2</title>
+      <script src="https://kit.fontawesome.com/43bc24b73f.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m1.css">
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><p class="titulo_contenido">Experiencia<span class="icono_momento" id="experiencia"></span></p>
+<div class="separa_titulo"></div>
+<p class="btn_recurso"><span class="num_recurso"><i class="fa-regular fa-circle-play"></i></span>Regularizacion dropout earlyStopping</p>
+<div id="recurso_1" class="contenedor_recurso">
+<p class="cuerpo_txt"><span class="subtitulo_conte"></span>Ya tuvimos un primer acercamiento a los principales problemas que afectan el rendimiento de las redes neuronales. Ahora es necesario estudiar las metodologías existentes para minimizar el impacto de dichos problemas y así lograr buenos resultados de forma sistemática. <strong>En primera instancia, estudiaremos algunas técnicas para minimizar el impacto del sobre y sub-ajuste.</strong> Observemos el siguiente video que profundiza sobre estos temas particulares.</p>
+<div class="container"><iframe width="560" height="315" src="https://www.youtube.com/embed/crlpgt03Mxs?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" class="video" allowfullscreen="allowfullscreen"></iframe></div>
+<br><br></div>
+<p class="btn_recurso"><span class="num_recurso"><i class="fa-regular fa-file-lines"></i></span>The Vanishing/Exploding Gradients Problems</p>
+<div id="recurso_2" class="contenedor_recurso">
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="…la lectura de la sección “The Vanishing/Exploding Gradients Problems” (capítulo 11) del libro “Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow, 3rd Edition”.">Como segundo elemento, analizaremos distintas formas de inicialización de parámetros que ayudan a minimizar el impacto de los gradientes que explotan y de los gradientes que se desvanecen. Para esto, los invito a que realicemos la lectura de la sección “<strong>The Vanishing/Exploding Gradients Problems</strong>” del <strong>capítulo 11</strong> del libro guía del curso: “<strong>Hands-On Machine Learning with Scikit-Learn and PyTorch</strong>” del autor Aurélien Géron.</p>
+<a href="https://oreilly.com/library/view/hands-on-machine-learning/9798341607972/" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="El botón decía “The Vanishing/Exploding Gradients Problems” y abría la edición de Keras y TensorFlow en EBSCO.">Hands-On Machine Learning with Scikit-Learn and PyTorch</a>
+<p class="nota"><a class="btn_nota"><span class="icono_nota"><i class="fa-solid fa-thumbtack"></i></span>Nota</a><strong>Es posible que para acceder al recurso tengas que iniciar sesión con tu usuario y contraseña de Javeriana Cali. </strong>Para una mejor experiencia de visualización, te recomendamos utilizar el navegador Google Chrome.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Por otro lado, otro aspecto a tener en cuenta es la cantidad de datos usada en cada iteración del entrenamiento de los modelos. Hasta este momento, hemos entrenado nuestras redes utilizando el algoritmo del gradiente descendente por lotes, el cual usa todos los datos del conjunto de entrenamiento en cada iteración; sin embargo, este enfoque no puede usarse en el entrenamiento de redes con grandes cantidades de datos. En el siguiente script estudiaremos otras alternativas como el gradiente estocástico y el gradiente por mini-lotes:">Por otro lado, otro aspecto a tener en cuenta es la cantidad de datos usada en cada step del entrenamiento. El gradiente descendente con <strong>batch completo</strong> usa todos los datos de entrenamiento en cada step; sin embargo, este enfoque no puede usarse con grandes cantidades de datos, porque no caben en la memoria del equipo. Con datos reales, los datos viven en el <strong>disco</strong> y se leen por partes. En el siguiente notebook aprenderemos a hacerlo en PyTorch con un <strong>Dataset</strong> propio que lee cada muestra desde el disco y un <strong>DataLoader</strong> que arma los batches, y con ellos compararemos el gradiente con batch completo, el gradiente estocástico y el gradiente por minibatch:</p>
+<strong><a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_1/unidad_2/3_experiencia/nueva/Batch_MiniBatch_Stochastic_GradientDescent_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="El botón decía “Gradiente Estocástico y Gradiente por Mini Lotes” y abría el notebook en TensorFlow/Keras.">Datos desde disco y gradiente estocástico y por minibatch</a></strong></div>
+<a href="https://www.youtube.com/watch?v=FcD7JHnMZ5o" target="_blank" class="btn_03" rel="noopener">5 Real World Applications of Deep Learning</a></div><!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
+<style>
+body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}
+body.rev [data-cambio=nuevo]{--c:#1a9b6b} body.rev [data-cambio=modificado]{--c:#d98a00}
+body.rev .rev-b{position:absolute;top:-13px;right:-6px;z-index:5;font:700 11px/1 verdana,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--c);border:0;border-radius:10px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.rev .rev-b::after{content:" ▾"}
+body.rev .rev-p{display:none;position:absolute;top:10px;right:-6px;z-index:6;width:min(420px,90vw);max-height:260px;overflow:auto;background:#fffdf5;color:#222;border:2px solid var(--c);border-radius:8px;padding:10px 12px;font:13px/1.45 verdana,sans-serif;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+body.rev .rev-p b{display:block;margin-bottom:4px;color:var(--c)} body.rev .rev-p.on{display:block}
+#rev-t{display:none}
+body.rev-ok #rev-t{display:block;position:fixed;top:10px;left:10px;z-index:9;font:700 12px verdana,sans-serif;background:#2f2f2f;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+body:not(.rev) .rev-b,body:not(.rev) .rev-p{display:none!important}
+</style>
+<button id="rev-t" type="button">Ocultar marcas de cambios</button>
+<script>
+(function(){
+  if(!/[?&]revision=1/.test(location.search))return;
+  var b=document.body; b.classList.add("rev","rev-ok");
+  document.querySelectorAll("[data-cambio]").forEach(function(el){
+    var nuevo=el.getAttribute("data-cambio")==="nuevo", antes=el.getAttribute("data-antes");
+    var bt=document.createElement("button"); bt.type="button"; bt.className="rev-b";
+    bt.textContent=nuevo?"Nuevo":"Modificado";
+    var p=document.createElement("div"); p.className="rev-p";
+    p.innerHTML=nuevo?"<b>Nuevo</b>Este texto no estaba en la versión anterior."
+                     :"<b>Modificado. Antes decía:</b>"+(antes||"");
+    bt.onclick=function(e){e.preventDefault();e.stopPropagation();p.classList.toggle("on");};
+    el.appendChild(bt); el.appendChild(p);
+  });
+  var t=document.getElementById("rev-t");
+  t.onclick=function(){var on=b.classList.toggle("rev");t.textContent=on?"Ocultar marcas de cambios":"Mostrar marcas de cambios";};
+})();
+</script>
+</body></html>
