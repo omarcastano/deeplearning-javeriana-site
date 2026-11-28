@@ -11,13 +11,24 @@
 <p class="btn_recurso" data-cambio="modificado" data-antes="Análisis de Sentimientos"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Pronóstico de alquileres de bicicletas</p>
 <div id="recurso_1" class="contenedor_recurso">
 <p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Análisis de Sentimientos”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Análisis de Sentimientos”.">Una vez completemos el notebook de PyTorch del momento anterior con la solución planteada, lo compartiremos, ejecutado y con sus resultados, a través de la actividad “<strong>Pronóstico de alquileres de bicicletas</strong>”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Consolidación del aprendizaje”.<br><br>Para acceder a la actividad “<strong>Pronóstico de alquileres de bicicletas</strong>”, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957530" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup><br><br>Para acceder al debate “<strong>Consolidación del aprendizaje</strong>”, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=discuss&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957521" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></p>
-<p class="cuerpo_txt" data-cambio="nuevo"><strong>Para el debate.</strong> En su entrada, apóyense en las gráficas y la tabla de la Etapa 7 del notebook y respondan:</p>
-<ol class="items_curso" data-cambio="nuevo">
-<li><strong>¿Se cumplió la hipótesis?</strong> Comparen lo que propusieron en la Reflexión con lo que obtuvieron: el MAE de la hora siguiente y el promedio de las 24 horas, frente al pronóstico ingenuo.</li>
-<li><strong>¿Valió la pena usar varias variables?</strong> Comparen su red con la red entrenada solo con los alquileres: ¿en qué horas del horizonte se nota más la diferencia? ¿Qué variable creen que más ayudó, y por qué?</li>
-<li><strong>¿Qué pasó con el error en el pronóstico autorregresivo?</strong> ¿Crece a medida que se pronostica más lejos? ¿Qué hicieron con el clima de las horas siguientes, y qué tan realista es esa decisión si la empresa tuviera que pronosticar de verdad?</li>
-<li><strong>Un caso donde la red falla.</strong> Busquen en test un día donde la red se equivoque mucho, cambiando la lista <code>examples</code> de la Etapa 6 del notebook (por ejemplo, un festivo, un día de lluvia o los días del huracán Sandy, a finales de octubre de 2012) y expliquen por qué creen que falló.</li>
-</ol>
+<p class="cuerpo_txt" data-cambio="nuevo"><strong>Qué debe contener el notebook.</strong> Los 8 entregables de la Acción, cada uno en su sección del notebook, ejecutado y con sus resultados:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li><strong>Entregable 1. Exploración:</strong> gráfica de alquileres promedio por hora del día (días laborales frente a fines de semana y festivos), gráfica con y sin lluvia, y un comentario corto.</li>
+<li><strong>Entregable 2. Variables de entrada y normalización:</strong> lista de variables, hora del día como reloj (si la usan), normalización con las estadísticas de entrenamiento y división por fechas.</li>
+<li><strong>Entregable 3. Ventanas:</strong> clase <code>Dataset</code> con varias variables por hora, formas de X e y y tabla de un ejemplo.</li>
+<li><strong>Entregable 4. Pronóstico ingenuo:</strong> MAE en validación y en test.</li>
+<li><strong>Entregable 5. Red de secuencia → vector:</strong> la red, la forma de su salida y su número de parámetros.</li>
+<li><strong>Entregable 6. Entrenamiento:</strong> clase para entrenar, curvas de MAE de entrenamiento y validación, y MAE de test de la hora siguiente frente al ingenuo.</li>
+<li><strong>Entregable 7. Pronóstico autorregresivo de 24 horas:</strong> la función, qué se puso en cada variable de la hora siguiente y por qué, y la gráfica de tres días de test.</li>
+<li><strong>Entregable 8. Comparación:</strong> gráfica y tabla del MAE de test por hora del horizonte para su red, la red con solo alquileres y el ingenuo.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo"><strong>Para el debate.</strong> En su entrada, apóyense en los resultados de los entregables 6, 7 y 8 y respondan:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li><strong>Pregunta 1. ¿Se cumplió la hipótesis?</strong> Comparen lo que propusieron en la Reflexión con lo que obtuvieron: el MAE de la hora siguiente y el promedio de las 24 horas, frente al pronóstico ingenuo.</li>
+<li><strong>Pregunta 2. ¿Valió la pena usar varias variables?</strong> Comparen su red con la red entrenada solo con los alquileres: ¿en qué horas del horizonte se nota más la diferencia? ¿Qué variable creen que más ayudó, y por qué?</li>
+<li><strong>Pregunta 3. ¿Qué pasó con el error en el pronóstico autorregresivo?</strong> ¿Crece a medida que se pronostica más lejos? ¿Qué hicieron con el clima de las horas siguientes, y qué tan realista es esa decisión si la empresa tuviera que pronosticar de verdad?</li>
+<li><strong>Pregunta 4. Un caso donde la red falla.</strong> Busquen en test un día donde la red se equivoque mucho, con la gráfica del entregable 7 (por ejemplo, un festivo, un día de lluvia o los días del huracán Sandy, a finales de octubre de 2012) y expliquen por qué creen que falló.</li>
+</ul>
 </div>
 <p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Entregable</p>
 <div id="recurso_2" class="contenedor_recurso">
