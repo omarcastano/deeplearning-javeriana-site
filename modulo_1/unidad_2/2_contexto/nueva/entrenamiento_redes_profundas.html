@@ -351,7 +351,7 @@
 
 <section class="slide" data-title="Tres resultados posibles">
   <div class="hd"><p class="eyebrow">Etapa 1 · Ajuste del modelo</p><h2>Subajuste, ajuste adecuado y sobreajuste</h2>
-    <p class="lead" style="font-size:20px">La actividad mostró tres situaciones. Con una red real no podemos dibujar la curva del modelo, pero sí las <b>curvas de pérdida</b> a lo largo de las épocas: ellas delatan cada caso.</p></div>
+    <p class="lead" style="font-size:20px">Como vimos en la diapositiva anterior, según qué tan flexible sea el modelo hay tres situaciones. Con una red real no podemos dibujar la curva del modelo, pero sí las <b>curvas de pérdida</b> a lo largo de las épocas: ellas delatan cada caso.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:18px">
       <div class="card" style="padding:12px 18px"><span class="tag t-amber">Subajuste</span>
@@ -359,7 +359,7 @@
         <p style="font-size:16px;margin-top:6px">El modelo es <b>demasiado simple</b> para la estructura de los datos. Las dos pérdidas se quedan <b>altas</b>, por encima de lo que la aplicación necesita.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-teal">Ajuste adecuado</span>
         <svg class="chart" id="drLc1" viewBox="0 0 300 150" aria-hidden="true"></svg>
-        <p style="font-size:16px;margin-top:6px">No pasa por todos los puntos, pero <b>captura la estructura</b>. Las dos pérdidas bajan y terminan <b>bajas y cercanas</b> entre sí.</p></div>
+        <p style="font-size:16px;margin-top:6px">El modelo <b>captura la estructura</b> de los datos sin memorizar cada punto. Las dos pérdidas bajan y terminan <b>bajas y cercanas</b> entre sí.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-coral">Sobreajuste</span>
         <svg class="chart" id="drLc2" viewBox="0 0 300 150" aria-hidden="true"></svg>
         <p style="font-size:16px;margin-top:6px">El modelo <b>memoriza el ruido</b> de los datos de entrenamiento. Su pérdida sigue bajando, pero la de validación <b>deja de bajar y sube</b>.</p></div>
@@ -376,7 +376,7 @@
       <div class="card" style="padding:14px 22px"><span class="tag t-amber">Contra el subajuste</span>
         <p style="font-size:17px;margin-bottom:8px">Dar al modelo más capacidad para capturar la estructura de los datos:</p>
         <p style="font-size:17px">• Agregar <b>capas ocultas</b> o más <b>neuronas por capa</b>.<br>• Entrenar <b>más épocas</b> si la pérdida aún venía bajando.</p>
-        <p style="font-size:16px;margin-top:10px">Ojo: «rendimiento esperado» no es un número universal. Se define según la aplicación o con el consejo de un experto.</p></div>
+        <p style="font-size:16px;margin-top:10px">Ojo: el nivel de pérdida «aceptable» (la línea punteada de la diapositiva anterior) no es un número universal. Se define según la aplicación o con el consejo de un experto.</p></div>
       <div class="card" style="padding:14px 22px"><span class="tag t-coral">Contra el sobreajuste</span>
         <p style="font-size:17px;margin-bottom:8px">Impedir que el modelo memorice el ruido:</p>
         <p style="font-size:17px">• <b>Regularización</b>: castiga los pesos muy grandes.<br>• <b>Dropout</b>: apaga neuronas al azar mientras entrena.<br>• <b>Parada temprana</b> (early stopping): detiene el entrenamiento cuando la pérdida de validación deja de bajar.<br>• Una red más <b>simple</b>: menos capas o neuronas.</p></div>
