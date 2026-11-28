@@ -305,18 +305,19 @@
   </div>
 </section>
 
-<section class="slide" data-title="Entrenamiento y validación">
+<section class="slide" data-title="Entrenamiento, validación y prueba">
   <div class="hd"><p class="eyebrow">Etapa 1 · Ajuste del modelo</p><h2>¿Cómo saber si la red aprendió bien?</h2>
-    <p class="lead" style="font-size:20px">Una pérdida baja en los datos de entrenamiento no basta: la red podría haberlos <b>memorizado</b>. Lo que importa es cómo le va con muestras que <b>nunca vio</b>. Por eso los datos se separan en dos grupos.</p></div>
+    <p class="lead" style="font-size:20px">Una pérdida baja en los datos de entrenamiento no basta: la red podría haberlos <b>memorizado</b>. Lo que importa es cómo le va con muestras que <b>nunca vio</b>. Por eso, antes de entrenar, los datos se separan en tres conjuntos.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:12px 16px">
-      <svg class="chart" id="drSplit" viewBox="0 0 1080 120" role="img" aria-label="División del conjunto de datos en entrenamiento y validación"></svg>
+      <svg class="chart" id="drSplit" viewBox="0 0 1080 120" role="img" aria-label="División del conjunto de datos en entrenamiento, validación y prueba"></svg>
     </div>
-    <div class="grid2" style="gap:20px">
-      <div class="card" style="padding:14px 22px"><span class="tag t-indigo">Datos de entrenamiento</span><p style="font-size:18px">Con ellos se calcula el gradiente y se actualizan los parámetros. Su pérdida, la <b>pérdida de entrenamiento</b>, dice qué tan bien la red se ajusta a lo que ya vio.</p></div>
-      <div class="card" style="padding:14px 22px"><span class="tag t-teal">Datos de validación</span><p style="font-size:18px">Se apartan antes de entrenar y la red nunca aprende de ellos. Su pérdida, la <b>pérdida de validación</b>, estima qué tan bien le irá con datos nuevos.</p></div>
+    <div class="grid3" style="gap:18px">
+      <div class="card" style="padding:12px 20px"><span class="tag t-indigo">Entrenamiento</span><p style="font-size:17px">Con ellos se calcula el gradiente y se actualizan los parámetros. Su pérdida, la <b>pérdida de entrenamiento</b>, dice qué tan bien la red se ajusta a lo que ya vio.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-teal">Validación</span><p style="font-size:17px">La red no aprende de ellos. Su pérdida, la <b>pérdida de validación</b>, se mide <b>época a época</b> para vigilar si la red generaliza y para tomar decisiones: qué red usar, cuándo parar.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag" style="background:var(--paper-2);color:var(--muted)">Prueba (test)</span><p style="font-size:17px">Se guardan hasta el final y se usan <b>una sola vez</b>, al terminar. Como no influyeron en ninguna decisión, dan una estimación honesta de cómo le irá a la red con datos nuevos.</p></div>
     </div>
-    <p class="txt" style="font-size:19px;color:var(--muted)">Comparar estas dos pérdidas es la herramienta principal de esta etapa. En la siguiente actividad verás cómo cambian cuando el modelo es más o menos flexible.</p>
+    <p class="txt" style="font-size:19px;color:var(--muted)">Durante el entrenamiento, la herramienta principal es comparar las pérdidas de <b>entrenamiento</b> y de <b>validación</b>. En la siguiente actividad verás cómo cambian cuando el modelo es más o menos flexible.</p>
   </div>
 </section>
 
@@ -566,16 +567,17 @@
 
   /* ---------- división de los datos ---------- */
   (function () {
-    var s = "", k, n = 40, x0 = 20, dx = 26, ntr = 32;
+    var s = "", k, n = 40, x0 = 20, dx = 26, ntr = 28, nva = 6;
     s += line(x0, 26, x0 + n * dx - 4, 26, MUT, null, 1.5) + line(x0, 20, x0, 32, MUT, null, 1.5) + line(x0 + n * dx - 4, 20, x0 + n * dx - 4, 32, MUT, null, 1.5);
     s += '<rect x="' + (x0 + n * dx / 2 - 170) + '" y="12" width="340" height="28" style="fill:var(--paper)"/>';
     s += text(x0 + n * dx / 2, 32, "Conjunto de datos: N muestras", "lb", "middle", null, 17, 600);
     for (k = 0; k < n; k++) {
-      var tr = k < ntr;
-      s += rect(x0 + k * dx, 50, dx - 4, 34, tr ? "var(--indigo-soft)" : "var(--teal-soft)", tr ? IND : TEA, 1.3, 5);
+      var g = k < ntr ? 0 : (k < ntr + nva ? 1 : 2);
+      s += rect(x0 + k * dx, 50, dx - 4, 34, ["var(--indigo-soft)", "var(--teal-soft)", "var(--paper-2)"][g], [IND, TEA, MUT][g], 1.3, 5);
     }
     s += text(x0 + ntr * dx / 2, 108, "Entrenamiento (la mayoría): la red aprende de estas muestras", "lb", "middle", IND, 16, 600);
-    s += text(x0 + ntr * dx + (n - ntr) * dx / 2, 108, "Validación: solo se evalúa", "lb", "middle", TEA, 16, 600);
+    s += text(x0 + (ntr + nva / 2) * dx, 108, "Validación", "lb", "middle", TEA, 16, 600);
+    s += text(x0 + (ntr + nva + (n - ntr - nva) / 2) * dx, 108, "Prueba", "lb", "middle", "var(--muted)", 16, 600);
     $("drSplit").innerHTML = s;
   })();
 
