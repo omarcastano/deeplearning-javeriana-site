@@ -332,8 +332,8 @@
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Cómo se lee</span>
-          <p style="font-size:17px">Eje horizontal: las épocas. Eje vertical: la pérdida \(L\) (más abajo = menos error). <b style="color:var(--indigo)">Índigo</b>: pérdida de entrenamiento. <b style="color:var(--teal)">Verde</b>: pérdida de validación.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">¿Por qué índigo va debajo?</span>
+          <p style="font-size:17px">Eje horizontal: las épocas. Eje vertical: la pérdida \(L\) (más abajo = menos error). <b style="color:var(--indigo)">Azul</b>: pérdida de entrenamiento. <b style="color:var(--teal)">Verde</b>: pérdida de validación.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">¿Por qué la azul va debajo?</span>
           <p style="font-size:17px">La red ajusta sus parámetros con las muestras de entrenamiento, así que en ellas suele acertar un poco más que en las de validación.</p></div>
       </div>
     </div>
@@ -398,7 +398,7 @@
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Nivel aceptable</span>
           <p style="font-size:17px">La pérdida que la aplicación necesita para ser útil (línea punteada). No es un número universal: lo fija quien conoce la aplicación, por ejemplo un experto del área.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Por qué índigo se queda alta</span>
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Por qué la azul se queda alta</span>
           <p style="font-size:17px">El modelo ya hace lo mejor que su forma le permite. Más épocas no ayudan: su forma no alcanza para seguir el patrón.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Por qué verde va pegada</span>
           <p style="font-size:17px">El modelo no memorizó nada: lo poco que aprendió le sirve casi igual en muestras nuevas.</p></div>
@@ -421,7 +421,7 @@
         <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Por qué se aplanan</span>
           <p style="font-size:17px">Cuando el patrón ya está aprendido, lo que queda es el ruido, que no se puede predecir. Ninguna de las dos curvas baja mucho más.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">La brecha</span>
-          <p style="font-size:17px">Que verde quede un poco arriba de índigo es normal: la red aprendió de las muestras de entrenamiento. Lo importante es que la brecha sea <b>pequeña y estable</b>.</p></div>
+          <p style="font-size:17px">Que la verde quede un poco arriba de la azul es normal: la red aprendió de las muestras de entrenamiento. Lo importante es que la brecha sea <b>pequeña y estable</b>.</p></div>
       </div>
     </div>
   </div>
@@ -438,7 +438,7 @@
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Antes del mínimo</span>
           <p style="font-size:17px">Las dos curvas bajan: el modelo está aprendiendo el patrón, como en el ajuste adecuado.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Después: índigo sigue bajando</span>
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Después: la azul sigue bajando</span>
           <p style="font-size:17px">Ya aprendido el patrón, el modelo se ajusta al ruido de cada muestra de entrenamiento. En ellas acierta cada vez más: las memoriza.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:6px">Después: verde sube</span>
           <p style="font-size:17px">Ese ruido memorizado no se repite en las muestras de validación. Lo que el modelo ajustó para él, en ellas es error.</p></div>
