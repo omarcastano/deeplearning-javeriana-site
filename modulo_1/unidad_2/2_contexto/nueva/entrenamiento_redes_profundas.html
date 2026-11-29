@@ -429,7 +429,7 @@
 
 <section class="slide" data-title="Sobreajuste">
   <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Sobreajuste</h2>
-    <p class="lead" style="font-size:20px">Hay <b>sobreajuste</b> cuando el modelo acierta mucho en las muestras de entrenamiento pero poco en las de validación: parece excelente, pero con datos nuevos falla. En las curvas se ven dos tramos, separados por la época en que la pérdida de validación es mínima.</p></div>
+    <p class="lead" style="font-size:20px">Hay <b>sobreajuste</b> cuando el modelo acierta mucho en las muestras de entrenamiento pero poco en las de validación: parece excelente, pero con datos nuevos falla. Suele pasar con <b>muchos parámetros y pocos datos</b>. En las curvas se ven dos tramos, separados por la época en que la pérdida de validación es mínima.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:10px 14px 4px">
@@ -459,14 +459,14 @@
       <div class="card" style="padding:14px 20px"><span class="tag t-amber">Más épocas</span>
         <p style="font-size:17px">Solo si las curvas <b>todavía venían bajando</b> al terminar: el modelo no estaba limitado, solo le faltaba tiempo. Si ya estaban planas, más épocas no ayudan.</p></div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-coral" style="margin-bottom:6px">Cuidado</span>
-      <p style="font-size:18px">Al dar más capacidad se puede pasar al otro extremo, el sobreajuste. Por eso, tras cada cambio, se vuelven a mirar las dos curvas de pérdida.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-coral" style="margin-bottom:6px">Cuidado: todo depende de los datos</span>
+      <p style="font-size:18px"><b>Más parámetros piden más datos.</b> Con un modelo grande y pocas muestras, el modelo tiene con qué memorizarlas una a una y pasa al otro extremo, el sobreajuste. Además, si los datos no traen la información necesaria para predecir la etiqueta, ninguna cantidad de parámetros lo arregla. Por eso, tras cada cambio, se vuelven a mirar las dos curvas de pérdida.</p></div>
   </div>
 </section>
 
 <section class="slide" data-title="Contra el sobreajuste">
   <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Qué hacer contra el sobreajuste</h2>
-    <p class="lead" style="font-size:20px">En el sobreajuste la pérdida de entrenamiento sigue bajando mientras la de validación sube, porque el modelo memoriza el ruido. La salida es <b>impedir que memorice</b>. Estas cuatro técnicas se estudian en detalle en la Experiencia.</p></div>
+    <p class="lead" style="font-size:20px">Una causa frecuente del sobreajuste: <b>muchos parámetros y pocos datos</b>. Al modelo le sobra flexibilidad para memorizar el ruido. La salida es <b>impedir que memorice</b>; estas técnicas se estudian en la Experiencia.</p></div>
   <div class="bd">
     <div class="grid2" style="gap:16px 20px">
       <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">Regularización</span>
@@ -478,7 +478,8 @@
       <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">Una red más simple</span>
         <p style="font-size:17px">Menos capas o menos neuronas = menos parámetros. Con menos flexibilidad, al modelo le cuesta ajustarse al ruido de cada muestra.</p></div>
     </div>
-    <p class="txt" style="font-size:19px;color:var(--muted)">Hasta aquí, problemas de <b>cuánto</b> aprende la red. La siguiente etapa trata de si <b>puede</b> aprender: qué pasa con el gradiente cuando la red tiene muchas capas.</p>
+    <div class="card" style="padding:12px 22px"><span class="tag t-coral" style="margin-bottom:6px">Cuidado: todo depende de los datos</span>
+      <p style="font-size:18px"><b>Conseguir más datos</b> suele ser lo que más ayuda: el ruido no se repite de una muestra a otra y el patrón sí, así que al modelo le conviene aprender el patrón. Si no hay más datos, la red debe ser proporcional a los que hay.</p></div>
   </div>
 </section>
 
@@ -641,8 +642,8 @@
   <div class="bd">
     <table>
       <tr><th>Problema</th><th>Lo que ves en la pérdida</th><th>Qué probar</th></tr>
-      <tr><td>Subajuste</td><td>Las dos bajan y se quedan altas, lejos de 0</td><td>Más capas o neuronas; más épocas si aún bajaban</td></tr>
-      <tr><td>Sobreajuste</td><td>Entrenamiento sigue bajando; validación llega a un mínimo y sube</td><td>Regularización, dropout, parada temprana, red más simple</td></tr>
+      <tr><td>Subajuste</td><td>Las dos bajan y se quedan altas, lejos de&nbsp;0</td><td>Más capas o neuronas; más épocas si aún bajaban</td></tr>
+      <tr><td>Sobreajuste</td><td>Entrenamiento sigue bajando; validación llega a un mínimo y sube</td><td>Más datos; regularización, dropout, parada temprana, red más simple</td></tr>
       <tr><td>Explotan</td><td>Saltos bruscos entre iteraciones; aparece NaN</td><td>Menos capas; buena inicialización</td></tr>
       <tr><td>Se desvanecen</td><td>Casi no cambia desde el comienzo</td><td>Menos capas; buena inicialización; ReLU en capas ocultas</td></tr>
     </table>
