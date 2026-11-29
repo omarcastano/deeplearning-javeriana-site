@@ -294,7 +294,7 @@
 </section>
 
 <section class="slide" data-title="Ruta">
-  <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Cuatro etapas, cuatro preguntas</h2>
+  <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Cuatro etapas</h2>
     <p class="lead" style="font-size:20px">Ya sabemos construir una red y entrenarla con descenso por gradiente. Pero que el entrenamiento termine no garantiza que la red funcione bien. Esta presentación muestra los <b>cuatro problemas más comunes</b> al entrenar: subajuste, sobreajuste, gradientes que explotan y gradientes que se desvanecen.</p></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
@@ -307,7 +307,7 @@
 </section>
 
 <section class="slide" data-title="Entrenamiento, validación y prueba">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Medir el aprendizaje</p><h2>¿Cómo saber si la red aprendió bien?</h2>
+  <div class="hd"><p class="eyebrow">Etapa 1 · Medir el aprendizaje</p><h2>¿La red aprendió bien?</h2>
     <p class="lead" style="font-size:20px">Una pérdida baja en las muestras de entrenamiento no basta: la red podría acertar solo en esas muestras. Lo que importa es cómo le va con muestras que <b>nunca vio</b>. Por eso, antes de entrenar, el conjunto de datos se separa en tres partes.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:12px 16px">
@@ -323,7 +323,7 @@
 </section>
 
 <section class="slide" data-title="Curvas de pérdida">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Medir el aprendizaje</p><h2>Las curvas de pérdida: dos curvas, una por conjunto</h2>
+  <div class="hd"><p class="eyebrow">Etapa 1 · Medir el aprendizaje</p><h2>Las curvas de pérdida</h2>
     <p class="lead" style="font-size:20px">Al terminar cada época se calcula la pérdida \(L\) dos veces: con las muestras de entrenamiento y con las de validación. Cada cálculo agrega un punto a su curva.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.12fr .88fr;align-items:start;gap:22px">
@@ -343,7 +343,7 @@
 </section>
 
 <section class="slide" data-title="Patrón y ruido">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Cada etiqueta = patrón + ruido</h2>
+  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Patrón y ruido</h2>
     <p class="lead" style="font-size:20px">Para entender los problemas de ajuste hay que separar dos partes de los datos: lo que se <b>repite</b> en cualquier muestra (el patrón) y lo que es <b>propio de cada muestra</b> (el ruido).</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:start;gap:22px">
@@ -390,7 +390,7 @@
 </section>
 
 <section class="slide" data-title="Subajuste">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Subajuste: el modelo es demasiado simple</h2>
+  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Subajuste</h2>
     <p class="lead" style="font-size:20px">Hay <b>subajuste</b> cuando el modelo no logra seguir el patrón de los datos, como la recta frente a datos curvos. Con una red real no se puede dibujar el modelo, pero sí sus curvas de pérdida.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
@@ -410,7 +410,7 @@
 </section>
 
 <section class="slide" data-title="Ajuste adecuado">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Ajuste adecuado: aprende el patrón, no el ruido</h2>
+  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Ajuste adecuado</h2>
     <p class="lead" style="font-size:20px">Es lo que buscamos: el modelo sigue la forma general de los datos sin perseguir cada muestra. Sus dos curvas de pérdida bajan y terminan <b>por debajo del nivel aceptable</b> y <b>cerca una de otra</b>.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
@@ -430,7 +430,7 @@
 </section>
 
 <section class="slide" data-title="Sobreajuste">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Sobreajuste: el modelo memoriza el ruido</h2>
+  <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Sobreajuste</h2>
     <p class="lead" style="font-size:20px">Hay <b>sobreajuste</b> cuando el modelo acierta mucho en las muestras de entrenamiento pero poco en las de validación. En las curvas se ven dos tramos, separados por la época en que la pérdida de validación es mínima.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
@@ -485,7 +485,7 @@
 </section>
 
 <section class="slide" data-title="Cada capa aprende con su gradiente">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Cada capa aprende con el gradiente que le llega</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>El gradiente de cada capa</h2>
     <p class="lead" style="font-size:20px">En cada step, el optimizador mueve cada peso de la red según su parte del gradiente. Si esa parte es demasiado pequeña o demasiado grande, la capa no aprende bien.</p></div>
   <div class="bd">
     <div class="eq"><div class="lbl">Actualización de un peso en un step</div>
@@ -504,7 +504,7 @@
 </section>
 
 <section class="slide" data-title="Cada capa amplifica o atenúa">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>¿Por qué el gradiente cambia de tamaño en cada capa?</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>¿Por qué cambia el gradiente?</h2>
     <p class="lead" style="font-size:20px">Si un peso de la capa 1 cambia un poco, ese cambio viaja hacia adelante por todas las capas hasta la pérdida \(L\). Cada capa lo <b>amplifica</b> o lo <b>atenúa</b>. El gradiente mide cuánto cambia \(L\), así que acumula todos esos efectos.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 16px 4px">
@@ -520,7 +520,7 @@
 </section>
 
 <section class="slide" data-title="El gradiente viaja hacia atrás">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Con muchas capas, el factor se multiplica muchas veces</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>El factor se multiplica</h2>
     <p class="lead" style="font-size:20px">Para ver la idea suponemos que todas las capas tienen el mismo factor \(a\) (en una red real cada capa tiene el suyo). Entonces el gradiente que llega a la capa 1 es el de la salida multiplicado por \(a\) una vez por capa.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 16px 2px">
@@ -538,7 +538,7 @@
 </section>
 
 <section class="slide" data-title="Actividad: el gradiente a través de las capas">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Actividad</p><h2>¿Cuánto gradiente llega a la primera capa?</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Actividad</p><h2>¿Cuánto gradiente llega?</h2>
     <p class="lead" style="font-size:20px">La salida (derecha) recibe un gradiente de tamaño 1; cada barra es el tamaño con que llega a cada capa. La escala es <b>logarítmica</b>: cada línea horizontal vale 100 veces la de abajo, para que quepan valores enormes y diminutos.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:1.3fr .7fr;align-items:start;gap:22px">
@@ -560,7 +560,7 @@
 </section>
 
 <section class="slide" data-title="Gradientes que explotan">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Gradientes que explotan (factor mayor que 1)</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Gradientes que explotan</h2>
     <p class="lead" style="font-size:20px">Si \(a\) es mayor que 1, el gradiente crece capa tras capa y llega enorme a las primeras capas. Cada step mueve sus pesos <b>demasiado lejos</b> y el entrenamiento se descontrola. Suele pasar cuando los pesos iniciales son demasiado grandes.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:start;gap:22px">
@@ -580,7 +580,7 @@
 </section>
 
 <section class="slide" data-title="Gradientes que se desvanecen">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Gradientes que se desvanecen (factor menor que 1)</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Gradientes que se desvanecen</h2>
     <p class="lead" style="font-size:20px">Si \(a\) es menor que 1, el gradiente se encoge capa tras capa y llega casi en cero a las primeras capas. Sus pesos <b>casi no cambian</b>: se quedan con sus valores iniciales y esas capas no aprenden.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:start;gap:22px">
@@ -600,7 +600,7 @@
 </section>
 
 <section class="slide" data-title="Sigmoide, tanh y ReLU">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Por qué la sigmoide y la tanh encogen el gradiente</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Sigmoide y tanh</h2>
     <p class="lead" style="font-size:20px">El factor \(a\) de una capa incluye la <b>pendiente de su activación</b>: cuánto cambia la salida \(g(z)\) cuando la entrada \(z\) de la activación cambia un poco. Si la pendiente es menor que 1, la capa achica el gradiente.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:18px">
@@ -619,7 +619,7 @@
 </section>
 
 <section class="slide" data-title="Qué probar con gradientes inestables">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Qué probar cuando el gradiente explota o se desvanece</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Gradientes inestables</p><h2>Qué hacer contra los gradientes inestables</h2>
     <p class="lead" style="font-size:20px">Las tres ideas buscan lo mismo: que el gradiente llegue a la capa 1 con un tamaño útil, es decir, que \(a^{c}\) (el factor de cada capa \(a\), multiplicado una vez por cada una de las \(c\) capas) no se aleje mucho de 1.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:18px">
@@ -638,7 +638,7 @@
 </section>
 
 <section class="slide" data-title="Guía de diagnóstico">
-  <div class="hd"><p class="eyebrow">Etapa 4 · Diagnóstico</p><h2>Guía rápida: lo que ves, lo que pasa, qué probar</h2>
+  <div class="hd"><p class="eyebrow">Etapa 4 · Diagnóstico</p><h2>Guía de diagnóstico</h2>
     <p class="lead" style="font-size:20px">Durante el entrenamiento, mira siempre las curvas de pérdida de entrenamiento y de validación. Cada problema deja una huella distinta en ellas.</p></div>
   <div class="bd">
     <table>
@@ -653,7 +653,7 @@
 </section>
 
 <section class="slide" data-title="Resumen">
-  <div class="hd"><p class="eyebrow">Resumen</p><h2>Las cuatro preguntas, respondidas</h2></div>
+  <div class="hd"><p class="eyebrow">Resumen</p><h2>Respuestas</h2></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>Medir el aprendizaje</b><span>Se separan entrenamiento, validación y prueba. Cada época se dibujan las pérdidas de entrenamiento y de validación; la prueba se usa una sola vez, al final.</span></div></div>
