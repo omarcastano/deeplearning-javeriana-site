@@ -324,7 +324,7 @@
 
 <section class="slide" data-title="Curvas de pérdida">
   <div class="hd"><p class="eyebrow">Etapa 1 · Medir el aprendizaje</p><h2>Las curvas de pérdida</h2>
-    <p class="lead" style="font-size:20px">Al terminar cada época se calcula la pérdida \(L\) dos veces: con las muestras de entrenamiento y con las de validación. Cada cálculo agrega un punto a su curva.</p></div>
+    <p class="lead" style="font-size:20px">Como vimos en la unidad anterior, es usual graficar, al final de cada época, la pérdida de entrenamiento y la de validación. Estas dos curvas son las que usaremos para saber si la red aprendió bien.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.12fr .88fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:10px 14px 4px">
@@ -333,8 +333,6 @@
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Cómo se lee</span>
           <p style="font-size:17px">Eje horizontal: las épocas. Eje vertical: la pérdida \(L\) (más abajo = menos error). <b style="color:var(--indigo)">Índigo</b>: pérdida de entrenamiento. <b style="color:var(--teal)">Verde</b>: pérdida de validación.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">¿Por qué validación y no prueba?</span>
-          <p style="font-size:17px">Estas curvas se miran época tras época para tomar decisiones. Si se usaran las muestras de prueba, esas decisiones dependerían de ellas y la prueba dejaría de ser una medida honesta al final.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">¿Por qué índigo va debajo?</span>
           <p style="font-size:17px">La red ajusta sus parámetros con las muestras de entrenamiento, así que en ellas suele acertar un poco más que en las de validación.</p></div>
       </div>
