@@ -396,8 +396,8 @@
         <svg class="chart" id="drLc0" viewBox="0 0 640 432" role="img" aria-label="Curvas de pérdida con subajuste"></svg>
       </div>
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">¿Alta comparada con qué?</span>
-          <p style="font-size:17px">No hay un número fijo que diga cuándo la pérdida es baja: depende del problema y de la función de pérdida. Lo que sí sabemos es que <b>entre más cerca de 0, menos error</b>. Si las dos curvas se aplanan lejos de 0 y un modelo más grande logra bajarlas, había subajuste.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">La línea de referencia</span>
+          <p style="font-size:17px">La línea punteada es un valor que escogimos <b>solo como ejemplo</b>, para tener con qué comparar. En la práctica no hay un número fijo: depende del problema y de la función de pérdida. El valor importa (entre más cerca de 0, menos error), pero lo que más dice es <b>la tendencia</b>: las dos curvas se aplanan pronto y lejos de 0.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Por qué la azul se queda alta</span>
           <p style="font-size:17px">El modelo ya hace lo mejor que su forma le permite. Más épocas no ayudan: su forma no alcanza para seguir el patrón.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Por qué la verde va pegada</span>
@@ -731,6 +731,8 @@
     return [tr, va];
   }
 
+  var REF = 0.3;  /* línea de referencia de la pérdida: un valor de ejemplo, no un umbral real */
+
   /* gráfico grande de curvas de pérdida con etiquetas sobre las curvas */
   function lossChart(id, kind) {
     var x0 = 66, y0 = 372, w = 410, h = 316, n = 60, c = lossCurves(kind, n), s = "";
@@ -739,6 +741,11 @@
     s += text(x0 + w / 2, y0 + 30, "épocas (el entrenamiento avanza →)", "tk", "middle", null, 15);
     s += vlabel(26, y0 - h / 2, "pérdida L (más abajo = menos error)", 15);
     s += text(x0 - 10, y0 + 5, "0", "tk", "end", null, 15, 600);
+    if (kind !== 2) {
+      s += line(x0, Y(REF), x0 + w, Y(REF), MUT, null, 1.6, "6 6");
+      s += text(x0 + w + 10, Y(REF) - 4, "referencia", "tk", "start", null, 15, 600);
+      s += text(x0 + w + 10, Y(REF) + 14, "(ejemplo)", "tk", "start", null, 14, 500);
+    }
     if (kind === 2) {
       var kb = 0; c[1].forEach(function (v, k) { if (v < c[1][kb]) kb = k; });
       s += '<rect x="' + X(kb) + '" y="' + (y0 - h) + '" width="' + (x0 + w - X(kb)) + '" height="' + h + '" style="fill:var(--coral-soft);opacity:.45"/>';
@@ -756,9 +763,9 @@
     s += text(x0 + w + 10, yv2 + 6, "validación", "lb", "start", TEA, 17, 700);
     if (kind === 0) {
       var xb = X(40);
-      s += line(xb, y0 - 3, xb, Y(c[0][40]) + 6, COR, "Cor", 2);
-      s += text(xb - 10, (y0 + Y(c[0][40])) / 2 + 2, "las dos se quedan", "tk", "end", COR, 15, 700);
-      s += text(xb - 10, (y0 + Y(c[0][40])) / 2 + 21, "altas, lejos de 0", "tk", "end", COR, 15, 700);
+      s += line(xb, Y(REF) - 3, xb, Y(c[0][40]) + 6, COR, "Cor", 2);
+      s += text(xb - 10, (Y(REF) + Y(c[0][40])) / 2 + 2, "las dos se quedan", "tk", "end", COR, 15, 700);
+      s += text(xb - 10, (Y(REF) + Y(c[0][40])) / 2 + 21, "por encima de la referencia", "tk", "end", COR, 15, 700);
     }
     if (kind === 1) {
       s += text(X(9) + 14, Y(0.66), "las dos bajan…", "tk", "start", null, 15, 700);
