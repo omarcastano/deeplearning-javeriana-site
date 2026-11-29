@@ -362,7 +362,7 @@
 
 <section class="slide" data-title="Actividad: cuánto se dobla el modelo">
   <div class="hd"><p class="eyebrow">Etapa 2 · Actividad</p><h2>¿Cuánto debe doblarse el modelo?</h2>
-    <p class="lead" style="font-size:20px">Los <b>parámetros del modelo</b> son los números que ajusta el entrenamiento. Con 2 parámetros (pendiente y sesgo) el modelo es una recta; cada parámetro extra le permite un doblez más, es decir, lo hace más <b>flexible</b>.</p></div>
+    <p class="lead" style="font-size:20px">Los <b>parámetros del modelo</b> son los números que ajusta el entrenamiento. Con 2 parámetros (pendiente y sesgo) el modelo es una recta; cada parámetro extra le permite un doblez más, es decir, lo hace más <b>flexible</b>. Elegir bien importa: el modelo debe servir con <b>datos nuevos</b>.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:1.2fr .8fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 4px">
@@ -389,7 +389,7 @@
 
 <section class="slide" data-title="Subajuste">
   <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Subajuste</h2>
-    <p class="lead" style="font-size:20px">Hay <b>subajuste</b> cuando el modelo no logra seguir el patrón de los datos, como la recta frente a datos curvos. Con una red real no se puede dibujar el modelo, pero sí sus curvas de pérdida.</p></div>
+    <p class="lead" style="font-size:20px">Hay <b>subajuste</b> cuando el modelo no logra seguir el patrón, como la recta frente a datos curvos: falla en entrenamiento y con <b>datos nuevos</b>. En una red real no se ve el modelo, pero sí sus curvas de pérdida.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:10px 14px 4px">
@@ -397,7 +397,7 @@
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">La línea de referencia</span>
-          <p style="font-size:17px">La línea punteada es un valor que escogimos <b>solo como ejemplo</b>, para tener con qué comparar. En la práctica no hay un número fijo: depende del problema y de la función de pérdida. El valor importa (entre más cerca de 0, menos error), pero lo que más dice es <b>la tendencia</b>: las dos curvas se aplanan pronto y lejos de 0.</p></div>
+          <p style="font-size:17px">La línea punteada es un valor <b>de ejemplo</b>, para tener con qué comparar: en la práctica no hay un número fijo, depende del problema. El valor importa (entre más cerca de 0, menos error), pero lo que más dice es <b>la tendencia</b>: las dos curvas se aplanan pronto y lejos de 0.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Por qué la azul se queda alta</span>
           <p style="font-size:17px">El modelo ya hace lo mejor que su forma le permite. Más épocas no ayudan: su forma no alcanza para seguir el patrón.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Por qué la verde va pegada</span>
@@ -409,7 +409,7 @@
 
 <section class="slide" data-title="Ajuste adecuado">
   <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Ajuste adecuado</h2>
-    <p class="lead" style="font-size:20px">Es lo que buscamos: el modelo sigue la forma general de los datos sin perseguir cada muestra. Sus dos curvas de pérdida bajan y terminan <b>cerca de 0</b> y <b>cerca una de otra</b>.</p></div>
+    <p class="lead" style="font-size:20px">Es lo que buscamos: de los tres casos, es el único que sirve con <b>datos nuevos</b>. El modelo sigue la forma general de los datos sin perseguir cada muestra, y sus dos curvas de pérdida terminan <b>cerca de 0</b> y <b>cerca una de otra</b>.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:10px 14px 4px">
@@ -429,7 +429,7 @@
 
 <section class="slide" data-title="Sobreajuste">
   <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Sobreajuste</h2>
-    <p class="lead" style="font-size:20px">Hay <b>sobreajuste</b> cuando el modelo acierta mucho en las muestras de entrenamiento pero poco en las de validación. En las curvas se ven dos tramos, separados por la época en que la pérdida de validación es mínima.</p></div>
+    <p class="lead" style="font-size:20px">Hay <b>sobreajuste</b> cuando el modelo acierta mucho en las muestras de entrenamiento pero poco en las de validación: parece excelente, pero con datos nuevos falla. En las curvas se ven dos tramos, separados por la época en que la pérdida de validación es mínima.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:10px 14px 4px">
@@ -900,9 +900,9 @@
       $("drFit").innerHTML = s;
       $("drFitTr").textContent = fv(md.tr); $("drFitVa").textContent = fv(md.va);
       var tag = $("drFitTag"), tx = $("drFitTxt"), rb = md.va / models[best].va;
-      if (cur < best && rb > 1.25) { tag.className = "tag t-amber"; tag.textContent = "Subajuste"; tx.textContent = "Demasiado rígido: no sigue la forma del patrón. Las dos pérdidas son altas."; }
-      else if (cur > best && rb > 1.25) { tag.className = "tag t-coral"; tag.textContent = "Sobreajuste"; tx.textContent = "Persigue cada círculo, ruido incluido: la de entrenamiento baja y la de validación sube."; }
-      else { tag.className = "tag t-teal"; tag.textContent = "Ajuste adecuado"; tx.textContent = "Sigue la forma del patrón sin pasar por cada círculo. Validación cerca de su mínimo."; }
+      if (cur < best && rb > 1.25) { tag.className = "tag t-amber"; tag.textContent = "Subajuste"; tx.textContent = "Demasiado rígido: no sigue la forma del patrón. Las dos pérdidas son altas: también fallará con datos nuevos."; }
+      else if (cur > best && rb > 1.25) { tag.className = "tag t-coral"; tag.textContent = "Sobreajuste"; tx.textContent = "Persigue cada círculo, ruido incluido: la de entrenamiento baja y la de validación sube. Con datos nuevos fallará."; }
+      else { tag.className = "tag t-teal"; tag.textContent = "Ajuste adecuado"; tx.textContent = "Sigue la forma del patrón sin pasar por cada círculo. Validación cerca de su mínimo: es el que sirve con datos nuevos."; }
       $("drFitM").disabled = cur <= PMIN; $("drFitP").disabled = cur >= PMAX;
     }
     sel.onchange = function () { cur = +sel.value; draw(); };
