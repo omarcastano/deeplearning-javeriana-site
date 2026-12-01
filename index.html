@@ -83,6 +83,10 @@
     padding:14px 18px; margin:0 0 18px; line-height:1.5; }
   .propuesta p { margin:0; }
   .propuesta p + p { margin-top:6px; }
+  .propuesta .guia { margin-top:12px; border-top:1px solid #b9cdf0; padding-top:10px; }
+  .propuesta .guia summary { cursor:pointer; font-weight:700; color:var(--azul); }
+  .propuesta .guia ol { margin:8px 0 0; padding-left:22px; }
+  .propuesta .guia li { margin:4px 0; }
 </style>
 </head>
 <body>
@@ -92,6 +96,17 @@
   <div class="propuesta">
     <p><strong>Esta es la propuesta de modificación del curso.</strong></p>
     <p>Todas las secciones están listas, <strong>menos el Módulo 1, Unidad 2</strong>, que sigue en iteración.</p>
+    <details class="guia" open><summary>Cómo recorrer este documento</summary>
+      <ol>
+        <li><strong>Cambios generales</strong> (justo abajo): lo que cambia en todo el curso, sobre todo el paso de TensorFlow/Keras a PyTorch. Conviene leerlo primero.</li>
+        <li><strong>Módulos y unidades:</strong> haz clic en un módulo (▶) para desplegarlo y luego en una unidad. Cada unidad tiene sus secciones en orden: Introducción, Contexto, Experiencia, Reflexión, Acción y Evaluación.</li>
+        <li><strong>Las dos versiones de cada sección:</strong> el botón con el nombre de la sección abre la <strong>versión nueva</strong>; el que dice <em>(anterior)</em> abre la del LMS actual. Si dice "sin cambios", la sección queda igual.</li>
+        <li><strong>Qué cambió:</strong> debajo de los botones de cada sección hay una lista de cambios. Haz clic en cada uno para desplegarlo: verás los archivos que cambian (presentaciones, notebooks, lecturas, con su enlace) y los textos que cambian, comparados con lo que decían antes.</li>
+        <li><strong>Dentro del visor:</strong> la página se abre en pantalla completa. Arriba están <em>← Volver</em> (regresa al índice), <em>Ver versión anterior / nueva</em> (salta a la otra versión de la misma sección) y <em>← Anterior</em> / <em>Siguiente →</em> (pasan a la sección vecina de la unidad).</li>
+        <li><strong>Marcas en la versión nueva:</strong> lo nuevo o modificado aparece en un recuadro punteado con la etiqueta <em>Nuevo</em> o <em>Modificado</em>. Al hacer clic en <em>Modificado</em> se ve cómo decía antes. El botón <em>Ocultar marcas de cambios</em> muestra la página tal como la verá el estudiante.</li>
+        <li><strong>Notebooks:</strong> se abren en GitHub desde los enlaces de la lista de cambios. El <strong>Material Complementario</strong> tiene su propio apartado al final, con los archivos de cada unidad.</li>
+      </ol>
+    </details>
   </div>
   <!-- CAMBIOS-GENERALES:INICIO -->
   <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch</span></summary>
