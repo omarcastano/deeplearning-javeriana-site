@@ -87,6 +87,10 @@
   .propuesta .guia summary { cursor:pointer; font-weight:700; color:var(--azul); }
   .propuesta .guia ol { margin:8px 0 0; padding-left:22px; }
   .propuesta .guia li { margin:4px 0; }
+  .propuesta table { border-collapse:collapse; width:100%; margin:8px 0 4px; font-size:.93em; background:#fff; }
+  .propuesta th, .propuesta td { border:1px solid #c9d6ee; padding:6px 8px; vertical-align:top; text-align:left; }
+  .propuesta th { background:#dfe9fb; }
+  .propuesta h4 { margin:12px 0 4px; }
 </style>
 </head>
 <body>
@@ -106,6 +110,28 @@
         <li><strong>Marcas en la versión nueva:</strong> lo nuevo o modificado aparece en un recuadro punteado con la etiqueta <em>Nuevo</em> o <em>Modificado</em>. Al hacer clic en <em>Modificado</em> se ve cómo decía antes. El botón <em>Ocultar marcas de cambios</em> muestra la página tal como la verá el estudiante.</li>
         <li><strong>Notebooks:</strong> se abren en GitHub desde los enlaces de la lista de cambios. El <strong>Material Complementario</strong> tiene su propio apartado, después del Módulo 2, con los archivos de cada unidad.</li>
       </ol>
+    </details>
+    <details class="guia"><summary>Rúbrica: declaración de uso de IA generativa y criterios de verificación de resultados</summary>
+      <h4>Declaración de uso de IA generativa</h4>
+      <p>En la elaboración de esta propuesta se usó IA generativa (Claude, de Anthropic, mediante Claude Code) como asistente para:</p>
+      <ul>
+        <li>Pasar los notebooks de TensorFlow/Keras a PyTorch y redactar los nuevos.</li>
+        <li>Redactar y dar formato a las páginas nuevas de cada sección y a las presentaciones HTML.</li>
+        <li>Comparar la versión anterior con la nueva y redactar la lista de cambios de cada sección.</li>
+        <li>Construir este índice y los scripts que lo verifican y publican.</li>
+      </ul>
+      <p>El docente definió el contenido, el enfoque y las decisiones de cada unidad, y revisó, corrigió y aprobó todo el material generado. La responsabilidad sobre el contenido final es del docente.</p>
+      <h4>Criterios de verificación de resultados</h4>
+      <table>
+        <tr><th>Criterio</th><th>Cómo se verifica</th><th>Cumple</th><th>Cumple parcialmente</th><th>No cumple</th></tr>
+        <tr><td>Exactitud conceptual</td><td>El docente revisa definiciones, ecuaciones y explicaciones con el libro guía (Géron, edición PyTorch).</td><td>Sin errores conceptuales.</td><td>Imprecisiones menores que no cambian la idea.</td><td>Errores conceptuales.</td></tr>
+        <tr><td>Código que funciona</td><td>Cada notebook se ejecuta de principio a fin en un entorno limpio, y descarga sus datos desde cero.</td><td>Corre completo y los resultados son razonables.</td><td>Corre con ajustes menores.</td><td>Falla o da resultados sin sentido.</td></tr>
+        <tr><td>Fidelidad al curso original</td><td>Se compara cada notebook con su versión de TensorFlow: mismos pasos, mismo enunciado y mismos puntos por resolver, sin ejercicios inventados.</td><td>Equivalente al original.</td><td>Diferencias menores justificadas.</td><td>Agrega o quita contenido sin justificación.</td></tr>
+        <tr><td>Cambios documentados</td><td>Cada sección compara la versión anterior con la nueva, y en la página nueva aparecen las marcas <em>Nuevo</em> y <em>Modificado</em>.</td><td>Todo cambio está listado y marcado.</td><td>Faltan cambios menores.</td><td>Cambios sin documentar.</td></tr>
+        <tr><td>Enlaces y archivos</td><td>Un script (<code>verificar_index.py</code>) revisa en cada commit que todas las rutas existan.</td><td>0 errores.</td><td>Avisos menores.</td><td>Enlaces rotos.</td></tr>
+        <tr><td>Adecuación al público</td><td>Lenguaje para un primer curso de deep learning: cada concepto nuevo se explica desde cero y en español.</td><td>Claro para un principiante.</td><td>Algunos términos sin explicar.</td><td>Supone conocimientos previos.</td></tr>
+        <tr><td>Derechos de autor</td><td>No se suben PDFs ni material con derechos; los libros se enlazan a O'Reilly o Amazon.</td><td>Sin material protegido.</td><td>Referencias incompletas.</td><td>Material protegido incluido.</td></tr>
+      </table>
     </details>
   </div>
   <!-- CAMBIOS-GENERALES:INICIO -->
