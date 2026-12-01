@@ -79,12 +79,20 @@
   /* versión anterior: mismo ancho y márgenes que la nueva (body de 860px + 24px de relleno) */
   #visor.viejo { background:#eceff4; }
   #visor.viejo #marco { max-width:908px; margin:0 auto; box-shadow:0 0 0 1px #d5dae3; }
+  .propuesta { background:#eef4ff; border:1px solid #b9cdf0; border-left:6px solid var(--azul); border-radius:8px;
+    padding:14px 18px; margin:0 0 18px; line-height:1.5; }
+  .propuesta p { margin:0; }
+  .propuesta p + p { margin-top:6px; }
 </style>
 </head>
 <body>
 <main>
   <h1 class="titulo">Curso Aprendizaje Profundo</h1>
   <p class="sub">Versión anterior (LMS) y versión nueva, sección por sección. En cada sección se listan los cambios que se hacen.</p>
+  <div class="propuesta">
+    <p><strong>Esta es la propuesta de modificación del curso.</strong></p>
+    <p>Todas las secciones están listas, <strong>menos el Módulo 1, Unidad 2</strong>, que sigue en iteración.</p>
+  </div>
   <!-- CAMBIOS-GENERALES:INICIO -->
   <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch</span></summary>
     <div class="mod-body">
