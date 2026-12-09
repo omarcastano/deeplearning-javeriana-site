@@ -209,6 +209,9 @@
   td { padding: 9px 22px; border-top: 1px solid var(--line); line-height: 1.35; color: var(--fg); }
   td:first-child { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--amber); white-space: nowrap; width: 250px; }
 
+  td ul.try { margin: 0; padding-left: 20px; }
+  td ul.try li { margin: 2px 0; }
+
   /* preguntas */
   .qs { display: grid; gap: 10px; counter-reset: q; padding: 0; margin: 0; list-style: none; }
   .qs li {
@@ -490,8 +493,8 @@
   <div class="bd">
     <table>
       <tr><th>Problema</th><th>Lo que ves en la pérdida</th><th>Qué probar</th></tr>
-      <tr><td>Subajuste</td><td>Las dos bajan y se quedan altas, lejos de&nbsp;0</td><td><b>Más o mejores características</b> (si se pueden conseguir); más capas o neuronas; más épocas si aún bajaban</td></tr>
-      <tr><td>Sobreajuste</td><td>Entrenamiento sigue bajando; validación llega a un mínimo y sube</td><td>Más datos; regularización, dropout, parada temprana, red más simple</td></tr>
+      <tr><td>Subajuste</td><td>Las dos bajan y se quedan altas, lejos de&nbsp;0</td><td><ul class="try"><li>Más capas o neuronas</li><li>Más épocas, si aún bajaban</li><li>Más o mejores características, si se pueden conseguir</li></ul></td></tr>
+      <tr><td>Sobreajuste</td><td>Entrenamiento sigue bajando; validación llega a un mínimo y sube</td><td><ul class="try"><li>Más datos</li><li>Regularización</li><li>Dropout</li><li>Parada temprana</li><li>Una red más simple</li></ul></td></tr>
     </table>
     <p class="txt" style="font-size:19px;color:var(--muted)">Los dos problemas tienen que ver con <b>cuánto</b> aprende el modelo, y los dos dependen de los datos: más parámetros piden más datos. En la Parte 2: qué pasa cuando la red <b>no puede</b> aprender porque el gradiente no llega con un tamaño útil a todas las capas.</p>
   </div>
