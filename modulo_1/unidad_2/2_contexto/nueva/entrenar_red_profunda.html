@@ -301,7 +301,7 @@
       <div class="card" style="padding:16px 22px"><span class="tag t-teal" style="margin-bottom:8px">Lo que queremos</span>
         <p style="font-size:19px">Que la red acierte con <b>datos que nunca vio</b>. Un modelo que lee dígitos escritos a mano solo es útil si reconoce la letra de personas nuevas, no solo la de las muestras con las que se entrenó.</p></div>
       <div class="card" style="padding:16px 22px"><span class="tag t-coral" style="margin-bottom:8px">Lo que puede pasar</span>
-        <p style="font-size:19px">Que la red aprenda <b>muy poco</b>, que <b>memorice</b> las muestras de entrenamiento en lugar de aprender el patrón, o que <b>deje de aprender</b> porque tiene muchas capas.</p></div>
+        <p style="font-size:19px">Que la red aprenda <b>muy poco</b>, que <b>memorice</b> las muestras de entrenamiento en lugar de aprender el patrón, o que, por tener muchas capas, el entrenamiento <b>se descontrole</b> o <b>se estanque</b>.</p></div>
     </div>
     <p class="txt" style="font-size:19px;color:var(--muted)">Esta unidad trata de reconocer estos problemas y de qué hacer con cada uno.</p>
   </div>
@@ -326,17 +326,43 @@
   </div>
 </section>
 
-<section class="slide" data-title="Cuando hay muchas capas">
-  <div class="hd"><p class="eyebrow">Problema 3 y 4</p><h2>Cuando hay muchas capas</h2>
-    <p class="lead" style="font-size:20px">Para aprender, cada capa necesita el gradiente, que viaja desde la salida hacia la entrada pasando por todas las capas. En cada capa puede crecer o encogerse un poco.</p></div>
+<section class="slide" data-title="Cómo aprende cada capa">
+  <div class="hd"><p class="eyebrow">Problema 3 y 4 · Primero, un repaso</p><h2>Cómo aprende cada capa</h2>
+    <p class="lead" style="font-size:20px">Los otros dos problemas no tienen que ver con los datos, sino con la forma en que la red corrige sus pesos. Recordemos cómo lo hace.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 14px 4px">
-      <svg class="chart" id="ctxGrad" viewBox="0 0 1000 250" role="img" aria-label="El gradiente crece o se encoge al pasar por cada capa"></svg>
+      <svg class="chart" id="ctxBack" viewBox="0 0 1000 210" role="img" aria-label="Los datos van de la entrada a la salida; el gradiente vuelve de la salida a la entrada"></svg>
+    </div>
+    <div class="grid3" style="gap:18px">
+      <div class="card" style="padding:12px 18px"><span class="tag t-indigo" style="margin-bottom:6px">1 · Predice</span>
+        <p style="font-size:17px">Los datos entran y pasan capa por capa hasta la salida, que da una predicción.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-coral" style="margin-bottom:6px">2 · Mide el error</span>
+        <p style="font-size:17px">La pérdida compara la predicción con la respuesta correcta. El error solo se conoce al final.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-amber" style="margin-bottom:6px">3 · Corrige hacia atrás</span>
+        <p style="font-size:17px">El <b>gradiente</b> le dice a cada peso hacia dónde moverse y cuánto. Se calcula de la salida hacia la entrada: la capa 1 es la última en recibirlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cuando hay muchas capas">
+  <div class="hd"><p class="eyebrow">Problema 3 y 4</p><h2>Cuando hay muchas capas</h2>
+    <p class="lead" style="font-size:20px">En su viaje hacia atrás, cada capa <b>multiplica</b> el gradiente por un número. Si ese número es un poco mayor o un poco menor que 1, al repetirlo muchas veces el efecto se acumula.</p></div>
+  <div class="bd">
+    <div class="pg-bar" style="gap:20px">
+      <div class="f" style="flex:0 0 240px"><span>Cada capa multiplica por</span>
+        <select id="gFac" class="noclick"><option value="0.5">0,5 (lo encoge)</option><option value="0.8">0,8 (lo encoge)</option><option value="1">1 (lo deja igual)</option><option value="1.2">1,2 (lo agranda)</option><option value="1.5" selected>1,5 (lo agranda)</option></select></div>
+      <div class="f" style="flex:0 0 170px"><span>Número de capas</span>
+        <select id="gN" class="noclick"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option></select></div>
+      <div class="f"><span>Gradiente que llega a la capa 1 (en la salida vale 1)</span>
+        <b id="gOut" style="font:600 26px var(--display);line-height:38px"></b></div>
+    </div>
+    <div class="chartbox" style="padding:6px 14px 2px">
+      <svg class="chart" id="ctxGrad" viewBox="0 0 1000 170" role="img" aria-label="Tamaño del gradiente al pasar por cada capa"></svg>
     </div>
     <div class="grid2" style="gap:20px">
-      <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Gradientes que explotan</span>
+      <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">Gradientes que explotan</span>
         <p style="font-size:17px">Si crece en cada capa, a las primeras llega enorme: los pesos dan saltos y el entrenamiento se descontrola.</p></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-indigo" style="margin-bottom:6px">Gradientes que se desvanecen</span>
+      <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:6px">Gradientes que se desvanecen</span>
         <p style="font-size:17px">Si se encoge en cada capa, a las primeras llega casi en cero: esas capas casi no aprenden.</p></div>
     </div>
   </div>
@@ -353,17 +379,6 @@
       <tr><td>Gradientes que explotan</td><td>El gradiente crece capa a capa y el entrenamiento se descontrola.</td></tr>
       <tr><td>Gradientes que se desvanecen</td><td>El gradiente se apaga capa a capa y las primeras capas no aprenden.</td></tr>
     </table>
-  </div>
-</section>
-
-<section class="slide" data-title="Qué sigue">
-  <div class="hd"><p class="eyebrow">Qué sigue</p><h2>En la Experiencia</h2></div>
-  <div class="bd">
-    <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
-      <div class="ag"><span class="n">1</span><div><b>Subajuste y sobreajuste</b><span>Cómo reconocerlos en las curvas de pérdida y qué hacer en cada caso.</span></div></div>
-      <div class="ag"><span class="n">2</span><div><b>Gradientes inestables</b><span>Por qué el gradiente explota o se desvanece con muchas capas, y la lectura sobre cómo evitarlo.</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>Datos desde disco y minibatch</b><span>Un notebook para entrenar con datos que no caben en memoria.</span></div></div>
-    </div>
   </div>
 </section>
 
@@ -515,20 +530,43 @@
     });
   })();
 
-  /* ---------- el gradiente viaja por las capas (contexto) ---------- */
+  /* ---------- cómo aprende cada capa: ida y vuelta ---------- */
   (function () {
-    var s = "", n = 6, k, xL = 205, dx = 145;
-    s += text(14, 78, "explota", "tk", "start", COR, 17, 700) + text(14, 188, "se desvanece", "tk", "start", IND, 17, 700);
-    for (k = 0; k < n; k++) {
-      var x = xL + k * dx, lab = k === n - 1 ? "salida" : "capa " + (k + 1);
-      s += text(x, 240, lab, "tk", "middle", null, 15, 600);
-      var rUp = 9 * Math.pow(1.45, n - 1 - k), rDn = 30 * Math.pow(0.6, n - 1 - k);
-      s += '<circle cx="' + x + '" cy="72" r="' + Math.min(rUp, 52).toFixed(1) + '" style="fill:var(--coral-soft);stroke:' + COR + ';stroke-width:2"/>';
-      s += '<circle cx="' + x + '" cy="182" r="' + Math.max(rDn, 1.5).toFixed(1) + '" style="fill:var(--indigo-soft);stroke:' + IND + ';stroke-width:2"/>';
-      if (k > 0) { s += line(x - 62, 125, x - dx + 62, 125, MUT, "Mut", 1.8); }
+    var s = "", labs = ["entrada", "capa 1", "capa 2", "capa 3", "salida", "error"], k, xL = 70, dx = 172;
+    for (k = 0; k < labs.length; k++) {
+      var x = xL + k * dx, last = k === labs.length - 1;
+      s += rect(x - 58, 78, 116, 52, last ? "var(--coral-soft)" : "var(--paper-2)", last ? COR : MUT, 1.8, 12);
+      s += text(x, 110, labs[k], "lb", "middle", last ? COR : null, 18, 600);
+      if (k > 0) {
+        s += line(x - dx + 62, 92, x - 64, 92, IND, "Ind", 2.4);
+        s += line(x - 62, 118, x - dx + 64, 118, AMB, "Amb", 2.4);
+      }
     }
-    s += text(990, 22, "← el gradiente viaja de la salida hacia la capa 1", "tk", "end", null, 15, 600);
-    $("ctxGrad").innerHTML = s;
+    s += text(500, 40, "ida: los datos producen una predicción →", "tk", "middle", IND, 17, 700);
+    s += text(500, 180, "← vuelta: el gradiente corrige los pesos, capa por capa", "tk", "middle", AMB, 17, 700);
+    $("ctxBack").innerHTML = s;
+  })();
+
+  /* ---------- el gradiente se multiplica en cada capa (contexto) ---------- */
+  (function () {
+    function draw() {
+      var a = parseFloat($("gFac").value), n = parseInt($("gN").value, 10), s = "", k;
+      var vals = []; for (k = 0; k <= n; k++) vals.push(Math.pow(a, k));      /* vals[k]: tras k capas desde la salida */
+      var top = Math.max.apply(null, vals), x0 = 40, w = 920, dx = w / (n + 1), base = 140, h = 110;
+      var col = a > 1 ? COR : (a < 1 ? IND : TEA);
+      for (k = 0; k <= n; k++) {
+        var v = vals[n - k], x = x0 + k * dx + dx / 2, bh = Math.max(v / top * h, 2);
+        s += rect(x - dx * 0.3, base - bh, dx * 0.6, bh, k === n ? "var(--paper-2)" : (a > 1 ? "var(--coral-soft)" : a < 1 ? "var(--indigo-soft)" : "var(--teal-soft)"), col, 1.8, 6);
+        s += text(x, base - bh - 6, fmt(v, v < 0.01 ? 4 : v < 1 ? 3 : v < 10 ? 2 : 1), "tk", "middle", null, 14, 600);
+        s += text(x, base + 20, k === n ? "salida" : "capa " + (k + 1), "tk", "middle", null, 14, 600);
+      }
+      $("ctxGrad").innerHTML = s;
+      var r = vals[n];
+      $("gOut").innerHTML = fmt(r, r < 0.01 ? 4 : r < 1 ? 3 : r < 10 ? 2 : 1) + ' <span style="font:500 16px var(--text);color:var(--muted)">' +
+        (a > 1 ? "· crece: explota" : a < 1 ? "· se encoge: se desvanece" : "· llega igual") + "</span>";
+    }
+    $("gFac").onchange = draw; $("gN").onchange = draw;
+    draw();
   })();
 
 })();
@@ -560,7 +598,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key;
-    if (e.target && e.target.tagName === "INPUT" && k.indexOf("Arrow") === 0) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") && k.indexOf("Arrow") === 0) return;
     if (e.target && e.target.tagName === "BUTTON" && (k === " " || k === "Enter")) return;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(k) > -1) { e.preventDefault(); go(1); }
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(k) > -1) { e.preventDefault(); go(-1); }
