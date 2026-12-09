@@ -448,20 +448,20 @@
 
 <section class="slide" data-title="Contra el subajuste">
   <div class="hd"><p class="eyebrow">Etapa 2 · Subajuste y sobreajuste</p><h2>Qué hacer contra el subajuste</h2>
-    <p class="lead" style="font-size:20px">En el subajuste las pérdidas de entrenamiento y de validación se quedan altas porque el modelo es demasiado simple. La salida es darle <b>más capacidad</b> (más parámetros para seguir el patrón) o <b>más información</b> en las entradas.</p></div>
+    <p class="lead" style="font-size:20px">En el subajuste las pérdidas de entrenamiento y de validación se quedan altas porque el modelo es demasiado simple o le falta información. La salida es darle <b>más capacidad</b> o <b>más información</b> en las entradas.</p></div>
   <div class="bd">
-    <div class="grid3" style="gap:18px">
-      <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Más capas ocultas</span>
-        <p style="font-size:17px">Cada capa transforma lo que recibe de la anterior. Con más capas, la red puede formar relaciones más complejas entre la entrada y la salida.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Más neuronas por capa</span>
-        <p style="font-size:17px">Cada neurona agrega sus propios pesos. Más neuronas = más parámetros = un modelo más flexible, como al subir los parámetros en la actividad.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Más épocas</span>
-        <p style="font-size:17px">Solo si las curvas <b>todavía venían bajando</b> al terminar: el modelo no estaba limitado, solo le faltaba tiempo. Si ya estaban planas, más épocas no ayudan.</p></div>
+    <div class="grid4" style="gap:16px">
+      <div class="card" style="padding:14px 18px"><span class="tag t-indigo">Más capas ocultas</span>
+        <p style="font-size:16px">Cada capa transforma lo que recibe de la anterior. Con más capas, la red puede formar relaciones más complejas.</p></div>
+      <div class="card" style="padding:14px 18px"><span class="tag t-indigo">Más neuronas por capa</span>
+        <p style="font-size:16px">Más neuronas = más parámetros = un modelo más flexible, como al subir los parámetros en la actividad.</p></div>
+      <div class="card" style="padding:14px 18px"><span class="tag t-amber">Más épocas</span>
+        <p style="font-size:16px">Solo si las curvas <b>todavía venían bajando</b> al terminar. Si ya estaban planas, no ayudan.</p></div>
+      <div class="card" style="padding:14px 18px"><span class="tag t-indigo">Más o mejores características</span>
+        <p style="font-size:16px">Si se pueden conseguir, <b>variables de entrada relacionadas con la etiqueta</b>. Para el precio de una casa, el área sola se queda corta; con barrio y habitaciones, la red tiene con qué acertar.</p></div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-indigo" style="margin-bottom:6px">Más o mejores características</span>
-      <p style="font-size:18px">Si se pueden conseguir, agregar <b>variables de entrada que tengan relación con la etiqueta</b> suele ser lo que más ayuda. Por ejemplo, para predecir el precio de una casa con solo el área, la red se queda corta por grande que sea; si además conoce el barrio y el número de habitaciones, tiene con qué acertar. Ningún cambio en la red reemplaza la información que falta en los datos.</p></div>
     <div class="card" style="padding:12px 22px"><span class="tag t-coral" style="margin-bottom:6px">Cuidado: todo depende de los datos</span>
-      <p style="font-size:18px"><b>Más parámetros piden más datos.</b> Con un modelo grande y pocas muestras, el modelo tiene con qué memorizarlas una a una y pasa al otro extremo, el sobreajuste. Y si los datos no traen la información necesaria para predecir la etiqueta, ninguna cantidad de parámetros lo arregla: ahí la salida son más características. Por eso, tras cada cambio, se vuelven a mirar las dos curvas de pérdida.</p></div>
+      <p style="font-size:18px"><b>Más parámetros piden más datos:</b> con un modelo grande y pocas muestras, se pasa al sobreajuste. Y si a los datos les falta información, ninguna red la reemplaza: ahí ayudan más características. Tras cada cambio, vuelve a mirar las dos curvas de pérdida.</p></div>
   </div>
 </section>
 
