@@ -397,17 +397,12 @@
 
 <section class="slide" data-title="Gradientes inestables">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes inestables</h2>
-    <p class="lead" style="font-size:20px">En general, las redes profundas sufren de <b>gradientes inestables</b>: como el gradiente llega con tamaños muy distintos a cada capa, <b>cada capa aprende a una velocidad muy distinta</b>.</p></div>
+    <p class="lead" style="font-size:20px">En general, las redes profundas sufren de <b>gradientes inestables</b>: como el gradiente llega con tamaños muy distintos a cada capa, <b>cada capa aprende a una velocidad muy distinta</b>. Es un problema con historia.</p></div>
   <div class="bd">
-    <div class="grid3" style="gap:18px">
-      <div class="card" style="padding:14px 20px"><span class="tag t-amber" style="margin-bottom:6px">Un problema antiguo</span>
-        <p style="font-size:17px">Se observó en la práctica hace mucho tiempo y fue una de las razones por las que las redes profundas se <b>abandonaron a comienzos de los años 2000</b>. No estaba claro qué hacía tan inestables los gradientes.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-indigo" style="margin-bottom:6px">2010: Glorot y Bengio</span>
-        <p style="font-size:17px">Xavier Glorot y Yoshua Bengio publicaron un artículo que aclaró buena parte del problema. Encontraron varios «sospechosos».</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-coral" style="margin-bottom:6px">Los dos principales</span>
-        <p style="font-size:17px">1. La <b>inicialización</b> más popular de la época: pesos al azar con una normal de media 0 y desviación estándar 1.<br>2. La función de activación <b>sigmoide</b> (o logística).</p></div>
+    <div class="chartbox" style="padding:10px 16px 4px">
+      <svg class="chart" id="drHist" viewBox="0 0 1080 250" role="img" aria-label="Línea de tiempo: backpropagation, abandono de las redes profundas, diagnóstico de Glorot y Bengio y soluciones"></svg>
     </div>
-    <p class="txt" style="font-size:19px;color:var(--muted)">La etapa 2 explica por qué esa combinación hace fallar el entrenamiento. La etapa 3 presenta las soluciones que salieron de ese diagnóstico.</p>
+    <p class="txt" style="font-size:19px;line-height:1.55">Durante años no estuvo claro qué hacía tan inestables los gradientes. En 2010, <b>Xavier Glorot y Yoshua Bengio</b> señalaron dos sospechosos principales: la <b>inicialización</b> más popular de la época, con pesos al azar de media 0 y desviación 1, y la función de activación <b>sigmoide</b>. La etapa 2 explica por qué esa combinación hace fallar el entrenamiento; la etapa 3, cómo se resolvió.</p>
   </div>
 </section>
 
@@ -938,6 +933,34 @@
     for (k = 0; k < 3; k++) s += text((xs[k + 1] - 4 + xs[k] + W[k] + 4) / 2, y + bh + 66, F[k][1], "tk", "middle", AMB, 13, 600);
     s += text(540, y + bh + 96, "Ejemplo con una neurona por capa y números inventados para ver la idea.", "tk", "middle", null, 14, 600);
     $("drChain").innerHTML = s;
+  })();
+
+  /* ---------- línea de tiempo de los gradientes inestables ---------- */
+  (function () {
+    var s = "", x0 = 40, x1 = 1040, y = 128;
+    var E = [
+      [1985, "1985", "Backpropagation", "ya se pueden entrenar redes", "con varias capas", IND, -1],
+      [2001, "Comienzos de 2000", "Se abandonan las redes profundas:", "los gradientes inestables", "las hacen muy difíciles de entrenar", COR, 1],
+      [2010, "2010", "Glorot y Bengio", "encuentran las causas", "(etapa 2)", IND, -1],
+      [2013, "2013", "Gradient Clipping", "", "", TEA, 1],
+      [2015, "2015", "Inicialización de He,", "ELU y Batch Normalization", "", TEA, -1],
+      [2017, "2017", "SELU", "", "", TEA, 1]];
+    var POS = { 1985: 0, 2001: 1, 2010: 2, 2013: 3, 2015: 4, 2017: 5 };
+    function X(yr) { return x0 + 90 + POS[yr] * 176; }
+    s += '<rect x="' + (X(2001) - 120) + '" y="' + (y - 10) + '" width="240" height="20" rx="10" style="fill:var(--coral-soft)"/>';
+    s += '<rect x="' + (X(2013) - 40) + '" y="' + (y - 10) + '" width="' + (X(2017) - X(2013) + 80) + '" height="20" rx="10" style="fill:var(--teal-soft)"/>';
+    s += line(x0, y, x1, y, MUT, "Mut", 2);
+    s += text(X(2015), y + 112, "soluciones (etapa 3)", "tk", "middle", TEA, 14, 700);
+    E.forEach(function (e) {
+      var x = X(e[0]), up = e[6] < 0, ty = up ? y - 92 : y + 40;
+      s += line(x, y, x, up ? y - 30 : y + 22, e[5], null, 1.6);
+      s += circ(x, y, 7, e[5], "var(--paper)", 2.5);
+      s += text(x, ty, e[1], "lb", "middle", e[5], 16, 700);
+      s += text(x, ty + 20, e[2], "tk", "middle", null, 14, 700);
+      if (e[3]) s += text(x, ty + 38, e[3], "tk", "middle", null, 14, 500);
+      if (e[4]) s += text(x, ty + 56, e[4], "tk", "middle", null, 14, 500);
+    });
+    $("drHist").innerHTML = s;
   })();
 
   /* ---------- simulaciones de las diapositivas 4 y 5 ---------- */
