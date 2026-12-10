@@ -289,13 +289,13 @@
     <p class="eyebrow">Unidad 2 · Experiencia · Parte 2 de 2</p>
     <h1>Gradientes <em>inestables</em></h1>
     <p class="lead">Gradientes que se desvanecen y gradientes que explotan: qué son, por qué pasan y cómo se evitan.</p>
-    <div class="meta"><span>Deep Learning</span><span>Basado en Géron, capítulo 11</span></div>
+    <div class="meta"><span>Deep Learning</span><span>Experiencia · Parte 2 · Gradientes inestables</span></div>
   </div>
 </section>
 
 <section class="slide" data-title="Ruta">
   <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Tres etapas</h2>
-    <p class="lead" style="font-size:20px">En la Parte 1 vimos cómo saber si la red aprendió poco, lo justo o demasiado. Aquí el problema es otro: en una red con muchas capas, las primeras capas pueden <b>dejar de aprender</b> o recibir correcciones descontroladas. Seguimos la sección «The Vanishing/Exploding Gradients Problems» del capítulo 11 de Géron.</p></div>
+    <p class="lead" style="font-size:20px">En la Parte 1 vimos cómo saber si la red aprendió poco, lo justo o demasiado. Aquí el problema es otro: en una red con muchas capas, las primeras capas pueden <b>dejar de aprender</b> o recibir correcciones descontroladas.</p></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>El problema</b><span>¿Qué le pasa al gradiente cuando viaja hacia atrás por muchas capas?</span></div></div>
@@ -403,7 +403,7 @@
     <div class="row2 grow" style="grid-template-columns:1.2fr .8fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 2px">
         <svg class="chart" id="drSat" viewBox="0 0 640 330" role="img" aria-label="Saturación de la función sigmoide y su derivada"></svg>
-        <p class="cap">Basada en la Figura 11-1 de Géron («Logistic activation function saturation»), con la derivada añadida.</p>
+        <p class="cap">Azul: la sigmoide \(\sigma(z)\). Naranja: su derivada. Sombreado: las zonas donde se satura.</p>
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">En el backward</span>
@@ -482,7 +482,7 @@
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 20px"><p style="font-size:17px">No se pueden garantizar las dos condiciones a la vez, salvo que \(\text{fan}_{\text{in}} = \text{fan}_{\text{out}}\). Glorot y Bengio propusieron un <b>compromiso</b> que funciona muy bien en la práctica: usar el promedio \(\text{fan}_{\text{avg}} = (\text{fan}_{\text{in}} + \text{fan}_{\text{out}})/2\).</p></div>
-        <div class="eq" style="padding:10px 22px 12px"><div class="lbl">Ecuación 11-1 · Inicialización de Glorot (activación sigmoide)</div>
+        <div class="eq" style="padding:10px 22px 12px"><div class="lbl">Inicialización de Glorot (activación sigmoide)</div>
           <div class="note" style="font-size:17px;color:var(--fg)">Pesos al azar con una normal de media 0 y varianza \(\sigma^2 = \dfrac{1}{\text{fan}_{\text{avg}}}\),<br>o con una uniforme entre \(-r\) y \(+r\), con \(r = \sqrt{\dfrac{3}{\text{fan}_{\text{avg}}}}\).</div></div>
         <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con \(\text{fan}_{\text{in}}\) en lugar de \(\text{fan}_{\text{avg}}\) se obtiene la <b>inicialización de LeCun</b> (años 90). Tardó más de una década reconocer la importancia de este truco: acelera mucho el entrenamiento y es uno de los que hicieron posible el deep learning.</p></div>
       </div>
@@ -500,7 +500,7 @@
       <tr><td>He</td><td>ReLU y sus variantes (incluida ELU)</td><td>\(2/\text{fan}_{\text{in}}\)</td></tr>
       <tr><td>LeCun</td><td>SELU</td><td>\(1/\text{fan}_{\text{in}}\)</td></tr>
     </table>
-    <p class="txt" style="font-size:18px;color:var(--muted)">Tabla 11-1 de Géron. Para la uniforme se usa \(r = \sqrt{3\sigma^2}\). La ReLU anula la mitad de los valores (los negativos), por eso He duplica la varianza: \(2\) en lugar de \(1\). Compruébalo en la actividad: ReLU con Glorot apaga la señal; ReLU con He la mantiene.</p>
+    <p class="txt" style="font-size:18px;color:var(--muted)">Para la uniforme se usa \(r = \sqrt{3\sigma^2}\). La ReLU anula la mitad de los valores (los negativos), por eso He duplica la varianza: \(2\) en lugar de \(1\). Compruébalo en la actividad: ReLU con Glorot apaga la señal; ReLU con He la mantiene.</p>
   </div>
 </section>
 
@@ -532,9 +532,9 @@
       <div class="col" style="gap:10px">
         <div class="chartbox" style="padding:8px 12px 2px">
           <svg class="chart" id="drElu" viewBox="0 0 440 210" role="img" aria-label="Función de activación ELU con alfa igual a 1"></svg>
-          <p class="cap">Basada en la Figura 11-3 de Géron (\(\alpha = 1\)).</p>
+          <p class="cap">ELU con \(\alpha = 1\).</p>
         </div>
-        <div class="eq" style="padding:8px 20px 10px"><div class="lbl">Ecuación 11-2 · ELU</div>
+        <div class="eq" style="padding:8px 20px 10px"><div class="lbl">ELU</div>
           <div class="math" style="font-size:21px">\[ \text{ELU}_\alpha(z) = \begin{cases} \alpha\,(e^{z} - 1) & \text{si } z &lt; 0 \\ z & \text{si } z \ge 0 \end{cases} \]</div></div>
       </div>
       <div class="col" style="gap:10px">
@@ -550,7 +550,7 @@
 
 <section class="slide" data-title="¿Qué activación usar?">
   <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>¿Qué activación usar en las capas ocultas?</h2>
-    <p class="lead" style="font-size:20px">Depende del problema, pero en general Géron propone este orden, de mejor a peor:</p></div>
+    <p class="lead" style="font-size:20px">Depende del problema, pero en general este es el orden, de mejor a peor:</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:10px 16px 6px"><svg class="chart" id="drRank" viewBox="0 0 1080 96" role="img" aria-label="SELU mayor que ELU mayor que leaky ReLU mayor que ReLU mayor que tanh mayor que sigmoide"></svg></div>
     <div class="grid2" style="gap:14px">
@@ -567,7 +567,7 @@
     <p class="lead" style="font-size:19px">La inicialización de He con ELU o ReLU reduce el riesgo <b>al comienzo</b>, pero no garantiza que el problema no vuelva <b>durante</b> el entrenamiento. Batch Normalization (BN) agrega una operación antes o después de la activación de cada capa oculta.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
-      <div class="eq" style="padding:10px 22px 10px"><div class="lbl">Ecuación 11-3 · Para cada entrada, en cada minibatch</div>
+      <div class="eq" style="padding:10px 22px 10px"><div class="lbl">Batch Normalization · Para cada entrada, en cada minibatch</div>
         <div class="math" style="font-size:20px">\[ \begin{aligned} \mu_B &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} x^{(i)} \\ \sigma_B^2 &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} \big(x^{(i)} - \mu_B\big)^2 \\ \hat{x}^{(i)} &amp;= \dfrac{x^{(i)} - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}} \\ z^{(i)} &amp;= \gamma \otimes \hat{x}^{(i)} + \beta \end{aligned} \]</div>
         <div class="note" style="font-size:15px;line-height:1.4">\(m_B\): ejemplos del minibatch. \(\mu_B\), \(\sigma_B\): media y desviación de cada entrada en el minibatch (de ahí el nombre). \(\hat{x}^{(i)}\): la entrada centrada en 0 y normalizada. \(\varepsilon\): número diminuto (p. ej. \(10^{-5}\)) que evita dividir por cero. \(\gamma\) (escala) y \(\beta\) (desplazamiento): parámetros que la capa <b>aprende</b>. \(\otimes\): multiplicación elemento a elemento.</div></div>
       <div class="col" style="gap:10px">
@@ -810,7 +810,7 @@
     $("drVar").innerHTML = s;
   })();
 
-  /* ---------- saturación de la sigmoide (Figura 11-1) ---------- */
+  /* ---------- saturación de la sigmoide ---------- */
   (function () {
     var x0 = 50, y0 = 270, w = 570, h = 230, zr = 5, s = "", k, sg = [], dv = [], lin = [];
     function X(z) { return x0 + (z + zr) / (2 * zr) * w; } function Y(v) { return y0 - (v + 0.1) / 1.25 * h; }
@@ -888,7 +888,7 @@
     $("drFan").innerHTML = s;
   })();
 
-  /* ---------- Leaky ReLU (Figura 11-2) ---------- */
+  /* ---------- Leaky ReLU ---------- */
   (function () {
     var x0 = 30, y0 = 200, w = 430, sx = 430 / 6, sy = 52, s;
     function X(z) { return x0 + (z + 3) * sx; } function Y(v) { return y0 - v * sy; }
@@ -908,7 +908,7 @@
     $("drLkA").onchange = draw; draw();
   })();
 
-  /* ---------- ELU (Figura 11-3) ---------- */
+  /* ---------- ELU ---------- */
   (function () {
     var x0 = 20, y0 = 120, w = 400, zr0 = -4, zr1 = 3, sy = 32, s = "", k, p = [];
     function X(z) { return x0 + (z - zr0) / (zr1 - zr0) * w; } function Y(v) { return y0 - v * sy; }
