@@ -701,41 +701,58 @@
   </div>
 </section>
 
-<section class="slide" data-title="Batch Normalization">
-  <div class="hd"><p class="eyebrow">Etapa 4 · Batch Normalization</p><h2>El problema vuelve al entrenar: Batch Normalization</h2>
-    <p class="lead" style="font-size:19px">La inicialización de He con ELU o ReLU reduce mucho el riesgo <b>al comienzo</b> del entrenamiento, pero no garantiza que los gradientes inestables no vuelvan <b>durante</b> el entrenamiento, cuando los pesos ya cambiaron.</p></div>
+<section class="slide" data-title="El problema vuelve al entrenar">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Batch Normalization</p><h2>El problema: los z se corren durante el entrenamiento</h2>
+    <p class="lead" style="font-size:19px">Una buena inicialización (Glorot o He) y una buena activación dejan los \(z\) en buen tamaño <b>al comienzo</b>. Pero en cada step los pesos cambian, y con ellos los \(z\) que calcula cada capa: el problema puede <b>volver durante</b> el entrenamiento.</p></div>
   <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
-      <div class="col" style="gap:9px">
-        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
-          <p style="font-size:15.5px"><b>Sergey Ioffe y Christian Szegedy</b>, en 2015.</p></div>
-        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
-          <p style="font-size:15.5px">Agrega una operación justo antes o después de la activación de cada capa oculta. En cada minibatch, <b>estandariza</b> cada entrada de la capa (media 0, desviación 1), igual que se estandarizan los datos antes de entrenar, pero dentro de la red. Luego la <b>escala</b> (\(\gamma\)) y la <b>desplaza</b> (\(\beta\)), dos parámetros que la capa aprende.</p></div>
-        <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">Por qué funciona</span>
-          <p style="font-size:15.5px">Cada capa recibe sus entradas en una escala controlada <b>en cada step</b>, no solo al comienzo. En el forward, \(z\) ya no se dispara ni se apaga; en el backward, las neuronas quedan lejos de las zonas planas y los factores cerca de 1.</p></div>
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:20px">
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Qué muestra la gráfica</span>
+          <p style="font-size:16.5px">Una neurona de una capa oculta y un minibatch de 40 ejemplos. Cada punto es el <b>\(z\) que calcula esa neurona</b> para uno de los ejemplos. Cada fila es un momento distinto del entrenamiento.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Qué pasa</span>
+          <p style="font-size:16.5px">Al comienzo, los \(z\) quedan en la franja verde, donde la sigmoide tiene pendiente. A medida que los pesos cambian, los \(z\) se <b>corren y se dispersan</b> hacia las zonas planas: la pendiente vuelve a ser casi 0 y el gradiente vuelve a apagarse.</p></div>
       </div>
-      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drBn" viewBox="0 0 540 230" role="img" aria-label="Valores de una entrada antes de BN, normalizados y escalados"></svg>
-        <p class="cap">Los valores de una entrada de la capa en un minibatch: tal como llegan, después de centrar y normalizar, y después de escalar y desplazar (aquí \(\gamma = 0{,}5\), \(\beta = 2\)).</p></div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drDrift" viewBox="0 0 620 290" role="img" aria-label="Los z de una neurona en tres momentos del entrenamiento: cada vez más corridos y dispersos"></svg>
+        <p class="cap">Ilustración con la sigmoide. Franja verde: donde tiene pendiente. Zonas rojas: donde es plana.</p></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Batch Normalization: el cálculo">
-  <div class="hd"><p class="eyebrow">Etapa 4 · Batch Normalization</p><h2>El cálculo de Batch Normalization</h2>
-    <p class="lead" style="font-size:19px">Para centrar y normalizar, BN necesita la media y la desviación de cada entrada. Las calcula sobre el <b>minibatch actual</b>: de ahí su nombre.</p></div>
-  <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:20px">
-      <div class="eq" style="padding:10px 22px 10px"><div class="lbl">Para cada entrada de la capa, en cada minibatch</div>
-        <div class="math" style="font-size:21px">\[ \begin{aligned} \mu_B &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} x^{(i)} \\ \sigma_B^2 &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} \big(x^{(i)} - \mu_B\big)^2 \\ \hat{x}^{(i)} &amp;= \dfrac{x^{(i)} - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}} \\ z^{(i)} &amp;= \gamma \otimes \hat{x}^{(i)} + \beta \end{aligned} \]</div>
-        <div class="note" style="font-size:15.5px;margin-top:8px">Si se pone una capa BN como <b>primera capa</b> de la red, a menudo ya no hace falta estandarizar los datos: BN lo hace, de forma aproximada, porque solo mira un batch a la vez.</div></div>
-      <div class="defs3 compact">
-        <div><b>\(m_B\)</b> número de ejemplos del minibatch.</div>
-        <div><b>\(\mu_B,\ \sigma_B\)</b> media y desviación de la entrada en el minibatch.</div>
-        <div><b>\(\hat{x}^{(i)}\)</b> la entrada del ejemplo \(i\), centrada en 0 y con desviación 1.</div>
-        <div><b>\(\varepsilon\)</b> número diminuto (p. ej. \(10^{-5}\)) que evita dividir por cero.</div>
-        <div><b>\(\gamma,\ \beta\)</b> escala y desplazamiento que la capa <b>aprende</b> con el backpropagation.</div>
-        <div><b>\(\otimes\)</b> multiplicación elemento a elemento.</div>
+<section class="slide" data-title="Batch Normalization">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Batch Normalization</p><h2>La solución: Batch Normalization</h2>
+    <p class="lead" style="font-size:19px">Propuesta por <b>Sergey Ioffe y Christian Szegedy</b> en 2015. Es una operación que se agrega en cada capa oculta, justo antes de la activación. En cada minibatch, toma los \(z\) de cada neurona y los <b>devuelve a un tamaño controlado</b>, en dos pasos.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:20px">
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:8px 18px"><span class="tag t-indigo" style="margin-bottom:2px">Fila 1 · Lo que entra a BN</span>
+          <p style="font-size:15.5px">Los 40 \(z\) que calculó una neurona, uno por ejemplo del minibatch.</p></div>
+        <div class="card" style="padding:8px 18px"><span class="tag t-teal" style="margin-bottom:2px">Fila 2 · Estandarizar</span>
+          <p style="font-size:15.5px">Resta la media del minibatch y divide por su desviación: <b>media 0 y desviación 1</b>, como al estandarizar los datos.</p></div>
+        <div class="card" style="padding:8px 18px"><span class="tag t-amber" style="margin-bottom:2px">Fila 3 · Escalar y desplazar</span>
+          <p style="font-size:15.5px">Multiplica por \(\gamma\) y suma \(\beta\), dos números que la capa <b>aprende</b>: así elige qué desviación (\(\gamma\)) y qué media (\(\beta\)) le sirven. Pruébalos:</p></div>
+        <div class="pg-bar" style="padding:7px 14px"><div class="f"><span>γ (desviación final)</span><select id="drBnG" aria-label="gamma"><option value="0.5" selected>0,5</option><option value="1">1</option><option value="2">2</option></select></div><div class="f"><span>β (media final)</span><select id="drBnBt" aria-label="beta"><option value="-2">−2</option><option value="0">0</option><option value="2" selected>2</option></select></div></div>
       </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drBn" viewBox="0 0 620 290" role="img" aria-label="Los z de una neurona antes de BN, estandarizados y escalados"></svg></div>
+        <div class="kpi" style="padding:9px 18px"><div class="s" id="drBnV" style="font-size:16px;color:var(--fg);line-height:1.5;margin:0"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Por qué funciona Batch Normalization">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Batch Normalization</p><h2>Por qué funciona: los z vuelven a su sitio en cada step</h2>
+    <p class="lead" style="font-size:19px">BN no actúa solo al comienzo: estandariza los \(z\) <b>en cada step</b>, con el minibatch de ese momento. Por más que cambien los pesos, lo que entra a la activación conserva un tamaño controlado.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:20px">
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 18px"><p style="font-size:16.5px">Es la misma neurona y los mismos momentos del entrenamiento de la diapositiva del problema. Compara <b>sin BN</b> y <b>con BN</b>:</p></div>
+        <div class="btns" id="drDriftB" style="margin:0"><button type="button" data-i="0">Sin BN</button><button type="button" data-i="1" class="on">Con BN</button></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Forward y backward</span>
+          <p style="font-size:16.5px"><b>Forward:</b> con BN, los \(z\) quedan en la franja verde en todos los steps. <b>Backward:</b> las neuronas tienen pendiente, así que los factores peso × pendiente quedan cerca de 1 y el gradiente llega a todas las capas.</p></div>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drDrift2" viewBox="0 0 620 290" role="img" aria-label="Los z de una neurona en tres momentos del entrenamiento, sin y con BN"></svg>
+        <p class="cap">Ilustración con la sigmoide. Con BN se usan aquí \(\gamma = 1\) y \(\beta = 0\).</p></div>
     </div>
   </div>
 </section>
@@ -748,7 +765,7 @@
       <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:4px">Durante el entrenamiento</span>
         <p style="font-size:16px">Usa la media y la desviación <b>del minibatch actual</b>. Al mismo tiempo, va llevando una <b>media móvil</b> de esas medias y desviaciones: un promedio que se actualiza en cada step, con más peso para los minibatches recientes.</p></div>
       <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Al predecir</span>
-        <p style="font-size:16px">Usa la media \(\mu\) y la desviación \(\sigma\) <b>finales</b>, las de la media móvil, en lugar de las del batch.</p></div>
+        <p style="font-size:16px">Usa la media y la desviación <b>finales</b> de la media móvil, en lugar de las del batch que llega. Así, el mismo ejemplo siempre da la misma predicción.</p></div>
     </div>
     <div class="grid2" style="gap:16px">
       <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Lo que logra</span>
@@ -1386,25 +1403,59 @@
     $("drRank").innerHTML = s;
   })();
 
-  /* ---------- Batch Normalization: los valores de una entrada ---------- */
+  /* ---------- Batch Normalization ---------- */
+  function dotRows(id, rows, o) {
+    var s = "", x0 = 20, w = 580, zr0 = o.lo, zr1 = o.hi;
+    function X(z) { return x0 + (Math.max(zr0, Math.min(zr1, z)) - zr0) / (zr1 - zr0) * w; }
+    if (o.band) {
+      s += '<rect x="' + x0 + '" y="20" width="' + (X(-o.band) - x0) + '" height="234" style="fill:var(--coral-soft);opacity:.45"/>';
+      s += '<rect x="' + X(o.band) + '" y="20" width="' + (x0 + w - X(o.band)) + '" height="234" style="fill:var(--coral-soft);opacity:.45"/>';
+      s += '<rect x="' + X(-o.band) + '" y="20" width="' + (X(o.band) - X(-o.band)) + '" height="234" style="fill:var(--teal-soft);opacity:.7"/>';
+    }
+    rows.forEach(function (r, i) {
+      var y = 72 + i * 78;
+      s += line(x0, y, x0 + w, y, "var(--grid)", null, 1.2);
+      s += '<text x="' + (x0 + 6) + '" y="' + (y - 22) + '" style="font:700 14px var(--text);fill:' + r[2] + ';paint-order:stroke;stroke:var(--paper);stroke-width:4px">' + r[1] + '</text>';
+      r[0].forEach(function (x) { s += circ(X(x), y, 5, r[2], "var(--paper)", 1); });
+      if (o.hl !== undefined) s += circ(X(r[0][o.hl]), y, 8, AMB, "var(--paper)", 2.5);
+    });
+    s += line(X(0), 20, X(0), 254, MUT, null, 1, "4 4");
+    o.ticks.forEach(function (t) { s += text(X(t), 272, String(t).replace("-", "−"), "tk", "middle", null, 12.5); });
+    s += text(x0 + w, 288, "z", "tk", "end", null, 13, 700);
+    $(id).innerHTML = s;
+  }
+  function stats(a) { var m = 0, v = 0; a.forEach(function (x) { m += x; }); m /= a.length; a.forEach(function (x) { v += (x - m) * (x - m); }); return [m, Math.sqrt(v / a.length)]; }
   (function () {
-    var xs = [], k, m = 0, v = 0, s = "", x0 = 16, w = 508, zr0 = -4, zr1 = 16;
+    var xs = [], k;
     seed = 3;
     for (k = 0; k < 40; k++) xs.push(6 + 3 * gauss());
-    xs.forEach(function (x) { m += x; }); m /= xs.length;
-    xs.forEach(function (x) { v += (x - m) * (x - m); }); v = Math.sqrt(v / xs.length);
-    var nx = xs.map(function (x) { return (x - m) / v; }), sx = nx.map(function (x) { return 0.5 * x + 2; });
-    function X(z) { return x0 + (z - zr0) / (zr1 - zr0) * w; }
-    var rows = [[xs, "tal como llega: media " + fmt(m, 1) + ", desviación " + fmt(v, 1), MUT], [nx, "centrada y normalizada: media 0, desviación 1", IND], [sx, "escalada y desplazada: media β = 2, desviación γ = 0,5", TEA]];
-    rows.forEach(function (r, i) {
-      var y = 46 + i * 64;
-      s += line(x0, y, x0 + w, y, "var(--grid)", null, 1.2);
-      s += text(x0, y - 20, r[1], "tk", "start", r[2], 14, 700);
-      r[0].forEach(function (x) { s += circ(X(x), y, 5, r[2], "var(--paper)", 1); });
-    });
-    s += line(X(0), 20, X(0), 196, MUT, null, 1, "4 4");
-    [-2, 0, 2, 4, 6, 8, 10, 12].forEach(function (t) { s += text(X(t), 222, String(t).replace("-", "−"), "tk", "middle", null, 12); });
-    $("drBn").innerHTML = s;
+    var st = stats(xs), m = st[0], v = st[1];
+    var nx = xs.map(function (x) { return (x - m) / v; }), hl = 0, k2;
+    for (k2 = 1; k2 < xs.length; k2++) if (Math.abs(nx[k2] - 1) < Math.abs(nx[hl] - 1)) hl = k2;
+    function drawBn() {
+      var g = +$("drBnG").value, bt = +$("drBnBt").value, sx = nx.map(function (x) { return g * x + bt; });
+      dotRows("drBn", [[xs, "1 · Lo que entra a BN: media " + fmt(m, 1) + ", desviación " + fmt(v, 1), MUT], [nx, "2 · Estandarizados: media 0, desviación 1", IND], [sx, "3 · Escalados y desplazados: media " + fmt(bt, 0).replace("-", "−") + ", desviación " + fmt(g, g === 0.5 ? 1 : 0), TEA]], { lo: -6, hi: 16, ticks: [-4, 0, 4, 8, 12, 16], hl: hl });
+      var z = xs[hl], n1 = nx[hl], o = sx[hl];
+      $("drBnV").innerHTML = "<b style='color:var(--amber)'>Sigue el punto naranja.</b> Entra con z = <b>" + fmt(z, 1) + "</b>. Estandarizar: (" + fmt(z, 1) + " − " + fmt(m, 1) + ") ÷ " + fmt(v, 1) + " = <b>" + fmt(n1, 1) + "</b>. Escalar y desplazar: " + fmt(g, g === 0.5 ? 1 : 0) + " × " + fmt(n1, 1).replace("-", "−") + (bt < 0 ? " − " : " + ") + fmt(Math.abs(bt), 0) + " = <b>" + fmt(o, 1).replace("-", "−") + "</b>: eso entra a la activación.";
+    }
+    $("drBnG").onchange = $("drBnBt").onchange = drawBn; drawBn();
+    // deriva durante el entrenamiento
+    seed = 17; var base = []; for (k = 0; k < 40; k++) base.push(gauss());
+    var M = [[0, 1, "al comienzo (step 0)"], [3, 3, "después de 1000 steps"], [7, 6, "después de 5000 steps"]];
+    function rows(bn) {
+      return M.map(function (q) {
+        var zs = base.map(function (g) { return q[0] + q[1] * g; });
+        if (bn) { var t = stats(zs); zs = zs.map(function (z) { return (z - t[0]) / t[1]; }); }
+        var st2 = stats(zs), nflat = zs.filter(function (z) { return Math.abs(z) > 4.6; }).length;
+        return [zs, q[2] + ": " + (nflat ? Math.round(100 * nflat / zs.length) + " % en zona plana" : "ninguno en zona plana"), nflat ? COR : TEA];
+      });
+    }
+    var op = { lo: -10, hi: 22, ticks: [-10, -5, 0, 5, 10, 15, 20], band: 4.6 };
+    dotRows("drDrift", rows(false), op);
+    var bb = [].slice.call($("drDriftB").querySelectorAll("button"));
+    function show(i) { bb.forEach(function (b, j) { b.classList.toggle("on", j === i); }); dotRows("drDrift2", rows(i === 1), op); }
+    bb.forEach(function (b, i) { b.onclick = function (e) { e.stopPropagation(); show(i); }; });
+    show(1);
   })();
 
   /* ---------- Gradient Clipping ---------- */
