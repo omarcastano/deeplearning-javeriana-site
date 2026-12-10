@@ -355,7 +355,7 @@
 
 <section class="slide" data-title="Gradientes que se desvanecen">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes que se desvanecen</h2>
-    <p class="lead" style="font-size:20px">A menudo el gradiente se hace <b>cada vez más pequeño</b> a medida que el backpropagation baja hacia las capas inferiores. A esto se le llama <i>vanishing gradients</i>: gradientes que se desvanecen.</p></div>
+    <p class="lead" style="font-size:20px">Cuando los factores suelen ser menores que 1, el gradiente se hace <b>cada vez más pequeño</b> a medida que el backpropagation baja hacia las capas inferiores. A esto se le llama <i>vanishing gradients</i>: gradientes que se desvanecen.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 2px">
@@ -376,7 +376,7 @@
 
 <section class="slide" data-title="Gradientes que explotan">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes que explotan</h2>
-    <p class="lead" style="font-size:20px">A veces pasa lo contrario: el gradiente se hace <b>cada vez más grande</b> hacia las capas inferiores. A esto se le llama <i>exploding gradients</i>: gradientes que explotan.</p></div>
+    <p class="lead" style="font-size:20px">Cuando los factores suelen ser mayores que 1, pasa lo contrario: el gradiente se hace <b>cada vez más grande</b> hacia las capas inferiores. A esto se le llama <i>exploding gradients</i>: gradientes que explotan.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 2px">
@@ -402,7 +402,7 @@
     <div class="chartbox" style="padding:10px 16px 4px">
       <svg class="chart" id="drHist" viewBox="0 0 1080 250" role="img" aria-label="Línea de tiempo: backpropagation, abandono de las redes profundas, diagnóstico de Glorot y Bengio y soluciones"></svg>
     </div>
-    <p class="txt" style="font-size:19px;line-height:1.55">Durante años no estuvo claro qué hacía tan inestables los gradientes. En 2010, <b>Xavier Glorot y Yoshua Bengio</b> señalaron dos sospechosos principales: la <b>inicialización</b> más popular de la época, con pesos al azar de media 0 y desviación 1, y la función de activación <b>sigmoide</b>. Esta historia explica algo que viste en la Unidad 1: por qué la <b>ReLU</b> es hoy la opción por defecto en las capas ocultas y la sigmoide quedó casi solo para la salida.</p>
+    <p class="txt" style="font-size:19px;line-height:1.55">Durante años no estuvo claro qué hacía tan inestables los gradientes. En 2010, <b>Xavier Glorot y Yoshua Bengio</b> señalaron dos sospechosos principales: la <b>inicialización</b> más popular de la época (los valores al azar con que arrancan los pesos antes del primer step: media 0 y desviación estándar 1) y la función de activación <b>sigmoide</b>. Esta historia explica algo que viste en la Unidad 1: por qué la <b>ReLU</b> es hoy la opción por defecto en las capas ocultas y la sigmoide quedó casi solo para la salida.</p>
   </div>
 </section>
 
@@ -417,7 +417,7 @@
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:12px 20px"><span class="tag t-amber" style="margin-bottom:4px">Cada neurona suma mucho</span>
-          <p style="font-size:17px">\(z = w_1x_1 + \dots + w_nx_n + b\). Con 100 entradas y pesos de desviación 1, \(z\) queda unas <b>10 veces más disperso</b> que cada entrada: la varianza crece al pasar por la capa.</p></div>
+          <p style="font-size:17px">La suma ponderada de la Unidad 1, \(z = w_1x_1 + \dots + w_nx_n + b\), junta muchos términos. Con 100 entradas y pesos de desviación 1, \(z\) queda unas <b>10 veces más disperso</b> que cada entrada: su <b>varianza</b> (qué tan dispersos están los valores) crece al pasar por la capa.</p></div>
         <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:4px">Y llega a la sigmoide</span>
           <p style="font-size:17px">Con valores tan dispersos, la mayoría de los \(z\) cae donde la sigmoide es <b>plana</b>. ¿Por qué es grave? Ese es el segundo problema.</p></div>
       </div>
@@ -476,7 +476,7 @@
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
           <p style="font-size:15.5px"><b>Xavier Glorot y Yoshua Bengio</b>, en 2010, los mismos que identificaron los sospechosos. Se llama inicialización de <b>Glorot</b> o de <b>Xavier</b>.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">La idea</span>
-          <p style="font-size:15.5px">Que la señal fluya en los dos sentidos: hacia adelante, cada capa debe <b>conservar la varianza</b> de su entrada; hacia atrás, el gradiente también debe conservarla.</p></div>
+          <p style="font-size:15.5px">Que la <b>señal</b> (los valores que viajan por la red) fluya en los dos sentidos: hacia adelante, cada capa debe <b>conservar la varianza</b> de su entrada; hacia atrás, el gradiente también debe conservarla.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
           <p style="font-size:15.5px">Escoge la escala del azar según el tamaño de la capa: varianza \(\sigma^2 = 1/\text{fan}_{\text{avg}}\), con \(\text{fan}_{\text{avg}}\) el promedio entre entradas (\(\text{fan}_{\text{in}}\)) y neuronas (\(\text{fan}_{\text{out}}\)) de la capa. Con 100 y 100, los pesos tienen desviación \(0{,}1\) en vez de 1, y la suma \(z\) ya no se dispara.</p></div>
       </div>
@@ -504,7 +504,6 @@
           <tr><th style="padding:8px 16px">Inicialización</th><th style="padding:8px 16px">Activaciones</th><th style="padding:8px 16px">σ²</th></tr>
           <tr><td style="padding:6px 16px;font-size:18px;width:auto">Glorot</td><td style="padding:6px 16px">tanh, sigmoide, softmax</td><td style="padding:6px 16px">\(1/\text{fan}_{\text{avg}}\)</td></tr>
           <tr><td style="padding:6px 16px;font-size:18px;width:auto">He</td><td style="padding:6px 16px">ReLU y sus variantes</td><td style="padding:6px 16px">\(2/\text{fan}_{\text{in}}\)</td></tr>
-          <tr><td style="padding:6px 16px;font-size:18px;width:auto">LeCun</td><td style="padding:6px 16px">SELU</td><td style="padding:6px 16px">\(1/\text{fan}_{\text{in}}\)</td></tr>
         </table>
       </div>
     </div>
@@ -576,7 +575,7 @@
 
 <section class="slide" data-title="Solución 2: ELU">
   <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Solución 2: ELU, una ReLU suave</h2>
-    <p class="lead" style="font-size:19px">La ReLU y la Leaky ReLU siguen teniendo dos defectos: su salida media queda lejos de 0 y tienen un quiebre en \(z = 0\).</p></div>
+    <p class="lead" style="font-size:19px">La Leaky ReLU evita las neuronas muertas, pero le quedan dos defectos. Como la sigmoide, su salida media queda lejos de 0, y eso dificulta el entrenamiento. Además, tiene un quiebre en \(z = 0\).</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
       <div class="col" style="gap:10px">
@@ -613,7 +612,7 @@
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
           <p style="font-size:15.5px">Si la red es una pila de capas densas y todas las ocultas usan SELU, la red se <b>autonormaliza</b>: la salida de cada capa tiende a conservar <b>media 0 y desviación 1</b>. Así la señal no crece ni se apaga.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">Sus condiciones</span>
-          <p style="font-size:15.5px">• Entradas estandarizadas (media 0, desviación 1).<br>• Pesos con inicialización de LeCun.<br>• Red secuencial de capas densas: en redes recurrentes o con conexiones que se saltan capas no está garantizado.</p></div>
+          <p style="font-size:15.5px">• Entradas estandarizadas (media 0, desviación 1).<br>• Pesos con la inicialización de <b>LeCun</b>: \(\sigma^2 = 1/\text{fan}_{\text{in}}\), propuesta por Yann LeCun en los años 90.<br>• Solo capas densas, una tras otra, como las que has visto: en redes recurrentes (Módulo 2) o en arquitecturas más complejas, la autonormalización no está garantizada.</p></div>
       </div>
     </div>
   </div>
@@ -630,7 +629,7 @@
       <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con tiempo y cómputo de sobra, compara otras variantes: <b>RReLU</b> (\(\alpha\) al azar) si la red sobreajusta, <b>PReLU</b> (\(\alpha\) aprendido) si hay muchísimos datos.</p></div>
       <div class="card" style="padding:10px 20px"><p style="font-size:17px">La <b>ReLU</b> es, de lejos, la más usada: muchas librerías y aceleradores la optimizan. Si la prioridad es la velocidad, puede seguir siendo la mejor opción.</p></div>
     </div>
-    <p class="txt" style="font-size:17px;color:var(--muted)"><b>GELU</b> y <b>Swish</b>, que también viste en la Unidad 1, son versiones suaves de la ReLU, más recientes, que se usan en redes grandes como los transformers.</p>
+    <p class="txt" style="font-size:17px;color:var(--muted)"><b>GELU</b> y <b>Swish</b>, que también viste en la Unidad 1, son versiones suaves de la ReLU, más recientes, que se usan en redes muy grandes, como las de los modelos de lenguaje.</p>
   </div>
 </section>
 
@@ -645,7 +644,7 @@
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
           <p style="font-size:15.5px"><b>Sergey Ioffe y Christian Szegedy</b>, en 2015.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
-          <p style="font-size:15.5px">Agrega una operación justo antes o después de la activación de cada capa oculta. En cada minibatch, <b>centra en 0 y normaliza</b> cada entrada de la capa; luego la <b>escala</b> (\(\gamma\)) y la <b>desplaza</b> (\(\beta\)), dos parámetros que la capa aprende.</p></div>
+          <p style="font-size:15.5px">Agrega una operación justo antes o después de la activación de cada capa oculta. En cada minibatch, <b>estandariza</b> cada entrada de la capa (media 0, desviación 1), igual que se estandarizan los datos antes de entrenar, pero dentro de la red. Luego la <b>escala</b> (\(\gamma\)) y la <b>desplaza</b> (\(\beta\)), dos parámetros que la capa aprende.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">Por qué funciona</span>
           <p style="font-size:15.5px">Cada capa recibe sus entradas en una escala controlada <b>en cada step</b>, no solo al comienzo. La capa aprende la escala y la media que le sirven, pero la varianza ya no se dispara ni se apaga al pasar de capa en capa.</p></div>
       </div>
@@ -679,16 +678,15 @@
   <div class="bd">
     <div class="grid2" style="gap:16px">
       <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:4px">Durante el entrenamiento</span>
-        <p style="font-size:16px">Usa la media y la desviación <b>del minibatch actual</b>. Al mismo tiempo, va calculando una <b>media móvil</b> de esas medias y desviaciones.</p></div>
+        <p style="font-size:16px">Usa la media y la desviación <b>del minibatch actual</b>. Al mismo tiempo, va llevando una <b>media móvil</b> de esas medias y desviaciones: un promedio que se actualiza en cada step, con más peso para los minibatches recientes.</p></div>
       <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Al predecir</span>
         <p style="font-size:16px">Usa la media \(\mu\) y la desviación \(\sigma\) <b>finales</b>, las de la media móvil, en lugar de las del batch.</p></div>
     </div>
-    <div class="card" style="padding:10px 20px"><p style="font-size:16px"><b>Cuatro vectores de parámetros por capa BN:</b> \(\gamma\) y \(\beta\) se aprenden con el backpropagation; \(\mu\) y \(\sigma\) se estiman con la media móvil durante el entrenamiento, pero solo se usan después.</p></div>
     <div class="grid2" style="gap:16px">
       <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Lo que logra</span>
-        <p style="font-size:16px">• Reduce tanto los gradientes que se desvanecen que permite usar incluso tanh y sigmoide.<br>• La red depende mucho menos de la inicialización.<br>• Permite tasas de aprendizaje mucho más grandes: aprende más rápido.<br>• Actúa como regularizador.</p></div>
+        <p style="font-size:16px">• Reduce tanto los gradientes que se desvanecen que permite usar incluso tanh y sigmoide.<br>• La red depende mucho menos de la inicialización.<br>• Permite tasas de aprendizaje mucho más grandes: aprende más rápido.<br>• Actúa como un regularizador, como los de la Parte 1: reduce el sobreajuste.</p></div>
       <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:4px">Lo que cuesta</span>
-        <p style="font-size:16px">• Agrega complejidad al modelo.<br>• Las predicciones son algo más lentas por el cálculo extra en cada capa.<br>• ¿Antes o después de la activación? Los autores la ponen antes; depende del problema: se puede probar.</p></div>
+        <p style="font-size:16px">• Agrega complejidad al modelo.<br>• Las predicciones son algo más lentas por el cálculo extra en cada capa.<br>• Puede ir antes o después de la activación: depende del problema, se puede probar.</p></div>
     </div>
   </div>
 </section>
