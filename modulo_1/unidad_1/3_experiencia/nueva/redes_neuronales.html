@@ -161,7 +161,7 @@
   .ag { display: flex; align-items: center; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow); }
   .ag .n { font-family: var(--display); font-size: 44px; color: var(--amber); width: 38px; text-align: center; font-weight: 600; }
   .ag b { display: block; font-size: 23px; font-weight: 600; margin-bottom: 2px; }
-  .ag span { font-size: 18px; color: var(--muted); }
+  .ag > div > span { font-size: 18px; color: var(--muted); }
 
   /* idea central */
   .big-idea { font-family: var(--display); font-size: 50px; line-height: 1.18; max-width: 1000px; font-weight: 500; }
@@ -559,8 +559,39 @@
     <div class="grid3">
       <div class="card" style="padding:14px 20px"><span class="tag t-teal">Pérdida</span><p style="font-size:18px">Para regresión es el MSE. En clasificación se usa entropía cruzada; entrenar sigue siendo bajar \(L\).</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Gradiente</span><p style="font-size:18px">\(\nabla L\) tiene una parte por <b>cada parámetro</b> de la red, de todas las capas.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Backward</span><p style="font-size:18px">Se calcula desde la salida hacia la entrada, capa por capa. Es la <b>propagación hacia atrás</b>.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Backward</span><p style="font-size:18px">Se calcula desde la salida hacia la entrada, capa por capa, con el <b>backpropagation</b> (propagación hacia atrás).</p></div>
     </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Recuerda: cómo aprendía la recta">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Entrenamiento</p><h2>Recuerda: cómo aprendía la recta</h2>
+    <p class="lead" style="font-size:20px">En la regresión lineal, entrenar era repetir un ciclo: <b>forward</b>, <b>pérdida</b>, <b>backward</b> y <b>step</b>. En el backward se calcula el gradiente: para cada parámetro, <b>cuánto sube la pérdida \(L\) si ese parámetro aumenta un poco</b>.</p></div>
+  <div class="bd">
+    <div class="eq" style="padding:8px 26px 10px"><div class="lbl">El step, para cada parámetro</div>
+      <div class="math" style="font-size:24px">\[ w_1 \;\leftarrow\; w_1 - \eta\, \nabla_{w_1} L \]</div>
+      <div class="note" style="font-size:17px">\(\nabla_{w_1} L\): la parte del gradiente de \(w_1\). \(\eta\): la tasa de aprendizaje. Gradiente casi cero: el peso no se mueve; enorme: da un salto.</div></div>
+    <div class="chartbox" style="padding:8px 16px 2px">
+      <svg class="chart" id="rnRecap" viewBox="0 0 1080 172" role="img" aria-label="En la recta, w1 llega a la pérdida en un solo paso; en una red, un peso de la capa 1 pasa por todas las capas"></svg>
+    </div>
+    <div class="card" style="padding:10px 22px"><p style="font-size:18px;color:var(--fg)"><b>La pregunta:</b> en la recta, \(w_1\) afecta la pérdida directamente. En una red, el efecto de un peso de la capa 1 atraviesa todas las capas. ¿Cómo se calcula su gradiente? Con el <b>backpropagation</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Backpropagation">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Entrenamiento</p><h2>Backpropagation: el backward de una red</h2>
+    <p class="lead" style="font-size:20px">El backpropagation calcula el gradiente de la pérdida para <b>cada peso de cada capa</b> con solo <b>dos pasadas</b> por la red: una hacia adelante y otra hacia atrás.</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:8px 16px 2px">
+      <svg class="chart" id="rnBack" viewBox="0 0 1080 176" role="img" aria-label="El forward va de la entrada a la pérdida y el backward de la pérdida a la entrada"></svg>
+    </div>
+    <div class="grid4" style="gap:14px">
+      <div class="card" style="padding:10px 16px"><span class="tag t-indigo" style="margin-bottom:4px">1 · Forward</span><p style="font-size:16px">Igual que predecir, pero se <b>guarda</b> el resultado de cada capa: el backward lo necesita.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-coral" style="margin-bottom:4px">2 · Pérdida</span><p style="font-size:16px">Se mide el error a la salida. El error solo se conoce al final.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-amber" style="margin-bottom:4px">3 · Backward</span><p style="font-size:16px">Primero, cuánto aportó al error cada peso de la última capa. Con eso, los de la capa de abajo, y así <b>hasta la entrada</b>.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">4 · Step</span><p style="font-size:16px">Con todos los gradientes, el optimizador mueve todos los pesos a la vez.</p></div>
+    </div>
+    <div class="card" style="padding:10px 22px"><p style="font-size:17px"><b>¿Por qué hace falta?</b> Una red tiene miles o millones de pesos y calcular cada gradiente por separado sería lentísimo. El backpropagation <b>reutiliza</b> lo calculado en cada capa para la de abajo: una pasada hacia atrás da todos.</p></div>
   </div>
 </section>
 
@@ -626,7 +657,7 @@
       <div class="ag"><span class="n">2</span><div><b>Capas</b><span>Varias neuronas sobre las mismas entradas, cada una con sus pesos.</span></div></div>
       <div class="ag"><span class="n">3</span><div><b>Activación</b><span>Sin activación es una recta; \(g(z)\) permite curvas (ReLU y variantes en las ocultas).</span></div></div>
       <div class="ag"><span class="n">4</span><div><b>Red profunda y salida</b><span>Capas encadenadas (forward); la última capa y su activación dependen del problema.</span></div></div>
-      <div class="ag"><span class="n">5</span><div><b>Entrenamiento</b><span>Misma pérdida, gradiente (backward) y optimizador, para todos los parámetros.</span></div></div>
+      <div class="ag"><span class="n">5</span><div><b>Entrenamiento</b><span>Misma pérdida y optimizador que la recta. El gradiente de todos los parámetros lo calcula el backpropagation: un forward que guarda cada capa y un backward de la salida a la entrada.</span></div></div>
       <div class="ag"><span class="n">6</span><div><b>Laboratorio</b><span>Las capas ocultas dejan seguir curvas que una recta no alcanza.</span></div></div>
     </div>
   </div>
@@ -643,6 +674,79 @@
   <button id="bTheme" type="button" aria-label="Cambiar tema (T)">Tema</button>
 </div>
 
+<script>
+/* diapositivas de backpropagation (Etapa 5) */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var AMB = "var(--amber)", IND = "var(--indigo)", TEA = "var(--teal)", COR = "var(--coral)", MUT = "var(--axis)";
+  var defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.style.position = "absolute";
+  defs.innerHTML = ["Amb:var(--amber)", "Ind:var(--indigo)"].map(function (d) {
+    var p = d.split(":");
+    return '<defs><marker id="dk' + p[0] + '" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" style="fill:' + p[1] + '"/></marker></defs>';
+  }).join("");
+  document.body.appendChild(defs);
+  function rect(x, y, w, h, fill, stroke, sw, rx, op) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx === undefined ? 8 : rx) + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (sw || 1.5) + (op !== undefined ? ';opacity:' + op : '') + '"/>';
+  }
+  function text(x, y, t, cls, anchor, fill, size, weight) {
+    return '<text x="' + x + '" y="' + y + '" class="' + (cls || "lb") + '" text-anchor="' + (anchor || "middle") + '" style="' + (fill ? 'fill:' + fill + ';' : '') + (size ? 'font-size:' + size + 'px;' : '') + (weight ? 'font-weight:' + weight + ';' : '') + '">' + t + '</text>';
+  }
+  function line(x1, y1, x2, y2, color, mk, w, dash, op) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" style="stroke:' + color + ';stroke-width:' + (w || 2) + (dash ? ';stroke-dasharray:' + dash : '') + (op !== undefined ? ';opacity:' + op : '') + '"' + (mk ? ' marker-end="url(#dk' + mk + ')"' : '') + '/>';
+  }
+  function poly(pts, color, w, dash) {
+    return '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" style="fill:none;stroke:' + color + ';stroke-width:' + (w || 3) + ';stroke-linejoin:round;stroke-linecap:round' + (dash ? ';stroke-dasharray:' + dash : '') + '"/>';
+  }
+  function circ(x, y, r, fill, stroke, sw) {
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (sw || 1.5) + '"/>';
+  }
+  function diamond(x, y, r, fill) {
+    return '<rect x="' + (x - r).toFixed(1) + '" y="' + (y - r).toFixed(1) + '" width="' + 2 * r + '" height="' + 2 * r + '" transform="rotate(45 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" style="fill:' + fill + ';stroke:var(--paper);stroke-width:2"/>';
+  }
+  /* ---------- recuerda: la recta frente a la red ---------- */
+  (function () {
+    var s = "", bh = 42;
+    function box(x, y, w, t, fill, st) { return rect(x, y - bh / 2, w, bh, fill, st, 1.6, 10) + text(x + w / 2, y + 6, t, "lb", "middle", null, 16, 600); }
+    function chain(y, items, gap) {
+      var x = 250, out = "";
+      items.forEach(function (it, k) {
+        out += box(x, y, it[1], it[0], it[2], it[3]);
+        if (k < items.length - 1) out += line(x + it[1] + 3, y, x + it[1] + gap - 4, y, IND, "Ind", 2);
+        x += it[1] + gap;
+      });
+      return out;
+    }
+    var P = ["var(--amber-soft)", AMB], C = ["var(--indigo-soft)", IND], L = ["var(--coral-soft)", COR];
+    s += text(16, 40, "Regresión lineal", "lb", "start", null, 17, 700) + text(16, 60, "un solo paso hasta L", "tk", "start", TEA, 14, 700);
+    s += chain(46, [["w₁", 70, P[0], P[1]], ["ŷ = w₁x + w₀", 170, C[0], C[1]], ["Pérdida L", 120, L[0], L[1]]], 40);
+    s += text(16, 120, "Red profunda", "lb", "start", null, 17, 700) + text(16, 140, "el efecto pasa por todas las capas", "tk", "start", COR, 14, 700);
+    s += chain(126, [["peso de la capa 1", 160, P[0], P[1]], ["Capa 1", 90, C[0], C[1]], ["Capa 2", 90, C[0], C[1]], ["Capa 3", 90, C[0], C[1]], ["ŷ", 60, C[0], C[1]], ["Pérdida L", 120, L[0], L[1]]], 34);
+    $("rnRecap").innerHTML = s;
+  })();
+
+  /* ---------- forward y backward ---------- */
+  (function () {
+    var B = [["Entrada", "x"], ["Capa 1", ""], ["Capa 2", ""], ["…", ""], ["Última capa", ""], ["Salida", "ŷ"], ["Pérdida", "L"]];
+    var s = "", k, x0 = 16, bw = 120, gap = 34, y = 40, bh = 50;
+    s += text(x0 + 3.5 * (bw + gap), 22, "forward: los datos van de la entrada a la pérdida →", "lb", "middle", IND, 16, 600);
+    for (k = 0; k < B.length; k++) {
+      var x = x0 + k * (bw + gap), dots = B[k][0] === "…";
+      if (!dots) s += rect(x, y, bw, bh, k === 6 ? "var(--coral-soft)" : (k === 0 ? "var(--paper-2)" : "var(--indigo-soft)"), k === 6 ? COR : (k === 0 ? MUT : IND), 1.6, 10);
+      s += text(x + bw / 2, y + bh / 2 + 6, B[k][0] + (B[k][1] ? " " + B[k][1] : ""), "lb", "middle", null, dots ? 26 : 17, 600);
+      if (k < B.length - 1) {
+        s += line(x + bw + 3, y + 14, x + bw + gap - 4, y + 14, IND, "Ind", 2);
+        if (k >= 1) s += line(x + bw + gap - 3, y + bh - 12, x + bw + 4, y + bh - 12, AMB, "Amb", 3);
+      }
+    }
+    s += text(x0 + 3.5 * (bw + gap), y + bh + 28, "← backward: el gradiente vuelve de la pérdida hacia la entrada; la capa 1 es la última en recibirlo", "lb", "middle", AMB, 16, 600);
+    var xa = x0 + (bw + gap), xb = x0 + 2 * (bw + gap) + bw, xc = x0 + 4 * (bw + gap), xd = xc + bw;
+    s += line(xa, 140, xb, 140, TEA, null, 2.5) + text((xa + xb) / 2, 162, "capas inferiores (cerca de la entrada)", "tk", "middle", TEA, 15, 700);
+    s += line(xc - 20, 140, xd + 20, 140, TEA, null, 2.5) + text((xc + xd) / 2, 162, "capas superiores (cerca de la salida)", "tk", "middle", TEA, 15, 700);
+    $("rnBack").innerHTML = s;
+  })();
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
