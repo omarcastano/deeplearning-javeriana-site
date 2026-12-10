@@ -463,27 +463,6 @@
   </div>
 </section>
 
-<section class="slide" data-title="Actividad: dentro de una red profunda">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Actividad</p><h2>Mira dentro de una red profunda</h2>
-    <p class="lead" style="font-size:18px">Simulación real: una red con 100 neuronas por capa recibe 100 ejemplos al azar, hace el forward y el backward, y medimos cada capa (escalas logarítmicas).</p></div>
-  <div class="bd noclick" style="gap:10px">
-    <div class="pg-bar" style="padding:8px 14px">
-      <div class="f"><span>Activación</span><select id="drSmA" aria-label="Función de activación"><option value="sig">Sigmoide</option><option value="tanh">Tanh</option><option value="relu">ReLU</option></select></div>
-      <div class="f"><span>Pesos iniciales</span><select id="drSmI" aria-label="Inicialización"><option value="n01">Normal, desviación 1</option><option value="glorot">Glorot (σ² = 1/fan_avg)</option><option value="he">He (σ² = 2/fan_in)</option></select></div>
-      <div class="f" style="flex:.45"><span>Capas</span><input type="number" id="drSmL" min="2" max="20" step="1" value="10" aria-label="Número de capas" style="height:38px;font:600 15px var(--text);padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg)"></div>
-      <div class="btns" style="flex:.8;margin:0"><button type="button" id="drSmGo" class="on">Calcular</button><button type="button" id="drSmRe">Reiniciar</button></div>
-    </div>
-    <div class="row2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
-      <div class="chartbox" style="padding:6px 10px 0"><svg class="chart" id="drSmF" viewBox="0 0 540 226" role="img" aria-label="Desviación de z por capa"></svg></div>
-      <div class="chartbox" style="padding:6px 10px 0"><svg class="chart" id="drSmB" viewBox="0 0 540 226" role="img" aria-label="Tamaño del gradiente por capa"></svg></div>
-    </div>
-    <div class="row2" style="grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch">
-      <div class="kpi" style="padding:8px 18px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Qué pasa</div><div class="s" id="drSmV" style="font-size:16px;color:var(--fg);line-height:1.4"></div></div>
-      <div class="card" style="padding:8px 16px"><p style="font-size:15px;line-height:1.4"><b>Prueba:</b> 1) sigmoide + normal; 2) tanh + normal; 3) tanh + Glorot; 4) ReLU con cada inicialización; 5) sigmoide + Glorot con 20 capas.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide" data-title="Solución 1: inicialización de Glorot">
   <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Solución 1: la inicialización de Glorot</h2>
     <p class="lead" style="font-size:19px">La primera solución ataca al <b>primer sospechoso</b>: los pesos iniciales con desviación 1, que hacen crecer la varianza capa tras capa.</p></div>
@@ -532,9 +511,30 @@
   </div>
 </section>
 
+<section class="slide" data-title="Actividad: dentro de una red profunda">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Actividad</p><h2>Mira dentro de una red profunda</h2>
+    <p class="lead" style="font-size:18px">Pon a prueba la receta de la época frente a la Solución 1. Una red con 100 neuronas por capa hace el forward y el backward con 100 ejemplos al azar, y medimos cada capa (escalas logarítmicas).</p></div>
+  <div class="bd noclick" style="gap:10px">
+    <div class="pg-bar" style="padding:8px 14px">
+      <div class="f"><span>Activación</span><select id="drSmA" aria-label="Función de activación"><option value="sig">Sigmoide</option><option value="tanh">Tanh</option><option value="relu">ReLU</option></select></div>
+      <div class="f"><span>Pesos iniciales</span><select id="drSmI" aria-label="Inicialización"><option value="n01">Desviación 1 (la de la época)</option><option value="glorot">Glorot</option><option value="he">He</option></select></div>
+      <div class="f" style="flex:.45"><span>Capas</span><input type="number" id="drSmL" min="2" max="20" step="1" value="10" aria-label="Número de capas" style="height:38px;font:600 15px var(--text);padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg)"></div>
+      <div class="btns" style="flex:.8;margin:0"><button type="button" id="drSmGo" class="on">Calcular</button><button type="button" id="drSmRe">Reiniciar</button></div>
+    </div>
+    <div class="row2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+      <div class="chartbox" style="padding:6px 10px 0"><svg class="chart" id="drSmF" viewBox="0 0 540 226" role="img" aria-label="Desviación de z por capa"></svg></div>
+      <div class="chartbox" style="padding:6px 10px 0"><svg class="chart" id="drSmB" viewBox="0 0 540 226" role="img" aria-label="Tamaño del gradiente por capa"></svg></div>
+    </div>
+    <div class="row2" style="grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch">
+      <div class="kpi" style="padding:8px 18px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Qué pasa</div><div class="s" id="drSmV" style="font-size:16px;color:var(--fg);line-height:1.4"></div></div>
+      <div class="card" style="padding:8px 16px"><p style="font-size:14.5px;line-height:1.4"><b>Prueba:</b> 1) sigmoide + desviación 1 (la receta de la época); 2) tanh: desviación 1 y luego Glorot; 3) ReLU: Glorot y luego He; 4) sigmoide + Glorot con 20 capas: ¿basta la inicialización?</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="Solución 2: la ReLU">
   <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Solución 2: la ReLU, una activación que no se satura</h2>
-    <p class="lead" style="font-size:19px">En la Unidad 1, la ReLU aparecía como la primera opción en las capas ocultas. Aquí está la razón: la segunda solución ataca al <b>segundo sospechoso</b>, la sigmoide, que se satura y deja su pendiente casi en 0.</p></div>
+    <p class="lead" style="font-size:19px">En la actividad viste que, aun con Glorot, la sigmoide apaga el gradiente en una red profunda: la inicialización no basta. La segunda solución ataca al <b>segundo sospechoso</b>, la sigmoide. Y explica por qué en la Unidad 1 la ReLU era la primera opción.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
       <div class="chartbox" style="padding:6px 12px 2px">
