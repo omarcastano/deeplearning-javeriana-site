@@ -305,16 +305,49 @@
   </div>
 </section>
 
-<section class="slide" data-title="El gradiente viaja hacia atrás">
-  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>El gradiente viaja de la salida a la entrada</h2>
-    <p class="lead" style="font-size:20px">El backpropagation recorre la red <b>de la capa de salida a la capa de entrada</b> y en el camino calcula el gradiente de la pérdida para cada peso. Con esos gradientes, el gradiente descendente da un step y actualiza todos los pesos.</p></div>
+<section class="slide" data-title="Recuerda: cómo aprendía la recta">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Recuerda: cómo aprendía la recta</h2>
+    <p class="lead" style="font-size:20px">En la regresión lineal, entrenar era repetir un ciclo: <b>forward</b>, <b>pérdida</b>, <b>backward</b> y <b>step</b>. En el backward se calcula el gradiente: para cada parámetro, <b>cuánto sube la pérdida \(L\) si ese parámetro aumenta un poco</b>.</p></div>
+  <div class="bd">
+    <div class="eq" style="padding:8px 26px 10px"><div class="lbl">El step, para cada parámetro</div>
+      <div class="math" style="font-size:24px">\[ w_1 \;\leftarrow\; w_1 - \eta\, \nabla_{w_1} L \]</div>
+      <div class="note" style="font-size:17px">\(\nabla_{w_1} L\): la parte del gradiente de \(w_1\). \(\eta\): la tasa de aprendizaje. Gradiente casi cero: el peso no se mueve; enorme: da un salto.</div></div>
+    <div class="chartbox" style="padding:8px 16px 2px">
+      <svg class="chart" id="drRecap" viewBox="0 0 1080 172" role="img" aria-label="En la recta, w1 llega a la pérdida en un solo paso; en una red, un peso de la capa 1 pasa por todas las capas"></svg>
+    </div>
+    <div class="card" style="padding:10px 22px"><p style="font-size:18px;color:var(--fg)"><b>La pregunta:</b> en la recta, \(w_1\) afecta la pérdida directamente. En una red, el efecto de un peso de la capa 1 atraviesa todas las capas. ¿Cómo se calcula su gradiente? Con el <b>backpropagation</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Backpropagation">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Backpropagation: el backward de una red</h2>
+    <p class="lead" style="font-size:20px">El backpropagation calcula el gradiente de la pérdida para <b>cada peso de cada capa</b> con solo <b>dos pasadas</b> por la red: una hacia adelante y otra hacia atrás.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 16px 2px">
       <svg class="chart" id="drBack" viewBox="0 0 1080 176" role="img" aria-label="El forward va de la entrada a la pérdida y el backward de la pérdida a la entrada"></svg>
     </div>
-    <div class="eq" style="padding:10px 26px 12px"><div class="lbl">Un step del gradiente descendente, para cada peso</div>
-      <div class="math">\[ w \;\leftarrow\; w - \eta\, \frac{\partial L}{\partial w} \]</div>
-      <div class="note">\(w\): un peso de cualquier capa. \(\frac{\partial L}{\partial w}\): su gradiente, cuánto cambia la pérdida \(L\) si \(w\) cambia un poco. \(\eta\): la tasa de aprendizaje. Si el gradiente es casi cero, el peso no se mueve; si es enorme, el peso da un salto enorme.</div></div>
+    <div class="grid4" style="gap:14px">
+      <div class="card" style="padding:10px 16px"><span class="tag t-indigo" style="margin-bottom:4px">1 · Forward</span><p style="font-size:16px">Igual que predecir, pero se <b>guarda</b> el resultado de cada capa: el backward lo necesita.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-coral" style="margin-bottom:4px">2 · Pérdida</span><p style="font-size:16px">Se mide el error a la salida. El error solo se conoce al final.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-amber" style="margin-bottom:4px">3 · Backward</span><p style="font-size:16px">Primero, cuánto aportó al error cada peso de la última capa. Con eso, los de la capa de abajo, y así <b>hasta la entrada</b>.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">4 · Step</span><p style="font-size:16px">Con todos los gradientes, el optimizador mueve todos los pesos a la vez.</p></div>
+    </div>
+    <div class="card" style="padding:10px 22px"><p style="font-size:17px"><b>¿Por qué hace falta?</b> Una red tiene miles o millones de pesos y calcular cada gradiente por separado sería lentísimo. El backpropagation <b>reutiliza</b> lo calculado en cada capa para la de abajo: una pasada hacia atrás da todos.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="El gradiente pasa de capa en capa">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Cómo pasa el gradiente de una capa a la anterior</h2>
+    <p class="lead" style="font-size:20px">Si un peso de la capa 1 cambia un poco, ese cambio viaja hacia adelante capa por capa hasta la pérdida, y en cada capa <b>se agranda o se achica</b>. El backward recorre ese mismo camino al revés y en cada capa <b>multiplica</b> el gradiente por un factor.</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:8px 16px 2px">
+      <svg class="chart" id="drChain" viewBox="0 0 1080 196" role="img" aria-label="Una cadena de cuatro capas: el gradiente se multiplica por 0,8, 0,3 y 0,5 al bajar hasta la capa 1"></svg>
+    </div>
+    <div class="grid3" style="gap:16px">
+      <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">El factor de cada capa</span><p style="font-size:16px">Es el <b>peso</b> que une las dos capas por la <b>pendiente de la activación</b>: cuánto cambia su salida si su entrada cambia un poco (su derivada).</p></div>
+      <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Los factores se multiplican</span><p style="font-size:16px">Lo que llega a la capa 1 es el producto de todos los factores del camino: \(1 \times 0{,}8 \times 0{,}3 \times 0{,}5 = 0{,}12\). Esta idea se llama <b>regla de la cadena</b>.</p></div>
+      <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">El problema</span><p style="font-size:16px">Con muchas capas hay muchos factores. Si suelen ser <b>menores que 1</b>, el producto se encoge hacia 0; si suelen ser <b>mayores que 1</b>, crece sin control.</p></div>
+    </div>
   </div>
 </section>
 
@@ -325,7 +358,7 @@
     <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 2px">
         <svg class="chart" id="drVan" viewBox="0 0 620 330" role="img" aria-label="Tamaño del gradiente por capa: diminuto en las primeras capas"></svg>
-        <p class="cap">Simulación de una red de 10 capas con sigmoide: tamaño medio del gradiente de los pesos de cada capa (escala logarítmica: cada línea vale 100 veces la de abajo). La armaremos en la actividad.</p>
+        <p class="cap">Simulación con backpropagation de una red de 10 capas con sigmoide: tamaño medio del gradiente de cada capa (escala logarítmica: cada línea vale 100 veces la de abajo).</p>
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Qué le pasa a la red</span>
@@ -407,7 +440,7 @@
       </div>
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">En el backward</span>
-          <p style="font-size:17px">En el backward, el gradiente pasa por la derivada de la activación. Si la neurona está saturada, <b>casi no hay gradiente que propagar</b> hacia atrás, y lo poco que queda se va diluyendo capa tras capa. A las capas inferiores no les llega nada.</p></div>
+          <p style="font-size:17px">En el backward, el gradiente se multiplica por la pendiente de la activación (su derivada). Si la neurona está saturada, <b>casi no hay gradiente que propagar</b> hacia atrás, y lo poco que queda se va diluyendo capa tras capa. A las capas inferiores no les llega nada.</p></div>
         <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:6px">Un agravante</span>
           <p style="font-size:17px">La sigmoide tiene <b>media 0,5</b>, no 0: sus salidas son siempre positivas. Esto empeora la saturación. La <b>tanh</b> tiene media 0 y funciona algo mejor en redes profundas.</p></div>
       </div>
@@ -618,7 +651,7 @@
   <div class="hd"><p class="eyebrow">Resumen</p><h2>Las tres preguntas, respondidas</h2></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
-      <div class="ag"><span class="n">1</span><div><b>El problema</b><span>Al viajar hacia atrás, el gradiente puede encogerse (se desvanece: las capas inferiores no aprenden) o crecer (explota: el entrenamiento diverge). Cada capa aprende a una velocidad muy distinta.</span></div></div>
+      <div class="ag"><span class="n">1</span><div><b>El problema</b><span>El backpropagation calcula el gradiente de todos los pesos de la salida a la entrada, multiplicándolo en cada capa por un factor (peso × pendiente de la activación). Con muchas capas, el producto puede encogerse (se desvanece: las capas inferiores no aprenden) o crecer (explota: el entrenamiento diverge).</span></div></div>
       <div class="ag"><span class="n">2</span><div><b>Las causas</b><span>Pesos iniciales con desviación 1 hacen crecer la varianza capa tras capa; la sigmoide se satura y su derivada casi nula apaga el gradiente.</span></div></div>
       <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>Inicialización de Glorot o He según la activación; activaciones que no se saturan (ReLU, leaky ReLU, ELU, SELU); Batch Normalization; Gradient Clipping contra los que explotan.</span></div></div>
     </div>
@@ -774,6 +807,49 @@
     s += line(xa, 140, xb, 140, TEA, null, 2.5) + text((xa + xb) / 2, 162, "capas inferiores (cerca de la entrada)", "tk", "middle", TEA, 15, 700);
     s += line(xc - 20, 140, xd + 20, 140, TEA, null, 2.5) + text((xc + xd) / 2, 162, "capas superiores (cerca de la salida)", "tk", "middle", TEA, 15, 700);
     $("drBack").innerHTML = s;
+  })();
+
+  /* ---------- recuerda: la recta frente a la red ---------- */
+  (function () {
+    var s = "", bh = 42;
+    function box(x, y, w, t, fill, st) { return rect(x, y - bh / 2, w, bh, fill, st, 1.6, 10) + text(x + w / 2, y + 6, t, "lb", "middle", null, 16, 600); }
+    function chain(y, items, gap) {
+      var x = 250, out = "";
+      items.forEach(function (it, k) {
+        out += box(x, y, it[1], it[0], it[2], it[3]);
+        if (k < items.length - 1) out += line(x + it[1] + 3, y, x + it[1] + gap - 4, y, IND, "Ind", 2);
+        x += it[1] + gap;
+      });
+      return out;
+    }
+    var P = ["var(--amber-soft)", AMB], C = ["var(--indigo-soft)", IND], L = ["var(--coral-soft)", COR];
+    s += text(16, 40, "Regresión lineal", "lb", "start", null, 17, 700) + text(16, 60, "un solo paso hasta L", "tk", "start", TEA, 14, 700);
+    s += chain(46, [["w₁", 70, P[0], P[1]], ["ŷ = w₁x + w₀", 170, C[0], C[1]], ["Pérdida L", 120, L[0], L[1]]], 40);
+    s += text(16, 120, "Red profunda", "lb", "start", null, 17, 700) + text(16, 140, "el efecto pasa por todas las capas", "tk", "start", COR, 14, 700);
+    s += chain(126, [["peso de la capa 1", 160, P[0], P[1]], ["Capa 1", 90, C[0], C[1]], ["Capa 2", 90, C[0], C[1]], ["Capa 3", 90, C[0], C[1]], ["ŷ", 60, C[0], C[1]], ["Pérdida L", 120, L[0], L[1]]], 34);
+    $("drRecap").innerHTML = s;
+  })();
+
+  /* ---------- el gradiente se multiplica capa a capa ---------- */
+  (function () {
+    var s = "", B = ["Capa 1", "Capa 2", "Capa 3", "Capa 4 (salida ŷ)", "Pérdida L"], W = [140, 140, 140, 180, 120], x0 = 30, gap = 70, y = 52, bh = 46;
+    var F = [["× 0,5", "peso 2 × pendiente 0,25"], ["× 0,3", "peso 1,5 × pendiente 0,2"], ["× 0,8", "peso 0,8 × pendiente 1"], ["", ""]], V = ["0,12", "0,24", "0,8", "1", ""];
+    var xs = [], x = x0, k;
+    for (k = 0; k < B.length; k++) { xs.push(x); x += W[k] + gap; }
+    s += text(540, 20, "← backward: el gradiente baja desde la pérdida y se multiplica por un factor en cada capa", "lb", "middle", AMB, 16, 600);
+    for (k = 0; k < B.length; k++) {
+      s += rect(xs[k], y, W[k], bh, k === 4 ? "var(--coral-soft)" : "var(--indigo-soft)", k === 4 ? COR : IND, 1.6, 10);
+      s += text(xs[k] + W[k] / 2, y + bh / 2 + 6, B[k], "lb", "middle", null, 16, 600);
+      if (k < B.length - 1) {
+        var xa = xs[k + 1] - 4, xb = xs[k] + W[k] + 4;
+        s += line(xa, y + bh / 2, xb, y + bh / 2, AMB, "Amb", 3);
+        if (F[k][0]) { s += text((xa + xb) / 2, y - 6, F[k][0], "lb", "middle", AMB, 18, 700); }
+      }
+      if (V[k]) s += text(xs[k] + W[k] / 2, y + bh + 30, "le llega " + V[k], "an", "middle", k === 0 ? COR : null, 17);
+    }
+    for (k = 0; k < 3; k++) s += text((xs[k + 1] - 4 + xs[k] + W[k] + 4) / 2, y + bh + 66, F[k][1], "tk", "middle", AMB, 13, 600);
+    s += text(540, y + bh + 96, "Ejemplo con una neurona por capa y números inventados para ver la idea.", "tk", "middle", null, 14, 600);
+    $("drChain").innerHTML = s;
   })();
 
   /* ---------- simulaciones de las diapositivas 4 y 5 ---------- */
