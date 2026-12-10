@@ -341,30 +341,52 @@
 </section>
 
 <section class="slide" data-title="El gradiente pasa de capa en capa">
-  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Cómo pasa el gradiente de una capa a la anterior</h2>
-    <p class="lead" style="font-size:20px">Si un peso de la capa 1 cambia un poco, ese cambio viaja hacia adelante capa por capa hasta la pérdida, y en cada capa <b>se agranda o se achica</b>. El backward recorre ese mismo camino al revés y en cada capa <b>multiplica</b> el gradiente por un factor.</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>En el backward, cada capa le pasa el gradiente a la anterior</h2>
+    <p class="lead" style="font-size:20px">El backward empieza en la pérdida y baja hacia la entrada. Para pasar el gradiente de una capa a la anterior, el backpropagation hace una sola cosa: lo <b>multiplica por un número</b>, el <b>factor</b> de esa capa.</p></div>
   <div class="bd">
-    <div class="grid3" style="gap:16px">
-      <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">El factor de cada capa</span><p style="font-size:16px">Es el <b>peso</b> que une las dos capas por la <b>pendiente de la activación</b> (su derivada). Es el «número» por el que, en el Contexto, cada capa multiplicaba el gradiente. En el diagrama, va sobre cada flecha.</p></div>
-      <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Los factores se multiplican</span><p style="font-size:16px">En el diagrama, lo que llega a la capa 1 es el producto de todos los factores del camino: \(1 \times 0{,}8 \times 0{,}3 \times 0{,}5 = 0{,}12\). Esta idea se llama <b>regla de la cadena</b>.</p></div>
-      <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">El problema</span><p style="font-size:16px">Con muchas capas hay muchos factores. Si suelen ser <b>menores que 1</b>, el producto se encoge hacia 0; si suelen ser <b>mayores que 1</b>, crece sin control.</p></div>
-    </div>
-    <div class="chartbox" style="padding:8px 16px 2px">
-      <svg class="chart" id="drChain" viewBox="0 0 1080 196" role="img" aria-label="Una cadena de cuatro capas: el gradiente se multiplica por 0,8, 0,3 y 0,5 al bajar hasta la capa 1"></svg>
+    <div class="card" style="padding:12px 22px"><p style="font-size:18px;color:var(--fg)"><b>¿De dónde sale ese número?</b> De mirar el forward: si la capa 2 cambia un poco, ¿cuánto cambia la capa 3? En el diagrama, la capa 3 se mueve <b>0,3</b> por cada unidad que se mueve la capa 2. Entonces el gradiente que llega a la capa 2 es el de la capa 3 <b>por 0,3</b>. Es el «número» por el que, en el Contexto, cada capa multiplicaba el gradiente.</p></div>
+    <div class="chartbox" style="padding:8px 16px 4px">
+      <svg class="chart" id="drHop" viewBox="0 0 1080 210" role="img" aria-label="La capa 2 le pasa un cambio a la capa 3 multiplicado por 0,3; en el backward, el gradiente 0,8 de la capa 3 llega a la capa 2 como 0,24"></svg>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="Qué decide el factor">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>¿Qué decide el tamaño de cada factor?</h2>
-    <p class="lead" style="font-size:20px">El factor de una capa responde una pregunta: si una neurona cambia un poco, <b>¿cuánto cambia la siguiente?</b> La respuesta tiene dos partes: la <b>pendiente</b> de la activación y el <b>peso</b>.</p></div>
+    <p class="lead" style="font-size:20px">Vimos que el factor responde: si una neurona cambia un poco, <b>¿cuánto cambia la siguiente?</b> La respuesta tiene dos partes: la <b>pendiente</b> de la activación y el <b>peso</b> que las une.</p></div>
   <div class="bd">
     <div class="card" style="padding:10px 20px"><p style="font-size:18px;color:var(--fg)"><b>El forward decide el backward.</b> La pendiente de cada neurona depende del \(z\) que calculó el forward, y los pesos son los mismos en los dos sentidos. Por eso, si algo desordena el forward (\(z\) demasiado grandes o demasiado pequeños), también desordena el backward. Las dos gráficas lo muestran por partes.</p></div>
     <div class="row2" style="grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch">
       <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drFacP" viewBox="0 0 560 230" role="img" aria-label="Sigmoide: en el centro un cambio en z mueve la salida; en la zona plana no"></svg></div>
       <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drFacW" viewBox="0 0 460 230" role="img" aria-label="Un peso pequeño achica el cambio y un peso grande lo agranda"></svg></div>
     </div>
-    <p class="txt" style="font-size:17px;margin:0"><b>Cómo leer lo que sigue:</b> cada problema lo veremos en los dos sentidos: qué le pasa a \(z\) en el forward y qué le pasa al factor <b>peso × pendiente</b> en el backward. Factores menores que 1: el gradiente se desvanece; mayores que 1: explota.</p>
+    <p class="txt" style="font-size:17px;margin:0"><b>Cómo leer lo que sigue:</b> cada problema lo veremos en los dos sentidos: qué le pasa a \(z\) en el forward y qué le pasa al factor <b>peso × pendiente</b> en el backward.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Los factores se multiplican">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Hasta la capa 1, los factores se multiplican</h2>
+    <p class="lead" style="font-size:20px">Para llegar a la capa 1, el gradiente baja por todas las capas, y en cada una se multiplica por su factor. Lo que llega es el <b>producto de todos los factores</b> del camino. Esta idea se llama <b>regla de la cadena</b>.</p></div>
+  <div class="bd">
+    <div class="card" style="padding:12px 22px"><p style="font-size:18px;color:var(--fg)"><b>En el diagrama:</b> a la última capa le llega un gradiente de 1. Cada flecha tiene su factor, y debajo de qué peso y qué pendiente sale. A la capa 1 le llega \(1 \times 0{,}8 \times 0{,}3 \times 0{,}5 = 0{,}12\): bastante menos que a la última.</p></div>
+    <div class="chartbox" style="padding:8px 16px 2px">
+      <svg class="chart" id="drChain" viewBox="0 0 1080 196" role="img" aria-label="Una cadena de cuatro capas: el gradiente se multiplica por 0,8, 0,3 y 0,5 al bajar hasta la capa 1"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Muchas capas, muchos factores">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Con muchas capas, el producto se apaga o explota</h2>
+    <p class="lead" style="font-size:20px">Una red profunda tiene muchas capas y, por tanto, <b>muchos factores</b> que se multiplican. Un factor apenas distinto de 1, repetido muchas veces, da un resultado enorme o diminuto.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;gap:20px;align-items:start">
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 18px"><p style="font-size:16.5px">Prueba: escoge el factor que tiene cada capa y cuántas capas hay. La gráfica muestra cuánto gradiente le llega a cada capa si a la última le llega 1.</p></div>
+        <div class="pg-bar" style="padding:8px 14px"><div class="f"><span>Factor de cada capa</span><select id="drPrF" aria-label="Factor de cada capa"><option value="0.5">0,5</option><option value="0.8" selected>0,8</option><option value="1">1</option><option value="1.2">1,2</option><option value="1.5">1,5</option></select></div><div class="f"><span>Capas</span><select id="drPrL" aria-label="Capas"><option value="5">5</option><option value="10">10</option><option value="20" selected>20</option></select></div></div>
+        <div class="kpi" style="padding:10px 18px"><div class="s" id="drPrV" style="font-size:17px;color:var(--fg);line-height:1.5;margin:0"></div></div>
+      </div>
+      <div class="chartbox" style="padding:8px 14px 2px"><svg class="chart" id="drPr" viewBox="0 0 620 330" role="img" aria-label="Gradiente que llega a cada capa según el factor y el número de capas"></svg></div>
+    </div>
   </div>
 </section>
 
@@ -958,13 +980,41 @@
     $("drRecap").innerHTML = s;
   })();
 
+
+  /* ---------- un salto: de la capa 3 a la capa 2 ---------- */
+  (function () {
+    var s = "", y = 70, bh = 56, xa = 250, xb = 670, bw = 160;
+    s += rect(xa, y, bw, bh, "var(--indigo-soft)", IND, 1.8, 12) + text(xa + bw / 2, y + 35, "Capa 2", "lb", "middle", null, 19, 700);
+    s += rect(xb, y, bw, bh, "var(--indigo-soft)", IND, 1.8, 12) + text(xb + bw / 2, y + 35, "Capa 3", "lb", "middle", null, 19, 700);
+    s += line(xa + bw + 8, y + 14, xb - 8, y + 14, IND, "Ind", 2.5) + text((xa + bw + xb) / 2, y - 16, "forward: si la capa 2 cambia 1, la capa 3 cambia 0,3 →", "tk", "middle", IND, 15, 700);
+    s += line(xb - 8, y + bh - 14, xa + bw + 8, y + bh - 14, AMB, "Amb", 3) + text((xa + bw + xb) / 2, y + bh + 24, "← backward: × 0,3", "lb", "middle", AMB, 19, 700);
+    s += line(xb + bw + 8, y + bh / 2, xb + bw + 120, y + bh / 2, MUT, null, 2, "6 5") + text(xb + bw + 128, y + bh / 2 + 5, "… pérdida", "tk", "start", null, 14, 600);
+    s += text(xb + bw / 2, y + bh + 70, "le llega 0,8", "lb", "middle", null, 18, 700);
+    s += text(xa + bw / 2, y + bh + 70, "le llega 0,8 × 0,3 = 0,24", "lb", "middle", AMB, 18, 700);
+    $("drHop").innerHTML = s;
+  })();
+  /* ---------- muchos factores ---------- */
+  (function () {
+    var sf = $("drPrF"), sl = $("drPrL");
+    function draw() {
+      var f = +sf.value, L = +sl.value, v = [], k;
+      for (k = 0; k < L; k++) v.push(Math.pow(f, L - 1 - k));
+      logBars("drPr", 620, 330, v, { lo: -6, hi: 4, step: 2, band: [-1, 1], bandLabel: "tamaño útil", title: "Gradiente que le llega a cada capa", color: function (lg) { return Math.abs(lg) <= 1 ? TEA : COR; } });
+      var g1 = v[0], fs = fmt(f, f === 1 ? 0 : 1), msg;
+      if (g1 < 0.1) msg = "El gradiente <b style='color:var(--coral)'>se desvanece</b>: a la capa 1 le llega " + fs + "<sup>" + (L - 1) + "</sup> ≈ <b>" + sci(g1) + "</b>.";
+      else if (g1 > 10) msg = "El gradiente <b style='color:var(--coral)'>explota</b>: a la capa 1 le llega " + fs + "<sup>" + (L - 1) + "</sup> ≈ <b>" + sci(g1) + "</b>.";
+      else msg = "El gradiente <b style='color:var(--teal)'>llega bien</b> a todas las capas: a la capa 1 le llega ≈ <b>" + sci(g1) + "</b>.";
+      $("drPrV").innerHTML = msg + (f !== 1 ? " Con más capas, peor." : " Solo con factores cerca de 1 se mantiene.");
+    }
+    sf.onchange = sl.onchange = draw; draw();
+  })();
   /* ---------- el gradiente se multiplica capa a capa ---------- */
   (function () {
     var s = "", B = ["Capa 1", "Capa 2", "Capa 3", "Capa 4 (salida ŷ)", "Pérdida L"], W = [140, 140, 140, 180, 120], x0 = 30, gap = 70, y = 52, bh = 46;
     var F = [["× 0,5", "peso 2 × pendiente 0,25"], ["× 0,3", "peso 1,5 × pendiente 0,2"], ["× 0,8", "peso 0,8 × pendiente 1"], ["", ""]], V = ["0,12", "0,24", "0,8", "1", ""];
     var xs = [], x = x0, k;
     for (k = 0; k < B.length; k++) { xs.push(x); x += W[k] + gap; }
-    s += text(540, 20, "← backward: el gradiente baja desde la pérdida y se multiplica por un factor en cada capa", "lb", "middle", AMB, 16, 600);
+    s += text(540, 20, "← backward: de la pérdida hacia la capa 1", "lb", "middle", AMB, 16, 600);
     for (k = 0; k < B.length; k++) {
       s += rect(xs[k], y, W[k], bh, k === 4 ? "var(--coral-soft)" : "var(--indigo-soft)", k === 4 ? COR : IND, 1.6, 10);
       s += text(xs[k] + W[k] / 2, y + bh / 2 + 6, B[k], "lb", "middle", null, 16, 600);
