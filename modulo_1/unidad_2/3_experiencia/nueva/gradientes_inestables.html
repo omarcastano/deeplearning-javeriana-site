@@ -355,9 +355,24 @@
   </div>
 </section>
 
+<section class="slide" data-title="Qué decide el factor">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>¿Qué decide el tamaño de cada factor?</h2>
+    <p class="lead" style="font-size:20px">El factor de una capa responde una pregunta: si una neurona cambia un poco, <b>¿cuánto cambia la siguiente?</b> La respuesta tiene dos partes: la <b>pendiente</b> de la activación y el <b>peso</b>.</p></div>
+  <div class="bd">
+    <div class="row2" style="grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch">
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drFacP" viewBox="0 0 560 230" role="img" aria-label="Sigmoide: en el centro un cambio en z mueve la salida; en la zona plana no"></svg></div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drFacW" viewBox="0 0 460 230" role="img" aria-label="Un peso pequeño achica el cambio y un peso grande lo agranda"></svg></div>
+    </div>
+    <div class="grid2" style="gap:16px">
+      <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">El forward decide el backward</span><p style="font-size:16.5px">La pendiente de cada neurona depende del \(z\) que calculó el <b>forward</b>, y los pesos son los mismos en los dos sentidos. Por eso, si algo desordena el forward (\(z\) demasiado grandes o demasiado pequeños), también desordena el <b>backward</b>.</p></div>
+      <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">Cómo leer lo que sigue</span><p style="font-size:16.5px">Cada problema lo veremos en los dos sentidos: qué le pasa a \(z\) en el forward y qué le pasa al factor <b>peso × pendiente</b> en el backward. Factores menores que 1: el gradiente se desvanece. Mayores que 1: explota.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="Gradientes que se desvanecen">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes que se desvanecen</h2>
-    <p class="lead" style="font-size:20px">Cuando los factores suelen ser menores que 1, el gradiente se hace <b>cada vez más pequeño</b> a medida que el backpropagation baja hacia las capas inferiores. A esto se le llama <i>vanishing gradients</i>: gradientes que se desvanecen.</p></div>
+    <p class="lead" style="font-size:20px">Cuando los factores suelen ser menores que 1 (pendientes cercanas a 0 o pesos pequeños), el gradiente se hace <b>cada vez más pequeño</b> a medida que el backpropagation baja hacia las capas inferiores. A esto se le llama <i>vanishing gradients</i>: gradientes que se desvanecen.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 2px">
@@ -378,7 +393,7 @@
 
 <section class="slide" data-title="Gradientes que explotan">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes que explotan</h2>
-    <p class="lead" style="font-size:20px">Cuando los factores suelen ser mayores que 1, pasa lo contrario: el gradiente se hace <b>cada vez más grande</b> hacia las capas inferiores. A esto se le llama <i>exploding gradients</i>: gradientes que explotan.</p></div>
+    <p class="lead" style="font-size:20px">Cuando los factores suelen ser mayores que 1 (pesos grandes), pasa lo contrario: el gradiente se hace <b>cada vez más grande</b> hacia las capas inferiores. A esto se le llama <i>exploding gradients</i>: gradientes que explotan.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
       <div class="chartbox" style="padding:8px 14px 2px">
@@ -457,7 +472,7 @@
       <div class="col" style="gap:12px">
         <div class="pg-bar" style="padding:8px 14px"><div class="f"><span>Entradas por neurona (n)</span><select id="drSzS" aria-label="Entradas por neurona"><option value="1">1</option><option value="10">10</option><option value="100" selected>100</option></select></div></div>
         <div class="kpi" style="padding:10px 18px"><div class="s" id="drSzV" style="font-size:17px;color:var(--fg);line-height:1.5;margin:0"></div></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">La consecuencia</span><p style="font-size:16.5px">En el backward, cada capa multiplica el gradiente por <b>peso × pendiente</b>. En la zona plana la pendiente es casi 0: el gradiente <b>casi no pasa</b> y la red aprende muy lento o nada.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Y en el backward</span><p style="font-size:16.5px">Recuerda: el factor de cada neurona es <b>peso × pendiente</b>. Una neurona roja tiene pendiente ≈ 0, así que su factor ≈ 0: si su \(z\) cambia, la salida no se entera, y el gradiente <b>casi no pasa</b> por ella. Capa tras capa, el gradiente se apaga.</p></div>
       </div>
     </div>
     <p class="txt" style="font-size:18px;margin:0">La salida natural: usar pesos iniciales <b>más pequeños cuantas más entradas tenga la neurona</b>, para que \(z\) no se disperse. Eso propusieron Glorot y Bengio.</p>
@@ -513,8 +528,8 @@
         <p class="cap">Azul: la sigmoide \(\sigma(z)\). Naranja: su derivada. Sombreado: las zonas donde se satura.</p>
       </div>
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">En el backward</span>
-          <p style="font-size:17px">El gradiente se multiplica por la pendiente de la activación. Con \(z\) grande, la sigmoide queda pegada en 0 o en 1 y su pendiente es casi 0: <b>casi no pasa gradiente</b>. Y aun en el centro, su pendiente es como mucho 0,25: cada capa lo achica.</p></div>
+        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">Forward y backward</span>
+          <p style="font-size:17px">Glorot deja \(z\) cerca de 0 en el forward, justo donde la sigmoide tiene más pendiente. Pero aun ahí la pendiente es <b>como mucho 0,25</b>: en el backward cada factor peso × pendiente queda pequeño y, capa tras capa, el gradiente se achica.</p></div>
         <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:6px">Un agravante</span>
           <p style="font-size:17px">Sus salidas son siempre positivas (media <b>0,5</b>, no 0), y eso empeora la saturación. La <b>tanh</b>, con media 0, funciona algo mejor.</p></div>
       </div>
@@ -554,7 +569,7 @@
       </div>
       <div class="col" style="gap:9px">
         <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">El problema</span>
-          <p style="font-size:15.5px">La ReLU convierte en 0 todos los valores negativos, que son cerca de la mitad. En cada capa se pierde la mitad de la varianza.</p></div>
+          <p style="font-size:15.5px"><b>Forward:</b> la ReLU convierte en 0 los \(z\) negativos, cerca de la mitad: la señal pierde la mitad de su varianza en cada capa. <b>Backward:</b> esas neuronas tienen pendiente 0, así que el gradiente también se encoge.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
           <p style="font-size:15.5px"><b>Kaiming He</b> y sus colegas, en 2015. Se llama inicialización de <b>He</b>.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
@@ -637,15 +652,15 @@
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
       <div class="chartbox" style="padding:6px 12px 2px">
         <svg class="chart" id="drSelu" viewBox="0 0 560 300" role="img" aria-label="Media y desviación de la salida de cada capa con SELU"></svg>
-        <p class="cap">Simulación: red de 20 capas densas con SELU, inicialización de LeCun y entradas estandarizadas.</p>
+        <p class="cap">Red de 20 capas densas con SELU, inicialización de LeCun y entradas estandarizadas.</p>
       </div>
       <div class="col" style="gap:9px">
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
           <p style="font-size:15.5px"><b>Günter Klambauer</b> y sus colegas, en 2017. Es una ELU escalada (<i>Scaled ELU</i>).</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
-          <p style="font-size:15.5px">Si la red es una pila de capas densas y todas las ocultas usan SELU, la red se <b>autonormaliza</b>: la salida de cada capa tiende a conservar <b>media 0 y desviación 1</b>. Así la señal no crece ni se apaga.</p></div>
+          <p style="font-size:15.5px">Si la red es una pila de capas densas y todas las ocultas usan SELU, la red se <b>autonormaliza</b>: la salida de cada capa tiende a conservar <b>media 0 y desviación 1</b>. Así la señal no crece ni se apaga, y los factores del backward quedan cerca de 1.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">Sus condiciones</span>
-          <p style="font-size:15.5px">• Entradas estandarizadas (media 0, desviación 1).<br>• Pesos con la inicialización de <b>LeCun</b>: \(\sigma^2 = 1/\text{fan}_{\text{in}}\), propuesta por Yann LeCun en los años 90.<br>• Solo capas densas, una tras otra, como las que has visto: en redes recurrentes (Módulo 2) o en arquitecturas más complejas, la autonormalización no está garantizada.</p></div>
+          <p style="font-size:15.5px">• Entradas estandarizadas (media 0, desviación 1).<br>• Pesos con la inicialización de <b>LeCun</b>: \(\sigma^2 = 1/\text{fan}_{\text{in}}\), propuesta por Yann LeCun en los años 90.<br>• Solo capas densas, una tras otra: en redes recurrentes (Módulo 2) o arquitecturas más complejas no está garantizada.</p></div>
       </div>
     </div>
   </div>
@@ -679,7 +694,7 @@
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
           <p style="font-size:15.5px">Agrega una operación justo antes o después de la activación de cada capa oculta. En cada minibatch, <b>estandariza</b> cada entrada de la capa (media 0, desviación 1), igual que se estandarizan los datos antes de entrenar, pero dentro de la red. Luego la <b>escala</b> (\(\gamma\)) y la <b>desplaza</b> (\(\beta\)), dos parámetros que la capa aprende.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">Por qué funciona</span>
-          <p style="font-size:15.5px">Cada capa recibe sus entradas en una escala controlada <b>en cada step</b>, no solo al comienzo. La capa aprende la escala y la media que le sirven, pero la varianza ya no se dispara ni se apaga al pasar de capa en capa.</p></div>
+          <p style="font-size:15.5px">Cada capa recibe sus entradas en una escala controlada <b>en cada step</b>, no solo al comienzo. En el forward, \(z\) ya no se dispara ni se apaga; en el backward, las neuronas quedan lejos de las zonas planas y los factores cerca de 1.</p></div>
       </div>
     </div>
   </div>
@@ -735,7 +750,7 @@
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién lo propuso</span>
           <p style="font-size:15.5px"><b>Razvan Pascanu</b> y sus colegas, en 2013, al estudiar por qué es tan difícil entrenar redes recurrentes.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
-          <p style="font-size:15.5px">Durante el backpropagation, <b>recorta el gradiente</b> para que nunca pase de un umbral. Así, aunque el gradiente explote, el step nunca es gigante y los pesos no saltan lejos.</p></div>
+          <p style="font-size:15.5px">No toca el forward: actúa solo al final del backward y <b>recorta el gradiente</b> para que nunca pase de un umbral. Así, aunque el gradiente explote, el step nunca es gigante y los pesos no saltan lejos.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">Cuándo usarlo</span>
           <p style="font-size:15.5px">Sobre todo en redes recurrentes, que verás en el Módulo 2. En las demás redes, Batch Normalization suele bastar. El umbral es un hiperparámetro.</p></div>
       </div>
@@ -992,6 +1007,35 @@
     $("drHist").innerHTML = s;
   })();
 
+
+  /* ---------- qué decide el factor: pendiente y peso ---------- */
+  (function () {
+    var x0 = 40, y0 = 196, w = 500, h = 140, R = 10, s = "", k, c = [];
+    function X(z) { return x0 + (z + R) / (2 * R) * w; } function Y(v) { return y0 - v * h; } function sg(z) { return 1 / (1 + Math.exp(-z)); }
+    s += text(8, 18, "La pendiente: ¿cuánto mueve la salida un cambio en z?", "lb", "start", IND, 15, 700);
+    for (k = 0; k <= 200; k++) { var z = -R + k / 10; c.push([X(z), Y(sg(z))]); }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.6) + poly(c, MUT, 3);
+    [-10, -5, 0, 5, 10].forEach(function (t) { s += text(X(t), y0 + 18, String(t).replace("-", "−"), "tk", "middle", null, 12.5); });
+    s += text(x0 + w + 14, y0 + 4, "z", "tk", "start", null, 13, 700);
+    function nudge(za, zb, col, l1, l2, lx, ly, anc) {
+      var t = rect(X(za), Y(sg(zb)), X(zb) - X(za), Y(sg(za)) - Y(sg(zb)) + 0.01, col, "none", 0, 2, 0.18);
+      t += line(X(za), y0 - 4, X(zb), y0 - 4, col, null, 4) + poly([[X(za), Y(sg(za))], [X(zb), Y(sg(za))], [X(zb), Y(sg(zb))]], col, 2.5);
+      t += circ(X((za + zb) / 2), Y(sg((za + zb) / 2)), 5, col, "var(--paper)", 2);
+      return t + text(lx, ly, l1, "tk", anc, col, 13.5, 700) + text(lx, ly + 17, l2, "tk", anc, col, 13.5, 700);
+    }
+    s += nudge(-1, 1, TEA, "cerca de 0: la salida", "cambia mucho → pendiente grande", X(1.4), Y(0.35), "start");
+    s += nudge(6, 8, COR, "zona plana: la salida casi", "no cambia → pendiente ≈ 0", X(9.6), Y(0.72), "end");
+    $("drFacP").innerHTML = s;
+    var t = text(8, 18, "El peso: ¿cuánto se agranda ese cambio?", "lb", "start", AMB, 15, 700);
+    [[0.1, 70, "peso pequeño: lo achica", TEA], [3, 150, "peso grande: lo agranda", COR]].forEach(function (r, i) {
+      var y = r[1], bin = 60, bout = Math.min(200, bin * r[0]);
+      t += text(20, y - 26, r[2], "tk", "start", r[3], 13.5, 700);
+      t += rect(20, y - 10, bin, 20, IND, "none", 0, 4, 0.85) + text(20 + bin / 2, y + 34, "cambio", "tk", "middle", null, 12);
+      t += line(92, y, 200, y, MUT, "Mut", 2) + text(146, y - 8, "× " + fmt(r[0], r[0] < 1 ? 1 : 0), "lb", "middle", AMB, 16, 700);
+      t += rect(212, y - 10, Math.max(4, bout), 20, r[3], "none", 0, 4, 0.85) + text(212 + Math.max(4, bout) / 2, y + 34, "llega a la siguiente", "tk", "middle", null, 12);
+    });
+    $("drFacW").innerHTML = t;
+  })();
   /* ---------- simulaciones de las diapositivas 4 y 5 ---------- */
   (function () {
     var v = sim("sig", "glorot", 10).g, r = v[9] / v[0];
