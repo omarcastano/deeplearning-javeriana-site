@@ -286,21 +286,21 @@
 <section class="slide cover" data-title="Portada">
   <svg class="chart cover-art" id="drCover" viewBox="0 0 720 520" role="img" aria-label="Tamaño del gradiente que crece o se apaga capa a capa"></svg>
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 2 · Experiencia · Parte 2 de 2</p>
+    <p class="eyebrow">Unidad 2 · Buenas prácticas · Parte 2</p>
     <h1>Gradientes <em>inestables</em></h1>
     <p class="lead">Gradientes que se desvanecen y gradientes que explotan: qué son, por qué pasan y cómo se evitan.</p>
-    <div class="meta"><span>Deep Learning</span><span>Experiencia · Parte 2 · Gradientes inestables</span></div>
+    <div class="meta"><span>Deep Learning</span><span>Parte 2 · Gradientes inestables</span></div>
   </div>
 </section>
 
 <section class="slide" data-title="Ruta">
-  <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Tres etapas</h2>
-    <p class="lead" style="font-size:20px">En la Parte 1 vimos cómo saber si la red aprendió poco, lo justo o demasiado. Aquí el problema es otro: en una red con muchas capas, las primeras capas pueden <b>dejar de aprender</b> o recibir correcciones descontroladas.</p></div>
+  <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Tres etapas: el problema, las causas y las soluciones</h2>
+    <p class="lead" style="font-size:20px">En la Parte 1 vimos cómo saber si la red aprendió poco, lo justo o demasiado. Ahora vemos otro problema: en una red con muchas capas, el gradiente puede <b>desvanecerse o explotar</b> antes de llegar a las primeras capas. Cada etapa responde una pregunta.</p></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>El problema</b><span>¿Qué le pasa al gradiente cuando viaja hacia atrás por muchas capas?</span></div></div>
-      <div class="ag"><span class="n">2</span><div><b>Las causas</b><span>¿Por qué pasa? La inicialización de los pesos y la sigmoide.</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>Inicialización de Glorot y He, activaciones que no se saturan, Batch Normalization y Gradient Clipping.</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>Las causas</b><span>¿Por qué el gradiente se desvanece o explota?</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>¿Cómo se evita que el gradiente se desvanezca o explote?</span></div></div>
     </div>
   </div>
 </section>
@@ -472,7 +472,7 @@
 </section>
 
 <section class="slide" data-title="Inicialización de Glorot">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 1 · Inicialización</p><h2>Inicialización de Glorot (o Xavier)</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Inicialización de Glorot (o Xavier)</h2>
     <p class="lead" style="font-size:20px">Para que la señal fluya, la varianza de la salida de cada capa debe ser igual a la de su entrada, y el gradiente debe tener la misma varianza antes y después de atravesar la capa hacia atrás.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:22px">
@@ -491,7 +491,7 @@
 </section>
 
 <section class="slide" data-title="Inicialización según la activación">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 1 · Inicialización</p><h2>Cada activación, su inicialización</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Cada activación, su inicialización</h2>
     <p class="lead" style="font-size:20px">Otros artículos propusieron estrategias parecidas para otras funciones de activación. Solo cambian la escala de la varianza y si usan \(\text{fan}_{\text{avg}}\) o \(\text{fan}_{\text{in}}\). La de ReLU se llama <b>inicialización de He</b>, por el primer autor del artículo.</p></div>
   <div class="bd">
     <table>
@@ -505,7 +505,7 @@
 </section>
 
 <section class="slide" data-title="ReLU y Leaky ReLU">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>Activaciones que no se saturan: ReLU y Leaky ReLU</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Activaciones que no se saturan: ReLU y Leaky ReLU</h2>
     <p class="lead" style="font-size:20px">Parte del problema era la mala elección de la activación. La <b>ReLU</b> funciona mucho mejor en redes profundas, sobre todo porque <b>no se satura para valores positivos</b> (y porque es rápida de calcular). Pero no es perfecta.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
@@ -525,7 +525,7 @@
 </section>
 
 <section class="slide" data-title="ELU y SELU">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>ELU y SELU</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>ELU y SELU</h2>
     <p class="lead" style="font-size:20px">En 2015 se propuso la <b>ELU</b> (<i>exponential linear unit</i>), que superó a todas las variantes de ReLU: entrenó más rápido y la red funcionó mejor en el conjunto de prueba.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.85fr 1.15fr;align-items:start;gap:22px">
@@ -549,7 +549,7 @@
 </section>
 
 <section class="slide" data-title="¿Qué activación usar?">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>¿Qué activación usar en las capas ocultas?</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>¿Qué activación usar en las capas ocultas?</h2>
     <p class="lead" style="font-size:20px">Depende del problema, pero en general este es el orden, de mejor a peor:</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:10px 16px 6px"><svg class="chart" id="drRank" viewBox="0 0 1080 96" role="img" aria-label="SELU mayor que ELU mayor que leaky ReLU mayor que ReLU mayor que tanh mayor que sigmoide"></svg></div>
@@ -563,7 +563,7 @@
 </section>
 
 <section class="slide" data-title="Batch Normalization">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 3</p><h2>Batch Normalization</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Batch Normalization</h2>
     <p class="lead" style="font-size:19px">La inicialización de He con ELU o ReLU reduce el riesgo <b>al comienzo</b>, pero no garantiza que el problema no vuelva <b>durante</b> el entrenamiento. Batch Normalization (BN) agrega una operación antes o después de la activación de cada capa oculta.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
@@ -580,7 +580,7 @@
 </section>
 
 <section class="slide" data-title="Batch Normalization al predecir">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 3</p><h2>Batch Normalization: entrenar y predecir</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Batch Normalization: entrenar y predecir</h2>
     <p class="lead" style="font-size:20px">Al predecir puede llegar un solo ejemplo, o un batch muy pequeño: no hay cómo calcular una media y una desviación confiables. Por eso BN <b>no calcula lo mismo</b> durante el entrenamiento y después.</p></div>
   <div class="bd">
     <div class="grid2" style="gap:16px">
@@ -600,7 +600,7 @@
 </section>
 
 <section class="slide" data-title="Gradient Clipping">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 4</p><h2>Gradient Clipping</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Gradient Clipping</p><h2>Gradient Clipping</h2>
     <p class="lead" style="font-size:20px">Contra los gradientes que explotan: <b>recortar el gradiente</b> durante el backpropagation para que nunca pase de un umbral. Se usa sobre todo en redes recurrentes, donde BN es difícil de aplicar; en las demás redes, BN suele bastar.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 14px 2px"><svg class="chart" id="drClip" viewBox="0 0 1080 192" role="img" aria-label="El vector gradiente 0,9 y 100 recortado por valor y por norma"></svg></div>
@@ -615,7 +615,7 @@
 </section>
 
 <section class="slide" data-title="Resumen">
-  <div class="hd"><p class="eyebrow">Resumen</p><h2>Respuestas</h2></div>
+  <div class="hd"><p class="eyebrow">Resumen</p><h2>Las tres preguntas, respondidas</h2></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>El problema</b><span>Al viajar hacia atrás, el gradiente puede encogerse (se desvanece: las capas inferiores no aprenden) o crecer (explota: el entrenamiento diverge). Cada capa aprende a una velocidad muy distinta.</span></div></div>
@@ -625,7 +625,7 @@
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 2 · Buenas prácticas · Parte 2 · Gradientes inestables</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Unidad 2 · Buenas prácticas · Parte 2: Gradientes inestables</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
