@@ -128,6 +128,8 @@
   .defs3 div:first-child { border-top: none; }
   .defs3 b { font-family: var(--display); font-size: 21px; color: var(--fg); margin-right: 6px; }
   .defs3 i { font-size: 15px; }
+  .defs3.compact div { padding: 7px 18px; font-size: 16px; }
+  .defs3.compact b { font-size: 18px; }
   .hl-c { color: var(--coral); } .hl-t { color: var(--teal); } .hl-a { color: var(--amber); } .hl-i { color: var(--indigo); }
   .tag {
     display: inline-block; font: 700 14px var(--text); letter-spacing: .09em; text-transform: uppercase;
@@ -488,94 +490,137 @@
   </div>
 </section>
 
-<section class="slide" data-title="La idea de Glorot y Bengio">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones</p><h2>Que la señal fluya en los dos sentidos</h2>
-    <p class="lead" style="font-size:20px">Glorot y Bengio señalan que la señal debe fluir bien <b>en las dos direcciones</b>: hacia adelante al predecir y hacia atrás al propagar el gradiente. No queremos que se apague, ni que explote y sature las activaciones.</p></div>
+<section class="slide" data-title="Solución 1: inicialización de Glorot">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Solución 1: la inicialización de Glorot</h2>
+    <p class="lead" style="font-size:19px">La primera solución ataca al <b>primer sospechoso</b>: los pesos iniciales con desviación 1, que hacen crecer la varianza capa tras capa.</p></div>
   <div class="bd">
-    <div class="chartbox" style="padding:8px 16px 2px">
-      <svg class="chart" id="drFlow" viewBox="0 0 1080 150" role="img" aria-label="Una capa con la misma varianza a la entrada y a la salida, en los dos sentidos"></svg>
-    </div>
-    <div class="grid4" style="gap:14px">
-      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">1 · Inicialización</span><p style="font-size:16px">Glorot y He: escoger la escala de los pesos iniciales.</p></div>
-      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">2 · Activaciones</span><p style="font-size:16px">Funciones que no se saturan: ReLU y sus variantes.</p></div>
-      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">3 · Batch Norm.</span><p style="font-size:16px">Normalizar las entradas de cada capa durante todo el entrenamiento.</p></div>
-      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">4 · Clipping</span><p style="font-size:16px">Recortar el gradiente si pasa de un umbral (contra los que explotan).</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="Inicialización de Glorot">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Inicialización de Glorot (o Xavier)</h2>
-    <p class="lead" style="font-size:20px">Para que la señal fluya, la varianza de la salida de cada capa debe ser igual a la de su entrada, y el gradiente debe tener la misma varianza antes y después de atravesar la capa hacia atrás.</p></div>
-  <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:22px">
-      <div class="chartbox" style="padding:8px 12px 2px">
-        <svg class="chart" id="drFan" viewBox="0 0 440 268" role="img" aria-label="Una capa con 4 entradas y 3 neuronas: fan_in 4, fan_out 3"></svg>
-        <p class="cap">\(\text{fan}_{\text{in}}\): número de entradas de la capa. \(\text{fan}_{\text{out}}\): número de neuronas de la capa.</p>
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="drS1" viewBox="0 0 560 300" role="img" aria-label="Desviación de z por capa con tanh: pesos de desviación 1 frente a Glorot"></svg>
+        <p class="cap">Simulación: red de 10 capas con tanh y 100 neuronas por capa. Escala logarítmica.</p>
       </div>
-      <div class="col" style="gap:12px">
-        <div class="card" style="padding:10px 20px"><p style="font-size:17px">No se pueden garantizar las dos condiciones a la vez, salvo que \(\text{fan}_{\text{in}} = \text{fan}_{\text{out}}\). Glorot y Bengio propusieron un <b>compromiso</b> que funciona muy bien en la práctica: usar el promedio \(\text{fan}_{\text{avg}} = (\text{fan}_{\text{in}} + \text{fan}_{\text{out}})/2\).</p></div>
-        <div class="eq" style="padding:10px 22px 12px"><div class="lbl">Inicialización de Glorot (activación sigmoide)</div>
-          <div class="note" style="font-size:17px;color:var(--fg)">Pesos al azar con una normal de media 0 y varianza \(\sigma^2 = \dfrac{1}{\text{fan}_{\text{avg}}}\),<br>o con una uniforme entre \(-r\) y \(+r\), con \(r = \sqrt{\dfrac{3}{\text{fan}_{\text{avg}}}}\).</div></div>
-        <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con \(\text{fan}_{\text{in}}\) en lugar de \(\text{fan}_{\text{avg}}\) se obtiene la <b>inicialización de LeCun</b> (años 90). Tardó más de una década reconocer la importancia de este truco: acelera mucho el entrenamiento y es uno de los que hicieron posible el deep learning.</p></div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
+          <p style="font-size:15.5px"><b>Xavier Glorot y Yoshua Bengio</b>, en 2010, los mismos que identificaron los sospechosos. Se llama inicialización de <b>Glorot</b> o de <b>Xavier</b>.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">La idea</span>
+          <p style="font-size:15.5px">Que la señal fluya en los dos sentidos: hacia adelante, cada capa debe <b>conservar la varianza</b> de su entrada; hacia atrás, el gradiente también debe conservarla.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">Escoge la escala del azar según el tamaño de la capa: varianza \(\sigma^2 = 1/\text{fan}_{\text{avg}}\), con \(\text{fan}_{\text{avg}}\) el promedio entre entradas (\(\text{fan}_{\text{in}}\)) y neuronas (\(\text{fan}_{\text{out}}\)) de la capa. Con 100 y 100, los pesos tienen desviación \(0{,}1\) en vez de 1, y la suma \(z\) ya no se dispara.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Inicialización según la activación">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Cada activación, su inicialización</h2>
-    <p class="lead" style="font-size:20px">Otros artículos propusieron estrategias parecidas para otras funciones de activación. Solo cambian la escala de la varianza y si usan \(\text{fan}_{\text{avg}}\) o \(\text{fan}_{\text{in}}\). La de ReLU se llama <b>inicialización de He</b>, por el primer autor del artículo.</p></div>
+<section class="slide" data-title="Solución 1: inicialización de He">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Inicialización</p><h2>Solución 1: la inicialización de He, para la ReLU</h2>
+    <p class="lead" style="font-size:19px">La inicialización de Glorot se pensó para la sigmoide y la tanh. Con la <b>ReLU</b> no basta: la señal se apaga capa tras capa.</p></div>
   <div class="bd">
-    <table>
-      <tr><th>Inicialización</th><th>Funciones de activación</th><th>σ² (normal)</th></tr>
-      <tr><td>Glorot</td><td>Ninguna, tanh, sigmoide, softmax</td><td>\(1/\text{fan}_{\text{avg}}\)</td></tr>
-      <tr><td>He</td><td>ReLU y sus variantes (incluida ELU)</td><td>\(2/\text{fan}_{\text{in}}\)</td></tr>
-      <tr><td>LeCun</td><td>SELU</td><td>\(1/\text{fan}_{\text{in}}\)</td></tr>
-    </table>
-    <p class="txt" style="font-size:18px;color:var(--muted)">Para la uniforme se usa \(r = \sqrt{3\sigma^2}\). La ReLU anula la mitad de los valores (los negativos), por eso He duplica la varianza: \(2\) en lugar de \(1\). Compruébalo en la actividad: ReLU con Glorot apaga la señal; ReLU con He la mantiene.</p>
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="drS1b" viewBox="0 0 560 300" role="img" aria-label="Desviación de z por capa con ReLU: Glorot frente a He"></svg>
+        <p class="cap">Simulación: red de 20 capas con ReLU y 100 neuronas por capa. Escala logarítmica.</p>
+      </div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">El problema</span>
+          <p style="font-size:15.5px">La ReLU convierte en 0 todos los valores negativos, que son cerca de la mitad. En cada capa se pierde la mitad de la varianza.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
+          <p style="font-size:15.5px"><b>Kaiming He</b> y sus colegas, en 2015. Se llama inicialización de <b>He</b>.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px"><b>Duplica</b> la varianza de los pesos: \(\sigma^2 = 2/\text{fan}_{\text{in}}\). Lo que la ReLU quita, la inicialización lo compensa.</p></div>
+        <table style="font-size:16px">
+          <tr><th style="padding:8px 16px">Inicialización</th><th style="padding:8px 16px">Activaciones</th><th style="padding:8px 16px">σ²</th></tr>
+          <tr><td style="padding:6px 16px;font-size:18px;width:auto">Glorot</td><td style="padding:6px 16px">tanh, sigmoide, softmax</td><td style="padding:6px 16px">\(1/\text{fan}_{\text{avg}}\)</td></tr>
+          <tr><td style="padding:6px 16px;font-size:18px;width:auto">He</td><td style="padding:6px 16px">ReLU y sus variantes</td><td style="padding:6px 16px">\(2/\text{fan}_{\text{in}}\)</td></tr>
+          <tr><td style="padding:6px 16px;font-size:18px;width:auto">LeCun</td><td style="padding:6px 16px">SELU</td><td style="padding:6px 16px">\(1/\text{fan}_{\text{in}}\)</td></tr>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="slide" data-title="ReLU y Leaky ReLU">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Activaciones que no se saturan: ReLU y Leaky ReLU</h2>
-    <p class="lead" style="font-size:20px">Parte del problema era la mala elección de la activación. La <b>ReLU</b> funciona mucho mejor en redes profundas, sobre todo porque <b>no se satura para valores positivos</b> (y porque es rápida de calcular). Pero no es perfecta.</p></div>
+<section class="slide" data-title="Solución 2: la ReLU">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Solución 2: la ReLU, una activación que no se satura</h2>
+    <p class="lead" style="font-size:19px">La segunda solución ataca al <b>segundo sospechoso</b>: la sigmoide, que se satura y deja su pendiente casi en 0.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="drRelu" viewBox="0 0 560 290" role="img" aria-label="Pendiente de la sigmoide frente a la pendiente de la ReLU"></svg>
+        <p class="cap">La pendiente de la activación es parte del factor que multiplica el gradiente en cada capa.</p>
+      </div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién lo mostró</span>
+          <p style="font-size:15.5px">De nuevo <b>Glorot y Bengio</b> (2010): parte del problema era la activación. Hasta entonces se creía que, como las neuronas biológicas parecen sigmoides, la sigmoide era la mejor opción.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">La <b>ReLU</b> tiene pendiente 1 para todo \(z\) positivo: <b>no se satura</b>. Con 10 capas, la sigmoide multiplica el gradiente por \(0{,}25^{10} \approx 0{,}000001\) o menos; la ReLU, por \(1^{10} = 1\). Además es rápida de calcular.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">El nuevo problema: neuronas muertas</span>
+          <p style="font-size:15.5px">Para \(z\) negativo, la ReLU vale 0 y su pendiente también. Si una neurona queda con \(z\) negativo para <b>todos</b> los ejemplos, solo devuelve 0 y el gradiente ya no la mueve: <b>muere</b>. Pasa sobre todo con una tasa de aprendizaje grande.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución 2: Leaky ReLU">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Solución 2: Leaky ReLU, contra las neuronas muertas</h2>
+    <p class="lead" style="font-size:19px">Para que las neuronas no mueran, la activación no debe valer 0 para \(z\) negativo: basta con dejar «fugar» un poco de pendiente.</p></div>
   <div class="bd noclick">
-    <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
-      <div class="chartbox" style="padding:8px 12px 2px">
-        <svg class="chart" id="drLeaky" viewBox="0 0 480 270" role="img" aria-label="Leaky ReLU: como ReLU pero con una pendiente pequeña para valores negativos"></svg>
-        <div class="ctl" style="padding:2px 8px 8px"><div style="display:grid;grid-template-columns:1fr 150px;align-items:center;gap:10px;font:600 16px var(--text)"><span>Pendiente \(\alpha\) para \(z &lt; 0\)</span><select id="drLkA" aria-label="Valor de alfa"><option value="0">0 (ReLU)</option><option value="0.01">0,01 (típico)</option><option value="0.1">0,1</option><option value="0.2" selected>0,2</option><option value="0.3">0,3</option></select></div></div>
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="chartbox" style="padding:6px 12px 4px">
+        <svg class="chart" id="drLeaky" viewBox="0 0 480 250" role="img" aria-label="Leaky ReLU: como ReLU pero con una pendiente pequeña para valores negativos"></svg>
+        <div class="ctl" style="padding:2px 8px 6px"><div style="display:grid;grid-template-columns:1fr 150px;align-items:center;gap:10px;font:600 16px var(--text)"><span>Pendiente \(\alpha\) para \(z &lt; 0\)</span><select id="drLkA" aria-label="Valor de alfa"><option value="0">0 (ReLU)</option><option value="0.01">0,01 (típico)</option><option value="0.1">0,1</option><option value="0.2" selected>0,2</option><option value="0.3">0,3</option></select></div></div>
       </div>
-      <div class="col" style="gap:10px">
-        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:4px">Neuronas muertas (dying ReLUs)</span>
-          <p style="font-size:16px">Si los pesos de una neurona cambian de modo que su \(z\) es <b>negativo para todos los ejemplos</b>, la neurona solo devuelve 0. Como la derivada de la ReLU es 0 para \(z\) negativo, el gradiente descendente ya no la mueve: <b>muere</b>. A veces muere la mitad de la red, sobre todo con una tasa de aprendizaje grande.</p></div>
-        <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Leaky ReLU</span>
-          <p style="font-size:16px">\(\text{LeakyReLU}_\alpha(z) = \max(\alpha z,\, z)\). La pequeña pendiente \(\alpha\) para \(z &lt; 0\) hace que la neurona <b>nunca muera del todo</b> y pueda volver a activarse. En la práctica, las variantes «con fuga» suelen funcionar mejor que la ReLU.</p></div>
-        <div class="card" style="padding:10px 20px"><p style="font-size:16px"><b>Variantes:</b> RReLU, con \(\alpha\) al azar durante el entrenamiento (también reduce el sobreajuste); PReLU, que aprende \(\alpha\) con el backpropagation (buena con muchos datos, puede sobreajustar con pocos).</p></div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">El problema</span>
+          <p style="font-size:15.5px">Las neuronas muertas de la ReLU: pendiente 0 para todo \(z\) negativo.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la evaluó</span>
+          <p style="font-size:15.5px">En 2015, <b>Bing Xu</b> y sus colegas compararon variantes de la ReLU: las variantes «con fuga» <b>siempre</b> superaron a la ReLU, y una fuga grande (\(\alpha = 0{,}2\)) funcionó mejor que una pequeña (\(0{,}01\)).</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">\(\text{LeakyReLU}_\alpha(z) = \max(\alpha z,\, z)\). Con \(z\) negativo la pendiente es \(\alpha\), no 0: el gradiente sigue llegando, la neurona <b>nunca muere del todo</b> y puede volver a activarse.</p></div>
+        <div class="card" style="padding:8px 18px"><p style="font-size:15px">Variantes: <b>RReLU</b> (\(\alpha\) al azar al entrenar; también reduce el sobreajuste) y <b>PReLU</b> (\(\alpha\) se aprende; buena con muchos datos).</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="ELU y SELU">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>ELU y SELU</h2>
-    <p class="lead" style="font-size:20px">En 2015 se propuso la <b>ELU</b> (<i>exponential linear unit</i>), que superó a todas las variantes de ReLU: entrenó más rápido y la red funcionó mejor en el conjunto de prueba.</p></div>
+<section class="slide" data-title="Solución 2: ELU">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Solución 2: ELU, una ReLU suave</h2>
+    <p class="lead" style="font-size:19px">La ReLU y la Leaky ReLU siguen teniendo dos defectos: su salida media queda lejos de 0 y tienen un quiebre en \(z = 0\).</p></div>
   <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:.85fr 1.15fr;align-items:start;gap:22px">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
       <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:8px 12px 2px">
-          <svg class="chart" id="drElu" viewBox="0 0 440 210" role="img" aria-label="Función de activación ELU con alfa igual a 1"></svg>
-          <p class="cap">ELU con \(\alpha = 1\).</p>
+        <div class="chartbox" style="padding:6px 12px 2px">
+          <svg class="chart" id="drElu" viewBox="0 0 460 230" role="img" aria-label="Función de activación ELU frente a ReLU"></svg>
         </div>
-        <div class="eq" style="padding:8px 20px 10px"><div class="lbl">ELU</div>
-          <div class="math" style="font-size:21px">\[ \text{ELU}_\alpha(z) = \begin{cases} \alpha\,(e^{z} - 1) & \text{si } z &lt; 0 \\ z & \text{si } z \ge 0 \end{cases} \]</div></div>
+        <div class="eq" style="padding:6px 20px 8px"><div class="lbl">ELU</div>
+          <div class="math" style="font-size:20px">\[ \text{ELU}_\alpha(z) = \begin{cases} \alpha\,(e^{z} - 1) & \text{si } z &lt; 0 \\ z & \text{si } z \ge 0 \end{cases} \]</div></div>
       </div>
-      <div class="col" style="gap:10px">
-        <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Ventajas de la ELU frente a la ReLU</span>
-          <p style="font-size:16px">• Toma valores negativos cuando \(z &lt; 0\): la salida media queda <b>más cerca de 0</b>, lo que ayuda contra los gradientes que se desvanecen. \(\alpha\) es el valor al que se acerca para \(z\) muy negativo (suele ser 1).<br>• Su gradiente no es 0 para \(z &lt; 0\): <b>no hay neuronas muertas</b>.<br>• Con \(\alpha = 1\) es suave en todo punto, también en \(z = 0\), lo que acelera el gradiente descendente.</p>
-          <p style="font-size:16px;margin-top:6px"><b>Desventaja:</b> la exponencial la hace más lenta de calcular que la ReLU.</p></div>
-        <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:4px">SELU (2017): ELU escalada</span>
-          <p style="font-size:16px">Si la red es una pila de capas densas y todas las ocultas usan SELU, la red se <b>autonormaliza</b>: la salida de cada capa tiende a conservar media 0 y desviación 1 durante el entrenamiento, y eso resuelve el problema. Condiciones: entradas estandarizadas (media 0, desviación 1), pesos con inicialización de LeCun normal y arquitectura secuencial (en redes recurrentes o con conexiones que se saltan capas, la autonormalización no está garantizada).</p></div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
+          <p style="font-size:15.5px"><b>Djork-Arné Clevert</b> y sus colegas, en 2015. En sus experimentos superó a todas las variantes de la ReLU: entrenó más rápido y funcionó mejor con datos nuevos.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">• Toma <b>valores negativos</b> para \(z &lt; 0\): la salida media queda más cerca de 0, lo que ayuda contra los gradientes que se desvanecen.<br>• Su pendiente no es 0 para \(z &lt; 0\): <b>no hay neuronas muertas</b>.<br>• Con \(\alpha = 1\) es <b>suave</b> también en \(z = 0\): el descenso por gradiente rebota menos.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">Su costo</span>
+          <p style="font-size:15.5px">La exponencial la hace más lenta de calcular que la ReLU. Entrenando lo compensa porque converge más rápido, pero al predecir es más lenta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Solución 2: SELU">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Activaciones</p><h2>Solución 2: SELU, una red que se autonormaliza</h2>
+    <p class="lead" style="font-size:19px">Las soluciones anteriores cuidan la señal al comienzo. ¿Y si la propia activación mantuviera la señal en su tamaño durante todo el entrenamiento?</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="drSelu" viewBox="0 0 560 300" role="img" aria-label="Media y desviación de la salida de cada capa con SELU"></svg>
+        <p class="cap">Simulación: red de 20 capas densas con SELU, inicialización de LeCun y entradas estandarizadas.</p>
+      </div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
+          <p style="font-size:15.5px"><b>Günter Klambauer</b> y sus colegas, en 2017. Es una ELU escalada (<i>Scaled ELU</i>).</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">Si la red es una pila de capas densas y todas las ocultas usan SELU, la red se <b>autonormaliza</b>: la salida de cada capa tiende a conservar <b>media 0 y desviación 1</b>. Así la señal no crece ni se apaga.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">Sus condiciones</span>
+          <p style="font-size:15.5px">• Entradas estandarizadas (media 0, desviación 1).<br>• Pesos con inicialización de LeCun.<br>• Red secuencial de capas densas: en redes recurrentes o con conexiones que se saltan capas no está garantizado.</p></div>
       </div>
     </div>
   </div>
@@ -587,33 +632,55 @@
   <div class="bd">
     <div class="chartbox" style="padding:10px 16px 6px"><svg class="chart" id="drRank" viewBox="0 0 1080 96" role="img" aria-label="SELU mayor que ELU mayor que leaky ReLU mayor que ReLU mayor que tanh mayor que sigmoide"></svg></div>
     <div class="grid2" style="gap:14px">
-      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Si la arquitectura impide que la red se autonormalice, la <b>ELU</b> puede funcionar mejor que la SELU (la SELU no es suave en \(z = 0\)).</p></div>
+      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Si la arquitectura impide que la red se autonormalice, la <b>ELU</b> puede funcionar mejor que la SELU.</p></div>
       <div class="card" style="padding:10px 20px"><p style="font-size:17px">Si importa mucho el tiempo de respuesta al predecir, la <b>leaky ReLU</b>.</p></div>
-      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con tiempo y cómputo de sobra, compara otras con validación cruzada: <b>RReLU</b> si la red sobreajusta, <b>PReLU</b> si hay muchísimos datos.</p></div>
+      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con tiempo y cómputo de sobra, compara otras: <b>RReLU</b> si la red sobreajusta, <b>PReLU</b> si hay muchísimos datos.</p></div>
       <div class="card" style="padding:10px 20px"><p style="font-size:17px">La <b>ReLU</b> es, de lejos, la más usada: muchas librerías y aceleradores la optimizan. Si la prioridad es la velocidad, puede seguir siendo la mejor opción.</p></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Batch Normalization">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Batch Normalization</h2>
-    <p class="lead" style="font-size:19px">La inicialización de He con ELU o ReLU reduce el riesgo <b>al comienzo</b>, pero no garantiza que el problema no vuelva <b>durante</b> el entrenamiento. Batch Normalization (BN) agrega una operación antes o después de la activación de cada capa oculta.</p></div>
+<section class="slide" data-title="Solución 3: Batch Normalization">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Solución 3: Batch Normalization</h2>
+    <p class="lead" style="font-size:19px">La inicialización de He con ELU o ReLU reduce mucho el riesgo <b>al comienzo</b> del entrenamiento, pero no garantiza que los gradientes inestables no vuelvan <b>durante</b> el entrenamiento, cuando los pesos ya cambiaron.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
-      <div class="eq" style="padding:10px 22px 10px"><div class="lbl">Batch Normalization · Para cada entrada, en cada minibatch</div>
-        <div class="math" style="font-size:20px">\[ \begin{aligned} \mu_B &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} x^{(i)} \\ \sigma_B^2 &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} \big(x^{(i)} - \mu_B\big)^2 \\ \hat{x}^{(i)} &amp;= \dfrac{x^{(i)} - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}} \\ z^{(i)} &amp;= \gamma \otimes \hat{x}^{(i)} + \beta \end{aligned} \]</div>
-        <div class="note" style="font-size:15px;line-height:1.4">\(m_B\): ejemplos del minibatch. \(\mu_B\), \(\sigma_B\): media y desviación de cada entrada en el minibatch (de ahí el nombre). \(\hat{x}^{(i)}\): la entrada centrada en 0 y normalizada. \(\varepsilon\): número diminuto (p. ej. \(10^{-5}\)) que evita dividir por cero. \(\gamma\) (escala) y \(\beta\) (desplazamiento): parámetros que la capa <b>aprende</b>. \(\otimes\): multiplicación elemento a elemento.</div></div>
-      <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drBn" viewBox="0 0 540 230" role="img" aria-label="Valores de una entrada antes de BN, normalizados y escalados"></svg>
-          <p class="cap">Los valores de una entrada en un minibatch: tal como llegan, después de centrar y normalizar, y después de escalar y desplazar (aquí \(\gamma = 0{,}5\), \(\beta = 2\)).</p></div>
-        <div class="card" style="padding:10px 18px"><p style="font-size:16px">Así, la capa <b>aprende la escala y la media óptimas</b> de sus entradas. Como primera capa de la red, BN puede reemplazar la estandarización de los datos (de forma aproximada: solo mira un batch a la vez).</p></div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drBn" viewBox="0 0 540 230" role="img" aria-label="Valores de una entrada antes de BN, normalizados y escalados"></svg>
+        <p class="cap">Los valores de una entrada de la capa en un minibatch: tal como llegan, después de centrar y normalizar, y después de escalar y desplazar (aquí \(\gamma = 0{,}5\), \(\beta = 2\)).</p></div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién la propuso</span>
+          <p style="font-size:15.5px"><b>Sergey Ioffe y Christian Szegedy</b>, en 2015.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">Agrega una operación justo antes o después de la activación de cada capa oculta. En cada minibatch, <b>centra en 0 y normaliza</b> cada entrada de la capa; luego la <b>escala</b> (\(\gamma\)) y la <b>desplaza</b> (\(\beta\)), dos parámetros que la capa aprende.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">Por qué funciona</span>
+          <p style="font-size:15.5px">Cada capa recibe sus entradas en una escala controlada <b>en cada step</b>, no solo al comienzo. La capa aprende la escala y la media que le sirven, pero la varianza ya no se dispara ni se apaga al pasar de capa en capa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Batch Normalization: el cálculo">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Solución 3: el cálculo de Batch Normalization</h2>
+    <p class="lead" style="font-size:19px">Para centrar y normalizar, BN necesita la media y la desviación de cada entrada. Las calcula sobre el <b>minibatch actual</b>: de ahí su nombre.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:20px">
+      <div class="eq" style="padding:10px 22px 10px"><div class="lbl">Para cada entrada de la capa, en cada minibatch</div>
+        <div class="math" style="font-size:21px">\[ \begin{aligned} \mu_B &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} x^{(i)} \\ \sigma_B^2 &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} \big(x^{(i)} - \mu_B\big)^2 \\ \hat{x}^{(i)} &amp;= \dfrac{x^{(i)} - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}} \\ z^{(i)} &amp;= \gamma \otimes \hat{x}^{(i)} + \beta \end{aligned} \]</div>
+        <div class="note" style="font-size:15.5px;margin-top:8px">Si se pone una capa BN como <b>primera capa</b> de la red, a menudo ya no hace falta estandarizar los datos: BN lo hace, de forma aproximada, porque solo mira un batch a la vez.</div></div>
+      <div class="defs3 compact">
+        <div><b>\(m_B\)</b> número de ejemplos del minibatch.</div>
+        <div><b>\(\mu_B,\ \sigma_B\)</b> media y desviación de la entrada en el minibatch.</div>
+        <div><b>\(\hat{x}^{(i)}\)</b> la entrada del ejemplo \(i\), centrada en 0 y con desviación 1.</div>
+        <div><b>\(\varepsilon\)</b> número diminuto (p. ej. \(10^{-5}\)) que evita dividir por cero.</div>
+        <div><b>\(\gamma,\ \beta\)</b> escala y desplazamiento que la capa <b>aprende</b> con el backpropagation.</div>
+        <div><b>\(\otimes\)</b> multiplicación elemento a elemento.</div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="Batch Normalization al predecir">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Batch Normalization: entrenar y predecir</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Batch Normalization</p><h2>Solución 3: entrenar y predecir con Batch Normalization</h2>
     <p class="lead" style="font-size:20px">Al predecir puede llegar un solo ejemplo, o un batch muy pequeño: no hay cómo calcular una media y una desviación confiables. Por eso BN <b>no calcula lo mismo</b> durante el entrenamiento y después.</p></div>
   <div class="bd">
     <div class="grid2" style="gap:16px">
@@ -632,18 +699,37 @@
   </div>
 </section>
 
-<section class="slide" data-title="Gradient Clipping">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Gradient Clipping</p><h2>Gradient Clipping</h2>
-    <p class="lead" style="font-size:20px">Contra los gradientes que explotan: <b>recortar el gradiente</b> durante el backpropagation para que nunca pase de un umbral. Se usa sobre todo en redes recurrentes, donde BN es difícil de aplicar; en las demás redes, BN suele bastar.</p></div>
+<section class="slide" data-title="Solución 4: Gradient Clipping">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Gradient Clipping</p><h2>Solución 4: Gradient Clipping</h2>
+    <p class="lead" style="font-size:19px">La última solución ataca directamente a los <b>gradientes que explotan</b>, sobre todo en las redes recurrentes, donde Batch Normalization es difícil de usar.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drClipT" viewBox="0 0 560 290" role="img" aria-label="Tamaño del gradiente por iteración, con picos, y el mismo gradiente recortado en el umbral"></svg>
+        <p class="cap">Ilustración: tamaño del gradiente en cada iteración. Gris: sin recorte, con picos. Verde: recortado, nunca pasa del umbral.</p></div>
+      <div class="col" style="gap:9px">
+        <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién lo propuso</span>
+          <p style="font-size:15.5px"><b>Razvan Pascanu</b> y sus colegas, en 2013, al estudiar por qué es tan difícil entrenar redes recurrentes.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
+          <p style="font-size:15.5px">Durante el backpropagation, <b>recorta el gradiente</b> para que nunca pase de un umbral. Así, aunque el gradiente explote, el step nunca es gigante y los pesos no saltan lejos.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:3px">Cuándo usarlo</span>
+          <p style="font-size:15.5px">Sobre todo en redes recurrentes, que verás en el Módulo 2. En las demás redes, Batch Normalization suele bastar. El umbral es un hiperparámetro.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Gradient Clipping: por valor o por norma">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones · Gradient Clipping</p><h2>Solución 4: recortar por valor o por norma</h2>
+    <p class="lead" style="font-size:19px">Hay dos formas de recortar. Para verlas, toma un gradiente con dos componentes, \([0{,}9;\ 100]\), y un umbral de 1.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 14px 2px"><svg class="chart" id="drClip" viewBox="0 0 1080 192" role="img" aria-label="El vector gradiente 0,9 y 100 recortado por valor y por norma"></svg></div>
     <div class="grid2" style="gap:16px">
-      <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:4px">Por valor (umbral 1)</span>
-        <p style="font-size:16px">Cada componente del gradiente se recorta entre −1 y 1: \([0{,}9;\ 100]\) pasa a \([0{,}9;\ 1{,}0]\). Puede <b>cambiar la dirección</b>: antes apuntaba casi por el segundo eje, ahora casi en diagonal. En la práctica funciona bien.</p></div>
-      <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Por norma (umbral 1)</span>
+      <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:4px">Por valor</span>
+        <p style="font-size:16px">Cada componente se recorta entre −1 y 1: \([0{,}9;\ 100]\) pasa a \([0{,}9;\ 1{,}0]\). Puede <b>cambiar la dirección</b>: antes apuntaba casi por el segundo eje, ahora casi en diagonal. En la práctica funciona bien.</p></div>
+      <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Por norma</span>
         <p style="font-size:16px">Si la longitud (norma \(\ell_2\)) del gradiente pasa de 1, se encoge el vector entero: \([0{,}9;\ 100]\) pasa a \([0{,}00899964;\ 0{,}9999595]\). <b>Conserva la dirección</b>, pero casi borra la primera componente.</p></div>
     </div>
-    <p class="txt" style="font-size:16px;color:var(--muted)">El umbral es un hiperparámetro. Si los gradientes explotan (vigila su tamaño), prueba los dos recortes con varios umbrales y elige el que mejor funcione en validación.</p>
+    <p class="txt" style="font-size:16px;color:var(--muted)">Si los gradientes explotan (vigila su tamaño durante el entrenamiento), prueba los dos recortes con varios umbrales y elige el que mejor funcione en validación.</p>
   </div>
 </section>
 
@@ -653,7 +739,7 @@
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>El problema</b><span>El backpropagation calcula el gradiente de todos los pesos de la salida a la entrada, multiplicándolo en cada capa por un factor (peso × pendiente de la activación). Con muchas capas, el producto puede encogerse (se desvanece: las capas inferiores no aprenden) o crecer (explota: el entrenamiento diverge).</span></div></div>
       <div class="ag"><span class="n">2</span><div><b>Las causas</b><span>Pesos iniciales con desviación 1 hacen crecer la varianza capa tras capa; la sigmoide se satura y su derivada casi nula apaga el gradiente.</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>Inicialización de Glorot o He según la activación; activaciones que no se saturan (ReLU, leaky ReLU, ELU, SELU); Batch Normalization; Gradient Clipping contra los que explotan.</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>Pesos iniciales con la escala adecuada (Glorot para tanh y sigmoide, He para ReLU); activaciones que no se saturan (ReLU, Leaky ReLU, ELU, SELU); Batch Normalization, que normaliza las entradas de cada capa en cada step; y Gradient Clipping, que recorta los gradientes que explotan.</span></div></div>
     </div>
   </div>
 </section>
@@ -725,9 +811,9 @@
   function sim(act, init, L) {
     var n = 100, B = 100, i, j, k, l;
     seed = 11;
-    var sd = init === "n01" ? 1 : (init === "glorot" ? Math.sqrt(1 / n) : Math.sqrt(2 / n));
-    function f(z) { return act === "sig" ? 1 / (1 + Math.exp(-z)) : act === "tanh" ? Math.tanh(z) : (z > 0 ? z : 0); }
-    function df(z) { if (act === "sig") { var s = 1 / (1 + Math.exp(-z)); return s * (1 - s); } if (act === "tanh") { var t = Math.tanh(z); return 1 - t * t; } return z > 0 ? 1 : 0; }
+    var sd = init === "n01" ? 1 : (init === "glorot" || init === "lecun" ? Math.sqrt(1 / n) : Math.sqrt(2 / n)), LA = 1.0507, AL = 1.67326;
+    function f(z) { return act === "sig" ? 1 / (1 + Math.exp(-z)) : act === "tanh" ? Math.tanh(z) : act === "selu" ? (z > 0 ? LA * z : LA * AL * (Math.exp(z) - 1)) : (z > 0 ? z : 0); }
+    function df(z) { if (act === "sig") { var s = 1 / (1 + Math.exp(-z)); return s * (1 - s); } if (act === "tanh") { var t = Math.tanh(z); return 1 - t * t; } if (act === "selu") return z > 0 ? LA : LA * AL * Math.exp(z); return z > 0 ? 1 : 0; }
     var h = new Float64Array(B * n); for (i = 0; i < B * n; i++) h[i] = gauss();
     var hs = [h], zs = [], Ws = [];
     for (l = 0; l < L; l++) {
@@ -752,7 +838,9 @@
     var zstd = zs.map(function (z) { var m = 0, v = 0, i; for (i = 0; i < z.length; i++) m += z[i]; m /= z.length; for (i = 0; i < z.length; i++) v += (z[i] - m) * (z[i] - m); return Math.sqrt(v / z.length); });
     var zl2 = zs[L - 1], thr = act === "sig" ? 4.6 : 3, sat = 0;
     for (i = 0; i < zl2.length; i++) if (Math.abs(zl2[i]) > thr) sat++;
-    return { zstd: zstd, g: g, sat: sat / zl2.length };
+    var hm = [], hsd = [];
+    hs.slice(1).forEach(function (hh) { var m = 0, v = 0, i; for (i = 0; i < hh.length; i++) m += hh[i]; m /= hh.length; for (i = 0; i < hh.length; i++) v += (hh[i] - m) * (hh[i] - m); hm.push(m); hsd.push(Math.sqrt(v / hh.length)); });
+    return { zstd: zstd, g: g, sat: sat / zl2.length, hm: hm, hsd: hsd };
   }
 
   /* barras por capa en escala logarítmica */
@@ -937,31 +1025,86 @@
     run();
   })();
 
-  /* ---------- la señal fluye en los dos sentidos ---------- */
+
+
+  /* ---------- líneas por capa en escala logarítmica ---------- */
+  function logLines(id, W, H, series, o) {
+    var x0 = 60, y0 = H - 40, w = W - x0 - 20, h = y0 - 40, L = series[0].vals.length, s = "", e;
+    function X(k) { return x0 + (k + 0.5) / L * w; } function Y(lg) { return y0 - (Math.max(o.lo, Math.min(o.hi, lg)) - o.lo) / (o.hi - o.lo) * h; }
+    if (o.bad) s += '<rect x="' + x0 + '" y="' + Y(o.hi) + '" width="' + w + '" height="' + (Y(o.bad[0]) - Y(o.hi)) + '" style="fill:var(--coral-soft);opacity:.55"/>' + text(x0 + w - 6, Y(o.hi) + 18, o.bad[1], "tk", "end", COR, 13, 700);
+    if (o.badLow) s += '<rect x="' + x0 + '" y="' + Y(o.badLow[0]) + '" width="' + w + '" height="' + (Y(o.lo) - Y(o.badLow[0])) + '" style="fill:var(--coral-soft);opacity:.55"/>' + text(o.badLow[2] ? x0 + 8 : x0 + w - 6, o.badLow[2] ? Y(o.badLow[0]) + 18 : Y(o.lo) - 8, o.badLow[1], "tk", o.badLow[2] ? "start" : "end", COR, 13, 700);
+    for (e = o.lo; e <= o.hi; e++) { s += line(x0, Y(e), x0 + w, Y(e), e === 0 ? MUT : "var(--grid)", null, e === 0 ? 1.4 : 1); s += text(x0 - 8, Y(e) + 5, e === 0 ? "1" : pow10(e), "tk", "end", null, 13); }
+    s += text(x0, 22, o.title, "lb", "start", null, 15, 700);
+    for (var k = 0; k < L; k++) if (L <= 10 || k % 2 === 1 || k === 0) s += text(X(k), y0 + 18, String(k + 1), "tk", "middle", null, 12);
+    s += text(x0 + w / 2, H - 4, "capa", "tk", "middle", null, 13);
+    series.forEach(function (se, i) {
+      var pts = se.vals.map(function (v, k) { return [X(k), Y(Math.log10(v))]; });
+      s += poly(pts, se.color, 3.2);
+      pts.forEach(function (p) { s += circ(p[0], p[1], 4, se.color, "var(--paper)", 1.5); });
+      var last = pts[pts.length - 1];
+      s += text(last[0] - 4, last[1] + (se.dy || -12), se.label, "tk", "end", se.color, 14, 700);
+    });
+    $(id).innerHTML = s;
+  }
   (function () {
-    var s = "", bx = 440, bw = 200;
-    s += rect(bx, 34, bw, 76, "var(--indigo-soft)", IND, 1.8, 12) + text(bx + bw / 2, 80, "Una capa", "lb", "middle", null, 19, 700);
-    s += line(130, 54, bx - 6, 54, IND, "Ind", 2.5) + line(bx + bw + 6, 54, 950, 54, IND, "Ind", 2.5);
-    s += text(285, 42, "varianza de la entrada", "tk", "middle", IND, 15, 700) + text(795, 42, "varianza de la salida (la misma)", "tk", "middle", IND, 15, 700);
-    s += line(950, 92, bx + bw + 6, 92, AMB, "Amb", 2.5) + line(bx - 6, 92, 130, 92, AMB, "Amb", 2.5);
-    s += text(795, 116, "varianza del gradiente al llegar", "tk", "middle", AMB, 15, 700) + text(285, 116, "varianza del gradiente al salir (la misma)", "tk", "middle", AMB, 15, 700);
-    s += text(30, 59, "forward", "tk", "start", IND, 15, 700) + text(30, 97, "backward", "tk", "start", AMB, 15, 700);
-    s += text(540, 144, "Si cada capa conserva la varianza, ni la señal ni el gradiente crecen o se apagan al atravesar muchas capas.", "tk", "middle", null, 15, 600);
-    $("drFlow").innerHTML = s;
+    logLines("drS1", 560, 300, [
+      { vals: sim("tanh", "n01", 10).zstd, color: COR, label: "pesos con desviación 1", dy: -12 },
+      { vals: sim("tanh", "glorot", 10).zstd, color: TEA, label: "Glorot", dy: 22 }],
+      { lo: -1, hi: 2, title: "Desviación de z en cada capa (tanh)", bad: [0.5, "zona donde la tanh se satura"] });
+    logLines("drS1b", 560, 300, [
+      { vals: sim("relu", "glorot", 20).zstd, color: COR, label: "Glorot: la señal se apaga", dy: -12 },
+      { vals: sim("relu", "he", 20).zstd, color: TEA, label: "He: se mantiene", dy: -12 }],
+      { lo: -3, hi: 1, title: "Desviación de z en cada capa (ReLU)", badLow: [-1, "zona: señal casi apagada", true] });
   })();
 
-  /* ---------- fan_in y fan_out ---------- */
+  /* ---------- pendiente de la sigmoide frente a la ReLU ---------- */
   (function () {
-    var s = "", ins = [], outs = [], k, j;
-    for (k = 0; k < 4; k++) ins.push([90, 50 + k * 52]);
-    for (k = 0; k < 3; k++) outs.push([320, 76 + k * 52]);
-    ins.forEach(function (p) { outs.forEach(function (q) { s += line(p[0] + 16, p[1], q[0] - 20, q[1], "var(--axis)", null, 1.3, null, .7); }); });
-    ins.forEach(function (p, i) { s += circ(p[0], p[1], 15, "var(--paper-2)", MUT, 1.8) + text(p[0], p[1] + 5, "x" + "<tspan dy='4' style='font-size:11px'>" + (i + 1) + "</tspan>", "tk", "middle", null, 15, 700); });
-    outs.forEach(function (q) { s += circ(q[0], q[1], 19, "var(--indigo-soft)", IND, 2); });
-    s += text(90, 250, "fan_in = 4 entradas", "lb", "middle", AMB, 16, 700);
-    s += text(320, 250, "fan_out = 3 neuronas", "lb", "middle", AMB, 16, 700);
-    s += text(205, 20, "una capa densa", "tk", "middle", null, 15, 600);
-    $("drFan").innerHTML = s;
+    var x0 = 50, y0 = 250, w = 490, h = 200, zr = 5, s = "", k, a = [], b = [];
+    function X(z) { return x0 + (z + zr) / (2 * zr) * w; } function Y(v) { return y0 - v / 1.15 * h; }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.4) + line(X(0), y0, X(0), y0 - h, MUT, null, 1);
+    s += line(x0, Y(1), x0 + w, Y(1), "var(--grid)", null, 1.2, "4 4") + line(x0, Y(0.25), x0 + w, Y(0.25), "var(--grid)", null, 1.2, "4 4");
+    for (k = 0; k <= 200; k++) { var z = -zr + k / 100 * zr, q = 1 / (1 + Math.exp(-z)); a.push([X(z), Y(q * (1 - q))]); }
+    b = [[X(-zr), Y(0)], [X(0), Y(0)], [X(0), Y(1)], [X(zr), Y(1)]];
+    s += poly(b, TEA, 3.5) + poly(a, COR, 3.5);
+    s += text(x0 - 6, Y(1) + 5, "1", "tk", "end", null, 13) + text(x0 - 6, Y(0.25) + 5, "0,25", "tk", "end", null, 13) + text(x0 - 6, Y(0) + 5, "0", "tk", "end", null, 13);
+    s += text(X(2.6), Y(1) - 10, "pendiente de la ReLU: 1", "tk", "middle", TEA, 14, 700);
+    s += text(X(2.6), Y(0.25) - 10, "pendiente de la sigmoide: máx. 0,25", "tk", "middle", COR, 14, 700);
+    s += text(X(-2.6), Y(0.55), "ReLU: pendiente 0 para z negativo", "tk", "middle", TEA, 13, 700);
+    s += text(x0, 22, "Pendiente de la activación según su entrada z", "lb", "start", null, 15, 700);
+    [-4, -2, 0, 2, 4].forEach(function (t) { s += text(X(t), y0 + 18, String(t).replace("-", "−"), "tk", "middle", null, 12); });
+    s += text(x0 + w, y0 + 34, "z", "tk", "end", null, 14, 700);
+    $("drRelu").innerHTML = s;
+  })();
+
+  /* ---------- SELU: media y desviación por capa ---------- */
+  (function () {
+    var r = sim("selu", "lecun", 20), L = 20, x0 = 50, y0 = 250, w = 490, h = 200, s = "", k;
+    function X(k) { return x0 + (k + 0.5) / L * w; } function Y(v) { return y0 - (v + 0.5) / 2 * h; }
+    [-0.5, 0, 0.5, 1, 1.5].forEach(function (t) { s += line(x0, Y(t), x0 + w, Y(t), t === 0 || t === 1 ? MUT : "var(--grid)", null, t === 0 || t === 1 ? 1.3 : 1, t === 0 || t === 1 ? "5 4" : null); s += text(x0 - 8, Y(t) + 5, fmt(t, t % 1 ? 1 : 0).replace("-", "−"), "tk", "end", null, 13); });
+    var pm = r.hm.map(function (v, k) { return [X(k), Y(v)]; }), ps = r.hsd.map(function (v, k) { return [X(k), Y(v)]; });
+    s += poly(ps, TEA, 3.2) + poly(pm, IND, 3.2);
+    ps.forEach(function (p) { s += circ(p[0], p[1], 3.5, TEA, "var(--paper)", 1.2); }); pm.forEach(function (p) { s += circ(p[0], p[1], 3.5, IND, "var(--paper)", 1.2); });
+    s += text(x0 + w - 4, Y(1) - 12, "desviación ≈ 1", "tk", "end", TEA, 14, 700) + text(x0 + w - 4, Y(0) - 12, "media ≈ 0", "tk", "end", IND, 14, 700);
+    s += text(x0, 22, "Salida de cada capa con SELU", "lb", "start", null, 15, 700);
+    for (k = 0; k < L; k++) if (k % 2 === 1 || k === 0) s += text(X(k), y0 + 18, String(k + 1), "tk", "middle", null, 12);
+    s += text(x0 + w / 2, y0 + 36, "capa", "tk", "middle", null, 13);
+    $("drSelu").innerHTML = s;
+  })();
+
+  /* ---------- Gradient Clipping a lo largo del entrenamiento ---------- */
+  (function () {
+    var n = 60, x0 = 50, y0 = 250, w = 490, h = 200, s = "", k, raw = [], thr = 1;
+    seed = 9;
+    for (k = 0; k < n; k++) { var v = 0.35 + 0.35 * rnd(); if (k === 14 || k === 31 || k === 32 || k === 47) v = 3 + 5 * rnd(); raw.push(v); }
+    function X(k) { return x0 + (k + 0.5) / n * w; } function Y(v) { return y0 - Math.min(v, 9) / 9 * h; }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.4) + line(x0, y0, x0, y0 - h, MUT, null, 1.2);
+    s += line(x0, Y(thr), x0 + w, Y(thr), AMB, null, 2, "7 5") + text(x0 + w, Y(thr) - 8, "umbral", "tk", "end", AMB, 14, 700);
+    s += poly(raw.map(function (v, k) { return [X(k), Y(v)]; }), MUT, 2.2);
+    s += poly(raw.map(function (v, k) { return [X(k), Y(Math.min(v, thr))]; }), TEA, 3.2);
+    s += text(X(14) + 8, Y(raw[14]) + 4, "pico: el gradiente explota", "tk", "start", COR, 13, 700);
+    s += text(x0, 22, "Tamaño del gradiente en cada iteración", "lb", "start", null, 15, 700);
+    s += text(x0 + w / 2, y0 + 24, "iteraciones", "tk", "middle", null, 13);
+    $("drClipT").innerHTML = s;
   })();
 
   /* ---------- Leaky ReLU ---------- */
@@ -991,7 +1134,8 @@
     s += line(x0, Y(0), x0 + w, Y(0), MUT, null, 1.4) + line(X(0), Y(-1.5), X(0), Y(3.2), MUT, null, 1.2);
     s += line(x0, Y(-1), x0 + w, Y(-1), COR, null, 1.6, "6 5") + text(x0 + 4, Y(-1) + 18, "−α = −1", "tk", "start", COR, 14, 700);
     for (k = 0; k <= 140; k++) { var z = zr0 + k / 140 * (zr1 - zr0); p.push([X(z), Y(z < 0 ? Math.exp(z) - 1 : z)]); }
-    s += poly(p, TEA, 3.5);
+    s += poly([[X(zr0), Y(0)], [X(0), Y(0)], [X(zr1), Y(zr1)]], MUT, 2, "6 5") + poly(p, TEA, 3.5);
+    s += text(X(-3.9), 20, "verde: ELU · gris punteado: ReLU", "tk", "start", null, 13, 600);
     [-3, -2, -1, 1, 2, 3].forEach(function (t) { s += text(X(t), Y(0) + 18, String(t).replace("-", "−"), "tk", "middle", null, 12); });
     s += text(x0 + w, Y(0) - 8, "z", "tk", "end", null, 14, 700);
     $("drElu").innerHTML = s;
