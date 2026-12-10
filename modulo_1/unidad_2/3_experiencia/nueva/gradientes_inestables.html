@@ -288,186 +288,329 @@
   <div class="hd" style="position:relative">
     <p class="eyebrow">Unidad 2 · Experiencia · Parte 2 de 2</p>
     <h1>Gradientes <em>inestables</em></h1>
-    <p class="lead">Por qué una red con muchas capas puede dejar de aprender: gradientes que explotan y gradientes que se desvanecen.</p>
-    <div class="meta"><span>Deep Learning</span><span>Experiencia · Parte 2 · Gradientes inestables</span></div>
+    <p class="lead">Gradientes que se desvanecen y gradientes que explotan: qué son, por qué pasan y cómo se evitan.</p>
+    <div class="meta"><span>Deep Learning</span><span>Basado en Géron, capítulo 11</span></div>
   </div>
 </section>
 
 <section class="slide" data-title="Ruta">
   <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Tres etapas</h2>
-    <p class="lead" style="font-size:20px">En la Parte 1 vimos cómo saber si la red aprendió poco, lo justo o demasiado. Aquí el problema es otro: con muchas capas, la red puede <b>dejar de aprender</b> porque el gradiente explota o se desvanece.</p></div>
+    <p class="lead" style="font-size:20px">En la Parte 1 vimos cómo saber si la red aprendió poco, lo justo o demasiado. Aquí el problema es otro: en una red con muchas capas, las primeras capas pueden <b>dejar de aprender</b> o recibir correcciones descontroladas. Seguimos la sección «The Vanishing/Exploding Gradients Problems» del capítulo 11 de Géron.</p></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
-      <div class="ag"><span class="n">1</span><div><b>Cómo viaja el gradiente</b><span>¿Por qué el gradiente cambia de tamaño al recorrer las capas hacia atrás?</span></div></div>
-      <div class="ag"><span class="n">2</span><div><b>Explotan o se desvanecen</b><span>¿Cómo se ve cada caso en la pérdida, por qué pasa y qué probar?</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>Diagnóstico</b><span>¿Cómo reconocer cada problema en la pérdida?</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="Cada capa aprende con su gradiente">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Cómo viaja el gradiente</p><h2>El gradiente de cada capa</h2>
-    <p class="lead" style="font-size:20px">En cada step, el optimizador mueve cada peso de la red según su parte del gradiente. Si esa parte es demasiado pequeña o demasiado grande, la capa no aprende bien.</p></div>
-  <div class="bd">
-    <div class="eq"><div class="lbl">Actualización de un peso en un step</div>
-      <div class="math">\[ w^{[l]} \;\leftarrow\; w^{[l]} - \eta\, \nabla_{w^{[l]}} L \]</div>
-      <div style="font-size:18px;line-height:1.5;margin-top:6px;text-align:left;color:var(--muted)">
-        <div style="margin-bottom:3px">\(w^{[l]}\): un peso de la capa \(l\) (\(l = 1\) es la primera capa, junto a la entrada).</div>
-        <div style="margin-bottom:3px">\(\nabla_{w^{[l]}} L\): la parte del gradiente que le corresponde a ese peso: cuánto sube la pérdida \(L\) al aumentarlo.</div>
-        <div>\(\eta\) (tasa de aprendizaje): el tamaño del step. El peso se mueve \(\eta\) veces esa parte del gradiente.</div>
-      </div></div>
-    <div class="grid3" style="gap:18px">
-      <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">Tamaño útil</span><p style="font-size:17px">El peso se mueve un poco, en la dirección en que baja la pérdida. La capa aprende.</p></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Casi cero</span><p style="font-size:17px">El step es casi nulo: el peso no cambia y la capa <b>deja de aprender</b>.</p></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Enorme</span><p style="font-size:17px">El step es gigante: el peso salta lejos y la pérdida <b>se descontrola</b>.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="Cada capa amplifica o atenúa">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Cómo viaja el gradiente</p><h2>¿Por qué cambia el gradiente?</h2>
-    <p class="lead" style="font-size:20px">Si un peso de la capa 1 cambia un poco, ese cambio viaja hacia adelante por todas las capas hasta la pérdida \(L\). Cada capa lo <b>amplifica</b> o lo <b>atenúa</b>. El gradiente mide cuánto cambia \(L\), así que acumula todos esos efectos.</p></div>
-  <div class="bd">
-    <div class="chartbox" style="padding:8px 16px 4px">
-      <svg class="chart" id="drAmp" viewBox="0 0 1080 240" role="img" aria-label="Un cambio pequeño que se atenúa o se amplifica al pasar por las capas"></svg>
-    </div>
-    <div class="grid2" style="gap:18px">
-      <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:6px">El factor de una capa: a</span>
-        <p style="font-size:17px">Llamamos \(a\) al número por el que una capa multiplica el cambio que la atraviesa. Depende del <b>tamaño de sus pesos</b> y de la <b>pendiente de su activación</b> (cuánto cambia la salida de la activación cuando su entrada cambia un poco).</p></div>
-      <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:6px">En el backward</span>
-        <p style="font-size:17px">El backward calcula el gradiente recorriendo ese mismo camino al revés, de la pérdida hacia la capa 1. Por eso, al pasar por cada capa, el gradiente también queda <b>multiplicado por su factor</b> \(a\).</p></div>
+      <div class="ag"><span class="n">1</span><div><b>El problema</b><span>¿Qué le pasa al gradiente cuando viaja hacia atrás por muchas capas?</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>Las causas</b><span>¿Por qué pasa? La inicialización de los pesos y la sigmoide.</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>Inicialización de Glorot y He, activaciones que no se saturan, Batch Normalization y Gradient Clipping.</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="El gradiente viaja hacia atrás">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Cómo viaja el gradiente</p><h2>El factor se multiplica</h2>
-    <p class="lead" style="font-size:20px">Para ver la idea suponemos que todas las capas tienen el mismo factor \(a\) (en una red real cada capa tiene el suyo). Entonces el gradiente que llega a la capa 1 es el de la salida multiplicado por \(a\) una vez por capa.</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>El gradiente viaja de la salida a la entrada</h2>
+    <p class="lead" style="font-size:20px">El backpropagation recorre la red <b>de la capa de salida a la capa de entrada</b> y en el camino calcula el gradiente de la pérdida para cada peso. Con esos gradientes, el gradiente descendente da un step y actualiza todos los pesos.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:8px 16px 2px">
-      <svg class="chart" id="drBack" viewBox="0 0 1080 150" role="img" aria-label="El gradiente recorre las capas hacia atrás"></svg>
+      <svg class="chart" id="drBack" viewBox="0 0 1080 176" role="img" aria-label="El forward va de la entrada a la pérdida y el backward de la pérdida a la entrada"></svg>
     </div>
-    <div class="eq" style="padding:10px 26px 12px"><div class="lbl">Tamaño del gradiente en la primera capa</div>
-      <div class="math">\[ \text{gradiente en la capa 1} \;\approx\; a^{\,c} \times \text{gradiente en la salida} \]</div>
-      <div class="note">\(a\): factor de cada capa. \(c\): número de capas que atraviesa el gradiente desde la salida hasta la capa 1. \(a^{c}\): \(a\) multiplicado por sí mismo \(c\) veces. Gradiente en la salida: el que sale de la pérdida, antes de recorrer las capas.</div></div>
-    <div class="grid3" style="gap:16px">
-      <div class="card" style="padding:8px 18px"><p style="font-size:17px"><b style="color:var(--coral)">a menor que 1</b>: \(a^{c}\) se encoge hacia cero.</p></div>
-      <div class="card" style="padding:8px 18px"><p style="font-size:17px"><b style="color:var(--teal)">a cerca de 1</b>: \(a^{c}\) se mantiene cerca de 1.</p></div>
-      <div class="card" style="padding:8px 18px"><p style="font-size:17px"><b style="color:var(--coral)">a mayor que 1</b>: \(a^{c}\) crece sin control.</p></div>
-    </div>
+    <div class="eq" style="padding:10px 26px 12px"><div class="lbl">Un step del gradiente descendente, para cada peso</div>
+      <div class="math">\[ w \;\leftarrow\; w - \eta\, \frac{\partial L}{\partial w} \]</div>
+      <div class="note">\(w\): un peso de cualquier capa. \(\frac{\partial L}{\partial w}\): su gradiente, cuánto cambia la pérdida \(L\) si \(w\) cambia un poco. \(\eta\): la tasa de aprendizaje. Si el gradiente es casi cero, el peso no se mueve; si es enorme, el peso da un salto enorme.</div></div>
   </div>
 </section>
 
-<section class="slide" data-title="Actividad: el gradiente a través de las capas">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Actividad</p><h2>¿Cuánto gradiente llega?</h2>
-    <p class="lead" style="font-size:20px">La salida (derecha) recibe un gradiente de tamaño 1; cada barra es el tamaño con que llega a cada capa. La escala es <b>logarítmica</b>: cada línea horizontal vale 100 veces la de abajo, para que quepan valores enormes y diminutos.</p></div>
-  <div class="bd noclick">
-    <div class="row2 grow" style="grid-template-columns:1.3fr .7fr;align-items:start;gap:22px">
-      <div class="chartbox" style="padding:8px 14px 4px">
-        <svg class="chart" id="drGr" viewBox="0 0 640 396" role="img" aria-label="Tamaño del gradiente por capa"></svg>
+<section class="slide" data-title="Gradientes que se desvanecen">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes que se desvanecen</h2>
+    <p class="lead" style="font-size:20px">A menudo el gradiente se hace <b>cada vez más pequeño</b> a medida que el backpropagation baja hacia las capas inferiores. A esto se le llama <i>vanishing gradients</i>: gradientes que se desvanecen.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:8px 14px 2px">
+        <svg class="chart" id="drVan" viewBox="0 0 620 330" role="img" aria-label="Tamaño del gradiente por capa: diminuto en las primeras capas"></svg>
+        <p class="cap">Simulación de una red de 10 capas con sigmoide: tamaño medio del gradiente de los pesos de cada capa (escala logarítmica: cada línea vale 100 veces la de abajo). La armaremos en la actividad.</p>
       </div>
-      <div class="col" style="gap:10px">
-        <div class="card" style="padding:10px 18px"><p style="font-size:17px;color:var(--fg)"><b>Objetivo:</b> ver cómo crece o se encoge el gradiente con el número de capas.</p>
-          <p style="font-size:17px;margin-top:4px;color:var(--muted)">1. Elige \(a\) y el número de capas \(c\).<br>2. Pulsa «Propagar».<br>3. Compara 3 capas con 20.</p></div>
-        <div class="card ctl" style="padding:10px 18px;gap:8px">
-          <div style="display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font:600 17px var(--text)"><span>Factor \(a\)</span><select id="drGrA" aria-label="Factor por capa"></select></div>
-          <div style="display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font:600 17px var(--text)"><span>Capas \(c\)</span><input type="number" id="drGrC" min="1" max="20" step="1" value="10" aria-label="Número de capas"></div>
-          <div class="btns"><button type="button" id="drGrGo" class="on">Propagar</button><button type="button" id="drGrRe">Reiniciar</button></div>
-        </div>
-        <div class="kpi" style="padding:8px 16px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Gradiente en la capa 1 (\(a^{c}\))</div><div class="v" id="drGrV" style="font-size:28px"></div><div class="s" id="drGrS"></div></div>
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Qué le pasa a la red</span>
+          <p style="font-size:17px">El step del gradiente descendente deja los pesos de las capas inferiores <b>prácticamente sin cambios</b>.</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Consecuencia</span>
+          <p style="font-size:17px">Esas capas se quedan casi con sus pesos iniciales y el entrenamiento <b>nunca converge a una buena solución</b>.</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-indigo" style="margin-bottom:6px">Vocabulario</span>
+          <p style="font-size:17px"><b>Capas inferiores</b>: las cercanas a la entrada. <b>Capas superiores</b>: las cercanas a la salida.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="Gradientes que explotan">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Explotan o se desvanecen</p><h2>Gradientes que explotan</h2>
-    <p class="lead" style="font-size:20px">Si \(a\) es mayor que 1, el gradiente crece capa tras capa y llega enorme a las primeras capas. Cada step mueve sus pesos <b>demasiado lejos</b> y el entrenamiento se descontrola. Suele pasar cuando los pesos iniciales son demasiado grandes.</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes que explotan</h2>
+    <p class="lead" style="font-size:20px">A veces pasa lo contrario: el gradiente se hace <b>cada vez más grande</b> hacia las capas inferiores. A esto se le llama <i>exploding gradients</i>: gradientes que explotan.</p></div>
   <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:start;gap:22px">
-      <div class="chartbox" style="padding:10px 14px 4px">
-        <svg class="chart" id="drExp" viewBox="0 0 600 330" role="img" aria-label="Pérdida inestable que termina en NaN"></svg>
+    <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:8px 14px 2px">
+        <svg class="chart" id="drExp" viewBox="0 0 620 330" role="img" aria-label="Tamaño del gradiente por capa: enorme en las primeras capas"></svg>
+        <p class="cap">Simulación de una red de 10 capas con pesos iniciales grandes: el gradiente de la capa 1 es miles de veces el de la capa 10.</p>
       </div>
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">Cómo reconocerlo</span>
-          <p style="font-size:17px">• La pérdida <b>salta bruscamente</b> de una iteración a otra, en vez de bajar.<br>• Termina apareciendo <b>NaN</b> en la pérdida.</p></div>
-        <div class="card" style="padding:10px 20px"><span class="tag" style="background:var(--paper-2);color:var(--muted);margin-bottom:6px">Qué es NaN</span>
-          <p style="font-size:17px">Sigla de <i>Not a Number</i>, «no es un número». El computador la muestra cuando los valores crecen más de lo que puede guardar y el cálculo ya no da un número válido. Desde ahí, el entrenamiento no se recupera.</p></div>
-        <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:6px">Qué probar</span>
-          <p style="font-size:17px">Menos capas y una buena inicialización de los pesos (se explican en la diapositiva 10).</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Qué le pasa a la red</span>
+          <p style="font-size:17px">Las capas inferiores reciben actualizaciones de los pesos <b>desmesuradamente grandes</b>.</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Consecuencia</span>
+          <p style="font-size:17px">El algoritmo <b>diverge</b>: cada step lanza los pesos lejos, la pérdida sube en vez de bajar y el entrenamiento no llega a ninguna solución.</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-indigo" style="margin-bottom:6px">Dónde aparece</span>
+          <p style="font-size:17px">Sobre todo en las <b>redes recurrentes</b>, que verás en el Módulo 2.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Gradientes que se desvanecen">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Explotan o se desvanecen</p><h2>Gradientes que se desvanecen</h2>
-    <p class="lead" style="font-size:20px">Si \(a\) es menor que 1, el gradiente se encoge capa tras capa y llega casi en cero a las primeras capas. Sus pesos <b>casi no cambian</b>: se quedan con sus valores iniciales y esas capas no aprenden.</p></div>
+<section class="slide" data-title="Gradientes inestables">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Gradientes inestables</h2>
+    <p class="lead" style="font-size:20px">En general, las redes profundas sufren de <b>gradientes inestables</b>: como el gradiente llega con tamaños muy distintos a cada capa, <b>cada capa aprende a una velocidad muy distinta</b>.</p></div>
   <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:start;gap:22px">
-      <div class="chartbox" style="padding:10px 14px 4px">
-        <svg class="chart" id="drVan" viewBox="0 0 600 330" role="img" aria-label="Pérdida estancada frente a una red sana"></svg>
+    <div class="grid3" style="gap:18px">
+      <div class="card" style="padding:14px 20px"><span class="tag t-amber" style="margin-bottom:6px">Un problema antiguo</span>
+        <p style="font-size:17px">Se observó en la práctica hace mucho tiempo y fue una de las razones por las que las redes profundas se <b>abandonaron a comienzos de los años 2000</b>. No estaba claro qué hacía tan inestables los gradientes.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-indigo" style="margin-bottom:6px">2010: Glorot y Bengio</span>
+        <p style="font-size:17px">Xavier Glorot y Yoshua Bengio publicaron un artículo que aclaró buena parte del problema. Encontraron varios «sospechosos».</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-coral" style="margin-bottom:6px">Los dos principales</span>
+        <p style="font-size:17px">1. La <b>inicialización</b> más popular de la época: pesos al azar con una normal de media 0 y desviación estándar 1.<br>2. La función de activación <b>sigmoide</b> (o logística).</p></div>
+    </div>
+    <p class="txt" style="font-size:19px;color:var(--muted)">La etapa 2 explica por qué esa combinación hace fallar el entrenamiento. La etapa 3 presenta las soluciones que salieron de ese diagnóstico.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="La varianza crece">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Las causas</p><h2>Primer sospechoso: los pesos iniciales</h2>
+    <p class="lead" style="font-size:20px">Con pesos iniciales de desviación estándar 1, la <b>varianza de la salida de cada capa es mucho mayor que la varianza de su entrada</b>. La varianza mide qué tan dispersos están los valores alrededor de su media.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1.2fr .8fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:8px 14px 2px">
+        <svg class="chart" id="drVar" viewBox="0 0 640 318" role="img" aria-label="Distribución de z con pesos N(0,1) frente a pesos pequeños, sobre la curva sigmoide"></svg>
+        <p class="cap">Valores de \(z\) que llegan a la sigmoide en una capa de 100 entradas, con entradas de desviación 1. Gris: la sigmoide. Sombreado: las zonas donde la sigmoide es plana.</p>
       </div>
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">Cómo reconocerlo</span>
-          <p style="font-size:17px">La pérdida <b>casi no cambia</b> desde las primeras iteraciones. En el subajuste, en cambio, la pérdida baja y luego se queda alta.</p></div>
-        <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:6px">Una causa frecuente</span>
-          <p style="font-size:17px">Usar <b>sigmoide</b> o <b>tanh</b> como activación en las capas ocultas: su pendiente es pequeña y achica el factor \(a\) de cada capa (siguiente diapositiva).</p></div>
-        <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:6px">Qué probar</span>
-          <p style="font-size:17px">Menos capas, una buena inicialización y ReLU en las capas ocultas (diapositiva 10).</p></div>
+        <div class="eq" style="padding:10px 20px 12px"><div class="lbl">Lo que calcula cada neurona</div>
+          <div class="math" style="font-size:22px">\[ z = w_1x_1 + w_2x_2 + \dots + w_nx_n + b \]</div>
+          <div class="note" style="font-size:16px">\(n\): número de entradas de la capa. \(z\) es la entrada de la función de activación.</div></div>
+        <div class="card" style="padding:10px 20px"><p style="font-size:17px">\(z\) suma <b>muchos términos</b>. Con \(n = 100\) y pesos de desviación 1, \(z\) queda con una desviación cercana a \(\sqrt{100} = 10\): diez veces la de cada entrada.</p></div>
+        <div class="card" style="padding:10px 20px"><p style="font-size:17px">Hacia adelante, la varianza sigue creciendo capa tras capa hasta que la función de activación se <b>satura</b> en las capas superiores.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Sigmoide, tanh y ReLU">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Explotan o se desvanecen</p><h2>Sigmoide y tanh</h2>
-    <p class="lead" style="font-size:20px">El factor \(a\) de una capa incluye la <b>pendiente de su activación</b>: cuánto cambia la salida \(g(z)\) cuando la entrada \(z\) de la activación cambia un poco. Si la pendiente es menor que 1, la capa achica el gradiente.</p></div>
+<section class="slide" data-title="La sigmoide se satura">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Las causas</p><h2>Segundo sospechoso: la sigmoide se satura</h2>
+    <p class="lead" style="font-size:20px">Cuando la entrada \(z\) es grande, positiva o negativa, la sigmoide se queda <b>pegada en 0 o en 1</b>: se satura. Ahí su derivada es <b>casi cero</b>.</p></div>
   <div class="bd">
-    <div class="grid3" style="gap:18px">
-      <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Sigmoide</span>
-        <svg class="chart" id="drAct0" viewBox="0 0 300 172" aria-hidden="true"></svg>
-        <p style="font-size:17px;margin-top:4px">Su pendiente <b>nunca pasa de 0,25</b>. Cada capa con sigmoide divide el gradiente por 4 o más.</p></div>
-      <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Tanh</span>
-        <svg class="chart" id="drAct1" viewBox="0 0 300 172" aria-hidden="true"></svg>
-        <p style="font-size:17px;margin-top:4px">Llega a 1 solo en \(z = 0\). Si \(z\) se aleja de 0, la pendiente cae casi a cero.</p></div>
-      <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">ReLU</span>
-        <svg class="chart" id="drAct2" viewBox="0 0 300 172" aria-hidden="true"></svg>
-        <p style="font-size:17px;margin-top:4px">Pendiente <b>exactamente 1</b> si \(z\) es positivo: el gradiente pasa sin encogerse.</p></div>
+    <div class="row2 grow" style="grid-template-columns:1.2fr .8fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:8px 14px 2px">
+        <svg class="chart" id="drSat" viewBox="0 0 640 330" role="img" aria-label="Saturación de la función sigmoide y su derivada"></svg>
+        <p class="cap">Basada en la Figura 11-1 de Géron («Logistic activation function saturation»), con la derivada añadida.</p>
+      </div>
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:6px">En el backward</span>
+          <p style="font-size:17px">En el backward, el gradiente pasa por la derivada de la activación. Si la neurona está saturada, <b>casi no hay gradiente que propagar</b> hacia atrás, y lo poco que queda se va diluyendo capa tras capa. A las capas inferiores no les llega nada.</p></div>
+        <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:6px">Un agravante</span>
+          <p style="font-size:17px">La sigmoide tiene <b>media 0,5</b>, no 0: sus salidas son siempre positivas. Esto empeora la saturación. La <b>tanh</b> tiene media 0 y funciona algo mejor en redes profundas.</p></div>
+      </div>
     </div>
-    <p class="txt" style="font-size:19px;color:var(--muted)">La sigmoide sí es adecuada en la <b>capa de salida</b> de una clasificación binaria: es una sola capa (no se multiplica muchas veces) y su salida, entre 0 y 1, se lee como una probabilidad.</p>
   </div>
 </section>
 
-<section class="slide" data-title="Qué probar con gradientes inestables">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Explotan o se desvanecen</p><h2>Qué hacer contra los gradientes inestables</h2>
-    <p class="lead" style="font-size:20px">Las tres ideas buscan lo mismo: que el gradiente llegue a la capa 1 con un tamaño útil, es decir, que \(a^{c}\) (el factor de cada capa \(a\), multiplicado una vez por cada una de las \(c\) capas) no se aleje mucho de 1.</p></div>
+<section class="slide" data-title="La cadena completa">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Las causas</p><h2>Los dos sospechosos juntos</h2>
+    <p class="lead" style="font-size:20px">La inicialización hace crecer la varianza al avanzar. La sigmoide convierte esa varianza grande en saturación, y la saturación apaga el gradiente al volver.</p></div>
   <div class="bd">
-    <div class="grid3" style="gap:18px">
-      <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">Menos capas</span>
-        <p style="font-size:17px">Con menos capas, \(c\) es más pequeño y \(a\) se multiplica menos veces. Sirve si el problema no necesita una red tan profunda.</p>
-        <p style="font-size:17px;margin-top:8px;color:var(--muted)"><b>Sirve para:</b> gradientes que explotan y que se desvanecen.</p></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">Buena inicialización</span>
-        <p style="font-size:17px"><b>Inicializar</b> es dar a cada peso su valor de partida, al azar, antes del primer step. Pesos iniciales muy grandes dan \(a\) mayor que 1; muy pequeños, menor que 1. Una buena inicialización elige la escala del azar según el número de entradas de cada capa para que \(a\) quede cerca de 1.</p>
-        <p style="font-size:17px;margin-top:8px;color:var(--muted)"><b>Sirve para:</b> gradientes que explotan y que se desvanecen.</p></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">ReLU en las capas ocultas</span>
-        <p style="font-size:17px">En lugar de sigmoide o tanh. Su pendiente es 1 para entradas positivas, así que no achica el factor \(a\). La sigmoide sigue siendo útil en la capa de salida de una clasificación binaria.</p>
-        <p style="font-size:17px;margin-top:8px;color:var(--muted)"><b>Sirve para:</b> gradientes que se desvanecen.</p></div>
+    <div class="tag t-indigo" style="align-self:flex-start;margin:0">Hacia adelante (forward)</div>
+    <div class="steps-v">
+      <div class="card"><p style="font-size:17px"><b>Pesos iniciales</b> al azar con desviación 1.</p></div><span class="arrow">→</span>
+      <div class="card"><p style="font-size:17px">La <b>varianza crece</b> capa tras capa: los valores de \(z\) son cada vez más grandes.</p></div><span class="arrow">→</span>
+      <div class="card"><p style="font-size:17px">En las capas superiores, \(z\) cae en las zonas planas: la sigmoide <b>se satura</b>.</p></div>
     </div>
-    <p class="txt" style="font-size:19px;color:var(--muted)">La inicialización de los pesos se estudia en la lectura que sigue a esta presentación.</p>
+    <div class="tag t-amber" style="align-self:flex-start;margin:6px 0 0">Hacia atrás (backward)</div>
+    <div class="steps-v">
+      <div class="card"><p style="font-size:17px">En las neuronas saturadas la <b>derivada es casi 0</b>.</p></div><span class="arrow">→</span>
+      <div class="card"><p style="font-size:17px">Casi no hay gradiente que propagar, y lo poco que hay <b>se diluye</b> en cada capa.</p></div><span class="arrow">→</span>
+      <div class="card"><p style="font-size:17px">Las <b>capas inferiores</b> no reciben gradiente y <b>no aprenden</b>.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="slide" data-title="Guía de diagnóstico">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Diagnóstico</p><h2>Guía de diagnóstico</h2>
-    <p class="lead" style="font-size:20px">Durante el entrenamiento, mira siempre las curvas de pérdida de entrenamiento y de validación. Cada problema deja una huella distinta en ellas.</p></div>
+<section class="slide" data-title="Actividad: dentro de una red profunda">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Actividad</p><h2>Mira dentro de una red profunda</h2>
+    <p class="lead" style="font-size:18px">Simulación real: una red con 100 neuronas por capa recibe 100 ejemplos al azar, hace el forward y el backward, y medimos cada capa (escalas logarítmicas).</p></div>
+  <div class="bd noclick" style="gap:10px">
+    <div class="pg-bar" style="padding:8px 14px">
+      <div class="f"><span>Activación</span><select id="drSmA" aria-label="Función de activación"><option value="sig">Sigmoide</option><option value="tanh">Tanh</option><option value="relu">ReLU</option></select></div>
+      <div class="f"><span>Pesos iniciales</span><select id="drSmI" aria-label="Inicialización"><option value="n01">Normal, desviación 1</option><option value="glorot">Glorot (σ² = 1/fan_avg)</option><option value="he">He (σ² = 2/fan_in)</option></select></div>
+      <div class="f" style="flex:.45"><span>Capas</span><input type="number" id="drSmL" min="2" max="20" step="1" value="10" aria-label="Número de capas" style="height:38px;font:600 15px var(--text);padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg)"></div>
+      <div class="btns" style="flex:.8;margin:0"><button type="button" id="drSmGo" class="on">Calcular</button><button type="button" id="drSmRe">Reiniciar</button></div>
+    </div>
+    <div class="row2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+      <div class="chartbox" style="padding:6px 10px 0"><svg class="chart" id="drSmF" viewBox="0 0 540 226" role="img" aria-label="Desviación de z por capa"></svg></div>
+      <div class="chartbox" style="padding:6px 10px 0"><svg class="chart" id="drSmB" viewBox="0 0 540 226" role="img" aria-label="Tamaño del gradiente por capa"></svg></div>
+    </div>
+    <div class="row2" style="grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch">
+      <div class="kpi" style="padding:8px 18px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Qué pasa</div><div class="s" id="drSmV" style="font-size:16px;color:var(--fg);line-height:1.4"></div></div>
+      <div class="card" style="padding:8px 16px"><p style="font-size:15px;line-height:1.4"><b>Prueba:</b> 1) sigmoide + normal; 2) tanh + normal; 3) tanh + Glorot; 4) ReLU con cada inicialización; 5) sigmoide + Glorot con 20 capas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="La idea de Glorot y Bengio">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Las soluciones</p><h2>Que la señal fluya en los dos sentidos</h2>
+    <p class="lead" style="font-size:20px">Glorot y Bengio señalan que la señal debe fluir bien <b>en las dos direcciones</b>: hacia adelante al predecir y hacia atrás al propagar el gradiente. No queremos que se apague, ni que explote y sature las activaciones.</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:8px 16px 2px">
+      <svg class="chart" id="drFlow" viewBox="0 0 1080 150" role="img" aria-label="Una capa con la misma varianza a la entrada y a la salida, en los dos sentidos"></svg>
+    </div>
+    <div class="grid4" style="gap:14px">
+      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">1 · Inicialización</span><p style="font-size:16px">Glorot y He: escoger la escala de los pesos iniciales.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">2 · Activaciones</span><p style="font-size:16px">Funciones que no se saturan: ReLU y sus variantes.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">3 · Batch Norm.</span><p style="font-size:16px">Normalizar las entradas de cada capa durante todo el entrenamiento.</p></div>
+      <div class="card" style="padding:10px 16px"><span class="tag t-teal" style="margin-bottom:4px">4 · Clipping</span><p style="font-size:16px">Recortar el gradiente si pasa de un umbral (contra los que explotan).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Inicialización de Glorot">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 1 · Inicialización</p><h2>Inicialización de Glorot (o Xavier)</h2>
+    <p class="lead" style="font-size:20px">Para que la señal fluya, la varianza de la salida de cada capa debe ser igual a la de su entrada, y el gradiente debe tener la misma varianza antes y después de atravesar la capa hacia atrás.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:8px 12px 2px">
+        <svg class="chart" id="drFan" viewBox="0 0 440 268" role="img" aria-label="Una capa con 4 entradas y 3 neuronas: fan_in 4, fan_out 3"></svg>
+        <p class="cap">\(\text{fan}_{\text{in}}\): número de entradas de la capa. \(\text{fan}_{\text{out}}\): número de neuronas de la capa.</p>
+      </div>
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 20px"><p style="font-size:17px">No se pueden garantizar las dos condiciones a la vez, salvo que \(\text{fan}_{\text{in}} = \text{fan}_{\text{out}}\). Glorot y Bengio propusieron un <b>compromiso</b> que funciona muy bien en la práctica: usar el promedio \(\text{fan}_{\text{avg}} = (\text{fan}_{\text{in}} + \text{fan}_{\text{out}})/2\).</p></div>
+        <div class="eq" style="padding:10px 22px 12px"><div class="lbl">Ecuación 11-1 · Inicialización de Glorot (activación sigmoide)</div>
+          <div class="note" style="font-size:17px;color:var(--fg)">Pesos al azar con una normal de media 0 y varianza \(\sigma^2 = \dfrac{1}{\text{fan}_{\text{avg}}}\),<br>o con una uniforme entre \(-r\) y \(+r\), con \(r = \sqrt{\dfrac{3}{\text{fan}_{\text{avg}}}}\).</div></div>
+        <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con \(\text{fan}_{\text{in}}\) en lugar de \(\text{fan}_{\text{avg}}\) se obtiene la <b>inicialización de LeCun</b> (años 90). Tardó más de una década reconocer la importancia de este truco: acelera mucho el entrenamiento y es uno de los que hicieron posible el deep learning.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Inicialización según la activación">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 1 · Inicialización</p><h2>Cada activación, su inicialización</h2>
+    <p class="lead" style="font-size:20px">Otros artículos propusieron estrategias parecidas para otras funciones de activación. Solo cambian la escala de la varianza y si usan \(\text{fan}_{\text{avg}}\) o \(\text{fan}_{\text{in}}\). La de ReLU se llama <b>inicialización de He</b>, por el primer autor del artículo.</p></div>
   <div class="bd">
     <table>
-      <tr><th>Problema</th><th>Lo que ves en la pérdida</th><th>Qué probar</th></tr>
-      <tr><td>Explotan</td><td>Saltos bruscos entre iteraciones; aparece NaN</td><td>Menos capas; buena inicialización</td></tr>
-      <tr><td>Se desvanecen</td><td>Casi no cambia desde el comienzo</td><td>Menos capas; buena inicialización; ReLU en capas ocultas</td></tr>
+      <tr><th>Inicialización</th><th>Funciones de activación</th><th>σ² (normal)</th></tr>
+      <tr><td>Glorot</td><td>Ninguna, tanh, sigmoide, softmax</td><td>\(1/\text{fan}_{\text{avg}}\)</td></tr>
+      <tr><td>He</td><td>ReLU y sus variantes (incluida ELU)</td><td>\(2/\text{fan}_{\text{in}}\)</td></tr>
+      <tr><td>LeCun</td><td>SELU</td><td>\(1/\text{fan}_{\text{in}}\)</td></tr>
     </table>
-    <p class="txt" style="font-size:19px;color:var(--muted)">Estos dos problemas tienen que ver con <b>si puede</b> aprender el modelo: el gradiente no llega con un tamaño útil a todas las capas. El subajuste y el sobreajuste (Parte 1) tienen que ver con <b>cuánto</b> aprende.</p>
+    <p class="txt" style="font-size:18px;color:var(--muted)">Tabla 11-1 de Géron. Para la uniforme se usa \(r = \sqrt{3\sigma^2}\). La ReLU anula la mitad de los valores (los negativos), por eso He duplica la varianza: \(2\) en lugar de \(1\). Compruébalo en la actividad: ReLU con Glorot apaga la señal; ReLU con He la mantiene.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="ReLU y Leaky ReLU">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>Activaciones que no se saturan: ReLU y Leaky ReLU</h2>
+    <p class="lead" style="font-size:20px">Parte del problema era la mala elección de la activación. La <b>ReLU</b> funciona mucho mejor en redes profundas, sobre todo porque <b>no se satura para valores positivos</b> (y porque es rápida de calcular). Pero no es perfecta.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
+      <div class="chartbox" style="padding:8px 12px 2px">
+        <svg class="chart" id="drLeaky" viewBox="0 0 480 270" role="img" aria-label="Leaky ReLU: como ReLU pero con una pendiente pequeña para valores negativos"></svg>
+        <div class="ctl" style="padding:2px 8px 8px"><div style="display:grid;grid-template-columns:1fr 150px;align-items:center;gap:10px;font:600 16px var(--text)"><span>Pendiente \(\alpha\) para \(z &lt; 0\)</span><select id="drLkA" aria-label="Valor de alfa"><option value="0">0 (ReLU)</option><option value="0.01">0,01 (típico)</option><option value="0.1">0,1</option><option value="0.2" selected>0,2</option><option value="0.3">0,3</option></select></div></div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:4px">Neuronas muertas (dying ReLUs)</span>
+          <p style="font-size:16px">Si los pesos de una neurona cambian de modo que su \(z\) es <b>negativo para todos los ejemplos</b>, la neurona solo devuelve 0. Como la derivada de la ReLU es 0 para \(z\) negativo, el gradiente descendente ya no la mueve: <b>muere</b>. A veces muere la mitad de la red, sobre todo con una tasa de aprendizaje grande.</p></div>
+        <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Leaky ReLU</span>
+          <p style="font-size:16px">\(\text{LeakyReLU}_\alpha(z) = \max(\alpha z,\, z)\). La pequeña pendiente \(\alpha\) para \(z &lt; 0\) hace que la neurona <b>nunca muera del todo</b> y pueda volver a activarse. En la práctica, las variantes «con fuga» suelen funcionar mejor que la ReLU.</p></div>
+        <div class="card" style="padding:10px 20px"><p style="font-size:16px"><b>Variantes:</b> RReLU, con \(\alpha\) al azar durante el entrenamiento (también reduce el sobreajuste); PReLU, que aprende \(\alpha\) con el backpropagation (buena con muchos datos, puede sobreajustar con pocos).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="ELU y SELU">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>ELU y SELU</h2>
+    <p class="lead" style="font-size:20px">En 2015 se propuso la <b>ELU</b> (<i>exponential linear unit</i>), que superó a todas las variantes de ReLU: entrenó más rápido y la red funcionó mejor en el conjunto de prueba.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:.85fr 1.15fr;align-items:start;gap:22px">
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:8px 12px 2px">
+          <svg class="chart" id="drElu" viewBox="0 0 440 210" role="img" aria-label="Función de activación ELU con alfa igual a 1"></svg>
+          <p class="cap">Basada en la Figura 11-3 de Géron (\(\alpha = 1\)).</p>
+        </div>
+        <div class="eq" style="padding:8px 20px 10px"><div class="lbl">Ecuación 11-2 · ELU</div>
+          <div class="math" style="font-size:21px">\[ \text{ELU}_\alpha(z) = \begin{cases} \alpha\,(e^{z} - 1) & \text{si } z &lt; 0 \\ z & \text{si } z \ge 0 \end{cases} \]</div></div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Ventajas de la ELU frente a la ReLU</span>
+          <p style="font-size:16px">• Toma valores negativos cuando \(z &lt; 0\): la salida media queda <b>más cerca de 0</b>, lo que ayuda contra los gradientes que se desvanecen. \(\alpha\) es el valor al que se acerca para \(z\) muy negativo (suele ser 1).<br>• Su gradiente no es 0 para \(z &lt; 0\): <b>no hay neuronas muertas</b>.<br>• Con \(\alpha = 1\) es suave en todo punto, también en \(z = 0\), lo que acelera el gradiente descendente.</p>
+          <p style="font-size:16px;margin-top:6px"><b>Desventaja:</b> la exponencial la hace más lenta de calcular que la ReLU.</p></div>
+        <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:4px">SELU (2017): ELU escalada</span>
+          <p style="font-size:16px">Si la red es una pila de capas densas y todas las ocultas usan SELU, la red se <b>autonormaliza</b>: la salida de cada capa tiende a conservar media 0 y desviación 1 durante el entrenamiento, y eso resuelve el problema. Condiciones: entradas estandarizadas (media 0, desviación 1), pesos con inicialización de LeCun normal y arquitectura secuencial (en redes recurrentes o con conexiones que se saltan capas, la autonormalización no está garantizada).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="¿Qué activación usar?">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 2 · Activaciones</p><h2>¿Qué activación usar en las capas ocultas?</h2>
+    <p class="lead" style="font-size:20px">Depende del problema, pero en general Géron propone este orden, de mejor a peor:</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:10px 16px 6px"><svg class="chart" id="drRank" viewBox="0 0 1080 96" role="img" aria-label="SELU mayor que ELU mayor que leaky ReLU mayor que ReLU mayor que tanh mayor que sigmoide"></svg></div>
+    <div class="grid2" style="gap:14px">
+      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Si la arquitectura impide que la red se autonormalice, la <b>ELU</b> puede funcionar mejor que la SELU (la SELU no es suave en \(z = 0\)).</p></div>
+      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Si importa mucho el tiempo de respuesta al predecir, la <b>leaky ReLU</b>.</p></div>
+      <div class="card" style="padding:10px 20px"><p style="font-size:17px">Con tiempo y cómputo de sobra, compara otras con validación cruzada: <b>RReLU</b> si la red sobreajusta, <b>PReLU</b> si hay muchísimos datos.</p></div>
+      <div class="card" style="padding:10px 20px"><p style="font-size:17px">La <b>ReLU</b> es, de lejos, la más usada: muchas librerías y aceleradores la optimizan. Si la prioridad es la velocidad, puede seguir siendo la mejor opción.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Batch Normalization">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 3</p><h2>Batch Normalization</h2>
+    <p class="lead" style="font-size:19px">La inicialización de He con ELU o ReLU reduce el riesgo <b>al comienzo</b>, pero no garantiza que el problema no vuelva <b>durante</b> el entrenamiento. Batch Normalization (BN) agrega una operación antes o después de la activación de cada capa oculta.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="eq" style="padding:10px 22px 10px"><div class="lbl">Ecuación 11-3 · Para cada entrada, en cada minibatch</div>
+        <div class="math" style="font-size:20px">\[ \begin{aligned} \mu_B &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} x^{(i)} \\ \sigma_B^2 &amp;= \tfrac{1}{m_B}\textstyle\sum_{i=1}^{m_B} \big(x^{(i)} - \mu_B\big)^2 \\ \hat{x}^{(i)} &amp;= \dfrac{x^{(i)} - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}} \\ z^{(i)} &amp;= \gamma \otimes \hat{x}^{(i)} + \beta \end{aligned} \]</div>
+        <div class="note" style="font-size:15px;line-height:1.4">\(m_B\): ejemplos del minibatch. \(\mu_B\), \(\sigma_B\): media y desviación de cada entrada en el minibatch (de ahí el nombre). \(\hat{x}^{(i)}\): la entrada centrada en 0 y normalizada. \(\varepsilon\): número diminuto (p. ej. \(10^{-5}\)) que evita dividir por cero. \(\gamma\) (escala) y \(\beta\) (desplazamiento): parámetros que la capa <b>aprende</b>. \(\otimes\): multiplicación elemento a elemento.</div></div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drBn" viewBox="0 0 540 230" role="img" aria-label="Valores de una entrada antes de BN, normalizados y escalados"></svg>
+          <p class="cap">Los valores de una entrada en un minibatch: tal como llegan, después de centrar y normalizar, y después de escalar y desplazar (aquí \(\gamma = 0{,}5\), \(\beta = 2\)).</p></div>
+        <div class="card" style="padding:10px 18px"><p style="font-size:16px">Así, la capa <b>aprende la escala y la media óptimas</b> de sus entradas. Como primera capa de la red, BN puede reemplazar la estandarización de los datos (de forma aproximada: solo mira un batch a la vez).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Batch Normalization al predecir">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 3</p><h2>Batch Normalization: entrenar y predecir</h2>
+    <p class="lead" style="font-size:20px">Al predecir puede llegar un solo ejemplo, o un batch muy pequeño: no hay cómo calcular una media y una desviación confiables. Por eso BN <b>no calcula lo mismo</b> durante el entrenamiento y después.</p></div>
+  <div class="bd">
+    <div class="grid2" style="gap:16px">
+      <div class="card" style="padding:10px 20px"><span class="tag t-indigo" style="margin-bottom:4px">Durante el entrenamiento</span>
+        <p style="font-size:16px">Usa la media y la desviación <b>del minibatch actual</b>. Al mismo tiempo, va calculando una <b>media móvil</b> de esas medias y desviaciones.</p></div>
+      <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Al predecir</span>
+        <p style="font-size:16px">Usa la media \(\mu\) y la desviación \(\sigma\) <b>finales</b>, las de la media móvil, en lugar de las del batch.</p></div>
+    </div>
+    <div class="card" style="padding:10px 20px"><p style="font-size:16px"><b>Cuatro vectores de parámetros por capa BN:</b> \(\gamma\) y \(\beta\) se aprenden con el backpropagation; \(\mu\) y \(\sigma\) se estiman con la media móvil durante el entrenamiento, pero solo se usan después.</p></div>
+    <div class="grid2" style="gap:16px">
+      <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Lo que logra</span>
+        <p style="font-size:16px">• Reduce tanto los gradientes que se desvanecen que permite usar incluso tanh y sigmoide.<br>• La red depende mucho menos de la inicialización.<br>• Permite tasas de aprendizaje mucho más grandes: aprende más rápido.<br>• Actúa como regularizador.</p></div>
+      <div class="card" style="padding:10px 20px"><span class="tag t-coral" style="margin-bottom:4px">Lo que cuesta</span>
+        <p style="font-size:16px">• Agrega complejidad al modelo.<br>• Las predicciones son algo más lentas por el cálculo extra en cada capa.<br>• ¿Antes o después de la activación? Los autores la ponen antes; depende del problema: se puede probar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Gradient Clipping">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Solución 4</p><h2>Gradient Clipping</h2>
+    <p class="lead" style="font-size:20px">Contra los gradientes que explotan: <b>recortar el gradiente</b> durante el backpropagation para que nunca pase de un umbral. Se usa sobre todo en redes recurrentes, donde BN es difícil de aplicar; en las demás redes, BN suele bastar.</p></div>
+  <div class="bd">
+    <div class="chartbox" style="padding:8px 14px 2px"><svg class="chart" id="drClip" viewBox="0 0 1080 192" role="img" aria-label="El vector gradiente 0,9 y 100 recortado por valor y por norma"></svg></div>
+    <div class="grid2" style="gap:16px">
+      <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:4px">Por valor (umbral 1)</span>
+        <p style="font-size:16px">Cada componente del gradiente se recorta entre −1 y 1: \([0{,}9;\ 100]\) pasa a \([0{,}9;\ 1{,}0]\). Puede <b>cambiar la dirección</b>: antes apuntaba casi por el segundo eje, ahora casi en diagonal. En la práctica funciona bien.</p></div>
+      <div class="card" style="padding:10px 20px"><span class="tag t-teal" style="margin-bottom:4px">Por norma (umbral 1)</span>
+        <p style="font-size:16px">Si la longitud (norma \(\ell_2\)) del gradiente pasa de 1, se encoge el vector entero: \([0{,}9;\ 100]\) pasa a \([0{,}00899964;\ 0{,}9999595]\). <b>Conserva la dirección</b>, pero casi borra la primera componente.</p></div>
+    </div>
+    <p class="txt" style="font-size:16px;color:var(--muted)">El umbral es un hiperparámetro. Si los gradientes explotan (vigila su tamaño), prueba los dos recortes con varios umbrales y elige el que mejor funcione en validación.</p>
   </div>
 </section>
 
@@ -475,9 +618,9 @@
   <div class="hd"><p class="eyebrow">Resumen</p><h2>Respuestas</h2></div>
   <div class="bd">
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
-      <div class="ag"><span class="n">1</span><div><b>Cómo viaja el gradiente</b><span>En el backward el gradiente se multiplica por un factor \(a\) en cada capa. Con \(c\) capas, se multiplica \(c\) veces: \(a^{c}\).</span></div></div>
-      <div class="ag"><span class="n">2</span><div><b>Explotan o se desvanecen</b><span>Si \(a\) es mayor que 1, el gradiente explota; si es menor que 1, se desvanece. La sigmoide y la tanh lo encogen; la ReLU no.</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>Diagnóstico</b><span>Las curvas de pérdida delatan cada problema. La lectura que sigue estudia las soluciones, como la inicialización de los pesos.</span></div></div>
+      <div class="ag"><span class="n">1</span><div><b>El problema</b><span>Al viajar hacia atrás, el gradiente puede encogerse (se desvanece: las capas inferiores no aprenden) o crecer (explota: el entrenamiento diverge). Cada capa aprende a una velocidad muy distinta.</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>Las causas</b><span>Pesos iniciales con desviación 1 hacen crecer la varianza capa tras capa; la sigmoide se satura y su derivada casi nula apaga el gradiente.</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Las soluciones</b><span>Inicialización de Glorot o He según la activación; activaciones que no se saturan (ReLU, leaky ReLU, ELU, SELU); Batch Normalization; Gradient Clipping contra los que explotan.</span></div></div>
     </div>
   </div>
 </section>
@@ -532,76 +675,76 @@
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
   function gauss() { var u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
-  /* datos del curso para patrón/ruido y la actividad: seno + ruido, semilla 15 */
-  seed = 64;
-  var NTR = 14, NVA = 14, xs = [], ys = [], xv = [], yv = [], k0;
-  function f(x) { return Math.sin(2 * Math.PI * x); }
-  for (k0 = 0; k0 < NTR; k0++) { var x_ = (k0 + 0.15 + 0.7 * rnd()) / NTR; xs.push(x_); ys.push(f(x_) + 0.28 * gauss()); }
-  for (k0 = 0; k0 < NVA; k0++) { var z_ = (k0 + 0.15 + 0.7 * rnd()) / NVA; xv.push(z_); yv.push(f(z_) + 0.28 * gauss()); }
+  function sci(v) {
+    if (!isFinite(v)) return "∞";
+    if (v >= 0.01 && v < 1000) return fmt(v, v < 1 ? 3 : 1);
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    return fmt(m, 1) + " × 10<sup>" + String(e).replace("-", "−") + "</sup>";
+  }
+  function sciS(v) {
+    if (v >= 0.01 && v < 1000) return fmt(v, v < 1 ? 3 : 1);
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    return fmt(m, 1) + " × 10<tspan dy='-7' style='font-size:10px'>" + String(e).replace("-", "−") + "</tspan><tspan dy='7'> </tspan>";
+  }
+  function pow10(e) { return "10<tspan dy='-7' style='font-size:10px'>" + String(e).replace("-", "−") + "</tspan>"; }
 
-  /* curvas de pérdida genéricas (épocas 0..1) */
-  function lossCurves(kind, n) {
-    var tr = [], va = [], k, t;
-    for (k = 0; k <= n; k++) {
-      t = k / n;
-      if (kind === 0) { tr.push(0.62 + 0.33 * Math.exp(-t * 6)); va.push(0.68 + 0.3 * Math.exp(-t * 6)); }
-      else if (kind === 1) { tr.push(0.12 + 0.83 * Math.exp(-t * 5)); va.push(0.18 + 0.8 * Math.exp(-t * 5)); }
-      else { tr.push(0.04 + 0.91 * Math.exp(-t * 4.5)); va.push(0.22 + 0.75 * Math.exp(-t * 6) + 0.55 * Math.max(0, t - 0.32) * Math.max(0, t - 0.32) * 2.2); }
+  /* ---------- simulación real de una red densa: forward y backward ---------- */
+  function sim(act, init, L) {
+    var n = 100, B = 100, i, j, k, l;
+    seed = 11;
+    var sd = init === "n01" ? 1 : (init === "glorot" ? Math.sqrt(1 / n) : Math.sqrt(2 / n));
+    function f(z) { return act === "sig" ? 1 / (1 + Math.exp(-z)) : act === "tanh" ? Math.tanh(z) : (z > 0 ? z : 0); }
+    function df(z) { if (act === "sig") { var s = 1 / (1 + Math.exp(-z)); return s * (1 - s); } if (act === "tanh") { var t = Math.tanh(z); return 1 - t * t; } return z > 0 ? 1 : 0; }
+    var h = new Float64Array(B * n); for (i = 0; i < B * n; i++) h[i] = gauss();
+    var hs = [h], zs = [], Ws = [];
+    for (l = 0; l < L; l++) {
+      var W = new Float64Array(n * n); for (i = 0; i < n * n; i++) W[i] = gauss() * sd; Ws.push(W);
+      var z = new Float64Array(B * n), hn = new Float64Array(B * n), hp = hs[l];
+      for (i = 0; i < B; i++) for (k = 0; k < n; k++) { var a = hp[i * n + k]; if (a === 0) continue; for (j = 0; j < n; j++) z[i * n + j] += a * W[k * n + j]; }
+      for (i = 0; i < B * n; i++) hn[i] = f(z[i]);
+      zs.push(z); hs.push(hn);
     }
-    return [tr, va];
+    var d = new Float64Array(B * n); for (i = 0; i < B * n; i++) d[i] = gauss();
+    var g = new Array(L);
+    for (l = L - 1; l >= 0; l--) {
+      var zl = zs[l], dz = new Float64Array(B * n), hp2 = hs[l], Wl = Ws[l];
+      for (i = 0; i < B * n; i++) dz[i] = d[i] * df(zl[i]);
+      var gw = new Float64Array(n * n);
+      for (i = 0; i < B; i++) for (k = 0; k < n; k++) { var b = hp2[i * n + k]; if (b === 0) continue; for (j = 0; j < n; j++) gw[k * n + j] += b * dz[i * n + j]; }
+      var sum = 0; for (i = 0; i < n * n; i++) sum += Math.abs(gw[i]) / B; g[l] = sum / (n * n);
+      var dn = new Float64Array(B * n);
+      for (i = 0; i < B; i++) for (j = 0; j < n; j++) { var q = dz[i * n + j]; if (q === 0) continue; for (k = 0; k < n; k++) dn[i * n + k] += q * Wl[k * n + j]; }
+      d = dn;
+    }
+    var zstd = zs.map(function (z) { var m = 0, v = 0, i; for (i = 0; i < z.length; i++) m += z[i]; m /= z.length; for (i = 0; i < z.length; i++) v += (z[i] - m) * (z[i] - m); return Math.sqrt(v / z.length); });
+    var zl2 = zs[L - 1], thr = act === "sig" ? 4.6 : 3, sat = 0;
+    for (i = 0; i < zl2.length; i++) if (Math.abs(zl2[i]) > thr) sat++;
+    return { zstd: zstd, g: g, sat: sat / zl2.length };
   }
 
-  var REF = 0.3;  /* línea de referencia de la pérdida: un valor de ejemplo, no un umbral real */
-
-  /* gráfico grande de curvas de pérdida con etiquetas sobre las curvas */
-  function lossChart(id, kind) {
-    var x0 = 66, y0 = 372, w = 410, h = 316, n = 60, c = lossCurves(kind, n), s = "";
-    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - Math.min(v, 1.05) / 1.05 * h; }
-    s += line(x0, y0, x0 + w + 6, y0, MUT, "Mut", 1.6) + line(x0, y0, x0, y0 - h - 8, MUT, "Mut", 1.6);
-    s += text(x0 + w / 2, y0 + 30, "épocas (el entrenamiento avanza →)", "tk", "middle", null, 15);
-    s += vlabel(26, y0 - h / 2, "pérdida L (más abajo = menos error)", 15);
-    s += text(x0 - 10, y0 + 5, "0", "tk", "end", null, 15, 600);
-    if (kind !== 2) {
-      s += line(x0, Y(REF), x0 + w, Y(REF), MUT, null, 1.6, "6 6");
-      s += text(x0 + w + 10, Y(REF) - 4, "referencia", "tk", "start", null, 15, 600);
-      s += text(x0 + w + 10, Y(REF) + 14, "(ejemplo)", "tk", "start", null, 14, 500);
-    }
-    if (kind === 2) {
-      var kb = 0; c[1].forEach(function (v, k) { if (v < c[1][kb]) kb = k; });
-      s += '<rect x="' + X(kb) + '" y="' + (y0 - h) + '" width="' + (x0 + w - X(kb)) + '" height="' + h + '" style="fill:var(--coral-soft);opacity:.45"/>';
-      s += line(X(kb), y0, X(kb), y0 - h - 4, AMB, null, 2, "6 5");
-      s += text(X(kb) - 8, 30, "aprende el patrón", "tk", "end", null, 15, 700);
-      s += text(X(kb) + 8, 30, "memoriza el ruido", "tk", "start", COR, 15, 700);
-      s += text(X(kb) + 8, y0 - h + 20, "mínimo de validación:", "tk", "start", AMB, 15, 700);
-      s += text(X(kb) + 8, y0 - h + 39, "aquí empieza el sobreajuste", "tk", "start", AMB, 15, 700);
-    }
-    s += poly(c[0].map(function (v, k) { return [X(k), Y(v)]; }), IND, 3.5);
-    s += poly(c[1].map(function (v, k) { return [X(k), Y(v)]; }), TEA, 3.5);
-    var yt = Y(c[0][n]), yv2 = Y(c[1][n]);
-    if (yt - yv2 < 24) { var mid = (yt + yv2) / 2; yt = mid + 12; yv2 = mid - 12; }
-    s += text(x0 + w + 10, yt + 6, "entrenamiento", "lb", "start", IND, 17, 700);
-    s += text(x0 + w + 10, yv2 + 6, "validación", "lb", "start", TEA, 17, 700);
-    if (kind === 0) {
-      var xb = X(40);
-      s += line(xb, Y(REF) - 3, xb, Y(c[0][40]) + 6, COR, "Cor", 2);
-      s += text(xb - 10, (Y(REF) + Y(c[0][40])) / 2 + 2, "las dos se quedan", "tk", "end", COR, 15, 700);
-      s += text(xb - 10, (Y(REF) + Y(c[0][40])) / 2 + 21, "por encima de la referencia", "tk", "end", COR, 15, 700);
-    }
-    if (kind === 1) {
-      s += text(X(9) + 14, Y(0.66), "las dos bajan…", "tk", "start", null, 15, 700);
-      s += text(X(30), Y(0.4), "…y se aplanan, juntas", "tk", "start", null, 15, 700);
-    }
-    if (kind === 2) {
-      s += circ(X(kb), Y(c[1][kb]), 7, TEA, "var(--paper)", 2.5);
-      var xe = X(n - 4);
-      s += line(xe, Y(c[0][n - 4]) - 4, xe, Y(c[1][n - 4]) + 6, COR, "Cor", 2);
-      s += text(xe - 8, (Y(c[0][n - 4]) + Y(c[1][n - 4])) / 2 + 30, "brecha", "tk", "end", COR, 15, 700);
-      s += text(xe - 8, (Y(c[0][n - 4]) + Y(c[1][n - 4])) / 2 + 49, "creciente", "tk", "end", COR, 15, 700);
-    }
+  /* barras por capa en escala logarítmica */
+  function logBars(id, W, H, vals, o) {
+    var x0 = o.x0 || 66, y0 = H - 36, w = W - x0 - (o.right || 16), h = y0 - (o.top || 30), L = vals.length, s = "", e;
+    function Y(lg) { return y0 - (lg - o.lo) / (o.hi - o.lo) * h; }
+    if (o.band) s += '<rect x="' + x0 + '" y="' + Y(o.band[1]) + '" width="' + w + '" height="' + (Y(o.band[0]) - Y(o.band[1])) + '" style="fill:var(--teal-soft);opacity:.6"/>';
+    for (e = o.lo; e <= o.hi; e += o.step) { s += line(x0, Y(e), x0 + w, Y(e), "var(--grid)", null, 1); s += text(x0 - 8, Y(e) + 5, pow10(e), "tk", "end", null, 13); }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.6);
+    if (o.title) s += text(x0, 18, o.title, "lb", "start", o.tcol || null, 16, 700);
+    if (o.bandLabel) s += text(x0 + w - 6, Y(o.band[1]) + 17, o.bandLabel, "tk", "end", TEA, 13, 700);
+    var dx = w / L, bw = Math.min(30, dx - 4);
+    vals.forEach(function (v, k) {
+      var lg = Math.log10(Math.max(v, 1e-300)), cl = Math.max(o.lo, Math.min(o.hi, lg)), xc = x0 + (k + .5) * dx;
+      var col = o.color ? o.color(lg, k) : IND;
+      s += rect(xc - bw / 2, Y(cl), bw, Math.max(1.5, y0 - Y(cl)), col, col, 1, 3, .85);
+      if (lg > o.hi) s += text(xc, Y(o.hi) - 4, "↑", "tk", "middle", COR, 15, 700);
+      if (L <= 12 || k === 0 || (k + 1) % 2 === 0) s += text(xc, y0 + 18, String(k + 1), "tk", "middle", null, 13);
+    });
+    s += text(x0 + w / 2, H - 2, o.xlab || "capa (1 = la más cercana a la entrada)", "tk", "middle", null, 14);
+    if (o.extra) s += o.extra(Y, x0, dx, y0);
     $(id).innerHTML = s;
   }
 
-  /* ---------- portada: el gradiente crece o se apaga capa a capa ---------- */
+  /* ---------- portada ---------- */
   (function () {
     var x0 = 150, y0 = 420, w = 520, h = 300, n = 10, s = "";
     function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - h / 2 - Math.log(v) / Math.log(1.5) / n * h / 2; }
@@ -612,169 +755,222 @@
     $("drCover").innerHTML = s;
   })();
 
-  /* ---------- un cambio que se atenúa o se amplifica ---------- */
-  (function () {
-    var s = "", rows = [[0.5, "Si a = 0,5 (menor que 1):", "el cambio se atenúa", 104], [2, "Si a = 2 (mayor que 1):", "el cambio se amplifica", 196]];
-    var B = ["Capa 1", "Capa 2", "Capa 3", "Capa 4", "Pérdida L"], bx0 = 252, bw = 100, step = 180, bh = 42;
-    s += text(bx0 + 2 * step + bw / 2, 22, "forward: un cambio pequeño en un peso de la capa 1 viaja hasta la pérdida", "lb", "middle", IND, 16, 600);
-    s += text(bx0 + 2 * step + bw / 2, 44, "círculo ámbar = tamaño del cambio al salir de cada capa (cada capa lo multiplica por a)", "tk", "middle", AMB, 15, 700);
-    rows.forEach(function (r) {
-      var yc = r[3], k, v = 1;
-      s += text(16, yc - 4, r[1], "lb", "start", null, 17, 700);
-      s += text(16, yc + 18, r[2], "tk", "start", COR, 15, 700);
-      for (k = 0; k < B.length; k++) {
-        var x = bx0 + k * step;
-        s += rect(x, yc - bh / 2, bw, bh, k === 4 ? "var(--coral-soft)" : "var(--indigo-soft)", k === 4 ? COR : IND, 1.6, 10);
-        s += text(x + bw / 2, yc + 6, B[k], "lb", "middle", null, 16, 600);
-        if (k < B.length - 1) {
-          s += line(x + bw + 2, yc, x + step - 4, yc, IND, "Ind", 1.6);
-          var rr = 8 * Math.sqrt(v), cx = x + bw + (step - bw) / 2;
-          s += circ(cx, yc, rr, AMB, "var(--paper)", 1.5);
-          s += text(cx, yc + 42, fmt(v, v < 1 ? (v < 0.2 ? 3 : (v < 0.5 ? 2 : 1)) : 0), "tk", "middle", AMB, 15, 700);
-          v *= r[0];
-        }
-      }
-    });
-    $("drAmp").innerHTML = s;
-  })();
-
-  /* ---------- esquema: el gradiente viaja hacia atrás ---------- */
+  /* ---------- forward y backward ---------- */
   (function () {
     var B = [["Entrada", "x"], ["Capa 1", ""], ["Capa 2", ""], ["…", ""], ["Capa c", ""], ["Salida", "ŷ"], ["Pérdida", "L"]];
-    var s = "", k, x0 = 16, bw = 120, gap = 34, y = 34, bh = 48;
+    var s = "", k, x0 = 16, bw = 120, gap = 34, y = 40, bh = 50;
+    s += text(x0 + 3.5 * (bw + gap), 22, "forward: los datos van de la entrada a la pérdida →", "lb", "middle", IND, 16, 600);
     for (k = 0; k < B.length; k++) {
       var x = x0 + k * (bw + gap), dots = B[k][0] === "…";
       if (!dots) s += rect(x, y, bw, bh, k === 6 ? "var(--coral-soft)" : (k === 0 ? "var(--paper-2)" : "var(--indigo-soft)"), k === 6 ? COR : (k === 0 ? MUT : IND), 1.6, 10);
       s += text(x + bw / 2, y + bh / 2 + 6, B[k][0] + (B[k][1] ? " " + B[k][1] : ""), "lb", "middle", null, dots ? 26 : 17, 600);
       if (k < B.length - 1) {
-        s += line(x + bw + 3, y + 13, x + bw + gap - 4, y + 13, IND, "Ind", 2);
-        if (k >= 1) s += line(x + bw + gap - 3, y + bh - 11, x + bw + 4, y + bh - 11, AMB, "Amb", 3);
+        s += line(x + bw + 3, y + 14, x + bw + gap - 4, y + 14, IND, "Ind", 2);
+        if (k >= 1) s += line(x + bw + gap - 3, y + bh - 12, x + bw + 4, y + bh - 12, AMB, "Amb", 3);
       }
-      if (k >= 1 && k <= 4 && !dots) s += text(x + bw / 2, y + bh + 26, "× a", "lb", "middle", AMB, 19, 700);
     }
-    s += text(x0 + 3 * (bw + gap) + bw / 2, y + bh + 26, "× a  × a", "lb", "middle", AMB, 19, 700);
-    s += text(x0 + 3.5 * (bw + gap), 20, "forward: de la entrada a la pérdida", "lb", "middle", IND, 16, 600);
-    s += text(x0 + 3.5 * (bw + gap), 140, "backward: el gradiente vuelve de la pérdida a la capa 1 y se multiplica por a en cada capa (c capas en total)", "lb", "middle", AMB, 16, 600);
+    s += text(x0 + 3.5 * (bw + gap), y + bh + 28, "← backward: el gradiente vuelve de la pérdida hacia la entrada; la capa 1 es la última en recibirlo", "lb", "middle", AMB, 16, 600);
+    var xa = x0 + (bw + gap), xb = x0 + 2 * (bw + gap) + bw, xc = x0 + 4 * (bw + gap), xd = xc + bw;
+    s += line(xa, 140, xb, 140, TEA, null, 2.5) + text((xa + xb) / 2, 162, "capas inferiores (cerca de la entrada)", "tk", "middle", TEA, 15, 700);
+    s += line(xc - 20, 140, xd + 20, 140, TEA, null, 2.5) + text((xc + xd) / 2, 162, "capas superiores (cerca de la salida)", "tk", "middle", TEA, 15, 700);
     $("drBack").innerHTML = s;
   })();
 
-  /* ---------- actividad: gradiente por capa ---------- */
+  /* ---------- simulaciones de las diapositivas 4 y 5 ---------- */
   (function () {
-    var A = [["0.25", "0,25 (sigmoide)"], ["0.5", "0,5"], ["0.8", "0,8"], ["1", "1"], ["1.2", "1,2"], ["1.5", "1,5"], ["2", "2"]];
-    var sa = $("drGrA"), sc = $("drGrC");
-    sa.innerHTML = A.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join("");
-    sa.value = "0.5";
-    var W = 640, H = 396, x0 = 74, y0 = 12, w = 420, h = 326, LMIN = -14, LMAX = 8, prog = 1, raf = null;
-    function Y(l) { return y0 + (LMAX - l) / (LMAX - LMIN) * h; }
-    function sci(v) {
-      if (v >= 0.01 && v < 1000) return fmt(v, v < 1 ? 3 : 1);
-      var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
-      return fmt(m, 1) + " × 10<sup>" + String(e).replace("-", "−") + "</sup>";
+    var v = sim("sig", "glorot", 10).g, r = v[9] / v[0];
+    logBars("drVan", 620, 330, v, { lo: -10, hi: 0, step: 2, title: "Tamaño del gradiente de los pesos, por capa", color: function (lg, k) { return k < 3 ? COR : IND; },
+      extra: function (Y, x0, dx) { return text(x0 + 4.2 * dx, Y(-1.2), "la capa 10 recibe unas " + sciS(r) + " veces", "tk", "start", COR, 14, 700) + text(x0 + 4.2 * dx, Y(-1.2) + 18, "más gradiente que la capa 1", "tk", "start", COR, 14, 700); } });
+    var u = sim("tanh", "n01", 10).g, r2 = u[0] / u[9];
+    logBars("drExp", 620, 330, u, { lo: -4, hi: 2, step: 1, title: "Tamaño del gradiente de los pesos, por capa", color: function (lg, k) { return k < 3 ? COR : IND; },
+      extra: function (Y, x0, dx) { return text(x0 + 4.2 * dx, Y(1.6), "la capa 1 recibe unas " + sciS(r2) + " veces", "tk", "start", COR, 14, 700) + text(x0 + 4.2 * dx, Y(1.6) + 18, "más gradiente que la capa 10", "tk", "start", COR, 14, 700); } });
+  })();
+
+  /* ---------- la varianza de z frente a la sigmoide ---------- */
+  function erf(x) { var t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+  (function () {
+    var x0 = 40, y0 = 262, w = 580, h = 220, zr = 30, s = "", k, thr = 4.6;
+    function X(z) { return x0 + (z + zr) / (2 * zr) * w; } function Y(v) { return y0 - v * h; }
+    s += '<rect x="' + x0 + '" y="' + (y0 - h) + '" width="' + (X(-thr) - x0) + '" height="' + h + '" style="fill:var(--coral-soft);opacity:.5"/>';
+    s += '<rect x="' + X(thr) + '" y="' + (y0 - h) + '" width="' + (x0 + w - X(thr)) + '" height="' + h + '" style="fill:var(--coral-soft);opacity:.5"/>';
+    s += text(X(-17), y0 - h + 18, "sigmoide plana", "tk", "middle", COR, 14, 700) + text(X(17), y0 - h + 18, "sigmoide plana", "tk", "middle", COR, 14, 700);
+    var sg = [], a = [], b = [];
+    for (k = 0; k <= 300; k++) { var z = -zr + k / 150 * zr; sg.push([X(z), Y(1 / (1 + Math.exp(-z)))]); a.push([X(z), Y(0.9 * Math.exp(-z * z / 200))]); b.push([X(z), Y(0.9 * Math.exp(-z * z / 2))]); }
+    s += line(x0, y0, x0 + w, y0, MUT, null, 1.6) + line(X(0), y0, X(0), y0 - h, MUT, null, 1);
+    s += poly(sg, MUT, 2.5, "7 5") + poly(a, COR, 3.2) + poly(b, TEA, 3.2);
+    [-20, -10, 0, 10, 20].forEach(function (t) { s += text(X(t), y0 + 18, String(t).replace("-", "−"), "tk", "middle", null, 13); });
+    s += text(x0 + w, y0 + 36, "z", "tk", "end", null, 14, 700);
+    var pa = Math.round(100 * (1 - erf(thr / 10 / Math.SQRT2))), pb = (1 - erf(thr / Math.SQRT2)) * 100;
+    s += text(X(12), Y(0.7), "pesos con desviación 1:", "tk", "start", COR, 14, 700);
+    s += text(X(12), Y(0.7) + 17, "desviación de z ≈ 10,", "tk", "start", COR, 14, 700);
+    s += text(X(12), Y(0.7) + 34, pa + " % en zona plana", "tk", "start", COR, 14, 700);
+    s += text(X(-29), Y(0.68), "pesos pequeños:", "tk", "start", TEA, 14, 700);
+    s += text(X(-29), Y(0.68) + 17, "desviación de z ≈ 1,", "tk", "start", TEA, 14, 700);
+    s += text(X(-29), Y(0.68) + 34, (pb < 0.01 ? "casi 0" : fmt(pb, 2)) + " % en zona plana", "tk", "start", TEA, 14, 700);
+    $("drVar").innerHTML = s;
+  })();
+
+  /* ---------- saturación de la sigmoide (Figura 11-1) ---------- */
+  (function () {
+    var x0 = 50, y0 = 270, w = 570, h = 230, zr = 5, s = "", k, sg = [], dv = [], lin = [];
+    function X(z) { return x0 + (z + zr) / (2 * zr) * w; } function Y(v) { return y0 - (v + 0.1) / 1.25 * h; }
+    s += '<rect x="' + x0 + '" y="' + Y(1.15) + '" width="' + (X(-2.5) - x0) + '" height="' + (Y(-0.1) - Y(1.15)) + '" style="fill:var(--coral-soft);opacity:.5"/>';
+    s += '<rect x="' + X(2.5) + '" y="' + Y(1.15) + '" width="' + (x0 + w - X(2.5)) + '" height="' + (Y(-0.1) - Y(1.15)) + '" style="fill:var(--coral-soft);opacity:.5"/>';
+    s += line(x0, Y(0), x0 + w, Y(0), MUT, null, 1.4) + line(X(0), Y(-0.1), X(0), Y(1.15), MUT, null, 1.2);
+    s += line(x0, Y(1), x0 + w, Y(1), "var(--grid)", null, 1.2, "4 4");
+    for (k = 0; k <= 200; k++) { var z = -zr + k / 100 * zr, q = 1 / (1 + Math.exp(-z)); sg.push([X(z), Y(q)]); dv.push([X(z), Y(q * (1 - q))]); }
+    for (k = 0; k <= 20; k++) { var z2 = -2 + k / 5; lin.push([X(z2), Y(0.5 + 0.25 * z2)]); }
+    s += poly(lin, MUT, 2, "6 5") + poly(sg, IND, 3.5) + poly(dv, AMB, 3.2);
+    s += text(X(-3.75), Y(1.06), "Satura en 0", "an", "middle", COR, 16) + text(X(3.75), Y(1.06), "Satura en 1", "an", "middle", COR, 16);
+    s += text(X(-3.75), Y(0.62), "derivada ≈ 0", "tk", "middle", AMB, 14, 700) + text(X(3.75), Y(0.62), "derivada ≈ 0", "tk", "middle", AMB, 14, 700);
+    s += text(X(0.15), Y(1.06), "Lineal", "an", "start", null, 16);
+    s += text(X(1.0), Y(0.3), "derivada: máx. 0,25", "tk", "start", AMB, 14, 700);
+    s += text(X(1.2), Y(0.86), "σ(z)", "lb", "start", IND, 17, 700);
+    [-4, -2, 0, 2, 4].forEach(function (t) { s += text(X(t), y0 + 18, String(t).replace("-", "−"), "tk", "middle", null, 13); });
+    s += text(x0 - 6, Y(1) + 5, "1", "tk", "end", null, 13) + text(x0 - 6, Y(0) + 5, "0", "tk", "end", null, 13);
+    s += text(x0 + w, y0 + 18, "z", "tk", "end", null, 14, 700);
+    $("drSat").innerHTML = s;
+  })();
+
+  /* ---------- actividad ---------- */
+  (function () {
+    var sa = $("drSmA"), si = $("drSmI"), sl = $("drSmL");
+    function Lv() { return Math.max(2, Math.min(20, Math.round(+sl.value) || 10)); }
+    function run() {
+      var act = sa.value, L = Lv(), r = sim(act, si.value, L), z = r.zstd, g = r.g;
+      logBars("drSmF", 540, 226, z, { lo: -3, hi: 9, step: 3, x0: 52, title: "Adelante: desviación de z por capa (franja: ≈ 1)", tcol: IND, band: [-0.5, 0.5],
+        color: function (lg) { return (act === "relu" ? lg > 1.5 : lg > 0.5) || lg < -1 ? COR : TEA; } });
+      logBars("drSmB", 540, 226, g, { lo: -15, hi: 9, step: 4, x0: 52, title: "Atrás: tamaño del gradiente por capa (franja: útil)", tcol: AMB, band: [-2.15, 0.5],
+        color: function (lg) { return lg > 0.5 || lg < -2.15 ? COR : TEA; } });
+      var zL = z[L - 1], ratio = g[0] / g[L - 1], fw, bw, ok = true;
+      if (zL > 1e3) { fw = "La señal <b>crece sin control</b>: en la capa " + L + " la desviación de z es " + sci(zL) + "."; ok = false; }
+      else if (zL < 0.1) { fw = "La señal <b>se apaga</b> capa tras capa: la desviación de z baja de " + sci(z[0]) + " a " + sci(zL) + "."; ok = false; }
+      else if (act !== "relu" && r.sat > 0.3) { fw = "z es grande: el " + Math.round(100 * r.sat) + " % de las neuronas de la capa " + L + " están <b>saturadas</b> (derivada casi 0)."; ok = false; }
+      else fw = "La señal conserva un tamaño útil (desviación de z en la capa " + L + ": " + sci(zL) + ").";
+      if (g[0] > 100) { bw = "El gradiente es <b>enorme</b> (" + sci(g[0]) + " en la capa 1): <b>explota</b>."; ok = false; }
+      else if (ratio < 1e-2) { bw = "El gradiente <b>se desvanece</b>: la capa 1 recibe " + sci(1 / ratio) + " veces menos que la capa " + L + "." + (act === "sig" ? " La derivada de la sigmoide (máximo 0,25) lo encoge en cada capa." : ""); ok = false; }
+      else if (ratio > 1e2) { bw = "La capa 1 recibe " + sci(ratio) + " veces más gradiente que la capa " + L + ": las capas aprenden a <b>velocidades muy distintas</b>."; ok = false; }
+      else if (g.reduce(function (a, b) { return a + b; }, 0) / L < 7e-3) { bw = "El gradiente es <b>pequeño en todas las capas</b> (≈ " + sci(g[L - 1]) + "): los pesos apenas se mueven."; ok = false; }
+      else bw = "El gradiente llega con un tamaño útil y parecido a todas las capas.";
+      $("drSmV").innerHTML = "<b>Adelante:</b> " + fw + "<br><b>Atrás:</b> " + bw + (ok ? " <b style='color:var(--teal)'>La señal fluye bien en los dos sentidos.</b>" : "");
     }
+    sa.onchange = si.onchange = run;
+    sl.onchange = function () { sl.value = Lv(); run(); };
+    $("drSmGo").onclick = function () { sl.value = Lv(); run(); };
+    $("drSmRe").onclick = function () { sa.value = "sig"; si.value = "n01"; sl.value = 10; run(); };
+    run();
+  })();
+
+  /* ---------- la señal fluye en los dos sentidos ---------- */
+  (function () {
+    var s = "", bx = 440, bw = 200;
+    s += rect(bx, 34, bw, 76, "var(--indigo-soft)", IND, 1.8, 12) + text(bx + bw / 2, 80, "Una capa", "lb", "middle", null, 19, 700);
+    s += line(130, 54, bx - 6, 54, IND, "Ind", 2.5) + line(bx + bw + 6, 54, 950, 54, IND, "Ind", 2.5);
+    s += text(285, 42, "varianza de la entrada", "tk", "middle", IND, 15, 700) + text(795, 42, "varianza de la salida (la misma)", "tk", "middle", IND, 15, 700);
+    s += line(950, 92, bx + bw + 6, 92, AMB, "Amb", 2.5) + line(bx - 6, 92, 130, 92, AMB, "Amb", 2.5);
+    s += text(795, 116, "varianza del gradiente al llegar", "tk", "middle", AMB, 15, 700) + text(285, 116, "varianza del gradiente al salir (la misma)", "tk", "middle", AMB, 15, 700);
+    s += text(30, 59, "forward", "tk", "start", IND, 15, 700) + text(30, 97, "backward", "tk", "start", AMB, 15, 700);
+    s += text(540, 144, "Si cada capa conserva la varianza, ni la señal ni el gradiente crecen o se apagan al atravesar muchas capas.", "tk", "middle", null, 15, 600);
+    $("drFlow").innerHTML = s;
+  })();
+
+  /* ---------- fan_in y fan_out ---------- */
+  (function () {
+    var s = "", ins = [], outs = [], k, j;
+    for (k = 0; k < 4; k++) ins.push([90, 50 + k * 52]);
+    for (k = 0; k < 3; k++) outs.push([320, 76 + k * 52]);
+    ins.forEach(function (p) { outs.forEach(function (q) { s += line(p[0] + 16, p[1], q[0] - 20, q[1], "var(--axis)", null, 1.3, null, .7); }); });
+    ins.forEach(function (p, i) { s += circ(p[0], p[1], 15, "var(--paper-2)", MUT, 1.8) + text(p[0], p[1] + 5, "x" + "<tspan dy='4' style='font-size:11px'>" + (i + 1) + "</tspan>", "tk", "middle", null, 15, 700); });
+    outs.forEach(function (q) { s += circ(q[0], q[1], 19, "var(--indigo-soft)", IND, 2); });
+    s += text(90, 250, "fan_in = 4 entradas", "lb", "middle", AMB, 16, 700);
+    s += text(320, 250, "fan_out = 3 neuronas", "lb", "middle", AMB, 16, 700);
+    s += text(205, 20, "una capa densa", "tk", "middle", null, 15, 600);
+    $("drFan").innerHTML = s;
+  })();
+
+  /* ---------- Leaky ReLU (Figura 11-2) ---------- */
+  (function () {
+    var x0 = 30, y0 = 200, w = 430, sx = 430 / 6, sy = 52, s;
+    function X(z) { return x0 + (z + 3) * sx; } function Y(v) { return y0 - v * sy; }
     function draw() {
-      var a = +sa.value, c = Math.max(1, Math.min(20, Math.round(+sc.value) || 1)), s = "", l;
-      var bw = Math.min(36, w / (c + 1) - 5), dx = w / (c + 1);
-      s += '<rect x="' + x0 + '" y="' + Y(2) + '" width="' + w + '" height="' + (Y(-2) - Y(2)) + '" style="fill:var(--teal-soft);opacity:.55"/>';
-      for (l = LMIN; l <= LMAX; l += 2) {
-        s += line(x0, Y(l), x0 + w, Y(l), l === 0 ? MUT : "var(--grid)", null, l === 0 ? 1.6 : 1);
-        s += text(x0 - 8, Y(l) + 5, l === 0 ? "1" : "10<tspan dy='-7' style='font-size:10px'>" + String(l).replace("-", "−") + "</tspan>", "tk", "end", null, 13);
-      }
-      s += vlabel(16, y0 + h / 2, "tamaño del gradiente (escala logarítmica)", 14);
-      s += text(x0 + w + 8, Y(2) - 30, "↑ explota", "tk", "start", COR, 14, 700);
-      s += text(x0 + w + 8, Y(2) - 12, "(más de 100)", "tk", "start", COR, 13);
-      s += text(x0 + w + 8, Y(0) + 5, "zona útil", "tk", "start", TEA, 14, 700);
-      s += text(x0 + w + 8, Y(-2) + 22, "↓ se desvanece", "tk", "start", COR, 14, 700);
-      s += text(x0 + w + 8, Y(-2) + 40, "(menos de 0,01)", "tk", "start", COR, 13);
-      var shown = prog * (c + 1);
-      for (l = 0; l <= c; l++) {
-        var idx = c - l, xc = x0 + (l + 0.5) * dx;  /* idx: capas atravesadas hasta llegar aquí */
-        var lab = l === c ? "salida" : (c > 12 && (l + 1) % 2 === 0 && l !== 0 ? "" : String(l + 1));
-        s += text(xc, y0 + h + 20, lab, "tk", "middle", null, 13);
-        var vis = Math.max(0, Math.min(1, shown - idx));
-        if (vis <= 0) continue;
-        var lg = idx * Math.log10(a), ok = lg >= -2 && lg <= 2;
-        var lgc = Math.max(LMIN, Math.min(LMAX, lg)) * vis;
-        var ya = Y(0), yb = Y(lgc);
-        if (idx === 0) s += circ(xc, ya, 6, AMB, "var(--paper)", 2);
-        else s += rect(xc - bw / 2, Math.min(ya, yb), bw, Math.max(1.5, Math.abs(yb - ya)), ok ? TEA : COR, ok ? TEA : COR, 1, 3, .85);
-      }
-      s += text(x0 + w / 2, H - 6, "capa (1 = la primera, junto a la entrada)", "tk", "middle", null, 14);
-      $("drGr").innerHTML = s;
-      var v1 = Math.pow(a, c), lg1 = c * Math.log10(a);
-      $("drGrV").innerHTML = prog >= 1 ? sci(v1) : "…";
-      $("drGrV").style.color = prog >= 1 ? (lg1 < -2 || lg1 > 2 ? "var(--coral)" : "var(--teal)") : "var(--muted)";
-      $("drGrS").textContent = prog === 0 ? "Pulsa «Propagar» para enviar el gradiente." : prog < 1 ? "El gradiente va en camino…" : lg1 < -2 ? "Se desvaneció: la capa 1 casi no aprende." : lg1 > 2 ? "Explotó: los steps de la capa 1 serán enormes." : "Tamaño útil: la capa 1 aprende bien.";
+      var a = +$("drLkA").value; s = "";
+      s += line(x0, Y(0), x0 + w, Y(0), MUT, null, 1.4) + line(X(0), Y(-1), X(0), Y(3.4), MUT, null, 1.2);
+      s += poly([[X(-3), Y(0)], [X(0), Y(0)], [X(3), Y(3)]], MUT, 2, "6 5");
+      s += poly([[X(-3), Y(-3 * a)], [X(0), Y(0)], [X(3), Y(3)]], TEA, 3.5);
+      if (a > 0) s += text(X(-1.6), Y(-1.6 * a) + 26, "pendiente α = " + fmt(a, a < 0.1 ? 2 : 1) + ": la fuga", "tk", "middle", COR, 14, 700);
+      else s += text(X(-1.6), Y(0) + 24, "pendiente 0: aquí la neurona puede morir", "tk", "middle", COR, 14, 700);
+      s += text(X(1.2), Y(2.6), "pendiente 1", "tk", "end", TEA, 14, 700);
+      s += text(X(-2.9), 22, "gris punteado: ReLU", "tk", "start", null, 13, 600);
+      [-2, -1, 1, 2, 3].forEach(function (t) { s += text(X(t), Y(0) + 18, String(t).replace("-", "−"), "tk", "middle", null, 12); });
+      s += text(x0 + w, Y(0) - 8, "z", "tk", "end", null, 14, 700);
+      $("drLeaky").innerHTML = s;
     }
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
-    function animate() {
-      stop(); prog = 0; var t0 = null, c = Math.max(1, Math.min(20, +sc.value || 1)), dur = 900 + 300 * c;
-      function fr(t) { if (t0 === null) t0 = t; prog = Math.min(1, (t - t0) / dur); draw(); if (prog < 1) raf = requestAnimationFrame(fr); else raf = null; }
-      raf = requestAnimationFrame(fr);
-    }
-    sa.onchange = function () { stop(); prog = 1; draw(); };
-    sc.onchange = sc.oninput = function () { stop(); prog = 1; draw(); };
-    sc.onblur = function () { sc.value = Math.max(1, Math.min(20, Math.round(+sc.value) || 1)); draw(); };
-    $("drGrGo").onclick = animate;
-    $("drGrRe").onclick = function () { stop(); sa.value = "0.5"; sc.value = 10; prog = 0; draw(); };
-    draw();
+    $("drLkA").onchange = draw; draw();
   })();
 
-  /* ---------- pérdida con gradientes que explotan ---------- */
+  /* ---------- ELU (Figura 11-3) ---------- */
   (function () {
-    var W = 600, H = 330, x0 = 56, y0 = 284, w = 500, h = 250, n = 60, nan = 44, s = "", pts = [], k, v = 1.0;
-    seed = 21;
-    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - Math.min(v, 3) / 3 * h; }
-    for (k = 0; k < nan; k++) {
-      if (k < 22) v = 0.4 + 0.6 * Math.exp(-k / 8) + 0.05 * rnd();
-      else v = Math.min(3, 0.45 + (k - 21) * 0.04 + (rnd() < 0.5 ? 1 : 0.15) * (0.4 + 2.2 * rnd()) * Math.min(1, (k - 21) / 10));
-      pts.push([X(k), Y(v)]);
-    }
-    s += line(x0, y0, x0 + w, y0, MUT, "Mut", 1.6) + line(x0, y0, x0, y0 - h - 8, MUT, "Mut", 1.6);
-    s += text(x0 + w / 2, y0 + 28, "iteraciones", "tk", "middle", null, 15);
-    s += vlabel(22, y0 - h / 2, "pérdida L de entrenamiento", 15);
-    s += poly(pts, IND, 2.6);
-    s += '<rect x="' + X(nan) + '" y="' + (y0 - h) + '" width="' + (x0 + w - X(nan)) + '" height="' + h + '" style="fill:var(--coral-soft);opacity:.5"/>';
-    s += line(X(nan), y0, X(nan), y0 - h, COR, null, 2, "6 5");
-    s += text(X(nan) + 10, y0 - h + 26, "NaN", "an", "start", COR, 22, 700);
-    s += text(X(nan) + 10, y0 - h + 48, "la pérdida ya", "tk", "start", COR, 14, 600);
-    s += text(X(nan) + 10, y0 - h + 66, "no es un número", "tk", "start", COR, 14, 600);
-    s += text(X(11), Y(0.5) - 40, "baja con normalidad", "tk", "middle", null, 15, 600);
-    s += text(X(22), y0 - h + 20, "saltos bruscos →", "tk", "end", COR, 15, 700);
-    $("drExp").innerHTML = s;
+    var x0 = 20, y0 = 120, w = 400, zr0 = -4, zr1 = 3, sy = 32, s = "", k, p = [];
+    function X(z) { return x0 + (z - zr0) / (zr1 - zr0) * w; } function Y(v) { return y0 - v * sy; }
+    s += line(x0, Y(0), x0 + w, Y(0), MUT, null, 1.4) + line(X(0), Y(-1.5), X(0), Y(3.2), MUT, null, 1.2);
+    s += line(x0, Y(-1), x0 + w, Y(-1), COR, null, 1.6, "6 5") + text(x0 + 4, Y(-1) + 18, "−α = −1", "tk", "start", COR, 14, 700);
+    for (k = 0; k <= 140; k++) { var z = zr0 + k / 140 * (zr1 - zr0); p.push([X(z), Y(z < 0 ? Math.exp(z) - 1 : z)]); }
+    s += poly(p, TEA, 3.5);
+    [-3, -2, -1, 1, 2, 3].forEach(function (t) { s += text(X(t), Y(0) + 18, String(t).replace("-", "−"), "tk", "middle", null, 12); });
+    s += text(x0 + w, Y(0) - 8, "z", "tk", "end", null, 14, 700);
+    $("drElu").innerHTML = s;
   })();
 
-  /* ---------- pérdida estancada ---------- */
+  /* ---------- orden de las activaciones ---------- */
   (function () {
-    var x0 = 56, y0 = 284, w = 500, h = 250, n = 60, s = "", a = [], b = [], k;
-    seed = 5;
-    function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - v * h; }
-    for (k = 0; k <= n; k++) { a.push([X(k), Y(0.82 - 0.04 * k / n + 0.02 * (rnd() - 0.5))]); b.push([X(k), Y(0.12 + 0.72 * Math.exp(-k / 12))]); }
-    s += line(x0, y0, x0 + w, y0, MUT, "Mut", 1.6) + line(x0, y0, x0, y0 - h - 8, MUT, "Mut", 1.6);
-    s += text(x0 + w / 2, y0 + 28, "iteraciones", "tk", "middle", null, 15);
-    s += vlabel(22, y0 - h / 2, "pérdida L de entrenamiento", 15);
-    s += poly(b, MUT, 2.2, "6 6") + poly(a, COR, 3.2);
-    s += text(x0 + w - 4, Y(0.86) - 10, "gradiente que se desvanece: casi no cambia", "tk", "end", COR, 15, 700);
-    s += text(x0 + w - 4, Y(0.12) - 12, "red sana, como referencia: baja", "tk", "end", null, 15, 600);
-    $("drVan").innerHTML = s;
+    var A = ["SELU", "ELU", "leaky ReLU", "ReLU", "tanh", "sigmoide"], C = [TEA, TEA, TEA, AMB, COR, COR], s = "", bw = 140, gap = 44, x0 = 18;
+    A.forEach(function (a, k) {
+      var x = x0 + k * (bw + gap);
+      s += rect(x, 14, bw, 50, "var(--paper-2)", C[k], 2.2, 12) + text(x + bw / 2, 46, a, "lb", "middle", C[k], 19, 700);
+      if (k < A.length - 1) s += text(x + bw + gap / 2, 48, "&gt;", "lb", "middle", null, 24, 700);
+    });
+    s += text(x0, 88, "mejor", "tk", "start", TEA, 14, 700) + text(1062, 88, "peor", "tk", "end", COR, 14, 700);
+    $("drRank").innerHTML = s;
   })();
 
-  /* ---------- activaciones y sus pendientes ---------- */
-  function actChart(id, g, dg, ymin, ymax, ticks, zr) {
-    var x0 = 14, y0 = 162, w = 276, h = 124, s = "", gp = [], dp = [], k;
-    function X(z) { return x0 + (z + zr) / (2 * zr) * w; } function Y(v) { return y0 - (v - ymin) / (ymax - ymin) * h; }
-    for (k = 0; k <= 200; k++) { var z = -zr + k / 100 * zr; gp.push([X(z), Y(Math.min(ymax, g(z)))]); dp.push([X(z), Y(dg(z))]); }
-    s += line(x0 + 4, 12, x0 + 26, 12, IND, null, 3) + text(x0 + 32, 17, "g(z)", "tk", "start", IND, 14, 700);
-    s += line(x0 + 92, 12, x0 + 114, 12, AMB, null, 3) + text(x0 + 120, 17, "pendiente", "tk", "start", AMB, 14, 700);
-    s += line(x0, Y(0), x0 + w, Y(0), MUT, null, 1.3) + line(X(0), y0, X(0), y0 - h - 4, MUT, null, 1.2);
-    ticks.forEach(function (t) { s += line(x0, Y(t[0]), x0 + w, Y(t[0]), "var(--grid)", null, 1); s += text(x0 + 2, Y(t[0]) - 4, t[1], "tk", "start", t[2] || null, 13, t[2] ? 700 : null); });
-    s += poly(gp, IND, 3) + poly(dp, AMB, 3);
-    s += text(x0 + w, Y(0) + 16, "z", "tk", "end", null, 14, 600);
-    $(id).innerHTML = s;
-  }
-  function sg(z) { return 1 / (1 + Math.exp(-z)); }
-  actChart("drAct0", sg, function (z) { return sg(z) * (1 - sg(z)); }, -0.05, 1.05, [[1, "1"], [0.25, "0,25", AMB]], 6);
-  actChart("drAct1", Math.tanh, function (z) { var t = Math.tanh(z); return 1 - t * t; }, -1.05, 1.05, [[1, "1"], [-1, "−1"]], 4);
-  actChart("drAct2", function (z) { return Math.max(0, z); }, function (z) { return z > 0 ? 1 : 0; }, -0.1, 2.1, [[1, "1"], [2, "2"]], 2.2);
+  /* ---------- Batch Normalization: los valores de una entrada ---------- */
+  (function () {
+    var xs = [], k, m = 0, v = 0, s = "", x0 = 16, w = 508, zr0 = -4, zr1 = 16;
+    seed = 3;
+    for (k = 0; k < 40; k++) xs.push(6 + 3 * gauss());
+    xs.forEach(function (x) { m += x; }); m /= xs.length;
+    xs.forEach(function (x) { v += (x - m) * (x - m); }); v = Math.sqrt(v / xs.length);
+    var nx = xs.map(function (x) { return (x - m) / v; }), sx = nx.map(function (x) { return 0.5 * x + 2; });
+    function X(z) { return x0 + (z - zr0) / (zr1 - zr0) * w; }
+    var rows = [[xs, "tal como llega: media " + fmt(m, 1) + ", desviación " + fmt(v, 1), MUT], [nx, "centrada y normalizada: media 0, desviación 1", IND], [sx, "escalada y desplazada: media β = 2, desviación γ = 0,5", TEA]];
+    rows.forEach(function (r, i) {
+      var y = 46 + i * 64;
+      s += line(x0, y, x0 + w, y, "var(--grid)", null, 1.2);
+      s += text(x0, y - 20, r[1], "tk", "start", r[2], 14, 700);
+      r[0].forEach(function (x) { s += circ(X(x), y, 5, r[2], "var(--paper)", 1); });
+    });
+    s += line(X(0), 20, X(0), 196, MUT, null, 1, "4 4");
+    [-2, 0, 2, 4, 6, 8, 10, 12].forEach(function (t) { s += text(X(t), 222, String(t).replace("-", "−"), "tk", "middle", null, 12); });
+    $("drBn").innerHTML = s;
+  })();
+
+  /* ---------- Gradient Clipping ---------- */
+  (function () {
+    var P = [["gradiente original", [0.9, 100], MUT], ["recortado por valor", [0.9, 1.0], AMB], ["recortado por norma", [0.00899964, 0.9999595], TEA]];
+    var s = "";
+    P.forEach(function (p, i) {
+      var cx = 60 + i * 360, cy = 166, L = 118, g = p[1], n = Math.sqrt(g[0] * g[0] + g[1] * g[1]);
+      var ang = Math.atan2(g[1], g[0]) * 180 / Math.PI;
+      s += line(cx, cy, cx + 190, cy, MUT, "Mut", 1.4) + line(cx, cy, cx, cy - 146, MUT, "Mut", 1.4);
+      s += line(cx, cy, cx + L * g[0] / n, cy - L * g[1] / n, p[2], p[2] === MUT ? "Mut" : (p[2] === AMB ? "Amb" : "Tea"), 4);
+      s += text(cx + 22, 22, p[0], "lb", "start", p[2], 17, 700);
+      s += text(cx + 22, 44, "[" + g.map(function (x) { return x === 0.00899964 || x === 0.9999595 ? String(x).replace(".", ",") : fmt(x, x === 100 ? 0 : 1); }).join("; ") + "]", "tk", "start", null, 15, 600);
+      s += text(cx + 22, 64, "ángulo con el eje 1: " + fmt(ang, 1) + "°", "tk", "start", null, 14, 600);
+      s += text(cx + 196, cy + 5, "eje 1", "tk", "start", null, 13) + text(cx - 6, cy - 150, "eje 2", "tk", "end", null, 13);
+    });
+    s += text(540, 188, "Las flechas muestran solo la dirección (todas con el mismo largo).", "tk", "middle", null, 14, 600);
+    $("drClip").innerHTML = s;
+  })();
 })();
 </script>
 
