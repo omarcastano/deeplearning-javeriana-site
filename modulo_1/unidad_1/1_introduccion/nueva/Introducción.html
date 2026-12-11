@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducción · M1 U1</title>
+	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m1.css">
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><div class="presentacion_curso">
+<p class="titulo_contenido">Componentes fundamentales <br>de las redes neuronales</p>
+<div class="separa_titulo"></div>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="En esta primera unidad se estudiarán la definición, las componentes y principales aplicaciones de una red neuronal profunda. Al finalizar esta unidad estaremos en la capacidad de construir, entrenar y aplicar una red neuronal en su forma más básica, a decir, una red neuronal totalmente conectada (fully connected)."><span class="subtitulo_conte">Introducción</span>Una red neuronal es un modelo que <strong>aprende a partir de ejemplos</strong>: le mostramos muchos datos con su respuesta correcta (por ejemplo, imágenes de prendas con su categoría) y ajusta sus parámetros hasta acertar. En esta primera unidad veremos de qué se compone una red neuronal profunda y cómo se entrena. Al finalizar estaremos en la capacidad de <strong>construir, entrenar y evaluar una red neuronal en su forma más básica</strong>, la red totalmente conectada (fully connected), usando PyTorch.</p>
+<p class="cuerpo_txt" data-cambio="nuevo"><span class="subtitulo_conte">¿Cómo está organizada la unidad?</span>Avanzaremos en cinco momentos:</p>
+<ul class="cuerpo_txt" data-cambio="nuevo">
+<li><strong>Contexto:</strong> por qué el aprendizaje profundo ha tenido tanto éxito, con la lectura del libro guía y un video de aplicaciones.</li>
+<li><strong>Experiencia:</strong> repasamos la regresión lineal (loss, parámetros, gradiente descendente) y, a partir de ella, construimos la idea de neurona, capa, función de activación y red profunda.</li>
+<li><strong>Reflexión:</strong> preguntas interactivas para consolidar lo aprendido (sin nota).</li>
+<li><strong>Acción:</strong> en un notebook de PyTorch entrenamos una red para clasificar dígitos escritos a mano (MNIST) y la mejoramos.</li>
+<li><strong>Evaluación:</strong> entrega individual en la que diseñamos y ajustamos una red para clasificar prendas de ropa (Fashion-MNIST) y estudiamos el efecto del learning rate.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Comprender los conceptos básicos del aprendizaje profundo aplicado al aprendizaje supervisado a través del estudio de su definición, componentes y principales aplicaciones para construir, entrenar y aplicar una red neuronal en su forma más básica."><span class="subtitulo_conte">Objetivo</span>Comprender los conceptos básicos del aprendizaje profundo aplicado al aprendizaje supervisado (definición, componentes y principales aplicaciones) para construir, entrenar y evaluar una red neuronal totalmente conectada en PyTorch.</p>
+</div>
+<div class="contenedor_fecha">
+<div class="icono_fecha" style="text-align: center;"></div>
+<div class="f_inicio" style="text-align: center;">
+<p class="fechas_contenido"><span>Fecha de inicio</span><span>14 de abril</span></p>
+</div>
+<div class="f_fin">
+<p class="fechas_contenido" style="text-align: center;"><span>Fecha de finalización</span><span>27 de abril</span></p>
+</div>
+</div><!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
+<style>
+body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}
+body.rev [data-cambio=nuevo]{--c:#1a9b6b} body.rev [data-cambio=modificado]{--c:#d98a00}
+body.rev .rev-b{position:absolute;top:-13px;right:-6px;z-index:5;font:700 11px/1 verdana,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--c);border:0;border-radius:10px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.rev .rev-b::after{content:" ▾"}
+body.rev .rev-p{display:none;position:absolute;top:10px;right:-6px;z-index:6;width:min(420px,90vw);max-height:260px;overflow:auto;background:#fffdf5;color:#222;border:2px solid var(--c);border-radius:8px;padding:10px 12px;font:13px/1.45 verdana,sans-serif;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+body.rev .rev-p b{display:block;margin-bottom:4px;color:var(--c)} body.rev .rev-p.on{display:block}
+#rev-t{display:none}
+body.rev-ok #rev-t{display:block;position:fixed;top:10px;left:10px;z-index:9;font:700 12px verdana,sans-serif;background:#2f2f2f;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+body:not(.rev) .rev-b,body:not(.rev) .rev-p{display:none!important}
+</style>
+<button id="rev-t" type="button">Ocultar marcas de cambios</button>
+<script>
+(function(){
+  if(!/[?&]revision=1/.test(location.search))return;
+  var b=document.body; b.classList.add("rev","rev-ok");
+  document.querySelectorAll("[data-cambio]").forEach(function(el){
+    var nuevo=el.getAttribute("data-cambio")==="nuevo", antes=el.getAttribute("data-antes");
+    var bt=document.createElement("button"); bt.type="button"; bt.className="rev-b";
+    bt.textContent=nuevo?"Nuevo":"Modificado";
+    var p=document.createElement("div"); p.className="rev-p";
+    p.innerHTML=nuevo?"<b>Nuevo</b>Este texto no estaba en la versión anterior."
+                     :"<b>Modificado. Antes decía:</b>"+(antes||"");
+    bt.onclick=function(e){e.preventDefault();e.stopPropagation();p.classList.toggle("on");};
+    el.appendChild(bt); el.appendChild(p);
+  });
+  var t=document.getElementById("rev-t");
+  t.onclick=function(){var on=b.classList.toggle("rev");t.textContent=on?"Ocultar marcas de cambios":"Mostrar marcas de cambios";};
+})();
+</script>
+</body></html>
