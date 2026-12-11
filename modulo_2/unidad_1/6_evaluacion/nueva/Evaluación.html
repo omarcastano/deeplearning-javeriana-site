@@ -9,15 +9,67 @@
 <div class="separa_titulo"></div>
 <p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Reconocimiento de Captcha</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Reconocimiento de Captcha”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Consolidación del aprendizaje”. Para acceder a la actividad y al debate, hacer clic en los enlaces al LMS.">Una vez completemos el notebook de PyTorch del momento anterior con la solución planteada, lo compartiremos a través de la actividad “<strong> Reconocimiento de Captcha</strong>”.<br><br>Para acceder a la actividad “<strong>Reconocimiento de Captcha</strong>”, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957458" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Reconocimiento de Captcha”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Consolidación del aprendizaje”.">Finalmente, en los mismos grupos de trabajo de la Reflexión, resolveremos el problema que planteamos: <strong>leer el texto de un captcha</strong>. La red recibe una imagen en escala de grises de 50 × 200 píxeles y debe devolver los <strong>5 caracteres</strong> (letras minúsculas o dígitos) que contiene.</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li><strong>Los datos:</strong> 1069 imágenes. El nombre de cada archivo es el texto del captcha (por ejemplo, <code>226md.png</code> contiene <code>226md</code>). El notebook ya separa 970 imágenes para entrenar y 99 para test.</li>
+<li><strong>Lo que debe producir la red:</strong> para cada una de las 5 posiciones, un valor por cada uno de los 36 símbolos posibles (26 letras y 10 dígitos). Es decir, una salida de forma <code>(batch, 5, 36)</code>.</li>
+<li><strong>Cómo se mide:</strong> con dos métricas sobre test, el accuracy por carácter (cuántos caracteres individuales acierta) y el accuracy por captcha (cuántos captchas acierta los 5 caracteres).</li>
+</ul>
+<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_1/5_accion/nueva/5_Script3_M2_U1_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="El botón apuntaba al notebook de la Acción del curso anterior (Keras).">Actividad: Reconocimiento de Captcha</a>
+<p class="cuerpo_txt" data-cambio="nuevo">Se hacen <strong>dos entregas</strong>, ambas del grupo:</p>
+<ol class="items_curso" data-cambio="nuevo">
+<li><strong>La hipótesis:</strong> el documento que ya enviaron en la Reflexión, en la actividad “Hipótesis”. No se vuelve a entregar; se califica aquí.</li>
+<li><strong>El notebook:</strong> el de la Acción, completo y ejecutado, en formato <code>.ipynb</code> y con todas las salidas a la vista (una captura o un PDF del notebook no se aceptan), subido en la actividad “Reconocimiento de Captcha”. Un solo envío por grupo, con los nombres de todos los integrantes en la primera celda.</li>
+</ol>
+<p class="cuerpo_txt" data-cambio="nuevo">Qué debe tener el notebook (entre paréntesis, la etapa del notebook donde va):</p>
+<ol class="items_curso" data-cambio="nuevo">
+<li><strong>La red</strong> (Etapa 2):
+<ul>
+<li>Las celdas <code>TODO</code> completas: el <code>__init__</code> y el <code>forward</code> de <code>CaptchaNet</code>, sin <code>NotImplementedError</code>.</li>
+<li>Entrada <code>(batch, 1, 50, 200)</code> y salida <code>(batch, 5, 36)</code> con <em>logits</em>, sin <code>softmax</code>.</li>
+<li>Solo lo visto en el curso: capas convolucionales, pooling, capas lineales, funciones de activación y herramientas de la unidad como <code>Dropout</code> o <code>BatchNorm</code>.</li>
+<li>La red de la hipótesis. Si cambió, se explica por qué en la respuesta 3 del análisis.</li>
+</ul></li>
+<li><strong>El entrenamiento</strong> (Etapa 3):
+<ul>
+<li>La celda de entrenamiento ejecutada, con la salida de todas las épocas a la vista.</li>
+<li>Pueden cambiar <code>epochs</code> y <code>lr</code>. No se modifican la carga de los datos ni la clase <code>Trainer</code>.</li>
+</ul></li>
+<li><strong>Los resultados</strong> (Etapa 4):
+<ul>
+<li>Las curvas de loss y de accuracy (por carácter y por captcha).</li>
+<li>Los 6 ejemplos de test con el texto real y la predicción.</li>
+</ul></li>
+<li><strong>El análisis</strong> (final del notebook):
+<ul>
+<li>Respuesta a cada una de las 4 preguntas, en una celda de texto debajo de la pregunta.</li>
+<li>Cada respuesta usa los números de su propia ejecución y las capas de su propia red.</li>
+</ul></li>
+</ol>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para acceder a la actividad “Reconocimiento de Captcha” y al debate “Consolidación de aprendizaje”, hacer clic en los enlaces al LMS.">Para entregar el notebook, sube el archivo en la actividad “<strong>Reconocimiento de Captcha</strong>”: haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957458" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></p>
 </div>
 <p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Entregable</p>
-<div id="recurso_3" class="contenedor_recurso">
-<ul class="items_curso">
-<li>Implementación del modelo de reconocimiento de Captchas - <strong data-cambio="modificado" data-antes="70%">85%</strong> <br>Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957466" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
-<li>Formulación de la hipótesis - <b>15%</b><br>Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-1007118" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
+<div id="recurso_2" class="contenedor_recurso">
+<p class="cuerpo_txt" data-cambio="nuevo">La nota es la suma de los porcentajes de esta lista. Cada criterio se cumple o no se cumple: no hay puntos parciales dentro de un criterio.</p>
+<ul class="items_curso" data-cambio="modificado" data-antes="Implementación del modelo de reconocimiento de Captchas - 70 %; Formulación de la hipótesis - 15 %; Participación en el debate - 15 %.">
+<li>Implementación del modelo de reconocimiento de Captchas - <strong>85%</strong>
+<ul>
+<li><strong>La red (30 %):</strong> las celdas <code>TODO</code> están completas, la salida tiene forma <code>(batch, 5, 36)</code> sin <code>softmax</code> y usa solo lo visto en el curso.</li>
+<li><strong>El entrenamiento y los resultados a la vista (15 %):</strong> la celda de entrenamiento está ejecutada, y se ven las curvas y los 6 ejemplos de predicción.</li>
+<li><strong>El desempeño en test (20 %):</strong> accuracy por carácter de al menos 75 % y accuracy por captcha de al menos 20 %, en la última época del entrenamiento mostrado.</li>
+<li><strong>El análisis (20 %):</strong> 5 % por cada una de las 4 preguntas contestada con los números y las capas de su propia ejecución.</li>
+</ul>
+Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957466" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
+<li>Formulación de la hipótesis - <strong>15%</strong>
+<ul>
+<li><strong>Los datos (5 %):</strong> dice qué es cada muestra y su etiqueta, cuántas muestras se necesitan y cómo se preparan las imágenes.</li>
+<li><strong>La red (5 %):</strong> elige un tipo de red de las vistas en el curso y explica por qué es adecuada para imágenes.</li>
+<li><strong>La configuración (5 %):</strong> describe las capas, cómo la red entrega las 5 respuestas de 36 posibilidades (la forma de la salida) y qué función de loss usa.</li>
+</ul>
+Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-1007118" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
 </ul>
 </div>
+
 <!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
 <style>
 body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}
