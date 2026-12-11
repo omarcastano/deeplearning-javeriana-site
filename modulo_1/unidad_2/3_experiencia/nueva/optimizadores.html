@@ -557,7 +557,7 @@
       <div class="col" style="gap:12px">
         <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Para empezar</span><p style="font-size:16.5px"><b>Adam</b> con \(\eta = 0{,}001\) es el que menos ajuste necesita. El libro guía recomienda por defecto <b>momentum</b> (o RMSProp, o Nadam), junto con el programa de tasa <b>1cycle</b> de la Etapa 5.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Si generaliza mal</span><p style="font-size:16.5px">Si con un adaptativo la pérdida de validación queda alta, prueba momentum o Nesterov con \(\beta = 0{,}9\).</p></div>
-        <p class="txt" style="font-size:16px;color:var(--muted);margin:0">En PyTorch, cambiar de optimizador es cambiar una línea: lo verás en el notebook.</p>
+        <p class="txt" style="font-size:16px;color:var(--muted);margin:0">En PyTorch, todos están en el módulo <code>torch.optim</code>: cambiar de optimizador es cambiar una línea.</p>
       </div>
     </div>
   </div>
@@ -580,7 +580,7 @@
         <div class="grid2" style="gap:10px"><div class="kpi" style="padding:7px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Pérdida, 1</div><div class="v" id="opLLA" style="font-size:24px;color:var(--amber)">–</div></div><div class="kpi" style="padding:7px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">Pérdida, 2</div><div class="v" id="opLLB" style="font-size:24px;color:var(--indigo)">–</div></div></div>
         <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>1.</b> Descenso (\(\eta\) 0,5) contra momentum (\(\eta\) 0,1).</p>
         <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>2.</b> Momentum contra Nesterov, los dos con \(\eta\) 0,1: Nesterov oscila menos.</p>
-        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>3.</b> RMSProp contra Adam (\(\eta\) 0,3): los dos van casi derecho al mínimo.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>3.</b> RMSProp contra Adam (\(\eta\) 0,3): los dos giran hacia el mínimo mucho antes que el descenso.</p>
         <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>4.</b> Sube \(\eta\) de cualquiera a 1: ¿quién lo aguanta?</p>
         <p class="txt" style="font-size:14.5px;line-height:1.4;color:var(--muted);margin:0">Ojo: es un tazón sencillo con dos pesos. Aquí AdaGrad luce muy bien; en una red con millones de pesos frenaría.</p>
       </div>
@@ -634,7 +634,7 @@
       <div class="ag" style="padding:8px 20px"><span class="n">2</span><div><b>Momentum</b><span>Acumula los gradientes en una velocidad \(v\) (\(\beta \approx 0{,}9\)): lo que se repite acelera y el zigzag se cancela. Nesterov mide el gradiente un poco más adelante.</span></div></div>
       <div class="ag" style="padding:8px 20px"><span class="n">3</span><div><b>Tasa de aprendizaje adaptativa</b><span>AdaGrad divide el step de cada peso por el tamaño de sus gradientes, pero frena antes de tiempo. RMSProp solo recuerda los gradientes recientes.</span></div></div>
       <div class="ag" style="padding:8px 20px"><span class="n">4</span><div><b>Adam</b><span>Momentum y RMSProp juntos; con \(\eta = 0{,}001\) suele funcionar. Variantes: Nadam, AdaMax, AdamW. Si generaliza mal, prueba Nesterov.</span></div></div>
-      <div class="ag" style="padding:8px 20px"><span class="n">5</span><div><b>Programar la tasa</b><span>Empezar con \(\eta\) grande y reducirla: por potencia, exponencial, por tramos, por desempeño o 1cycle.</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">5</span><div><b>Programar la tasa</b><span>Cambiar \(\eta\) durante el entrenamiento, casi siempre de grande a pequeña: por potencia, exponencial, por tramos o por desempeño. El 1cycle primero la sube y luego la baja.</span></div></div>
     </div>
   </div>
 </section>
