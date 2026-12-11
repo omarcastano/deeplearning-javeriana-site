@@ -1731,7 +1731,7 @@
     function Y(l) { return yB - Math.log(1 + l) / Math.log(1 + Lw(R0)) * (yB - yT); } // escala ilustrativa (logarítmica)
     var curve = []; for (var k = 0; k <= 300; k++) { var v = R0 + k / 300 * (R1 - R0); curve.push([X(v), Y(Lw(v))]); }
     function run(tau) { var p = [W0], g = [], v = W0, i; for (i = 0; i < N; i++) { var gi = Gw(v), gc = tau ? Math.max(-tau, Math.min(tau, gi)) : gi; g.push(gi); v -= ETA * gc; p.push(v); } return { p: p, g: g }; }
-    var A, B, it = 0, f = 0, raf = null, t0 = null, btn = $("gcP"), sel = $("gcT");
+    var A, B, it = 0, f = 0, raf = null, t0 = null, from = 0, btn = $("gcP"), sel = $("gcT");
     function reset() { A = run(0); B = run(+sel.value); it = 0; f = 0; }
     function pos(tr, i, fr) { // posición animada: salto en arco si el step es grande
       var a = tr.p[i], b = tr.p[Math.min(i + 1, N)], v = a + (b - a) * fr, xa = X(a), xb = X(b), xx = xa + (xb - xa) * fr, yy;
@@ -1764,12 +1764,12 @@
     }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = null; btn.textContent = "▶"; }
     function tick(ts) {
-      if (t0 === null) t0 = ts;
-      var e = (ts - t0) / DUR; it = Math.min(N, Math.floor(e)); f = it >= N ? 0 : e - it;
+      if (t0 === null) t0 = ts - from * DUR; // un solo reloj: el inicio se toma del primer fotograma, no del clic
+      var e = Math.max(0, (ts - t0) / DUR); it = Math.min(N, Math.floor(e)); f = it >= N ? 0 : e - it;
       draw();
       if (it < N) raf = requestAnimationFrame(tick); else stop();
     }
-    btn.onclick = function (e) { e.stopPropagation(); if (raf) { stop(); return; } if (it >= N) reset(); t0 = performance.now() - (it + f) * DUR; btn.textContent = "❚❚"; raf = requestAnimationFrame(tick); };
+    btn.onclick = function (e) { e.stopPropagation(); if (raf) { stop(); return; } if (it >= N) reset(); from = it + f; t0 = null; btn.textContent = "❚❚"; raf = requestAnimationFrame(tick); };
     sel.onchange = function () { stop(); reset(); draw(); };
     reset(); draw();
   })();
