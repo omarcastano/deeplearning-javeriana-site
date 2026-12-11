@@ -403,7 +403,7 @@
       <div class="col" style="gap:12px;justify-content:center">
         <div class="card" style="padding:10px 18px"><span class="tag t-coral">1 · Lo aprendido no se traslada</span><p style="font-size:16px">Ejemplo: ventas diarias que saltan de 20 a 80 unidades por una promoción. Si en el entrenamiento el salto casi siempre cae al final de la ventana, la red lo aprende con los pesos del final. Si cae al inicio, pasa por pesos que nunca lo vieron: hay que aprenderlo otra vez en cada posición.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-amber">2 · Un solo largo de ventana</span><p style="font-size:16px">Una red entrenada con \(T=20\) tiene exactamente 20 entradas: no recibe una ventana de 30 valores. Y muchas secuencias (una frase, un audio) no tienen siempre el mismo largo.</p></div>
-        <p class="txt" style="font-size:16px;color:var(--muted);margin:0">Además, los pesos crecen con la ventana: \(T+1\) por neurona.</p>
+        <p class="txt" style="font-size:16px;color:var(--muted);margin:0">Los pesos crecen con la ventana: \(T+1\) por neurona.</p>
       </div>
       <div class="chartbox" style="padding:12px 16px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;align-items:center;gap:10px"><span class="tag t-coral" style="margin:0">1</span><span style="font:600 20px var(--display)">El mismo salto de ventas, en otro día</span></div>

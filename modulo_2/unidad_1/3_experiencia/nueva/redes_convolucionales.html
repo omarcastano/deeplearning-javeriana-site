@@ -426,7 +426,7 @@
 <section class="slide" data-title="El filtro resuelve los problemas">
   <style>.slide[data-title="El filtro resuelve los problemas"] td{padding:6px 18px;font-size:17px}.slide[data-title="El filtro resuelve los problemas"] td:first-child{font-size:19px;width:210px}.slide[data-title="El filtro resuelve los problemas"] th{padding:9px 18px}</style>
   <div class="hd"><p class="eyebrow">Etapa 1 · Datos y problema</p><h2>Cómo el filtro resuelve los tres problemas</h2>
-    <p class="lead" style="font-size:20px">Cada propiedad del filtro responde a una dificultad de la red densa, y además hace del filtro un extractor de patrones.</p></div>
+    <p class="lead" style="font-size:20px">Cada propiedad del filtro responde a una dificultad de la red densa, y hace del filtro un extractor de patrones.</p></div>
   <div class="bd">
     <table>
       <thead><tr><th>Dificultad o necesidad</th><th>Qué hace el filtro</th><th>Resultado</th></tr></thead>
@@ -506,7 +506,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="Convolución paso a paso">
+<section class="slide" data-title="Cálculo de una convolución">
   <div class="hd"><p class="eyebrow">Etapa 2 · El filtro</p><h2>La operación de convolución, un cálculo a la vez</h2></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
@@ -597,7 +597,7 @@
 </section>
 
 <section class="slide" data-title="Recordemos el proceso">
-  <div class="hd"><p class="eyebrow">Etapa 3 · De la convolución a la red</p><h2>Recordemos el proceso, paso a paso</h2>
+  <div class="hd"><p class="eyebrow">Etapa 3 · De la convolución a la red</p><h2>Recordemos el proceso</h2>
     <p class="lead" style="font-size:20px">Antes de dar el salto a una red, un repaso: cada idea construye sobre la anterior, y la última es la pregunta que se responde en esta etapa.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:14px">
@@ -608,7 +608,7 @@
       <div class="card" style="padding:12px 18px"><span class="tag t-indigo">5 · Filtros aprendidos</span><p style="font-size:17px;line-height:1.45">Sus pesos son parámetros que se entrenan con el gradiente; nadie los diseña a mano.</p></div>
       <div class="card" style="padding:12px 18px;background:var(--amber-soft)"><span class="tag t-amber">6 · La pregunta</span><p style="font-size:17px;line-height:1.45;color:var(--fg)">¿Cómo se convierte todo esto en una <b>red neuronal</b>?</p></div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-amber">La respuesta, en una frase</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Un filtro aplicado en una posición es una <b>neurona</b> como las que ya se conocen. Repetir esa neurona en todas las posiciones, con los mismos pesos, da una <b>capa</b>. Y como la salida de una capa es la entrada de la siguiente, las capas se <b>apilan</b> y forman una red. Las siguientes diapositivas lo construyen paso a paso.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-amber">La respuesta, en una frase</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Un filtro aplicado en una posición es una <b>neurona</b> como las que ya se conocen. Repetir esa neurona en todas las posiciones, con los mismos pesos, da una <b>capa</b>. Y como la salida de una capa es la entrada de la siguiente, las capas se <b>apilan</b> y forman una red. Las siguientes diapositivas lo construyen por etapas.</p></div>
   </div>
 </section>
 
@@ -715,7 +715,7 @@
         <svg class="chart" id="cvShrink" style="max-height:185px" viewBox="0 0 560 256" role="img" aria-label="Imagen de 5 por 5, filtro de 3 por 3 y salida de 3 por 3"></svg>
       </div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-coral">Por qué importa</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Con \(f=3\) se pierden dos filas y dos columnas en cada convolución. Además, un píxel de la esquina participa en una sola posición del filtro, mientras que uno del centro participa en varias: los bordes de la imagen pesan poco en el resultado. Si se apilan muchas capas, la imagen se encoge en cada una hasta casi desaparecer.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-coral">Por qué importa</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Con \(f=3\) se pierden dos filas y dos columnas en cada convolución. Un píxel de la esquina participa en una sola posición del filtro, mientras que uno del centro participa en varias: los bordes de la imagen pesan poco en el resultado. Si se apilan muchas capas, la imagen se encoge en cada una hasta casi desaparecer.</p></div>
   </div>
 </section>
 
@@ -818,7 +818,7 @@
         <svg class="chart" id="cvLayer" style="max-height:185px" viewBox="0 0 560 230" role="img" aria-label="Convolución más sesgo y activación"></svg>
       </div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-amber">Paso a paso</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px"><b>1.</b> Se convoluciona la entrada con el filtro. <b>2.</b> Se suma el mismo sesgo \(w_0\) a todos los valores del resultado. <b>3.</b> Cada valor pasa por la activación \(g\), que añade la no linealidad. Sin el paso 3, apilar capas convolucionales equivaldría a una sola convolución, como pasaba al apilar capas lineales.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-amber">Procedimiento</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px"><b>1.</b> Se convoluciona la entrada con el filtro. <b>2.</b> Se suma el mismo sesgo \(w_0\) a todos los valores del resultado. <b>3.</b> Cada valor pasa por la activación \(g\), que añade la no linealidad. Sin el paso 3, apilar capas convolucionales equivaldría a una sola convolución, como pasaba al apilar capas lineales.</p></div>
   </div>
 </section>
 
@@ -916,7 +916,7 @@
           <div class="cap">Rojo: encoge sin que lo pidamos. Verde: encoge a propósito. Gris: no cambia.</div>
           <svg class="chart" id="pjSvg" viewBox="0 0 640 260" role="img" aria-label="Tamaño del feature map en cada paso con y sin padding"></svg>
         </div>
-        <p class="txt" style="font-size:15px;line-height:1.4"><b>Qué se ve:</b> con padding, el tamaño final es predecible: el pooling lo divide a la mitad en cada bloque. Sin padding, cada convolución además se come los bordes, y el resultado es más difícil de planear.</p>
+        <p class="txt" style="font-size:15px;line-height:1.4"><b>Qué se ve:</b> con padding, el tamaño final es predecible: el pooling lo divide a la mitad en cada bloque. Sin padding, cada convolución también se come los bordes, y el resultado es más difícil de planear.</p>
       </div>
     </div>
   </div>
@@ -1422,7 +1422,7 @@
     $("cvEx").innerHTML = s;
   })();
 
-  /* ---------- actividad: convolución paso a paso ---------- */
+  /* ---------- actividad: cálculo de la convolución ---------- */
   (function () {
     var O = conv(IMG5, KV, 0, 1), pos = 0, shown = 1, timer = null;
     function draw() {

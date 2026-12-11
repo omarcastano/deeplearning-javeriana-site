@@ -566,7 +566,7 @@
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:3px">Quién lo mostró</span>
           <p style="font-size:15.5px">De nuevo <b>Glorot y Bengio</b> (2010): parte del problema no estaba en los pesos sino en la <b>elección de la activación</b>.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:3px">Cómo lo resuelve</span>
-          <p style="font-size:15.5px">La <b>ReLU</b> tiene pendiente 1 para todo \(z\) positivo: <b>no se satura</b>. Con 10 capas, la sigmoide multiplica el gradiente por \(0{,}25^{10} \approx 0{,}000001\) o menos; la ReLU, por \(1^{10} = 1\). Además es rápida de calcular.</p></div>
+          <p style="font-size:15.5px">La <b>ReLU</b> tiene pendiente 1 para todo \(z\) positivo: <b>no se satura</b>. Con 10 capas, la sigmoide multiplica el gradiente por \(0{,}25^{10} \approx 0{,}000001\) o menos; la ReLU, por \(1^{10} = 1\). Y es rápida de calcular.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-coral" style="margin-bottom:3px">El nuevo problema: neuronas muertas</span>
           <p style="font-size:15.5px">Para \(z\) negativo, la ReLU vale 0 y su pendiente también. Si una neurona queda con \(z\) negativo para <b>todos</b> las muestras, solo devuelve 0 y el gradiente ya no la mueve: <b>muere</b>. Pasa sobre todo con un learning rate grande.</p></div>
       </div>
@@ -643,7 +643,7 @@
 
 <section class="slide" data-title="ELU">
   <div class="hd"><p class="eyebrow">Etapa 3 · La activación</p><h2>Una mejora: ELU, una ReLU suave</h2>
-    <p class="lead" style="font-size:19px">La Leaky ReLU evita las neuronas muertas, pero le quedan dos defectos. Como la sigmoide, su salida media queda lejos de 0, y eso dificulta el entrenamiento. Además, tiene un quiebre en \(z = 0\).</p></div>
+    <p class="lead" style="font-size:19px">La Leaky ReLU evita las neuronas muertas, pero le quedan dos defectos. Como la sigmoide, su salida media queda lejos de 0, y eso dificulta el entrenamiento. Tiene un quiebre en \(z = 0\).</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
       <div class="col" style="gap:10px">
