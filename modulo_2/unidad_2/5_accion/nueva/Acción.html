@@ -5,13 +5,23 @@
 <title>Acción · M2 U2</title>
 <script src="https://kit.fontawesome.com/43bc24b73f.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m2.css">
-</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;">
-<p class="titulo_contenido">Acción<span class="icono_momento" id="accion"></span></p>
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><p class="titulo_contenido">Acción<span class="icono_momento" id="accion"></span></p>
 <div class="separa_titulo"></div>
-<p class="btn_recurso" data-cambio="modificado" data-antes="Actividad: Análisis de Sentimientos"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Actividad: Pronóstico de alquileres de bicicletas</p>
+<p class="btn_recurso" data-cambio="modificado" data-antes="Actividad: Análisis de Sentimientos"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Una red recurrente con los alquileres de bicicletas</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento se nos propone el siguiente script, el cual contiene una base de datos que puede ser empleada para el análisis de sentimientos. Este script está incompleto, es nuestra labor completarlo con la solución que definimos en el momento anterior (Momento de reflexión)."><span class="subtitulo_conte"></span>Para este momento se nos propone el siguiente notebook en <strong>PyTorch</strong>. Solo trae hecha la <strong>carga de los datos</strong> de bicicletas compartidas de Washington D.C.; <strong>el resto lo construimos nosotros</strong>, con la hipótesis que planteamos en la Reflexión, en <strong>8 numerales</strong>: la exploración de los datos, las variables de entrada, las ventanas, el pronóstico ingenuo, la red de secuencia → vector, su entrenamiento, el pronóstico autorregresivo de las próximas 24 horas y la comparación con una red que solo ve los alquileres. Cada numeral dice qué debe quedar en el notebook; podemos partir del código de los notebooks de la Experiencia.</p>
-<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_2/5_accion/nueva/5_Script2_M2_U2_bicicletas_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="El botón decía &quot;Actividad: Análisis de Sentimientos&quot; y abría el notebook 4_Script2_M2_U2.ipynb (Keras), sobre comentarios de películas.">Actividad: Pronóstico de alquileres de bicicletas</a></div>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento se nos propone el siguiente script, el cual contiene una base de datos que puede ser empleada para el análisis de sentimientos. Este script está incompleto, es nuestra labor completarlo con la solución que definimos en el momento anterior (Momento de reflexión)."><span class="subtitulo_conte"></span>En este momento ejecutaremos, de forma individual, el notebook que encontraremos a continuación. Podemos utilizar <strong>jupyter notebook o Google colaboratory</strong>. En la Experiencia pronosticamos series de <strong>un solo número por paso</strong> (los pasajeros del metro y la temperatura). Ahora pronosticamos <strong>cuántas bicicletas se alquilarán en cada una de las próximas 24 horas</strong>, con una serie de varias variables por hora (alquileres, clima y calendario), y armamos <strong>una sola red recurrente propia</strong> que aplica <strong>todo lo que hemos estudiado</strong> en el curso:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li>La serie cortada en ventanas, con un <code>Dataset</code> y un <code>DataLoader</code>, y la división en el tiempo.</li>
+<li>La normalización y la hora del día como un reloj.</li>
+<li>Una GRU de varias capas, con la inicialización de pesos y el dropout.</li>
+<li>El optimizador con regularización L2 y el gradient clipping.</li>
+<li>El learning rate scheduler y el early stopping.</li>
+<li>El pronóstico ingenuo y el pronóstico autorregresivo de 24 horas.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo">Es un <strong>ejemplo guiado</strong>: el notebook trae el código ya escrito y, en cada etapa, dice qué se decide y por qué. No se entrega nada: sirve de referencia para la Evaluación, donde aplicaremos lo mismo a otro problema.</p>
+<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_2/5_accion/nueva/Script1M2U2_bicicletas_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="Actividad: Análisis de Sentimientos">Una red recurrente con los alquileres de bicicletas</a>
+<p class="nota" data-cambio="nuevo"><a class="btn_nota"><span class="icono_nota"><i class="fa-solid fa-thumbtack"></i></span>Nota</a>Los datos de Capital Bikeshare se descargan solos al ejecutar el notebook (menos de 1 MB). Con GPU el entrenamiento tarda poco, pero también funciona en CPU.</p>
+</div>
 
 <style>
 body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}

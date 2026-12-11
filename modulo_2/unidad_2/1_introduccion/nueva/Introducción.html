@@ -21,17 +21,18 @@
 <li>Memoria de largo plazo con LSTM y GRU, en una presentación y un notebook que las compara con la red simple al pronosticar la temperatura.</li>
 <li>Las cuatro arquitecturas, en una presentación y un notebook para pronosticar mañana y los próximos 14 días.</li>
 </ul></li>
-<li><strong>Reflexión:</strong> plantear en grupo una hipótesis para pronosticar los alquileres de bicicletas de las próximas 24 horas.</li>
-<li><strong>Acción:</strong> notebook de PyTorch con los alquileres de bicicletas de Washington D.C. (Capital Bikeshare).
+<li><strong>Reflexión:</strong> preguntas interactivas de selección múltiple, cada una con una actividad para explorar, para consolidar lo aprendido (sin nota).</li>
+<li><strong>Acción:</strong> notebook guiado de PyTorch con los alquileres de bicicletas de Washington D.C. (Capital Bikeshare), con una sola red que aplica todo lo del curso.
 <ul>
-<li>Solo trae hecha la carga de los datos; el resto lo programamos nosotros, con la hipótesis de la Reflexión.</li>
-<li>Armamos las ventanas, la red de secuencia → vector y su entrenamiento, y la comparamos con el pronóstico ingenuo.</li>
-<li>Pronosticamos las próximas 24 horas de forma autorregresiva.</li>
+<li>Cortamos la serie en ventanas, con un <code>Dataset</code> y un <code>DataLoader</code>, y la dividimos en el tiempo.</li>
+<li>Armamos una GRU de varias capas con inicialización y dropout.</li>
+<li>La entrenamos con regularización L2, gradient clipping, learning rate scheduler y early stopping.</li>
+<li>La comparamos con el pronóstico ingenuo y pronosticamos las próximas 24 horas de forma autorregresiva.</li>
 </ul></li>
-<li><strong>Evaluación:</strong> entrega en grupo del notebook ejecutado y debate de conclusiones.
+<li><strong>Evaluación:</strong> entrega en grupos de tres personas con un problema nuevo, la contaminación del aire de Pekín (PM2.5).
 <ul>
-<li>Compartimos el notebook de la Acción con sus resultados.</li>
-<li>Comentamos si se cumplió la hipótesis y si valió la pena usar varias variables.</li>
+<li>Aplicamos el mismo procedimiento de la Acción a otros datos, con varias variables por hora y datos faltantes.</li>
+<li>El notebook se califica con una lista de numerales y porcentajes.</li>
 </ul></li>
 </ul>
 <p class="cuerpo_txt" data-cambio="modificado" data-antes="Comprender la aplicación de las arquitecturas de aprendizaje profundo a través del estudio de las redes recurrentes, con sus principales variaciones, para la solución de problemas de procesamiento de lenguaje natural."><span class="subtitulo_conte">Objetivo</span>Comprender la aplicación de las arquitecturas de aprendizaje profundo a través del estudio de las redes recurrentes, con sus principales variaciones (LSTM, GRU y las cuatro arquitecturas), para la solución de problemas de pronóstico de series de tiempo en PyTorch.</p>

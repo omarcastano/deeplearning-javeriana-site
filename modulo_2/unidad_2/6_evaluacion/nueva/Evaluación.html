@@ -5,37 +5,86 @@
 <title>Evaluación · M2 U2</title>
 <script src="https://kit.fontawesome.com/43bc24b73f.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m2.css">
-</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;">
-<p class="titulo_contenido">Evaluación<span class="icono_momento" id="evaluacion"></span></p>
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><p class="titulo_contenido">Evaluación<span class="icono_momento" id="evaluacion"></span></p>
 <div class="separa_titulo"></div>
-<p class="btn_recurso" data-cambio="modificado" data-antes="Análisis de Sentimientos"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Pronóstico de alquileres de bicicletas</p>
+<p class="btn_recurso" data-cambio="modificado" data-antes="Análisis de Sentimientos"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Pronosticar la contaminación del aire</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Análisis de Sentimientos”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Análisis de Sentimientos”.">Una vez completemos el notebook de PyTorch del momento anterior con la solución planteada, lo compartiremos, ejecutado y con sus resultados, a través de la actividad “<strong>Pronóstico de alquileres de bicicletas</strong>”. Después, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Consolidación del aprendizaje”.<br><br>Para acceder a la actividad “<strong>Pronóstico de alquileres de bicicletas</strong>”, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957530" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup><br><br>Para acceder al debate “<strong>Consolidación del aprendizaje</strong>”, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=discuss&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957521" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></p>
-<p class="cuerpo_txt" data-cambio="nuevo"><strong>Qué debe contener el notebook.</strong> Los 8 numerales de la Acción, cada uno en su sección del notebook, ejecutado y con sus resultados:</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Análisis de Sentimientos”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Análisis de Sentimientos”.">Finalmente, en grupos de tres personas, aplicaremos lo que hicimos en la Acción a un problema nuevo: <strong>pronosticar la contaminación del aire de Pekín</strong>. En el fondo es el mismo problema de los alquileres de bicicletas, una serie con varias variables por hora y un pronóstico de las próximas 24 horas, pero con otros datos: la concentración de partículas PM2.5 en el aire.</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li><strong>Los datos:</strong> el conjunto Beijing PM2.5, con 43 824 horas entre 2010 y 2014: la concentración de PM2.5, el clima (punto de rocío, temperatura, presión, viento, nieve y lluvia) y la dirección del viento.</li>
+<li><strong>Lo que debe pronosticar la red:</strong> la concentración de PM2.5 de cada una de las próximas 24 horas.</li>
+<li><strong>Con qué se compara:</strong> un pronóstico ingenuo, “cada hora tendrá la misma concentración que a esa hora del día anterior”, que se equivoca en promedio 68 µg/m³ en test. Nuestra red debe superarlo con claridad.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo">Usamos como guía el notebook de la Acción: allí armamos la red con los alquileres de bicicletas; aquí cambian los datos y sigue el mismo procedimiento.</p>
+<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_2/6_evaluacion/nueva/Script2M2U2_pm25_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="Análisis de Sentimientos (actividad en el LMS)">Actividad: Pronosticar la contaminación del aire</a>
+<p class="cuerpo_txt" data-cambio="nuevo">El notebook debe tener los 6 numerales, ejecutados, con sus resultados y con cada decisión justificada en una celda de texto. Es <strong>una sola red recurrente propia</strong> y debe aplicar <strong>todo lo que aprendimos</strong>:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li>La serie cortada en ventanas, con un <code>Dataset</code> y un <code>DataLoader</code>, y la división en el tiempo.</li>
+<li>La normalización, la dirección del viento y la hora del día en una forma que la red pueda usar.</li>
+<li>Una red recurrente (GRU o LSTM) de varias capas, con la inicialización de pesos y el dropout.</li>
+<li>El optimizador con regularización L2 y el gradient clipping.</li>
+<li>El learning rate scheduler y el early stopping.</li>
+<li>El pronóstico autorregresivo de 24 horas, comparado con el ingenuo.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo">Qué se espera en cada numeral (entre paréntesis, la etapa de la Acción que sirve de guía):</p>
 <ol class="items_curso" data-cambio="nuevo">
-<li><strong>Exploración:</strong> gráfica de alquileres promedio por hora del día (días laborales frente a fines de semana y festivos), gráfica con y sin lluvia, y un comentario corto.</li>
-<li><strong>Variables de entrada y normalización:</strong> lista de variables, hora del día como reloj (si la usan), normalización con las estadísticas de entrenamiento y división por fechas.</li>
-<li><strong>Ventanas:</strong> clase <code>Dataset</code> con varias variables por hora, formas de X e y y tabla de un ejemplo.</li>
-<li><strong>Pronóstico ingenuo:</strong> MAE en validación y en test.</li>
-<li><strong>Red de secuencia → vector:</strong> la red, la forma de su salida y su número de parámetros.</li>
-<li><strong>Entrenamiento:</strong> clase para entrenar, curvas de MAE de entrenamiento y validación, y MAE de test de la hora siguiente frente al ingenuo.</li>
-<li><strong>Pronóstico autorregresivo de 24 horas:</strong> la función, qué se puso en cada variable de la hora siguiente y por qué, y la gráfica de tres días de test.</li>
-<li><strong>Comparación:</strong> gráfica y tabla del MAE de test por hora del horizonte para su red, la red con solo alquileres y el ingenuo.</li>
+<li><strong>Variables, valores faltantes, división y normalización</strong> (Etapa 2):
+<ul>
+<li>Completar los valores faltantes de PM2.5 y justificar el criterio.</li>
+<li>Representar la dirección del viento y poner la hora del día como un reloj.</li>
+<li>Dividir en el tiempo: entrenamiento 2010 a 2012, validación 2013 y test 2014.</li>
+<li>Normalizar con la media y la desviación del entrenamiento.</li>
+</ul></li>
+<li><strong>Ventanas, <code>Dataset</code> y <code>DataLoader</code>, y el pronóstico ingenuo</strong> (Etapa 2):
+<ul>
+<li>Un <code>Dataset</code> de ventanas con varias variables por hora y un <code>DataLoader</code> por conjunto.</li>
+<li>Mostrar las formas de X e y, una tabla de pandas y una gráfica de una muestra.</li>
+<li>El MAE del pronóstico ingenuo en validación y en test.</li>
+</ul></li>
+<li><strong>La red recurrente</strong> (Etapa 3):
+<ul>
+<li>GRU o LSTM de varias capas, con inicialización y dropout.</li>
+<li>Una capa de salida con una neurona, sobre el último paso.</li>
+<li>Mostrar la red, la forma de su salida (<code>(batch, 1)</code>) y su número de parámetros.</li>
+</ul></li>
+<li><strong>El entrenamiento</strong> (Etapa 3), en una clase con:
+<ul>
+<li>Optimizador con regularización L2 (<code>weight_decay</code>).</li>
+<li>Gradient clipping.</li>
+<li>Learning rate scheduler.</li>
+<li>Early stopping.</li>
+<li>Mostrar las curvas de loss y MAE, las de <code>lr</code> y <code>grad_norm</code>, y la época en que se detuvo.</li>
+</ul></li>
+<li><strong>Diagnóstico, ajuste y test</strong> (Etapa 4):
+<ul>
+<li>Leer las curvas: underfitting, overfitting o ajuste adecuado, con la justificación.</li>
+<li>Hacer un ajuste justificado y volver a entrenar.</li>
+<li>Escoger la mejor red con validación y medir en test, una sola vez, con un MAE de la hora siguiente de a lo sumo 14 µg/m³.</li>
+</ul></li>
+<li><strong>Las próximas 24 horas, de forma autorregresiva</strong> (Etapa 5):
+<ul>
+<li>Explicar qué se puso en cada variable de la fila de la hora siguiente y por qué.</li>
+<li>Mostrar tres días de test y el MAE por hora del horizonte frente al ingenuo.</li>
+<li>Un MAE promedio de las 24 horas de a lo sumo 58 µg/m³, y las conclusiones.</li>
+</ul></li>
 </ol>
-<p class="cuerpo_txt" data-cambio="nuevo"><strong>Para el debate.</strong> En su entrada, apóyense en los resultados de los numerales 6, 7 y 8 y respondan:</p>
-<ol class="items_curso" data-cambio="nuevo">
-<li><strong>¿Se cumplió la hipótesis?</strong> Comparen lo que propusieron en la Reflexión con lo que obtuvieron: el MAE de la hora siguiente y el promedio de las 24 horas, frente al pronóstico ingenuo.</li>
-<li><strong>¿Valió la pena usar varias variables?</strong> Comparen su red con la red entrenada solo con los alquileres: ¿en qué horas del horizonte se nota más la diferencia? ¿Qué variable creen que más ayudó, y por qué?</li>
-<li><strong>¿Qué pasó con el error en el pronóstico autorregresivo?</strong> ¿Crece a medida que se pronostica más lejos? ¿Qué hicieron con el clima de las horas siguientes, y qué tan realista es esa decisión si la empresa tuviera que pronosticar de verdad?</li>
-<li><strong>Un caso donde la red falla.</strong> Busquen en test un día donde la red se equivoque mucho, con la gráfica del numeral 7 (por ejemplo, un festivo, un día de lluvia o los días del huracán Sandy, a finales de octubre de 2012) y expliquen por qué creen que falló.</li>
-</ol>
+<p class="cuerpo_txt" data-cambio="nuevo">Los grupos son de <strong>tres personas</strong> y se conforman en la plataforma desde la ventana “<strong>Grupos</strong>”.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para acceder a la actividad “Análisis de Sentimientos” y al debate “Consolidazión de aprendizaje”, hacer clic en los enlaces al LMS.">Para entregar, sube el notebook ejecutado, con todas las salidas a la vista (<code>.ipynb</code>; una captura o un PDF no se aceptan), en la actividad “<strong>Pronosticar la contaminación del aire</strong>”: haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957530" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup> Un solo envío por grupo, con los nombres de todos los integrantes en la primera celda del notebook.</p>
 </div>
 <p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Entregable</p>
 <div id="recurso_2" class="contenedor_recurso">
-<ul class="items_curso">
-<li data-cambio="modificado" data-antes="Implementación del sistema de análisis de sentimientos - 70%">Implementación del modelo de pronóstico de alquileres de bicicletas - <strong>70%</strong><br>Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957539" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
-<li>Formulación de la hipótesis - <strong>15%</strong><br>Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-1007120" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
-<li>Participación en el debate - <strong>15%</strong><br>Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957541" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
+<p class="cuerpo_txt" data-cambio="nuevo">Cada numeral vale el porcentaje de la lista si cumple <strong>todo</strong> lo que se pide en él, y no suma si le falta algo. La nota es la suma de los porcentajes.</p>
+<ul class="items_curso" data-cambio="modificado" data-antes="Implementación del sistema de análisis de sentimientos - 70 %; Formulación de la hipótesis - 15 %; Participación en el debate - 15 %.">
+<li>Implementación de la red para pronosticar la contaminación del aire - <strong>100%</strong>
+<ul>
+<li><strong>1. Variables, valores faltantes, división y normalización (15 %).</strong></li>
+<li><strong>2. Ventanas, <code>Dataset</code> y <code>DataLoader</code>, y el pronóstico ingenuo (15 %).</strong></li>
+<li><strong>3. La red recurrente (15 %).</strong></li>
+<li><strong>4. El entrenamiento (20 %).</strong></li>
+<li><strong>5. Diagnóstico, ajuste y test (15 %):</strong> MAE de test de la hora siguiente de a lo sumo 14 µg/m³.</li>
+<li><strong>6. Las próximas 24 horas, de forma autorregresiva (20 %):</strong> MAE promedio de test de a lo sumo 58 µg/m³.</li>
+</ul>
+Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957539" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
 </ul>
 </div>
 
