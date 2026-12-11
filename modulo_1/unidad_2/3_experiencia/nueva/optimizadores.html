@@ -297,10 +297,10 @@
 
 <section class="slide" data-title="Ruta">
   <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Cinco etapas: del descenso por gradiente a Adam</h2>
-    <p class="lead" style="font-size:19px">En la Parte 2 vimos cómo hacer que el gradiente llegue con un buen tamaño a todas las capas: pesos iniciales, activación, Batch Normalization y recorte. Todo eso también acelera el entrenamiento. Falta otra pieza: el <b>optimizador</b>, el algoritmo que usa el gradiente para mover los pesos en cada step. Cada optimizador se compara con el SGD: qué le falla al SGD, qué aporta y por qué llega antes. Cada etapa responde una pregunta.</p></div>
+    <p class="lead" style="font-size:19px">En la Parte 2 vimos cómo hacer que el gradiente llegue con un buen tamaño a todas las capas: pesos iniciales, activación, Batch Normalization y recorte. Todo eso también acelera el entrenamiento. Falta otra pieza: el <b>optimizador</b>, el algoritmo que usa el gradiente para mover los pesos en cada step. Cada optimizador se compara con el descenso por gradiente: qué le falla, qué aporta y por qué llega antes. Cada etapa responde una pregunta.</p></div>
   <div class="bd">
     <div class="agenda" style="gap:8px 24px;grid-template-columns:1fr">
-      <div class="ag" style="padding:8px 20px"><span class="n">1</span><div><b>El problema</b><span>¿Por qué el SGD (descenso por gradiente) puede ser lento y no basta?</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">1</span><div><b>El problema</b><span>¿Por qué el descenso por gradiente puede ser lento y no basta?</span></div></div>
       <div class="ag" style="padding:8px 20px"><span class="n">2</span><div><b>Momentum</b><span>¿Cómo aprovechar los gradientes de las iteraciones anteriores?</span></div></div>
       <div class="ag" style="padding:8px 20px"><span class="n">3</span><div><b>Tasa de aprendizaje adaptativa</b><span>¿Cómo darle a cada peso un step a su medida?</span></div></div>
       <div class="ag" style="padding:8px 20px"><span class="n">4</span><div><b>Adam</b><span>¿Cómo se juntan las dos ideas y qué optimizador usar?</span></div></div>
@@ -311,7 +311,7 @@
 
 <section class="slide" data-title="Recuerda: el descenso por gradiente">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Recuerda: el descenso por gradiente</h2>
-    <p class="lead" style="font-size:20px">En la Unidad 1, el optimizador fue siempre el <b>descenso por gradiente</b> (con minibatches, el <b>SGD</b>). En cada step, cada peso se mueve en contra de su gradiente:</p></div>
+    <p class="lead" style="font-size:20px">En la Unidad 1, el optimizador fue siempre el <b>descenso por gradiente</b> (<i>gradient descent</i>). En cada step, cada peso se mueve en contra de su gradiente:</p></div>
   <div class="bd">
     <div class="eq" style="padding:8px 26px 10px"><div class="lbl">El step del descenso por gradiente, para cada peso</div>
       <div class="math" style="font-size:24px">\[ w_1 \;\leftarrow\; w_1 - \eta\, \nabla_{w_1} L \]</div>
@@ -358,7 +358,7 @@
           <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>3.</b> Con \(\eta\) = 0,95: avanza algo más rápido por el valle, pero en <b>zigzag</b> de pared a pared.</p>
           <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>4.</b> Con \(\eta\) = 1,05: el zigzag crece en cada iteración hasta salir de la gráfica: el descenso <b>diverge</b>.</p>
         </div>
-        <div class="card" style="padding:9px 18px"><p style="font-size:16px;color:var(--fg)"><b>Conclusión:</b> el valle plano pide un \(\eta\) grande y la pared empinada uno pequeño. Con un solo \(\eta\), el SGD no puede darles gusto a los dos.</p></div>
+        <div class="card" style="padding:9px 18px"><p style="font-size:16px;color:var(--fg)"><b>Conclusión:</b> el valle plano pide un \(\eta\) grande y la pared empinada uno pequeño. Con un solo \(\eta\), el descenso por gradiente no puede darles gusto a los dos.</p></div>
       </div>
       <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opA" viewBox="0 0 620 300" role="img" aria-label="Descenso por gradiente en el tazón alargado"></svg>
         <p class="cap">Pérdida \(L = \tfrac12(0{,}02\,w_1^2 + 2\,w_0^2)\): la pared en \(w_0\) es 100 veces más empinada que el valle en \(w_1\).</p></div>
@@ -366,19 +366,19 @@
   </div>
 </section>
 
-<section class="slide" data-title="Por qué el SGD no basta">
-  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Por qué el SGD no basta</h2>
-    <p class="lead" style="font-size:19px">La Actividad 1 mostró <b>dos problemas a la vez</b>, y ninguna tasa \(\eta\) arregla los dos. A la derecha, el SGD con su <b>mejor</b> \(\eta\) (0,95; con 1 ya diverge): necesita <b>157 iteraciones</b> para llegar al mínimo.</p></div>
+<section class="slide" data-title="Por qué el descenso por gradiente no basta">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Por qué el descenso por gradiente no basta</h2>
+    <p class="lead" style="font-size:19px">La Actividad 1 mostró <b>dos problemas a la vez</b>, y ninguna tasa \(\eta\) arregla los dos. A la derecha, el descenso por gradiente con su <b>mejor</b> \(\eta\) (0,95; con 1 ya diverge): necesita <b>157 iteraciones</b> para llegar al mínimo.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.92fr 1.08fr;align-items:start;gap:20px">
       <div class="col" style="gap:10px">
-        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--coral)">Problema 1 · La pared empinada.</b> Allí el gradiente es grande y cambia de signo en cada iteración: el SGD <b>rebota</b> de pared a pared. Para no rebotar ni diverger, pide un \(\eta\) pequeño.</p>
-        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--coral)">Problema 2 · El valle casi plano.</b> Allí el gradiente es diminuto y el step también: el SGD <b>se arrastra</b> hacia el mínimo. Para avanzar rápido, pide un \(\eta\) grande.</p>
-        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b>El dilema:</b> el SGD usa <b>un solo \(\eta\)</b> para todos los pesos y solo mira el gradiente <b>de ahora</b>. Los optimizadores que siguen le agregan una de dos cosas:</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--coral)">Problema 1 · La pared empinada.</b> Allí el gradiente es grande y cambia de signo en cada iteración: el descenso por gradiente <b>rebota</b> de pared a pared. Para no rebotar ni diverger, pide un \(\eta\) pequeño.</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--coral)">Problema 2 · El valle casi plano.</b> Allí el gradiente es diminuto y el step también: el descenso por gradiente <b>se arrastra</b> hacia el mínimo. Para avanzar rápido, pide un \(\eta\) grande.</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b>El dilema:</b> el descenso por gradiente usa <b>un solo \(\eta\)</b> para todos los pesos y solo mira el gradiente <b>de ahora</b>. Los optimizadores que siguen le agregan una de dos cosas:</p>
         <div class="card" style="padding:9px 18px"><p style="font-size:16px;line-height:1.55;color:var(--fg)"><b style="color:var(--amber)">Memoria:</b> recordar los gradientes anteriores. Momentum y Nesterov (Etapa 2).<br><b style="color:var(--indigo)">Una tasa por peso:</b> achicar el step donde el gradiente es grande. AdaGrad y RMSProp (Etapa 3).<br><b style="color:var(--teal)">Las dos:</b> Adam (Etapa 4).</p></div>
       </div>
-      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opWhy" viewBox="0 0 620 300" role="img" aria-label="El SGD rebota en la pared y se arrastra por el valle"></svg>
-        <p class="cap">El SGD con \(\eta = 0{,}95\), iteración a iteración. Será la <b>referencia</b> (en gris) de cada comparación que sigue.</p></div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opWhy" viewBox="0 0 620 300" role="img" aria-label="El descenso por gradiente rebota en la pared y se arrastra por el valle"></svg>
+        <p class="cap">El descenso por gradiente con \(\eta = 0{,}95\), iteración a iteración. Será la <b>referencia</b> (en gris) de cada comparación que sigue.</p></div>
     </div>
   </div>
 </section>
@@ -421,20 +421,20 @@
   </div>
 </section>
 
-<section class="slide" data-title="Momentum frente al SGD">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Comparación</p><h2>Momentum frente al SGD</h2>
-    <p class="lead" style="font-size:18.5px">Ahora sí, la carrera: el SGD con su mejor \(\eta\) contra momentum (\(\beta = 0{,}9\)). Fíjate en cómo avanza cada uno por el valle.</p></div>
+<section class="slide" data-title="Momentum frente al descenso por gradiente">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Comparación</p><h2>Momentum frente al descenso por gradiente</h2>
+    <p class="lead" style="font-size:18.5px">Ahora sí, la carrera: el descenso por gradiente con su mejor \(\eta\) contra momentum (\(\beta = 0{,}9\)). Fíjate en cómo avanza cada uno por el valle.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> En el valle, el gradiente es diminuto: cada step es cortito y el SGD avanza muy despacio, aunque todos sus gradientes apunten hacia el mínimo.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al descenso por gradiente:</b> En el valle, el gradiente es diminuto: cada step es cortito y avanza muy despacio, aunque todos sus gradientes apunten hacia el mínimo.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta momentum:</b> <b>memoria</b>. La velocidad \(v\) suma los gradientes anteriores: en el valle se acumulan y el step crece; en la pared cambian de signo y se cancelan.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Por el valle gana velocidad en cada iteración, en lugar de dar siempre el mismo step diminuto. La velocidad tiene un costo: la ondulación de la pared tarda en apagarse y, al final, se pasa un poco del mínimo y vuelve. Aun así llega en menos de la mitad de iteraciones.</p>
-        <div class="grid2" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCmL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCmS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Momentum</div><div class="v" id="opCmL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCmS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
+        <div class="grid2" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">Descenso por gradiente</div><div class="v" id="opCmL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCmS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Momentum</div><div class="v" id="opCmL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCmS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
         <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCmP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCmI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCm" viewBox="0 0 620 300" role="img" aria-label="Momentum frente al SGD"></svg></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> Descenso por gradiente <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCm" viewBox="0 0 620 300" role="img" aria-label="Momentum frente al descenso por gradiente"></svg></div>
       </div>
     </div>
   </div>
@@ -442,21 +442,21 @@
 
 <section class="slide" data-title="Actividad 2: el efecto de β">
   <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Actividad 2</p><h2>¿Qué hace el momentum \(\beta\)?</h2>
-    <p class="lead" style="font-size:18px"><b>Objetivo:</b> ver cuánta memoria conviene. SGD (gris) y momentum (ámbar) con la misma tasa \(\eta = 0{,}1\). Escoge \(\beta\) y pulsa ▶.</p></div>
+    <p class="lead" style="font-size:18px"><b>Objetivo:</b> ver cuánta memoria conviene. El descenso por gradiente (gris) y momentum (ámbar) con la misma tasa \(\eta = 0{,}1\). Escoge \(\beta\) y pulsa ▶.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:20px">
       <div class="col" style="gap:10px">
         <div class="pg-bar" style="padding:8px 14px"><button type="button" class="rb play" id="opBP" aria-label="Entrenar">▶</button><div class="f"><span>Momentum \(\beta\)</span><select id="opBB" aria-label="Momentum"><option value="0">0</option><option value="0.5">0,5</option><option value="0.9" selected>0,9</option><option value="0.99">0,99</option></select></div><div class="f" style="flex:.8"><span>Iteración</span><div class="ep" id="opBI" style="font-size:24px">0</div></div></div>
-        <div class="grid2" style="gap:10px"><div class="kpi" style="padding:8px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida, SGD</div><div class="v" id="opBL0" style="font-size:26px;color:var(--axis)">–</div></div><div class="kpi" style="padding:8px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida, momentum</div><div class="v" id="opBL1" style="font-size:26px;color:var(--amber)">–</div></div></div>
+        <div class="grid2" style="gap:10px"><div class="kpi" style="padding:8px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida, descenso por gradiente</div><div class="v" id="opBL0" style="font-size:26px;color:var(--axis)">–</div></div><div class="kpi" style="padding:8px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida, momentum</div><div class="v" id="opBL1" style="font-size:26px;color:var(--amber)">–</div></div></div>
         <div class="col" style="gap:6px">
-          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>1.</b> Con \(\beta\) = 0,9: momentum llega al mínimo mientras el SGD apenas avanza por el valle.</p>
-          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>2.</b> Con \(\beta\) = 0: no hay memoria y es el mismo SGD (los caminos coinciden).</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>1.</b> Con \(\beta\) = 0,9: momentum llega al mínimo mientras el descenso por gradiente apenas avanza por el valle.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>2.</b> Con \(\beta\) = 0: no hay memoria y es el mismo descenso por gradiente (los caminos coinciden).</p>
           <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>3.</b> Con \(\beta\) = 0,5: poca memoria, ayuda poco.</p>
           <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>4.</b> Con \(\beta\) = 0,99: casi sin fricción, se pasa del mínimo y <b>oscila</b> mucho.</p>
         </div>
         <p class="txt" style="font-size:16px;color:var(--muted);margin:0">La única desventaja de momentum es un hiperparámetro más, \(\beta\); pero 0,9 suele funcionar bien.</p>
       </div>
-      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opB" viewBox="0 0 620 300" role="img" aria-label="SGD y momentum en el tazón alargado"></svg>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opB" viewBox="0 0 620 300" role="img" aria-label="Descenso por gradiente y momentum en el tazón alargado"></svg>
         <p class="cap">El mismo tazón de la Actividad 1, desde el mismo punto de partida.</p></div>
     </div>
   </div>
@@ -483,19 +483,19 @@
 </section>
 
 <section class="slide" data-title="Nesterov frente a momentum">
-  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Comparación</p><h2>Nesterov frente a momentum y el SGD</h2>
-    <p class="lead" style="font-size:18.5px">Momentum y Nesterov con la misma tasa \(\eta = 0{,}3\), y el SGD como referencia. Mira qué pasa cuando cada uno llega cerca del mínimo.</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Comparación</p><h2>Nesterov frente a momentum</h2>
+    <p class="lead" style="font-size:18.5px">Momentum y Nesterov con la misma tasa \(\eta = 0{,}3\), y el descenso por gradiente como referencia. Mira qué pasa cuando cada uno llega cerca del mínimo.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Avanza despacio por el valle. Y momentum, que ya lo arregla, trae un problema nuevo: con tanta velocidad <b>se pasa del mínimo</b> y tiene que volver.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al descenso por gradiente:</b> Avanza despacio por el valle. Y momentum, que ya lo arregla, trae un problema nuevo: con tanta velocidad <b>se pasa del mínimo</b> y tiene que volver.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta Nesterov:</b> <b>mirar adelante</b>. Mide el gradiente donde la velocidad va a llevar el peso. Si allí la pérdida ya sube, ese gradiente <b>frena</b> antes de pasarse.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Conserva la velocidad de momentum por el valle, pero frena a tiempo: se pasa mucho menos y no pierde iteraciones volviendo.</p>
-        <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCnL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCnS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">Momentum</div><div class="v" id="opCnL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCnS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Nesterov</div><div class="v" id="opCnL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCnS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
+        <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">Descenso por gradiente</div><div class="v" id="opCnL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCnS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">Momentum</div><div class="v" id="opCnL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCnS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Nesterov</div><div class="v" id="opCnL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCnS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
         <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCnP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCnI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Nesterov <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCn" viewBox="0 0 620 300" role="img" aria-label="Nesterov frente a momentum y el SGD"></svg></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> Descenso por gradiente <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Nesterov <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCn" viewBox="0 0 620 300" role="img" aria-label="Nesterov frente a momentum y al descenso por gradiente"></svg></div>
       </div>
     </div>
   </div>
@@ -503,7 +503,7 @@
 
 <section class="slide" data-title="AdaGrad">
   <div class="hd"><p class="eyebrow">Etapa 3 · Tasa de aprendizaje adaptativa</p><h2>AdaGrad: un step a la medida de cada peso</h2>
-    <p class="lead" style="font-size:19px">En el tazón alargado, el SGD baja primero la pared empinada, que no apunta al mínimo. Sería mejor <b>corregir la dirección desde el principio</b>. <b>AdaGrad</b> (<b>John Duchi</b> y sus colegas, 2011) lo logra achicando el step en las direcciones empinadas.</p></div>
+    <p class="lead" style="font-size:19px">En el tazón alargado, el descenso por gradiente baja primero la pared empinada, que no apunta al mínimo. Sería mejor <b>corregir la dirección desde el principio</b>. <b>AdaGrad</b> (<b>John Duchi</b> y sus colegas, 2011) lo logra achicando el step en las direcciones empinadas.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
       <div class="col" style="gap:12px">
@@ -514,28 +514,28 @@
         <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0">Cada peso tiene su propia tasa, \(\eta/\sqrt{s}\), que se ajusta sola: es una <b>tasa de aprendizaje adaptativa</b>. Ventaja extra: hay que ajustar menos el \(\eta\).</p>
       </div>
       <div class="chartbox" style="padding:6px 12px 2px">
-        <svg class="chart" id="opAgB" viewBox="0 0 580 320" role="img" aria-label="Tamaño del primer step en cada dirección, con SGD y con AdaGrad"></svg>
-        <p class="cap">El primer step desde el punto de partida del tazón alargado, en cada dirección. Con el SGD, el step en la pared es <b>unas 20 veces</b> el del valle; con AdaGrad son iguales.</p>
+        <svg class="chart" id="opAgB" viewBox="0 0 580 320" role="img" aria-label="Tamaño del primer step en cada dirección, con descenso por gradiente y con AdaGrad"></svg>
+        <p class="cap">El primer step desde el punto de partida del tazón alargado, en cada dirección. Con el descenso por gradiente, el step en la pared es <b>unas 20 veces</b> el del valle; con AdaGrad son iguales.</p>
       </div>
     </div>
   </div>
 </section>
 
 
-<section class="slide" data-title="AdaGrad frente al SGD">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa adaptativa · Comparación</p><h2>AdaGrad frente al SGD</h2>
-    <p class="lead" style="font-size:18.5px">El SGD con su mejor \(\eta\) contra AdaGrad con \(\eta = 1\). Fíjate en la <b>dirección</b> del primer step de cada uno.</p></div>
+<section class="slide" data-title="AdaGrad frente al descenso por gradiente">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa adaptativa · Comparación</p><h2>AdaGrad frente al descenso por gradiente</h2>
+    <p class="lead" style="font-size:18.5px">El descenso por gradiente con su mejor \(\eta\) contra AdaGrad con \(\eta = 1\). Fíjate en la <b>dirección</b> del primer step de cada uno.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Su primer step baja la pared (no apunta al mínimo) y luego se arrastra por el valle. No puede subir \(\eta\) para el valle: con 1, rebota en la pared y diverge.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al descenso por gradiente:</b> Su primer step baja la pared (no apunta al mínimo) y luego se arrastra por el valle. No puede subir \(\eta\) para el valle: con 1, rebota en la pared y diverge.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta AdaGrad:</b> <b>un η por peso</b>. Divide el step de cada peso por \(\sqrt{s}\), el tamaño de sus gradientes: en la pared se achica, en el valle no.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Las dos direcciones avanzan parejo, así que el camino <b>apunta al mínimo desde el principio</b>. Aquí sí puede usar \(\eta = 1\): en la pared, el step ya viene achicado.</p>
-        <div class="grid2" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCaL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCaS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">AdaGrad</div><div class="v" id="opCaL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCaS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
+        <div class="grid2" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">Descenso por gradiente</div><div class="v" id="opCaL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCaS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">AdaGrad</div><div class="v" id="opCaL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCaS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
         <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCaP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCaI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 1\))</span></p><svg class="chart" id="opCa" viewBox="0 0 620 300" role="img" aria-label="AdaGrad frente al SGD"></svg></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> Descenso por gradiente <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 1\))</span></p><svg class="chart" id="opCa" viewBox="0 0 620 300" role="img" aria-label="AdaGrad frente al descenso por gradiente"></svg></div>
       </div>
     </div>
   </div>
@@ -582,19 +582,19 @@
 </section>
 
 <section class="slide" data-title="RMSProp frente a AdaGrad">
-  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa adaptativa · Comparación</p><h2>RMSProp frente a AdaGrad y el SGD</h2>
-    <p class="lead" style="font-size:18.5px">AdaGrad y RMSProp con la misma \(\eta = 0{,}1\), y el SGD como referencia. Aquí se ve el freno de AdaGrad.</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa adaptativa · Comparación</p><h2>RMSProp frente a AdaGrad</h2>
+    <p class="lead" style="font-size:18.5px">AdaGrad y RMSProp con la misma \(\eta = 0{,}1\), y el descenso por gradiente como referencia. Aquí se ve el freno de AdaGrad.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Se arrastra por el valle. AdaGrad, que gira hacia el mínimo, va cada vez más lento: su \(s\) solo crece y su step se apaga.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al descenso por gradiente:</b> Se arrastra por el valle. AdaGrad, que gira hacia el mínimo, va cada vez más lento: su \(s\) solo crece y su step se apaga.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta RMSProp:</b> <b>olvido</b>. En \(s\) solo cuentan los gradientes recientes, así que el step no se apaga con las iteraciones.</p>
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Gira hacia el mínimo como AdaGrad, pero no se frena: llega mucho antes que el SGD, y AdaGrad ni siquiera llega. Lo que le falta: con un \(\eta\) más grande, cerca del mínimo <b>rebota</b> (lo verás junto a Adam).</p>
-        <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCrL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCrS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">AdaGrad</div><div class="v" id="opCrL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCrS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">RMSProp</div><div class="v" id="opCrL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCrS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Gira hacia el mínimo como AdaGrad, pero no se frena: llega mucho antes que el descenso por gradiente, y AdaGrad ni siquiera llega. Lo que le falta: con un \(\eta\) más grande, cerca del mínimo <b>rebota</b> (lo verás junto a Adam).</p>
+        <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">Descenso por gradiente</div><div class="v" id="opCrL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCrS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">AdaGrad</div><div class="v" id="opCrL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCrS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">RMSProp</div><div class="v" id="opCrL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCrS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
         <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCrP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCrI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 0{,}1\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}1\))</span></p><svg class="chart" id="opCr" viewBox="0 0 620 300" role="img" aria-label="RMSProp frente a AdaGrad y el SGD"></svg></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> Descenso por gradiente <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 0{,}1\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}1\))</span></p><svg class="chart" id="opCr" viewBox="0 0 620 300" role="img" aria-label="RMSProp frente a AdaGrad y al descenso por gradiente"></svg></div>
       </div>
     </div>
   </div>
@@ -615,20 +615,20 @@
   </div>
 </section>
 
-<section class="slide" data-title="Adam frente al SGD">
-  <div class="hd"><p class="eyebrow">Etapa 4 · Adam · Comparación</p><h2>Adam frente a RMSProp y el SGD</h2>
-    <p class="lead" style="font-size:18.5px">RMSProp y Adam con la misma \(\eta = 0{,}3\), y el SGD como referencia. Mira cómo termina cada uno cerca del mínimo.</p></div>
+<section class="slide" data-title="Adam frente a RMSProp">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Adam · Comparación</p><h2>Adam frente a RMSProp</h2>
+    <p class="lead" style="font-size:18.5px">RMSProp y Adam con la misma \(\eta = 0{,}3\), y el descenso por gradiente como referencia. Mira cómo termina cada uno cerca del mínimo.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Necesita 157 iteraciones: rebota en la pared y se arrastra por el valle. RMSProp arregla las dos cosas, pero rebota alrededor del mínimo.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al descenso por gradiente:</b> Necesita 157 iteraciones: rebota en la pared y se arrastra por el valle. RMSProp arregla las dos cosas, pero rebota alrededor del mínimo.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta Adam:</b> <b>las dos ideas</b>. Como RMSProp, un step a la medida de cada peso (gira hacia el mínimo). Como momentum, una velocidad que promedia los gradientes.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Gira temprano hacia el mínimo como RMSProp, y su velocidad suaviza los rebotes: al llegar, <b>se queda</b>. Por eso Adam es hoy el punto de partida más común.</p>
-        <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCdL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCdS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">RMSProp</div><div class="v" id="opCdL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCdS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Adam</div><div class="v" id="opCdL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCdS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
+        <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">Descenso por gradiente</div><div class="v" id="opCdL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCdS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">RMSProp</div><div class="v" id="opCdL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCdS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Adam</div><div class="v" id="opCdL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCdS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
         <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCdP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCdI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Adam <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCd" viewBox="0 0 620 300" role="img" aria-label="Adam frente a RMSProp y el SGD"></svg></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> Descenso por gradiente <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Adam <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCd" viewBox="0 0 620 300" role="img" aria-label="Adam frente a RMSProp y al descenso por gradiente"></svg></div>
       </div>
     </div>
   </div>
@@ -652,13 +652,13 @@
 
 <section class="slide" data-title="Cuál optimizador usar">
   <div class="hd"><p class="eyebrow">Etapa 4 · Adam</p><h2>¿Qué optimizador usar?</h2>
-    <p class="lead" style="font-size:19px">Cada optimizador le agrega algo al SGD. La tabla resume qué, y cómo los califica el libro guía: qué tan <b>rápido</b> llegan y qué tan <b>buena</b> es la solución (una estrella es malo, dos regular y tres bueno).</p></div>
+    <p class="lead" style="font-size:19px">Cada optimizador le agrega algo al descenso por gradiente. La tabla resume qué, y cómo los califica el libro guía: qué tan <b>rápido</b> llegan y qué tan <b>buena</b> es la solución (una estrella es malo, dos regular y tres bueno).</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.4fr .6fr;align-items:start;gap:22px">
       <table style="font-size:15.5px">
-        <thead><tr><th style="padding:6px 12px">Optimizador</th><th style="padding:6px 12px">Qué le agrega al SGD</th><th style="padding:6px 12px">Velocidad</th><th style="padding:6px 12px">Calidad</th></tr></thead>
+        <thead><tr><th style="padding:6px 12px">Optimizador</th><th style="padding:6px 12px">Qué le agrega</th><th style="padding:6px 12px">Velocidad</th><th style="padding:6px 12px">Calidad</th></tr></thead>
         <tbody>
-          <tr><td style="padding:6px 12px">SGD</td><td style="padding:6px 12px">Nada: la referencia.</td><td style="padding:6px 12px;white-space:nowrap">★</td><td style="padding:6px 12px;white-space:nowrap">★★★</td></tr>
+          <tr><td style="padding:6px 12px">Descenso por gradiente</td><td style="padding:6px 12px">Nada: la referencia.</td><td style="padding:6px 12px;white-space:nowrap">★</td><td style="padding:6px 12px;white-space:nowrap">★★★</td></tr>
           <tr><td style="padding:6px 12px">Momentum</td><td style="padding:6px 12px">Memoria: acelera en el valle, calma el zigzag.</td><td style="padding:6px 12px;white-space:nowrap">★★</td><td style="padding:6px 12px;white-space:nowrap">★★★</td></tr>
           <tr><td style="padding:6px 12px">Nesterov</td><td style="padding:6px 12px">Memoria y mirar adelante: se pasa menos.</td><td style="padding:6px 12px;white-space:nowrap">★★</td><td style="padding:6px 12px;white-space:nowrap">★★★</td></tr>
           <tr><td style="padding:6px 12px">AdaGrad</td><td style="padding:6px 12px">Un η por peso: apunta al mínimo, pero frena.</td><td style="padding:6px 12px;white-space:nowrap">★★★</td><td style="padding:6px 12px;white-space:nowrap">★</td></tr>
@@ -690,7 +690,7 @@
     <div class="row2 grow" style="grid-template-columns:.72fr 1.28fr;align-items:start;gap:18px">
       <div class="col" style="gap:10px">
         <div class="grid2" style="gap:10px"><div class="kpi" style="padding:7px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Pérdida, 1</div><div class="v" id="opLLA" style="font-size:24px;color:var(--amber)">–</div></div><div class="kpi" style="padding:7px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">Pérdida, 2</div><div class="v" id="opLLB" style="font-size:24px;color:var(--indigo)">–</div></div></div>
-        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>1.</b> SGD (\(\eta\) 0,95) contra Adam (\(\eta\) 0,3).</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>1.</b> Descenso por gradiente (\(\eta\) 0,95) contra Adam (\(\eta\) 0,3).</p>
         <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>2.</b> Momentum contra Nesterov, los dos con \(\eta\) 0,5: Nesterov se pasa menos.</p>
         <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>3.</b> AdaGrad contra RMSProp (\(\eta\) 0,3): AdaGrad se frena.</p>
         <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>4.</b> Sube \(\eta\) de cualquiera a 1: ¿quién lo aguanta?</p>
@@ -822,7 +822,7 @@
   function Lf(w) { return 0.5 * (K1 * w[0] * w[0] + K0 * w[1] * w[1]); }
   function Gf(w) { return [K1 * w[0], K0 * w[1]]; }
   var OPT = {
-    gd: "SGD (descenso por gradiente)", mom: "Momentum (β = 0,9)", nag: "Nesterov (β = 0,9)",
+    gd: "Descenso por gradiente", mom: "Momentum (β = 0,9)", nag: "Nesterov (β = 0,9)",
     ada: "AdaGrad", rms: "RMSProp (β = 0,9)", adam: "Adam"
   };
   // corre un optimizador N iteraciones desde START; devuelve los puntos (se corta si diverge)
@@ -955,7 +955,7 @@
     $("opBowl").innerHTML = s;
   })();
 
-  /* ---------- comparaciones con el SGD (misma estructura en cada optimizador) ---------- */
+  /* ---------- comparaciones con el descenso por gradiente (misma estructura en cada optimizador) ---------- */
   function compare(id, list) {
     var N = NMAX;
     race({
@@ -970,7 +970,7 @@
   compare("opCr", [["gd", 0.95, MUT], ["ada", 0.1, IND], ["rms", 0.1, AMB]]);
   compare("opCd", [["gd", 0.95, MUT], ["rms", 0.3, IND], ["adam", 0.3, AMB]]);
 
-  /* ---------- Por qué el SGD no basta: el camino del SGD con su mejor η ---------- */
+  /* ---------- Por qué no basta: el camino del descenso por gradiente con su mejor η ---------- */
   (function () {
     var P = runTo("gd", 0.95), s = bowlBase("opWhy");
     s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
@@ -988,7 +988,7 @@
     function Y(v) { return y0 - v / ym * (y0 - y1); }
     [0, 0.5, 1, 1.5, 2].forEach(function (v) { s += line(x0, Y(v), x1, Y(v), "var(--grid)", null, 1) + text(x0 - 8, Y(v) + 5, fmt(v, v % 1 ? 1 : 0), "tk", "end", null, 13); });
     s += line(x0, y0, x1, y0, MUT, null, 1.4) + vlabel(20, (y0 + y1) / 2, "tamaño del primer step", 13);
-    [["SGD (η = 0,95)", sg, MUT, 190], ["AdaGrad (η = 1)", ad, AMB, 420]].forEach(function (gr) {
+    [["Descenso por gradiente (η = 0,95)", sg, MUT, 190], ["AdaGrad (η = 1)", ad, AMB, 420]].forEach(function (gr) {
       var bw = 62;
       [["valle (w₁)", gr[1][0], -1], ["pared (w₀)", gr[1][1], 1]].forEach(function (b) {
         var x = gr[3] + b[2] * 40 - bw / 2;
@@ -1020,7 +1020,7 @@
     s += poly(gd, MUT, 3) + poly(mo, AMB, 3);
     gd.forEach(function (p) { s += circ(p[0], p[1], 3, MUT, "var(--paper)", 1); });
     mo.forEach(function (p) { s += circ(p[0], p[1], 3, AMB, "var(--paper)", 1); });
-    s += text(X(26), Y(1) - 10, "SGD", "tk", "middle", MUT, 13.5, 700);
+    s += text(X(26), Y(1) - 10, "descenso por gradiente", "tk", "middle", MUT, 13.5, 700);
     s += text(X(9) + 8, Y(6.3), "momentum (β = 0,9)", "tk", "start", AMB, 13.5, 700);
     $("opMv").innerHTML = s;
   })();
@@ -1094,7 +1094,7 @@
     s += line(x0, y0, x1, y0, MUT, null, 1.4) + text(x1, y0 + 40, "iteración", "tk", "end", null, 13, 700) + vlabel(18, (y0 + y1) / 2, "tamaño del step", 13);
     var a = [], t;
     for (t = 1; t <= T; t++) a.push([X(t), Y(1 / Math.sqrt(t))]);
-    s += line(X(1), Y(1), X(T), Y(1), MUT, null, 3) + text(X(150), Y(1) - 10, "SGD", "tk", "middle", MUT, 13.5, 700);
+    s += line(X(1), Y(1), X(T), Y(1), MUT, null, 3) + text(X(150), Y(1) - 10, "descenso por gradiente", "tk", "middle", MUT, 13.5, 700);
     s += poly(a, AMB, 3) + text(X(150), Y(1 / Math.sqrt(150)) - 14, "AdaGrad", "tk", "middle", AMB, 14, 700);
     s += circ(X(100), Y(0.1), 5, AMB, "var(--paper)", 1.5) + text(X(100), Y(0.1) - 14, "0,1 en la iteración 100", "tk", "middle", COR, 13, 700);
     $("opAf").innerHTML = s;
