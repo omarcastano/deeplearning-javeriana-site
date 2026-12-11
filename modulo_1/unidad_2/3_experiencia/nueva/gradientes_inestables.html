@@ -774,28 +774,71 @@
   </div>
 </section>
 
+<section class="slide" data-title="Recortar el gradiente">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Gradient Clipping</p><h2>Recortar el gradiente: un tope para el step</h2>
+    <p class="lead" style="font-size:19px">Aun con todo lo anterior, el gradiente puede <b>explotar</b>, sobre todo en las redes recurrentes, donde Batch Normalization es difícil de usar. <b>Razvan Pascanu</b> y sus colegas (2013) propusieron algo directo: ponerle un <b>tope</b> al gradiente justo antes del step.</p></div>
+  <div class="bd noclick">
+    <div class="chartbox" style="padding:4px 12px 0"><svg class="chart" id="gcCy" viewBox="0 0 1080 58" role="img" aria-label="Ciclo de entrenamiento: forward, pérdida, backward, recortar y step"></svg></div>
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:20px">
+      <div class="col" style="gap:12px">
+        <div class="eq" style="margin:0;padding:8px 20px 10px"><div class="lbl">El step, como en la recta</div>
+          <div class="math" style="font-size:22px">\[ w_1 \;\leftarrow\; w_1 - \eta\, \nabla_{w_1} L \]</div>
+          <div class="note" style="font-size:16px">El peso se mueve <b>η × gradiente</b>. Si el gradiente vale 60, el step es 60 veces más grande que con gradiente 1: el peso da un salto enorme y puede caer lejos de donde iba.</div></div>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b style="color:var(--amber)">La regla del recorte.</b> Se elige un <b>umbral</b> τ (un hiperparámetro, como η). Si el gradiente pasa de τ, se usa τ en su lugar (o −τ, si es negativo). Si no pasa, se deja igual. Luego se da el step con el gradiente recortado.</p>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="pg-bar" style="padding:8px 14px"><div class="f"><span>Gradiente que sale del backward</span><select id="gcAg" aria-label="Gradiente"><option value="0.5">0,5</option><option value="3">3</option><option value="60" selected>60</option><option value="-60">−60</option></select></div><div class="f" style="flex:.6"><span>Umbral τ</span><select id="gcAt" aria-label="Umbral"><option value="1">1</option><option value="2" selected>2</option><option value="5">5</option></select></div></div>
+        <div class="chartbox" style="padding:4px 12px 0"><svg class="chart" id="gcAb" viewBox="0 0 560 150" role="img" aria-label="El gradiente y el gradiente recortado sobre una recta numérica"></svg></div>
+        <div class="grid2" style="gap:12px"><div class="kpi" style="padding:8px 16px"><div class="k">Step sin recorte</div><div class="v" id="gcAs0" style="font-size:30px"></div><div class="s" id="gcAc0"></div></div><div class="kpi" style="padding:8px 16px"><div class="k">Step con recorte</div><div class="v" id="gcAs1" style="font-size:30px;color:var(--teal)"></div><div class="s" id="gcAc1"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="Gradient Clipping">
-  <div class="hd"><p class="eyebrow">Etapa 5 · Gradient Clipping</p><h2>Si el gradiente aún explota: Gradient Clipping</h2>
-    <p class="lead" style="font-size:19px">Aun con todo lo anterior, el gradiente puede <b>explotar</b>, sobre todo en las redes recurrentes, donde Batch Normalization es difícil de usar. <b>Razvan Pascanu</b> y sus colegas (2013) propusieron algo directo: si el gradiente pasa de un <b>umbral</b>, se <b>recorta</b> antes del step.</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 5 · Gradient Clipping</p><h2>Por qué recortar: un acantilado en la pérdida</h2>
+    <p class="lead" style="font-size:19px">La curva es la pérdida \(L\) para cada valor de un peso \(w_1\). Tiene un <b>acantilado</b>: una zona donde la pérdida cae de golpe y el gradiente es enorme. Dos descensos parten del mismo \(w_1\), uno <b>sin recorte</b> y otro <b>con recorte</b>. Pulsa ▶ y sigue las tres fases.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.78fr 1.22fr;align-items:start;gap:20px">
       <div class="col" style="gap:12px">
         <div class="pg-bar" style="padding:8px 14px"><button type="button" class="rb play" id="gcP" aria-label="Entrenar">▶</button><div class="f"><span>Umbral del recorte</span><select id="gcT" aria-label="Umbral del recorte"><option value="1">1</option><option value="2" selected>2</option><option value="5">5</option><option value="10">10</option></select></div><div class="f" style="flex:.6"><span>Iteración</span><div class="ep" id="gcI" style="font-size:24px">0</div></div></div>
         <div class="grid2" style="gap:12px"><div class="kpi" style="padding:10px 16px"><div class="k" style="color:var(--coral)">Sin recorte</div><div class="v" id="gcS0" style="color:var(--coral)">0</div><div class="s" id="gcG0">gradiente 0</div></div><div class="kpi" style="padding:10px 16px"><div class="k" style="color:var(--teal)">Con recorte</div><div class="v" id="gcS1" style="color:var(--teal)">0</div><div class="s" id="gcG1">gradiente 0</div></div></div>
-        <p class="txt" id="gcV" style="font-size:16.5px;line-height:1.45;margin:0"></p>
+        <div id="gcPh" class="col" style="gap:8px">
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font:600 22px var(--display);color:var(--amber);line-height:1.1">1</span><p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>Bajan juntas.</b> El gradiente es pequeño y no pasa del umbral: el recorte no cambia nada.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font:600 22px var(--display);color:var(--amber);line-height:1.1">2</span><p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>El acantilado.</b> La pendiente es enorme, el gradiente se dispara. Sin recorte, el step es enorme y el peso sale volando. Con recorte, el step no pasa de η × τ.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start"><span style="font:600 22px var(--display);color:var(--amber);line-height:1.1">3</span><p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>El resultado.</b> Sin recorte, el peso cae en una zona plana lejos del mínimo: allí el gradiente es casi 0 y no vuelve. Con recorte, baja con steps cortos hasta el mínimo.</p></div>
+        </div>
       </div>
-      <div class="chartbox" style="padding:6px 12px 2px"><p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--coral);font-size:20px">●</span> sin recorte &nbsp; <span style="color:var(--teal);font-size:20px">●</span> con recorte &nbsp;·&nbsp; las dos parten del mismo peso. Pulsa ▶.</p><svg class="chart" id="gcC" viewBox="0 0 640 330" role="img" aria-label="Dos descensos por gradiente sobre una pérdida con un acantilado, sin y con recorte del gradiente"></svg><p class="cap">Los indicadores muestran el tamaño del <b>step</b> (η × gradiente) en cada iteración. Ilustración con un solo peso \(w_1\).</p></div>
+      <div class="chartbox" style="padding:6px 12px 2px"><p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--coral);font-size:20px">●</span> sin recorte &nbsp; <span style="color:var(--teal);font-size:20px">●</span> con recorte &nbsp;·&nbsp; cada punto pequeño es una iteración.</p><svg class="chart" id="gcC" viewBox="0 0 640 330" role="img" aria-label="Dos descensos por gradiente sobre una pérdida con un acantilado, sin y con recorte del gradiente"></svg><p class="cap">Los indicadores muestran el <b>step</b> (η × gradiente) de la iteración actual, con η = 0,2. Escala vertical ilustrativa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="El gradiente es una flecha">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Gradient Clipping</p><h2>Con dos parámetros, el gradiente es una flecha</h2>
+    <p class="lead" style="font-size:19px">Hasta ahora, un solo peso. Con más parámetros, el gradiente tiene <b>una parte por parámetro</b>. En la recta eran dos, \(\nabla_{w_1} L\) y \(\nabla_{w_0} L\): juntas se dibujan como una <b>flecha</b>. <b>Toca o arrastra</b> en el plano para moverla.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:20px">
+      <div class="col" style="gap:12px">
+        <div class="grid3" style="gap:10px"><div class="kpi" style="padding:8px 14px"><div class="s" style="margin:0">parte de \(w_1\)</div><div class="v" id="gcB1" style="font-size:28px"></div></div><div class="kpi" style="padding:8px 14px"><div class="s" style="margin:0">parte de \(w_0\)</div><div class="v" id="gcB0" style="font-size:28px"></div></div><div class="kpi" style="padding:8px 14px"><div class="s" style="margin:0">largo (norma)</div><div class="v" id="gcBn" style="font-size:28px;color:var(--amber)"></div></div></div>
+        <div class="eq" style="margin:0;padding:6px 20px 8px;border-left-color:var(--amber)"><div class="lbl">La norma: el largo de la flecha</div>
+          <div class="math" style="font-size:21px">\[ \lVert \nabla L \rVert = \sqrt{(\nabla_{w_1} L)^2 + (\nabla_{w_0} L)^2} \]</div>
+          <div class="note" style="font-size:16px">Es el teorema de Pitágoras: las dos partes son los catetos y la flecha, la hipotenusa. Con muchos parámetros se suman los cuadrados de todas las partes.</div></div>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0">La <b>dirección</b> de la flecha dice <b>en qué proporción</b> se mueven \(w_1\) y \(w_0\) en el step (los dos van en contra de su parte). El <b>largo</b> dice qué tan grande es el step. Cuando el gradiente explota, la flecha es larguísima.</p>
+      </div>
+      <div class="chartbox" style="padding:6px 10px 2px"><svg class="chart" id="gcBp" viewBox="0 0 440 440" role="img" aria-label="El gradiente con dos partes dibujado como una flecha" style="cursor:crosshair;touch-action:none;height:440px;width:100%"></svg></div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="Gradient Clipping: por valor o por norma">
   <div class="hd"><p class="eyebrow">Etapa 5 · Gradient Clipping</p><h2>Recortar por valor o por norma</h2>
-    <p class="lead" style="font-size:19px">El gradiente tiene una componente por peso. Con dos pesos se dibuja como una flecha. <b>Toca o arrastra</b> en el plano para elegir el gradiente y compara las dos formas de recortarlo.</p></div>
+    <p class="lead" style="font-size:19px">Con una flecha hay <b>dos formas</b> de ponerle un tope τ: recortar cada parte por separado, o encoger la flecha entera. <b>Toca o arrastra</b> en el plano para elegir el gradiente y compáralas.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:1.05fr .95fr;align-items:start;gap:20px">
       <div class="col" style="gap:12px">
-        <p class="txt" style="font-size:17px;line-height:1.45;margin:0"><b style="color:var(--amber)">Por valor:</b> cada componente se recorta entre −τ y τ, donde τ es el umbral. La flecha queda dentro del <b>cuadrado</b>.<br><b style="color:var(--teal)">Por norma:</b> si la flecha mide más que τ, se encoge entera hasta medir τ. Queda dentro del <b>círculo</b>.</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--amber)">Por valor:</b> cada parte se recorta entre −τ y τ, como con un solo peso. La flecha queda dentro del <b>cuadrado</b>, pero puede <b>girar</b>: cambia la proporción en que se mueven \(w_1\) y \(w_0\).</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--teal)">Por norma:</b> si el largo pasa de τ, la flecha se encoge entera hasta medir τ: <span style="white-space:nowrap">\(\nabla L \leftarrow \tau\,\nabla L / \lVert \nabla L \rVert\)</span>. Queda dentro del <b>círculo</b> y <b>conserva su dirección</b>.</p>
         <table style="font-size:16px"><tr><th style="padding:8px 16px"></th><th style="padding:8px 16px">Gradiente</th><th style="padding:8px 16px">Dirección</th></tr>
           <tr><td style="width:auto;font-size:17px;color:var(--axis);padding:7px 16px">Original</td><td id="gcR0" style="padding:7px 16px"></td><td id="gcA0" style="padding:7px 16px"></td></tr>
           <tr><td style="width:auto;font-size:17px;color:var(--amber);padding:7px 16px">Por valor</td><td id="gcR1" style="padding:7px 16px"></td><td id="gcA1" style="padding:7px 16px"></td></tr>
@@ -1606,6 +1649,77 @@
     $("drWyV1").innerHTML = sh(0, 1) + " <span style='color:var(--muted)'>(gris punteado: los z antes de BN)</span>";
   });
 
+  /* ---------- Recortar el gradiente: ciclo y recta numérica ---------- */
+  (function () {
+    var N = ["forward", "pérdida", "backward", "recortar", "step"], s = "", bw = 170, gap = 52, x0 = 22;
+    N.forEach(function (n, k) {
+      var x = x0 + k * (bw + gap), on = k === 3;
+      s += rect(x, 8, bw, 40, on ? "var(--amber-soft)" : "var(--paper-2)", on ? AMB : "var(--line)", on ? 2.4 : 1.4, 12);
+      s += text(x + bw / 2, 34, n, "lb", "middle", on ? AMB : null, 17, 700);
+      if (k < N.length - 1) s += line(x + bw + 8, 28, x + bw + gap - 8, 28, MUT, "Mut", 1.8);
+    });
+    $("gcCy").innerHTML = s;
+    var ETA = 0.2;
+    function draw() {
+      var g = +$("gcAg").value, tau = +$("gcAt").value, gc = Math.max(-tau, Math.min(tau, g)), s = "", R = 10;
+      var x0 = 40, w = 480; function X(v) { return x0 + (Math.max(-R - 0.6, Math.min(R + 0.6, v)) + R) / (2 * R) * w; }
+      s += '<rect x="' + X(-tau) + '" y="18" width="' + (X(tau) - X(-tau)) + '" height="98" style="fill:var(--teal-soft);opacity:.8"/>';
+      s += text(X(-tau) - 6, 14, "zona entre −τ y τ: no se recorta", "tk", "end", TEA, 12.5, 700);
+      s += line(x0, 116, x0 + w, 116, MUT, null, 1.4);
+      [-10, -5, 0, 5, 10].forEach(function (t) { s += line(X(t), 116, X(t), 121, MUT, null, 1.2) + text(X(t), 146, String(t).replace("-", "−"), "tk", "middle", null, 12.5); });
+      function bar(v, y, col, lb) {
+        var a = X(0), b = X(v), over = Math.abs(v) > R, x = Math.min(a, b), wd = Math.abs(b - a);
+        var r = '<rect x="' + x + '" y="' + y + '" width="' + Math.max(wd, 2) + '" height="26" rx="5" style="fill:' + col + ';fill-opacity:.85"/>';
+        if (over) { var e = v > 0 ? x0 + w + 4 : x0 - 4; r += '<path d="M' + (e - 5) + ' ' + (y - 3) + ' l10 16 l-10 16" style="fill:none;stroke:var(--paper);stroke-width:4"/>'; }
+        var lx = v >= 0 ? (over ? x0 + w - 6 : b + 8) : (over ? x0 + 6 : b - 8), la = v >= 0 ? (over ? "end" : "start") : (over ? "start" : "end");
+        r += text(lx, y + 18, lb, "tk", la, over ? "var(--paper)" : col, 14, 700);
+        return r;
+      }
+      s += bar(g, 28, MUT, "gradiente: " + fmt(g, g % 1 ? 1 : 0).replace("-", "−") + (Math.abs(g) > R ? " (se sale de la escala)" : ""));
+      s += bar(gc, 74, TEA, "recortado: " + fmt(gc, gc % 1 ? 1 : 0).replace("-", "−"));
+      $("gcAb").innerHTML = s;
+      var s0 = Math.abs(ETA * g), s1 = Math.abs(ETA * gc);
+      $("gcAs0").textContent = fmt(s0, s0 < 1 ? 2 : 1); $("gcAs0").style.color = Math.abs(g) > tau ? "var(--coral)" : "var(--teal)";
+      $("gcAc0").textContent = "η × |gradiente| = 0,2 × " + fmt(Math.abs(g), g % 1 ? 1 : 0);
+      $("gcAs1").textContent = fmt(s1, s1 < 1 ? 2 : 1);
+      $("gcAc1").textContent = "0,2 × " + fmt(Math.abs(gc), gc % 1 ? 1 : 0) + (Math.abs(g) > tau ? " (recortado)" : " (igual: no pasó de τ)");
+    }
+    $("gcAg").onchange = draw; $("gcAt").onchange = draw; draw();
+  })();
+
+  /* ---------- El gradiente con dos parámetros es una flecha ---------- */
+  (function () {
+    var svg = $("gcBp"), g = [3, 2], cx = 220, cy = 220, U = 46, down = false;
+    function P(v) { return [cx + v[0] * U, cy - v[1] * U]; }
+    function draw() {
+      var s = "", k, p = P(g), n = Math.sqrt(g[0] * g[0] + g[1] * g[1]);
+      for (k = -4; k <= 4; k++) s += line(cx + k * U, 36, cx + k * U, 404, "var(--grid)", null, 1) + line(36, cy - k * U, 404, cy - k * U, "var(--grid)", null, 1);
+      s += line(30, cy, 412, cy, MUT, "Mut", 1.4) + line(cx, 410, cx, 28, MUT, "Mut", 1.4);
+      s += text(410, cy + 34, "parte de w₁", "tk", "end", null, 13, 700) + text(cx + 8, 30, "parte de w₀", "tk", "start", null, 13, 700);
+      [-4, -2, 2, 4].forEach(function (t) { s += text(cx + t * U, cy + 16, String(t).replace("-", "−"), "tk", "middle", null, 12) + text(cx - 8, cy - t * U + 4, String(t).replace("-", "−"), "tk", "end", null, 12); });
+      s += line(cx, cy, p[0], cy, IND, null, 4) + line(p[0], cy, p[0], p[1], IND, null, 2, "6 5");
+      s += line(cx, cy, cx, p[1], IND, null, 4) + line(cx, p[1], p[0], p[1], IND, null, 2, "6 5");
+      s += text((cx + p[0]) / 2, cy + (g[1] >= 0 ? 32 : -22), fmt(g[0], 1).replace("-", "−"), "lb", "middle", IND, 15, 700);
+      s += text(cx + (g[0] >= 0 ? -12 : 12), (cy + p[1]) / 2 + 5, fmt(g[1], 1).replace("-", "−"), "lb", g[0] >= 0 ? "end" : "start", IND, 15, 700);
+      if (n > 0.05) s += line(cx, cy, p[0], p[1], AMB, "Amb", 4.5);
+      s += circ(p[0], p[1], 7, "var(--paper)", AMB, 2.2);
+      var mx = (cx + p[0]) / 2, my = (cy + p[1]) / 2, nx = -(p[1] - cy), ny = p[0] - cx, nl = Math.sqrt(nx * nx + ny * ny) || 1;
+      s += text(mx + nx / nl * 28 * (g[0] * g[1] >= 0 ? -1 : 1), my + ny / nl * 28 * (g[0] * g[1] >= 0 ? -1 : 1) + 5, "largo " + fmt(n, 1), "lb", "middle", AMB, 15, 700);
+      svg.innerHTML = s;
+      $("gcB1").textContent = fmt(g[0], 1).replace("-", "−"); $("gcB0").textContent = fmt(g[1], 1).replace("-", "−"); $("gcBn").textContent = fmt(n, 1);
+    }
+    function setFrom(e) {
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var q = pt.matrixTransform(svg.getScreenCTM().inverse());
+      g = [Math.round(Math.max(-4.2, Math.min(4.2, (q.x - cx) / U)) * 10) / 10, Math.round(Math.max(-4.2, Math.min(4.2, (cy - q.y) / U)) * 10) / 10]; draw();
+    }
+    svg.addEventListener("pointerdown", function (e) { e.stopPropagation(); down = true; setFrom(e); });
+    svg.addEventListener("pointermove", function (e) { if (down) setFrom(e); });
+    window.addEventListener("pointerup", function () { down = false; });
+    svg.addEventListener("click", function (e) { e.stopPropagation(); });
+    draw();
+  })();
+
   /* ---------- Gradient Clipping: dos descensos sobre una pérdida con un acantilado ---------- */
   (function () {
     var M = 3, H = 6, S2 = 2 * 2.2 * 2.2, K = 3, C = 80, ETA = 0.2, W0 = -2.6, N = 30, DUR = 650;
@@ -1644,12 +1758,9 @@
       $("gcI").textContent = it;
       $("gcS0").textContent = fmt(Math.abs(ETA * ga), 2); $("gcG0").textContent = "gradiente " + fmt(Math.abs(ga), 1);
       $("gcS1").textContent = fmt(Math.abs(ETA * gbc), 2); $("gcG1").innerHTML = "gradiente " + fmt(Math.abs(gb), 1) + (Math.abs(gb) > tau ? " → recortado a " + tau : "");
-      var jump = A.p.findIndex(function (v) { return v > 7.6; }) - 1, msg;
-      if (it < jump) msg = "El gradiente es pequeño: el recorte no hace nada y las dos bajan igual.";
-      else if (it === jump) msg = "<b style='color:var(--coral)'>Acantilado:</b> el gradiente vale " + fmt(Math.abs(ga), 1) + ". Sin recorte, un solo step lanza el peso a la zona plana. Con recorte, el step no pasa de η × " + tau + ".";
-      else if (it >= N) msg = "<b style='color:var(--coral)'>Sin recorte</b>, el peso quedó atascado en la zona plana, lejos del mínimo: el gradiente es casi 0 y ya no vuelve. <b style='color:var(--teal)'>Con recorte</b>, cruzó el acantilado con pasos cortos y llegó al mínimo.";
-      else msg = "Sin recorte, el peso quedó en la zona plana: el gradiente es casi 0 y ya no vuelve. Con recorte sigue bajando con pasos cortos.";
-      $("gcV").innerHTML = msg;
+      var jump = A.p.findIndex(function (v) { return v > 7.6; }) - 1, ph = it < jump ? 0 : (it <= jump + 4 ? 1 : 2);
+      if (it === 0 && f === 0) ph = -1;
+      [].slice.call($("gcPh").children).forEach(function (d, k) { d.style.opacity = ph < 0 || k === ph ? 1 : 0.35; });
     }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = null; btn.textContent = "▶"; }
     function tick(ts) {
@@ -1676,7 +1787,7 @@
       var gn = n > tau ? [g[0] * tau / n, g[1] * tau / n] : g.slice(), s = "", k;
       for (k = -4; k <= 4; k++) { s += line(cx + k * U, 36, cx + k * U, 404, "var(--grid)", null, 1) + line(36, cy - k * U, 404, cy - k * U, "var(--grid)", null, 1); }
       s += line(30, cy, 412, cy, MUT, "Mut", 1.4) + line(cx, 410, cx, 28, MUT, "Mut", 1.4);
-      s += text(410, cy - 10, "componente 1", "tk", "end", null, 13, 700) + text(cx + 8, 30, "componente 2", "tk", "start", null, 13, 700);
+      s += text(410, cy + 34, "parte de w₁", "tk", "end", null, 13, 700) + text(cx + 8, 30, "parte de w₀", "tk", "start", null, 13, 700);
       [-4, -2, 2, 4].forEach(function (t) { s += text(cx + t * U, cy + 16, String(t).replace("-", "−"), "tk", "middle", null, 12) + text(cx - 8, cy - t * U + 4, String(t).replace("-", "−"), "tk", "end", null, 12); });
       s += '<rect x="' + (cx - tau * U) + '" y="' + (cy - tau * U) + '" width="' + 2 * tau * U + '" height="' + 2 * tau * U + '" style="fill:var(--amber-soft);fill-opacity:.55;stroke:var(--amber);stroke-width:1.8;stroke-dasharray:6 4"/>';
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + tau * U + '" style="fill:var(--teal-soft);fill-opacity:.55;stroke:var(--teal);stroke-width:1.8;stroke-dasharray:6 4"/>';
