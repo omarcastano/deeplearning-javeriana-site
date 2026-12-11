@@ -378,7 +378,7 @@
        ]
       ],
       "cambios": [
-       "<details class=\"cam\"><summary><strong>Recurso 1: de Keras/TensorFlow a PyTorch y nuevo enunciado</strong></summary><div class=\"cam-body\"><p><strong>Archivos que cambian:</strong></p><ul><li>Notebook: <a href=\"modulo_1/unidad_1/6_evaluacion/anterior/Script2M1U1.ipynb\"><code>Script2M1U1.ipynb</code></a> (Keras/TensorFlow) pasa a <a href=\"modulo_1/unidad_1/6_evaluacion/nueva/Script2M1U1_pytorch.ipynb\"><code>Script2M1U1_pytorch.ipynb</code></a> (PyTorch); el botón \"Actividad: Redes Neuronales\" abre el nuevo.</li></ul><p><strong>Textos que cambian en la Evaluación:</strong></p><ul><li>Criterio 1: antes pedía la API funcional de Keras; ahora una red densa en PyTorch con <code>nn.Sequential</code> o una clase que herede de <code>nn.Module</code>.</li><li>Criterio 2: antes fijaba <code>batch_size</code>; ahora el tamaño del batch es el número de instancias de entrenamiento (full-batch).</li><li>Criterio 3: antes pedía una búsqueda de hiperparámetros (capas, unidades y funciones de activación) maximizando el accuracy; ahora pide probar <strong>al menos 3 configuraciones diferentes</strong>, con al menos una variación en el número de capas, en las neuronas por capa y en la función de activación, para ver si se nota algún cambio en las métricas. La mejor se elige con el conjunto de <strong>validación</strong> (antes, con prueba) y debe superar 78 % de accuracy en prueba. El notebook cambia igual (sección 3.3 «Comparación de configuraciones»).</li><li>Criterio 4: las gráficas son para entrenamiento y <strong>validación</strong> (antes, entrenamiento y prueba), y se reporta el accuracy en prueba al final.</li><li>Sin cambios: el entregable (100 %) y los enlaces al LMS.</li></ul></div></details>",
+       "<details class=\"cam\"><summary><strong>Recurso 1: de Keras/TensorFlow a PyTorch y nuevo enunciado</strong></summary><div class=\"cam-body\"><p><strong>Archivos que cambian:</strong></p><ul><li>Notebook: <a href=\"modulo_1/unidad_1/6_evaluacion/anterior/Script2M1U1.ipynb\"><code>Script2M1U1.ipynb</code></a> (Keras/TensorFlow) pasa a <a href=\"modulo_1/unidad_1/6_evaluacion/nueva/Script2M1U1_pytorch.ipynb\"><code>Script2M1U1_pytorch.ipynb</code></a> (PyTorch); el botón \"Actividad: Redes Neuronales\" abre el nuevo.</li></ul><p><strong>Textos que cambian en la Evaluación:</strong></p><ul><li>Criterio 1: antes pedía la API funcional de Keras; ahora una red densa en PyTorch con <code>nn.Sequential</code> o una clase que herede de <code>nn.Module</code>.</li><li>Criterio 2: antes fijaba <code>batch_size</code>; ahora el tamaño del batch es el número de instancias de entrenamiento (full-batch).</li><li>Criterio 3: antes pedía una búsqueda de hiperparámetros (capas, unidades y funciones de activación) maximizando el accuracy; ahora pide probar <strong>al menos 3 configuraciones diferentes</strong>, con al menos una variación en el número de capas y en las neuronas por capa (la activación es ReLU en todas, como en la guía; antes se variaban también las funciones de activación), para ver si se nota algún cambio en las métricas. La mejor se elige con el conjunto de <strong>validación</strong> (antes, con prueba) y debe superar 78 % de accuracy en prueba. El notebook cambia igual (sección 3.3 «Comparación de configuraciones»).</li><li>Criterio 4: las gráficas son para entrenamiento y <strong>validación</strong> (antes, entrenamiento y prueba), y se reporta el accuracy en prueba al final.</li><li>Sin cambios: el entregable (100 %) y los enlaces al LMS.</li></ul></div></details>",
        "<strong>Formato:</strong> la página nueva tiene margen centrado y marcas de revisión (nuevo / modificado) para los revisores."
       ],
       "nueva": [
@@ -407,8 +407,10 @@
        ]
       ],
       "cambios": [
-       "<details class=\"cam\"><summary><strong>Introducción: de un texto breve a una presentación de la unidad</strong></summary><div class=\"cam-body\"><p><strong>Archivos que cambian:</strong></p><ul><li>Ninguno: la introducción no tiene archivos adjuntos.</li></ul><p><strong>Textos que cambian en la Introducción:</strong></p><ul><li><b>Introducción (reescrita):</b> antes decía que el funcionamiento de las redes depende del ajuste de sus componentes y que se estudiarían prácticas para ajustarlas; ahora parte de la unidad anterior (una red ya entrenada con descenso por gradiente), explica que terminar el entrenamiento no garantiza que la red acierte con datos nuevos, presenta los problemas (underfitting, overfitting, gradientes que explotan o se desvanecen, entrenamiento lento y datos que no caben en la memoria), nombra las herramientas que se estudian y dice que al final se implementarán en PyTorch.</li><li><b>¿Cómo está organizada la unidad? (nuevo):</b> párrafo y lista con lo que se hace en cada momento (Contexto, Experiencia, Reflexión, Acción y Evaluación).</li><li><b>Objetivo (ajustado):</b> el mismo objetivo, pero ahora dice qué se reconoce y se corrige y menciona PyTorch.</li><li><b>Sin cambios:</b> el título y las fechas de inicio y finalización.</li></ul></div></details>",
-       "<strong>Formato:</strong> la página nueva se muestra centrada y marca los textos modificados y nuevos para los revisores (se ven con el modo revisión al abrirla desde este panel)."
+       "<details class=\"cam\"><summary><strong>Párrafo de introducción: de una frase a la historia de la unidad</strong></summary><div class=\"cam-body\"><p><b>Archivos que cambian</b></p><ul><li>Sin archivos.</li></ul><p><b>Textos que cambian en la Introducción</b></p><ul><li><b>Introducción (reescrita):</b> antes eran dos frases (estudiaremos las redes recurrentes y sus variaciones y al final elegiremos la arquitectura para un problema de clasificación de texto); ahora explica por qué los datos en orden (series de tiempo) necesitan una red que lea un dato a la vez y recuerde, qué veremos (neurona recurrente, LSTM y GRU con sus gates, las cuatro arquitecturas) y termina en que podremos elegir, construir y entrenar la red recurrente más adecuada para un problema de pronóstico de series de tiempo, en PyTorch.</li></ul></div></details>",
+       "<details class=\"cam\"><summary><strong>¿Cómo está organizada la unidad? (nuevo)</strong></summary><div class=\"cam-body\"><p><b>Archivos que cambian</b></p><ul><li>Sin archivos.</li></ul><p><b>Textos que cambian en la Introducción</b></p><ul><li><b>Subtítulo, párrafo y lista (nuevos):</b> describen los cinco momentos de la unidad (Contexto, Experiencia, Reflexión, Acción y Evaluación) con lo que se hace en cada uno, como en las demás unidades. La versión anterior no tenía este bloque.</li></ul></div></details>",
+       "<details class=\"cam\"><summary><strong>Objetivo: de procesamiento de lenguaje natural a pronóstico en PyTorch</strong></summary><div class=\"cam-body\"><p><b>Archivos que cambian</b></p><ul><li>Sin archivos.</li></ul><p><b>Textos que cambian en la Introducción</b></p><ul><li><b>Objetivo (modificado):</b> antes terminaba en \"para la solución de problemas de procesamiento de lenguaje natural\"; ahora menciona las variaciones (LSTM, GRU y las cuatro arquitecturas) y termina en \"problemas de pronóstico de series de tiempo en PyTorch\".</li><li><b>Sin cambios:</b> el título de la unidad y las fechas de inicio (2 de junio) y finalización (22 de junio).</li></ul></div></details>",
+       "<strong>Formato:</strong> la página nueva marca los textos modificados y nuevos para los revisores (se ven con el modo revisión al abrirla desde este panel)."
       ]
      },
      {
@@ -785,30 +787,30 @@
    {
     "titulo": "M1U1",
     "archivos": [
-     "material_complementario/m1u1/FuncionActivacionPersonalizada.ipynb",
-     "material_complementario/m1u1/SeleccionHiperparametros_avanzado.ipynb",
-     "material_complementario/m1u1/SeleccionHiperparametros_basico.ipynb"
+     "material_complementario/m1u1/anterior/FuncionActivacionPersonalizada.ipynb",
+     "material_complementario/m1u1/anterior/SeleccionHiperparametros_avanzado.ipynb",
+     "material_complementario/m1u1/anterior/SeleccionHiperparametros_basico.ipynb"
     ]
    },
    {
     "titulo": "M1U2",
     "archivos": [
-     "material_complementario/m1u2/EarlyStopping.ipynb",
-     "material_complementario/m1u2/SeleccionHiperparametros_avanzado_Regularizacion.ipynb"
+     "material_complementario/m1u2/anterior/EarlyStopping.ipynb",
+     "material_complementario/m1u2/anterior/SeleccionHiperparametros_avanzado_Regularizacion.ipynb"
     ]
    },
    {
     "titulo": "M2U1",
     "archivos": [
-     "material_complementario/m2u1/MultiOutput.ipynb",
-     "material_complementario/m2u1/SegmentacionSemantica.ipynb",
-     "material_complementario/m2u1/Sincronico4_DL_MCD.ipynb"
+     "material_complementario/m2u1/anterior/MultiOutput.ipynb",
+     "material_complementario/m2u1/anterior/SegmentacionSemantica.ipynb",
+     "material_complementario/m2u1/anterior/Sincronico4_DL_MCD.ipynb"
     ]
    },
    {
     "titulo": "M2U2",
     "archivos": [
-     "material_complementario/m2u2/VariacionesModelosSecuenciales.ipynb"
+     "material_complementario/m2u2/anterior/VariacionesModelosSecuenciales.ipynb"
     ]
    }
   ]
@@ -863,14 +865,17 @@ function seccion(s, i) {
   const cam = (s.cambios || []).length ? `<ul class="cambios-sec">${s.cambios.map(c => `<li>${enlazar(c)}</li>`).join("")}</ul>` : "";
   return filasNueva.join("") + filasVieja.join("") + cam;
 }
-const arch = r => `<a class="sec arch" href="${esc(ghUrl(r))}" target="_blank" rel="noopener"><span class="nombre">${esc(decodeURIComponent(r.split("/").pop()))}</span></a>`;
+const arch = (r, viejo) => `<a class="sec arch${viejo ? " viejo" : ""}" href="${esc(ghUrl(r))}" target="_blank" rel="noopener"><span class="nombre">${esc(decodeURIComponent(r.split("/").pop()))}${viejo ? " (anterior)" : ""}</span></a>`;
+// grupo del Material Complementario: notebooks nuevos, notebooks anteriores (LMS) y lo que cambia
+const grupo = g => (g.nueva || []).map(r => arch(r, false)).join("") + (g.anterior || []).map(r => arch(r, true)).join("") +
+  ((g.cambios || []).length ? `<ul class="cambios-sec">${g.cambios.map(c => `<li>${enlazar(c)}</li>`).join("")}</ul>` : "");
 function cuerpo(m) {
   if (m.tipo === "presentacion")
     return m.items.map(x => fila(x[0], ["", x[1]], true)).join("") +
            `<span class="sec pend"><span class="nombre">Comunicaciones (foros del LMS): ${m.foros.map(esc).join(" · ")}</span></span>`;
   if (m.tipo === "complementario")
     return `<span class="sec pend"><span class="nombre">Las diapositivas de los sincrónicos 3 a 6 (PDF) no se suben al repositorio: están en el LMS (Material Complementario).</span></span>` + m.grupos.map(g => `<details class="uni"><summary><span class="tri">▶</span><span class="t">${g.titulo}</span></summary>
-      <div class="uni-body">${g.archivos.map(arch).join("")}</div></details>`).join("");
+      <div class="uni-body">${g.archivos ? g.archivos.map(r => arch(r, false)).join("") : grupo(g)}</div></details>`).join("");
   if (m.tipo === "encuesta")
     return `<span class="sec pend"><span class="nombre">Encuesta de satisfacción del LMS (21 preguntas). No tiene contenido para descargar.</span></span>`;
   return (m.intro ? seccion(m.intro, -1) : "") + m.unidades.map(u => `
