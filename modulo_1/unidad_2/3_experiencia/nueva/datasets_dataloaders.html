@@ -337,13 +337,11 @@
   <div class="hd"><p class="eyebrow">Etapa 1 · Lo que ya sabemos</p><h2>¿Dónde estaban guardadas las muestras?</h2>
     <p class="lead" style="font-size:20px">En los notebooks de la Unidad 1 ya usamos un <b>DataLoader</b>, pero de una forma particular: antes de entrenar, <b>todas</b> las muestras se cargaban en un tensor, en la memoria. El DataLoader solo iba sacando de ahí los batches.</p></div>
   <div class="bd">
-    <div class="code" style="font-size:17px"><span class="c"># Unidad 1: x_train y y_train ya contienen las N muestras, todas en memoria</span>
-train_loader = DataLoader(<span class="k">TensorDataset</span>(x_train, y_train), batch_size=m, shuffle=<span class="k">True</span>)
-
-<span class="k">for</span> xb, yb <span class="k">in</span> train_loader:     <span class="c"># cada vuelta entrega un batch: m muestras tomadas de x_train</span>
-    ...                            <span class="c"># forward, pérdida, backward, step</span></div>
+    <div class="chartbox" style="padding:10px 16px">
+      <svg class="chart" id="ddU1" viewBox="0 0 1080 150" role="img" aria-label="En la Unidad 1 todas las muestras se cargaban en memoria y el DataLoader sacaba de ahí los batches"></svg>
+    </div>
     <div class="grid3">
-      <div class="card" style="padding:12px 20px"><span class="tag t-indigo" style="text-transform:none;letter-spacing:0">TensorDataset</span><p style="font-size:17px;line-height:1.45">Envuelve dos tensores que <b>ya existen en memoria</b>: las entradas y las etiquetas. No lee nada de ningún archivo.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-indigo" style="text-transform:none;letter-spacing:0">TensorDataset</span><p style="font-size:17px;line-height:1.45">Guardaba las entradas y las etiquetas, que <b>ya estaban en memoria</b>. No leía nada de ningún archivo.</p></div>
       <div class="card" style="padding:12px 20px"><span class="tag t-amber" style="text-transform:none;letter-spacing:0">DataLoader</span><p style="font-size:17px;line-height:1.45">Mezcla el orden de las muestras y entrega batches de \(m\) muestras, uno por step.</p></div>
       <div class="card" style="padding:12px 20px"><span class="tag t-coral">El límite</span><p style="font-size:17px;line-height:1.45">Funciona solo si <b>todo</b> el conjunto de datos cabe en la memoria. Con los datos del curso sí cabía. Con datos reales, no.</p></div>
     </div>
@@ -474,53 +472,6 @@ train_loader = DataLoader(<span class="k">TensorDataset</span>(x_train, y_train)
   </div>
 </section>
 
-<section class="slide" data-title="El Dataset en código">
-  <div class="hd"><p class="eyebrow">Etapa 3 · El Dataset</p><h2>Un Dataset propio en código</h2>
-    <p class="lead" style="font-size:20px">Para leer nuestros archivos se escribe una clase que <b>hereda</b> de <code>Dataset</code> (recibe su comportamiento) y define tres métodos. Es la que se usa en el notebook.</p></div>
-  <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:1.3fr .7fr;align-items:stretch;gap:18px">
-      <div class="code" style="font-size:15.5px;line-height:1.5"><span class="k">class</span> BlobsFileDataset(<span class="k">Dataset</span>):
-
-    <span class="k">def</span> __init__(self, index_csv):
-        index = pd.read_csv(index_csv)          <span class="c"># el índice</span>
-        self.paths = index[<span class="s">"path"</span>].tolist()     <span class="c"># solo rutas,</span>
-        self.labels = index[<span class="s">"label"</span>].tolist()   <span class="c"># no datos</span>
-
-    <span class="k">def</span> __len__(self):
-        <span class="k">return</span> len(self.paths)                  <span class="c"># N</span>
-
-    <span class="k">def</span> __getitem__(self, i):
-        x = np.load(self.paths[i])  <span class="c"># abre solo el archivo i</span>
-        <span class="k">return</span> torch.from_numpy(x), torch.tensor(self.labels[i])
-
-<span class="c"># uso</span>
-train_ds = BlobsFileDataset(<span class="s">"data/blobs/train.csv"</span>)
-len(train_ds)          <span class="c"># llama a __len__ → 800</span>
-x0, y0 = train_ds[0]   <span class="c"># llama a __getitem__(0) → (x_0, y_0)</span></div>
-      <div class="col" style="gap:10px">
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px;text-transform:none;letter-spacing:0">__init__</span><p style="font-size:16px;line-height:1.42">Se ejecuta <b>una vez</b>, al crear el Dataset. Carga el índice, que es pequeño. Los archivos de las muestras no se tocan.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px;text-transform:none;letter-spacing:0">__len__</span><p style="font-size:16px;line-height:1.42">Devuelve \(N\). Python lo llama al escribir <code>len(train_ds)</code>.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px;text-transform:none;letter-spacing:0">__getitem__</span><p style="font-size:16px;line-height:1.42">Python lo llama al escribir <code>train_ds[i]</code>. Lee un archivo y devuelve la entrada y la etiqueta como <b>tensores</b>, que es lo que entiende la red.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="Un solo archivo grande">
-  <div class="hd"><p class="eyebrow">Etapa 3 · El Dataset</p><h2>Otra forma de guardar: un solo archivo grande</h2>
-    <p class="lead" style="font-size:20px">Cuando todas las muestras tienen el mismo tamaño (por ejemplo, filas de una tabla), se pueden guardar todas <b>en un solo archivo</b>, una detrás de otra. Con <code>np.memmap</code>, NumPy abre ese archivo sin leerlo: cuando se pide la fila \(i\), copia del disco <b>solo esa fila</b>.</p></div>
-  <div class="bd">
-    <table>
-      <thead><tr><th>Forma de guardar</th><th>Qué lee __getitem__(i)</th><th>Cuándo conviene</th></tr></thead>
-      <tbody>
-        <tr><td>Un archivo por muestra + índice</td><td>Abre el archivo \(i\) cuya ruta está en el índice.</td><td>Imágenes, audios, textos: cada muestra ya viene en su propio archivo y puede tener un tamaño distinto.</td></tr>
-        <tr><td>Un archivo grande (memmap)</td><td>Copia la fila \(i\) del archivo grande, sin cargar las demás.</td><td>Tablas de números donde todas las muestras tienen el mismo tamaño.</td></tr>
-      </tbody>
-    </table>
-    <div class="card" style="padding:14px 22px"><span class="tag t-teal">Lo importante</span><p style="font-size:18px;line-height:1.45">Las dos versiones entregan <b>exactamente lo mismo</b> al pedir <code>ds[i]</code>: la pareja \((x_i, y_i)\). Lo que viene después (el DataLoader y el entrenamiento) no cambia. El Dataset es la única pieza que sabe <b>cómo</b> están guardados los datos.</p></div>
-  </div>
-</section>
-
 <section class="slide" data-title="De muestras a un batch">
   <div class="hd"><p class="eyebrow">Etapa 4 · El DataLoader</p><h2>De muestras sueltas a un batch</h2>
     <p class="lead" style="font-size:20px">El Dataset entrega <b>una</b> muestra a la vez, pero la red se entrena con batches. Hay que pedirle \(m\) muestras y <b>apilarlas</b> en un solo tensor: cada muestra pasa a ser una fila.</p></div>
@@ -532,7 +483,7 @@ x0, y0 = train_ds[0]   <span class="c"># llama a __getitem__(0) → (x_0, y_0)</
       <div class="col" style="gap:10px">
         <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Forma (shape)</span><p style="font-size:16px;line-height:1.42">Los tamaños de un tensor. Una muestra con 2 variables de entrada tiene forma <code>(2,)</code>: 2 números.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">Apilar</span><p style="font-size:16px;line-height:1.42">Poner las \(m\) muestras una debajo de otra. Las entradas quedan con forma <code>(m, 2)</code> y las etiquetas con forma <code>(m,)</code>.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Quién lo hace</span><p style="font-size:16px;line-height:1.42">El <b>DataLoader</b>, con una función llamada <code>collate_fn</code> («juntar»). La que trae por defecto apila; sirve si todas las muestras tienen el mismo tamaño.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Quién lo hace</span><p style="font-size:16px;line-height:1.42">El <b>DataLoader</b>, cada vez que arma un batch. Para apilarlas, todas las muestras deben tener el mismo tamaño.</p></div>
       </div>
     </div>
   </div>
@@ -547,7 +498,7 @@ x0, y0 = train_ds[0]   <span class="c"># llama a __getitem__(0) → (x_0, y_0)</
         <div class="defs3" style="font-size:16px">
           <div><b>1. Mezcla</b> el orden de las \(N\) muestras, si se pide <code>shuffle=True</code>.</div>
           <div><b>2. Pide</b> al Dataset las \(m\) muestras siguientes, una por una (<code>ds[i]</code>).</div>
-          <div><b>3. Las junta</b> en un batch con la <code>collate_fn</code>.</div>
+          <div><b>3. Las junta</b> en un solo batch.</div>
           <div><b>4. Entrega</b> el batch a la red para un step.</div>
         </div>
         <div class="card ctl" style="padding:8px 16px;gap:6px">
@@ -564,46 +515,6 @@ x0, y0 = train_ds[0]   <span class="c"># llama a __getitem__(0) → (x_0, y_0)</
       <div class="chartbox" style="padding:10px 14px;align-self:center">
         <div class="cap">Una época con \(N = 12\) muestras. Pulsa «Siguiente batch» o «Animar». Al terminar la época, el orden se mezcla otra vez.</div>
         <svg class="chart" id="dlSvg" viewBox="0 0 600 400" role="img" aria-label="Animación: el DataLoader lee del disco m muestras, las junta en un batch y las entrega a la red"></svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="El DataLoader en código">
-  <div class="hd"><p class="eyebrow">Etapa 4 · El DataLoader</p><h2>El DataLoader en código</h2>
-    <p class="lead" style="font-size:20px">Se crea uno para entrenamiento y otro para validación, a partir de sus Datasets. Después se recorre con un <code>for</code>, igual que en la Unidad 1: el ciclo de entrenamiento <b>no cambia</b>.</p></div>
-  <div class="bd">
-    <div class="code" style="font-size:16px">train_loader = DataLoader(train_ds, batch_size=<span class="s">32</span>, shuffle=<span class="k">True</span>, num_workers=<span class="s">2</span>)
-val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <span class="c"># validación: no se mezcla</span>
-
-<span class="k">for</span> xb, yb <span class="k">in</span> train_loader:     <span class="c"># una época; xb: (m, 2), yb: (m,)</span>
-    ...                            <span class="c"># forward, pérdida, backward, step</span></div>
-    <div class="row2" style="grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch">
-      <div class="defs3" style="font-size:16px">
-        <div><b>batch_size</b> el tamaño del batch, \(m\).</div>
-        <div><b>shuffle</b> <code>True</code>: mezcla el orden al empezar cada época. En validación no hace falta, porque con ella no se entrena.</div>
-        <div><b>num_workers</b> cuántos procesos auxiliares leen del disco en paralelo (se explica en la Etapa 5).</div>
-        <div><b>collate_fn</b> cómo juntar las muestras en un batch (opcional; se ve en la diapositiva siguiente).</div>
-      </div>
-      <div class="eq" style="display:flex;flex-direction:column;justify-content:center"><div class="lbl">Steps por época</div>
-        <div class="math">\[ \left\lceil \frac{N}{m} \right\rceil \]</div>
-        <div class="note" style="font-size:16px">\(\lceil\,\cdot\,\rceil\): redondear hacia arriba. Si \(m\) no divide exacto a \(N\), el último batch queda con menos muestras. Con \(N = 800\) y \(m = 32\): 25 steps.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-title="collate_fn">
-  <div class="hd"><p class="eyebrow">Etapa 4 · El DataLoader</p><h2>Cuando las muestras no tienen el mismo tamaño</h2>
-    <p class="lead" style="font-size:20px">Hay datos donde cada muestra tiene una longitud distinta: mediciones de un sensor que duran más o menos, audios, frases. Así <b>no se pueden apilar</b>: las filas de un tensor deben tener la misma longitud. La solución es escribir una <code>collate_fn</code> propia.</p></div>
-  <div class="bd">
-    <div class="row2 grow" style="grid-template-columns:1.12fr .88fr;align-items:center;gap:22px">
-      <div class="chartbox" style="padding:10px 14px">
-        <svg class="chart" id="ddPad" viewBox="0 0 640 316" role="img" aria-label="Cuatro muestras de longitudes distintas se rellenan con ceros hasta la más larga y se guarda la longitud real de cada una"></svg>
-      </div>
-      <div class="col" style="gap:10px">
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Qué recibe</span><p style="font-size:16px;line-height:1.42">La <b>lista</b> de las \(m\) muestras del batch, tal como las devolvió el Dataset.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">Qué hace</span><p style="font-size:16px;line-height:1.42">Rellena con ceros las más cortas hasta la longitud de la más larga del batch. A ese relleno se le llama <b>padding</b>.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Qué devuelve</span><p style="font-size:16px;line-height:1.42">El batch rellenado y la <b>longitud real</b> de cada muestra, para que el modelo sepa qué parte es dato y qué parte es relleno.</p></div>
       </div>
     </div>
   </div>
@@ -659,14 +570,9 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
     <div class="chartbox" style="padding:10px 16px">
       <svg class="chart" id="ddAll" viewBox="0 0 1080 210" role="img" aria-label="Disco, Dataset, DataLoader, batch, GPU con la red: forward, pérdida, backward y step"></svg>
     </div>
-    <div class="row2" style="grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch">
-      <div class="code" style="font-size:15.5px"><span class="k">for</span> xb, yb <span class="k">in</span> train_loader:  <span class="c"># batch leído del disco</span>
-    xb, yb = xb.to(device), yb.to(device)  <span class="c"># a la GPU</span>
-    optimizer.zero_grad()
-    loss = loss_fn(net(xb), yb)     <span class="c"># forward y pérdida</span>
-    loss.backward()                 <span class="c"># backward</span>
-    optimizer.step()                <span class="c"># step</span></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-teal">Qué hay en memoria</span><p style="font-size:17px;line-height:1.45">En cualquier momento: el <b>índice</b>, los <b>parámetros</b> de la red y <b>un batch</b> (unos pocos más si hay workers preparando los siguientes). El conjunto de datos completo nunca se carga.</p></div>
+    <div class="grid2" style="gap:18px">
+      <div class="card" style="padding:12px 20px"><span class="tag t-teal">Lo que no cambia</span><p style="font-size:17px;line-height:1.45">El ciclo de cada step: <b>forward</b>, pérdida, <b>backward</b> y <b>step</b>. La red no sabe si el batch vino de la memoria o del disco.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-amber">Qué hay en memoria</span><p style="font-size:17px;line-height:1.45">El <b>índice</b>, los <b>parámetros</b> de la red y <b>un batch</b> (unos pocos más si hay workers preparando los siguientes). El conjunto completo nunca se carga.</p></div>
     </div>
   </div>
 </section>
@@ -678,8 +584,8 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
       <div class="ag"><span class="n">1</span><div><b>Lo que ya sabemos</b><span>La red aprende de a un batch de \(m\) muestras. En la Unidad 1 las \(N\) muestras estaban todas en memoria (<code>TensorDataset</code>).</span></div></div>
       <div class="ag"><span class="n">2</span><div><b>El problema</b><span>Un conjunto de datos real no cabe en la RAM ni en la GPU. Se deja en el disco y en cada step se trae solo el batch: la memoria depende de \(m\), no de \(N\).</span></div></div>
       <div class="ag"><span class="n">3</span><div><b>El Dataset</b><span>Guarda el índice y lee una muestra cuando se le pide: <code>__len__</code> devuelve \(N\) y <code>__getitem__(i)</code> devuelve \((x_i, y_i)\).</span></div></div>
-      <div class="ag"><span class="n">4</span><div><b>El DataLoader</b><span>Mezcla el orden, pide \(m\) muestras al Dataset y las junta en un batch con la <code>collate_fn</code>.</span></div></div>
-      <div class="ag" style="grid-column:1 / -1"><span class="n">5</span><div><b>Entrenar desde el disco</b><span>Con <code>num_workers</code>, los workers preparan los batches siguientes mientras la red entrena con el actual. El ciclo de entrenamiento no cambia. En el notebook escribes tu propio Dataset y entrenas una red leyendo desde el disco.</span></div></div>
+      <div class="ag"><span class="n">4</span><div><b>El DataLoader</b><span>Mezcla el orden, pide \(m\) muestras al Dataset y las junta en un batch, una y otra vez hasta completar la época.</span></div></div>
+      <div class="ag" style="grid-column:1 / -1"><span class="n">5</span><div><b>Entrenar desde el disco</b><span>Con <code>num_workers</code>, los workers preparan los batches siguientes mientras la red entrena con el actual. El ciclo de entrenamiento no cambia. En el notebook está el código: escribes tu propio Dataset, configuras el DataLoader y entrenas una red leyendo desde el disco.</span></div></div>
     </div>
   </div>
 </section>
@@ -695,8 +601,8 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
         <details><summary>Ver respuesta</summary><p><code>__getitem__(7)</code>. Busca la fila 7 del índice y abre <b>solo</b> ese archivo; devuelve \((x_7, y_7)\).</p></details></li>
       <li style="font-size:19px;padding-top:9px;padding-bottom:9px">Con \(N = 1000\) muestras y \(m = 32\), ¿cuántos steps tiene una época y cuántas muestras tiene el último batch?
         <details><summary>Ver respuesta</summary><p>\(\lceil 1000/32 \rceil = 32\) steps. Los primeros 31 batches suman 992 muestras, así que el último tiene 8.</p></details></li>
-      <li style="font-size:19px;padding-top:9px;padding-bottom:9px">¿Cuándo hace falta escribir una <code>collate_fn</code> propia?
-        <details><summary>Ver respuesta</summary><p>Cuando las muestras no tienen todas el mismo tamaño y no se pueden apilar; por ejemplo, para rellenarlas con ceros (padding).</p></details></li>
+      <li style="font-size:19px;padding-top:9px;padding-bottom:9px">¿Qué hace el Dataset y qué hace el DataLoader?
+        <details><summary>Ver respuesta</summary><p>El Dataset sabe cuántas muestras hay y cómo leer <b>una</b> desde el disco. El DataLoader mezcla el orden, le pide \(m\) muestras y las junta en un <b>batch</b>.</p></details></li>
       <li style="font-size:19px;padding-top:9px;padding-bottom:9px">Si leer un batch tarda mucho menos que entrenar con él, ¿sirve subir <code>num_workers</code>?
         <details><summary>Ver respuesta</summary><p>Muy poco: la GPU ya casi no espera. Los workers ayudan cuando la lectura es lenta frente al entrenamiento.</p></details></li>
     </ol>
@@ -809,6 +715,26 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
       if (d.open) [].forEach.call(document.querySelectorAll("#ddQs details"), function (o) { if (o !== d) o.open = false; });
     });
   });
+
+  /* ---------- Etapa 1: así era en la Unidad 1 ---------- */
+  (function () {
+    var s = "";
+    s += rect(10, 20, 330, 110, "var(--paper)", AMB, 2, 12);
+    s += text(24, 44, "Memoria: las N muestras, desde el principio", "tk", "start", AMB, 14, 700);
+    for (var r = 0; r < 2; r++) for (var c = 0; c < 10; c++) s += sq(24 + c * 30, 58 + r * 30, 22, (r === 0 && c >= 2 && c < 6) ? AMB : "var(--paper-2)", (r === 0 && c >= 2 && c < 6) ? AMB : IND);
+    s += line(350, 75, 430, 75, MUT, "Mut", 2.5);
+    s += rect(440, 40, 200, 70, "var(--paper-2)", AMB, 2, 12);
+    s += text(540, 70, "DataLoader", "lb", "middle", AMB, 18, 700);
+    s += text(540, 94, "saca m de la memoria", "tk", "middle", null, 14, 600);
+    s += line(650, 75, 730, 75, MUT, "Mut", 2.5);
+    s += rect(740, 40, 160, 70, "var(--paper)", AMB, 2, 12);
+    for (var j = 0; j < 4; j++) s += sq(770 + j * 26, 62, 20, AMB);
+    s += text(820, 102, "batch", "tk", "middle", AMB, 14, 700);
+    s += line(910, 75, 960, 75, MUT, "Mut", 2.5);
+    s += rect(970, 45, 100, 60, "var(--paper-2)", MUT, 1.5, 12);
+    s += text(1020, 81, "red", "lb", "middle", null, 17, 700);
+    $("ddU1").innerHTML = s;
+  })();
 
   /* ---------- Etapa 1: recordatorio del batch ---------- */
   (function () {
@@ -937,28 +863,6 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
     $("ddStack").innerHTML = s;
   })();
 
-  /* ---------- Etapa 4: collate_fn con padding ---------- */
-  (function () {
-    var L = [5, 3, 7, 4], mx = 7, s = "", cw = 46, x0 = 116;
-    s += rect(x0, 10, 18, 18, "var(--indigo-soft)", IND, 1.5, 4) + text(x0 + 26, 24, "valor real", "tk", "start", null, 14, 700);
-    s += rect(x0 + 140, 10, 18, 18, "none", COR, 1.5, 4).replace("stroke-width:1.5", "stroke-width:1.5;stroke-dasharray:4 3") + text(x0 + 166, 24, "relleno con 0 (padding)", "tk", "start", COR, 14, 700);
-    s += text(x0 + mx * cw + 64, 58, "longitud real", "tk", "middle", TEA, 14, 700);
-    for (var k = 0; k < 4; k++) {
-      var y = 72 + k * 52;
-      s += text(20, y + 26, "muestra " + (k + 1), "lb", "start", null, 15, 700);
-      for (var c = 0; c < mx; c++) {
-        var real = c < L[k];
-        var r = rect(x0 + c * cw, y, cw - 6, 36, real ? "var(--indigo-soft)" : "none", real ? IND : COR, 1.5, 6);
-        if (!real) r = r.replace("stroke-width:1.5", "stroke-width:1.5;stroke-dasharray:4 3");
-        s += r + text(x0 + c * cw + (cw - 6) / 2, y + 24, real ? "•" : "0", "tk", "middle", real ? IND : COR, 15, 700);
-      }
-      s += text(x0 + mx * cw + 64, y + 24, String(L[k]), "lb", "middle", TEA, 18, 700);
-    }
-    s += line(x0, 282, x0 + mx * cw - 6, 282, AMB, null, 2.5);
-    s += text(x0 + (mx * cw) / 2, 276, "batch rellenado: forma (4, 7), la longitud de la más larga", "tk", "middle", AMB, 14, 700).replace('y="276"', 'y="298"');
-    $("ddPad").innerHTML = s;
-  })();
-
   /* ---------- Etapa 5: actividad num_workers ---------- */
   (function () {
     var W = 640, lx = 128, rx = 624;
@@ -1021,8 +925,8 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
     var s = "", bw = 176, gap = 46;
     var B = [["Disco", "los archivos", "de las N muestras", MUT],
              ["Dataset", "__getitem__(i):", "lee una muestra", IND],
-             ["DataLoader", "mezcla, pide m", "y junta (collate_fn)", AMB],
-             ["Batch", "xb, yb: m muestras", ".to(device)", AMB],
+             ["DataLoader", "mezcla, pide m", "y las junta", AMB],
+             ["Batch", "m muestras", "van a la GPU", AMB],
              ["GPU: la red", "forward, pérdida,", "backward, step", TEA]];
     B.forEach(function (b, k) {
       var x = 8 + k * (bw + gap);
