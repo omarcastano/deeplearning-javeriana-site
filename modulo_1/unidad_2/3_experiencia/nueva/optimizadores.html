@@ -368,7 +368,7 @@
 
 <section class="slide" data-title="Por qué el SGD no basta">
   <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Por qué el SGD no basta</h2>
-    <p class="lead" style="font-size:19px">La Actividad 1 mostró <b>dos problemas a la vez</b>, y ninguna tasa \(\eta\) arregla los dos. A la derecha, el SGD con su <b>mejor</b> \(\eta\) (0,95; con 1 ya diverge): necesita <b>66 iteraciones</b>.</p></div>
+    <p class="lead" style="font-size:19px">La Actividad 1 mostró <b>dos problemas a la vez</b>, y ninguna tasa \(\eta\) arregla los dos. A la derecha, el SGD con su <b>mejor</b> \(\eta\) (0,95; con 1 ya diverge): necesita <b>157 iteraciones</b> para llegar al mínimo.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.92fr 1.08fr;align-items:start;gap:20px">
       <div class="col" style="gap:10px">
@@ -429,11 +429,11 @@
       <div class="col" style="gap:9px">
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> En el valle, el gradiente es diminuto: cada step es cortito y el SGD avanza muy despacio, aunque todos sus gradientes apunten hacia el mínimo.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta momentum:</b> <b>memoria</b>. La velocidad \(v\) suma los gradientes anteriores: en el valle se acumulan y el step crece; en la pared cambian de signo y se cancelan.</p>
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Por el valle gana velocidad en cada iteración, en lugar de dar siempre el mismo step diminuto. Al final se pasa un poco del mínimo y vuelve: es el costo de la velocidad.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Por el valle gana velocidad en cada iteración, en lugar de dar siempre el mismo step diminuto. La velocidad tiene un costo: la ondulación de la pared tarda en apagarse y, al final, se pasa un poco del mínimo y vuelve. Aun así llega en menos de la mitad de iteraciones.</p>
         <div class="grid2" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCmL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCmS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Momentum</div><div class="v" id="opCmL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCmS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
-        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCmP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCmI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = pérdida menor que 0,02, sin volver a subir.</p></div>
+        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCmP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCmI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
         <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCm" viewBox="0 0 620 300" role="img" aria-label="Momentum frente al SGD"></svg></div>
       </div>
     </div>
@@ -484,7 +484,7 @@
 
 <section class="slide" data-title="Nesterov frente a momentum">
   <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Comparación</p><h2>Nesterov frente a momentum y el SGD</h2>
-    <p class="lead" style="font-size:18.5px">Momentum y Nesterov con la misma tasa \(\eta = 0{,}5\), y el SGD como referencia. Mira qué pasa cuando cada uno llega cerca del mínimo.</p></div>
+    <p class="lead" style="font-size:18.5px">Momentum y Nesterov con la misma tasa \(\eta = 0{,}3\), y el SGD como referencia. Mira qué pasa cuando cada uno llega cerca del mínimo.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
@@ -494,8 +494,8 @@
         <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCnL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCnS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">Momentum</div><div class="v" id="opCnL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCnS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Nesterov</div><div class="v" id="opCnL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCnS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
-        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCnP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCnI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = pérdida menor que 0,02, sin volver a subir.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}5\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Nesterov <span style="color:var(--muted)">(\(\eta = 0{,}5\))</span></p><svg class="chart" id="opCn" viewBox="0 0 620 300" role="img" aria-label="Nesterov frente a momentum y el SGD"></svg></div>
+        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCnP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCnI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> Momentum <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Nesterov <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCn" viewBox="0 0 620 300" role="img" aria-label="Nesterov frente a momentum y el SGD"></svg></div>
       </div>
     </div>
   </div>
@@ -534,7 +534,7 @@
         <div class="grid2" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCaL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCaS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">AdaGrad</div><div class="v" id="opCaL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCaS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
-        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCaP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCaI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = pérdida menor que 0,02, sin volver a subir.</p></div>
+        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCaP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCaI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
         <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 1\))</span></p><svg class="chart" id="opCa" viewBox="0 0 620 300" role="img" aria-label="AdaGrad frente al SGD"></svg></div>
       </div>
     </div>
@@ -583,18 +583,18 @@
 
 <section class="slide" data-title="RMSProp frente a AdaGrad">
   <div class="hd"><p class="eyebrow">Etapa 3 · Tasa adaptativa · Comparación</p><h2>RMSProp frente a AdaGrad y el SGD</h2>
-    <p class="lead" style="font-size:18.5px">AdaGrad y RMSProp con la misma \(\eta = 0{,}3\), y el SGD como referencia. Aquí se ve el freno de AdaGrad.</p></div>
+    <p class="lead" style="font-size:18.5px">AdaGrad y RMSProp con la misma \(\eta = 0{,}1\), y el SGD como referencia. Aquí se ve el freno de AdaGrad.</p></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Se arrastra por el valle. AdaGrad, que gira hacia el mínimo, va cada vez más lento: su \(s\) solo crece y su step se apaga.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta RMSProp:</b> <b>olvido</b>. En \(s\) solo cuentan los gradientes recientes, así que el step no se apaga con las iteraciones.</p>
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Gira hacia el mínimo como AdaGrad y no se frena: llega muchísimo antes. Lo que le falta: cerca del mínimo da steps casi del mismo tamaño y <b>rebota</b>. Eso lo arreglan Adam y bajar \(\eta\) (Etapa 5).</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Gira hacia el mínimo como AdaGrad, pero no se frena: llega mucho antes que el SGD, y AdaGrad ni siquiera llega. Lo que le falta: con un \(\eta\) más grande, cerca del mínimo <b>rebota</b> (lo verás junto a Adam).</p>
         <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCrL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCrS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">AdaGrad</div><div class="v" id="opCrL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCrS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">RMSProp</div><div class="v" id="opCrL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCrS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
-        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCrP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCrI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = pérdida menor que 0,02, sin volver a subir.</p></div>
-        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCr" viewBox="0 0 620 300" role="img" aria-label="RMSProp frente a AdaGrad y el SGD"></svg></div>
+        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCrP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCrI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
+        <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> AdaGrad <span style="color:var(--muted)">(\(\eta = 0{,}1\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}1\))</span></p><svg class="chart" id="opCr" viewBox="0 0 620 300" role="img" aria-label="RMSProp frente a AdaGrad y el SGD"></svg></div>
       </div>
     </div>
   </div>
@@ -621,13 +621,13 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:start;gap:20px">
       <div class="col" style="gap:9px">
-        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Necesita 66 iteraciones: rebota en la pared y se arrastra por el valle. RMSProp arregla las dos cosas, pero rebota alrededor del mínimo.</p>
+        <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--coral)">Lo que le falla al SGD:</b> Necesita 157 iteraciones: rebota en la pared y se arrastra por el valle. RMSProp arregla las dos cosas, pero rebota alrededor del mínimo.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--amber)">Lo que aporta Adam:</b> <b>las dos ideas</b>. Como RMSProp, un step a la medida de cada peso (gira hacia el mínimo). Como momentum, una velocidad que promedia los gradientes.</p>
         <p class="txt" style="font-size:16px;line-height:1.42;margin:0"><b style="color:var(--teal)">Por qué llega antes:</b> Gira temprano hacia el mínimo como RMSProp, y su velocidad suaviza los rebotes: al llegar, <b>se queda</b>. Por eso Adam es hoy el punto de partida más común.</p>
         <div class="grid3" style="gap:8px"><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">SGD</div><div class="v" id="opCdL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opCdS0" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">RMSProp</div><div class="v" id="opCdL1" style="font-size:22px;color:var(--indigo)">–</div><div class="s" id="opCdS1" style="font-size:13.5px;margin:0;line-height:1.3"></div></div><div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Adam</div><div class="v" id="opCdL2" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opCdS2" style="font-size:13.5px;margin:0;line-height:1.3"></div></div></div>
       </div>
       <div class="col" style="gap:8px">
-        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCdP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCdI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = pérdida menor que 0,02, sin volver a subir.</p></div>
+        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opCdP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opCdI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. Todos salen del punto rojo. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí el punto se detiene.</p></div>
         <div class="chartbox" style="padding:4px 10px 0"><p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> SGD <span style="color:var(--muted)">(\(\eta = 0{,}95\))</span> &nbsp; <span style="color:var(--indigo);font-size:19px">●</span> RMSProp <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span> &nbsp; <span style="color:var(--amber);font-size:19px">●</span> Adam <span style="color:var(--muted)">(\(\eta = 0{,}3\))</span></p><svg class="chart" id="opCd" viewBox="0 0 620 300" role="img" aria-label="Adam frente a RMSProp y el SGD"></svg></div>
       </div>
     </div>
@@ -859,7 +859,8 @@
     s += line(BX0 - 6, BY1 + 6, BX1, BY1 + 6, MUT, "Mut", 1.4) + line(BX0 - 6, BY1 + 6, BX0 - 6, BY0 - 4, MUT, "Mut", 1.4);
     s += text(BX1, BY1 + 26, "peso w₁ (dirección casi plana: el valle)", "tk", "end", null, 13, 700);
     s += vlabel(BX0 - 20, (BY0 + BY1) / 2, "peso w₀ (empinada)", 13);
-    s += diamond(bx(0), by(0), 7, TEA);
+    s += '<circle cx="' + bx(0) + '" cy="' + by(0) + '" r="' + (RA * BU).toFixed(1) + '" style="fill:var(--teal-soft);fill-opacity:.55;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:4 3"/>';
+    s += diamond(bx(0), by(0), 4.5, TEA);
     return s;
   }
   function clipG(id, inner) { return '<g clip-path="url(#cl' + id + ')">' + inner + '</g>'; }
@@ -868,9 +869,10 @@
     for (i = 0; i <= n; i++) pts.push([bx(P[i][0]), by(P[i][1])]);
     var head = pts[n];
     if (n < P.length - 1 && fr > 0) { var a = P[n], b = P[n + 1]; head = [bx(a[0] + (b[0] - a[0]) * fr), by(a[1] + (b[1] - a[1]) * fr)]; pts.push(head); }
-    s += poly(pts, col, 2.2);
-    for (i = 1; i <= n; i++) s += circ(pts[i][0], pts[i][1], 2.6, col, col, 0.5);
+    s += poly(pts, col, 1.8);
+    for (i = 1; i <= n; i++) s += circ(pts[i][0], pts[i][1], 1.9, col, col, 0.3);
     s += circ(head[0], head[1], rHead || 7, col, "var(--paper)", 2);
+    if (P.arr !== undefined && upto >= P.arr) s += '<circle cx="' + head[0].toFixed(1) + '" cy="' + head[1].toFixed(1) + '" r="' + ((rHead || 7) + 3) + '" style="fill:none;stroke:var(--teal);stroke-width:2"/>';
     return clipG(id, s);
   }
   function lossTxt(P, it) {
@@ -878,18 +880,18 @@
     if (P.out && it >= P.length - 1) return "diverge";
     return l >= 0.01 ? fmt(l, 2) : (l >= 0.0001 ? fmt(l, 4) : "≈ 0");
   }
-  var TH = 0.02;
-  function arrival(P) { // primera iteración desde la cual L < TH para siempre (null si no llega)
-    if (P.out) return null;
-    var last = -1; for (var i = 0; i < P.length; i++) if (Lf(P[i]) >= TH) last = i;
-    return last + 1 < P.length ? last + 1 : null;
+  // «llegar» = entrar al círculo verde del mínimo (radio RA) y no volver a salir
+  var RA = 0.25, NMAX = 200, EXTRA = 120;
+  function runTo(opt, eta, beta) { // corre hasta NMAX y corta la trayectoria donde llega
+    var P = runOpt(opt, eta, NMAX + EXTRA, beta);
+    if (P.out) return P;
+    var last = -1; for (var i = 0; i < P.length; i++) if (Math.sqrt(P[i][0] * P[i][0] + P[i][1] * P[i][1]) >= RA) last = i;
+    if (last + 1 < P.length && last + 1 <= NMAX) { var Q = P.slice(0, last + 2); Q.arr = last + 1; return Q; }
+    return P.slice(0, NMAX + 1);
   }
-  function firstIn(P) { for (var i = 0; i < P.length; i++) if (Lf(P[i]) < TH) return i; return null; }
   function arrivalTxt(P, it, N) {
-    var a = arrival(P), f = firstIn(P);
     if (P.out) return it >= P.length - 1 ? '<span style="color:var(--coral);font-weight:700">diverge</span>' : "en camino…";
-    if (a !== null && it >= a) return '<span style="color:var(--teal);font-weight:700">llegó en la iteración ' + a + '</span>';
-    if (f !== null && it >= f) return '<span style="color:var(--amber);font-weight:700">llegó en la ' + f + ', pero rebota cerca del mínimo</span>';
+    if (P.arr !== undefined && it >= P.arr) return '<span style="color:var(--teal);font-weight:700">llegó en la iteración ' + P.arr + '</span>';
     return it >= N ? '<span style="color:var(--coral);font-weight:700">no llega en ' + N + ' iteraciones</span>' : "en camino…";
   }
   // animación de varias trayectorias sobre el tazón
@@ -955,24 +957,24 @@
 
   /* ---------- comparaciones con el SGD (misma estructura en cada optimizador) ---------- */
   function compare(id, list) {
-    var N = 100;
+    var N = NMAX;
     race({
-      svg: id, btn: id + "P", it: id + "I", N: N, dur: 110, selects: [],
-      build: function () { return list.map(function (q, i) { return { P: runOpt(q[0], q[1], N), col: q[2], r: i === 0 ? 9 : (i === 1 && list.length === 3 ? 8 : 7) }; }); },
+      svg: id, btn: id + "P", it: id + "I", N: N, dur: 55, selects: [],
+      build: function () { return list.map(function (q, i) { return { P: runTo(q[0], q[1]), col: q[2], r: i === 0 ? 9 : (i === 1 && list.length === 3 ? 8 : 7) }; }); },
       after: function (runs, it) { runs.forEach(function (r, i) { var lt = lossTxt(r.P, it); $(id + "L" + i).textContent = lt.charAt(0) === "≈" ? "L " + lt : (lt === "diverge" ? lt : "L = " + lt); $(id + "S" + i).innerHTML = arrivalTxt(r.P, it, N); }); }
     });
   }
   compare("opCm", [["gd", 0.95, MUT], ["mom", 0.3, AMB]]);
-  compare("opCn", [["gd", 0.95, MUT], ["mom", 0.5, IND], ["nag", 0.5, AMB]]);
+  compare("opCn", [["gd", 0.95, MUT], ["mom", 0.3, IND], ["nag", 0.3, AMB]]);
   compare("opCa", [["gd", 0.95, MUT], ["ada", 1, AMB]]);
-  compare("opCr", [["gd", 0.95, MUT], ["ada", 0.3, IND], ["rms", 0.3, AMB]]);
+  compare("opCr", [["gd", 0.95, MUT], ["ada", 0.1, IND], ["rms", 0.1, AMB]]);
   compare("opCd", [["gd", 0.95, MUT], ["rms", 0.3, IND], ["adam", 0.3, AMB]]);
 
   /* ---------- Por qué el SGD no basta: el camino del SGD con su mejor η ---------- */
   (function () {
-    var P = runOpt("gd", 0.95, 80), s = bowlBase("opWhy");
+    var P = runTo("gd", 0.95), s = bowlBase("opWhy");
     s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
-    s += trail("opWhy", P, 66, 0, MUT, 6);
+    s += trail("opWhy", P, P.length - 1, 0, MUT, 6);
     s += text(bx(-4.3) + 8, by(1.15) - 4, "1 · rebota de pared a pared", "tk", "start", COR, 13.5, 700);
     s += text(bx(-1.6), by(-0.5), "2 · se arrastra por el valle", "tk", "middle", COR, 13.5, 700);
     s += text(bx(0) + 10, by(0) - 12, "mínimo", "tk", "start", TEA, 13.5, 700);
@@ -999,8 +1001,8 @@
 
   /* ---------- Actividad 1: descenso por gradiente ---------- */
   race({
-    svg: "opA", btn: "opAP", it: "opAI", N: 80, dur: 130, selects: ["opAE"],
-    build: function () { return [{ P: runOpt("gd", +$("opAE").value, 80), col: AMB }]; },
+    svg: "opA", btn: "opAP", it: "opAI", N: NMAX, dur: 55, selects: ["opAE"],
+    build: function () { return [{ P: runTo("gd", +$("opAE").value), col: AMB }]; },
     after: function (runs, it) { $("opAL").textContent = lossTxt(runs[0].P, it); $("opAL").style.color = $("opAL").textContent === "diverge" ? "var(--coral)" : ""; }
   });
 
@@ -1050,8 +1052,8 @@
 
   /* ---------- Actividad 2: descenso y momentum ---------- */
   race({
-    svg: "opB", btn: "opBP", it: "opBI", N: 100, dur: 110, selects: ["opBB"],
-    build: function () { return [{ P: runOpt("gd", 0.1, 100), col: MUT, r: 9 }, { P: runOpt("mom", 0.1, 100, +$("opBB").value), col: AMB }]; },
+    svg: "opB", btn: "opBP", it: "opBI", N: NMAX, dur: 55, selects: ["opBB"],
+    build: function () { return [{ P: runTo("gd", 0.1), col: MUT, r: 9 }, { P: runTo("mom", 0.1, +$("opBB").value), col: AMB }]; },
     after: function (runs, it) { $("opBL0").textContent = lossTxt(runs[0].P, it); $("opBL1").textContent = lossTxt(runs[1].P, it); }
   });
 
@@ -1120,8 +1122,8 @@
     function fillE(id, def) { $(id).innerHTML = etas.map(function (e) { return '<option value="' + e + '"' + (e === def ? " selected" : "") + '>' + e.replace(".", ",") + '</option>'; }).join(""); }
     fill("opLA", "gd"); fillE("opLEA", "0.95"); fill("opLB", "adam"); fillE("opLEB", "0.3");
     race({
-      svg: "opL", btn: "opLP", it: "opLI", N: 100, dur: 110, selects: ["opLA", "opLEA", "opLB", "opLEB"],
-      build: function () { return [{ P: runOpt($("opLA").value, +$("opLEA").value, 100), col: AMB, r: 9 }, { P: runOpt($("opLB").value, +$("opLEB").value, 100), col: IND }]; },
+      svg: "opL", btn: "opLP", it: "opLI", N: NMAX, dur: 55, selects: ["opLA", "opLEA", "opLB", "opLEB"],
+      build: function () { return [{ P: runTo($("opLA").value, +$("opLEA").value), col: AMB, r: 9 }, { P: runTo($("opLB").value, +$("opLEB").value), col: IND }]; },
       after: function (runs, it) {
         [["opLLA", 0], ["opLLB", 1]].forEach(function (q) { var t = lossTxt(runs[q[1]].P, it); $(q[0]).textContent = t; });
       }
