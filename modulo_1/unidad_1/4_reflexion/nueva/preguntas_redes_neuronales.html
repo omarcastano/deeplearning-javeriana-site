@@ -295,6 +295,25 @@
   .runs th { padding: 5px 10px; font-size: 11px; }
   .runs td { padding: 4px 10px; font-size: 14px; font-family: var(--text); font-weight: 500; color: var(--fg); width: auto; }
   .runs td:first-child { font-family: var(--text); font-size: 14px; color: var(--fg); width: auto; }
+
+  /* preguntas de selección múltiple */
+  .mq { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 10px 14px 12px; }
+  .mq .q { font-size: 15.5px; line-height: 1.4; color: var(--fg); }
+  .mq .opt { display: flex; gap: 9px; align-items: flex-start; text-align: left; width: 100%; margin-top: 5px; padding: 5px 9px;
+    font: 500 13.5px/1.35 var(--text); color: var(--fg); background: var(--paper); border: 1.5px solid var(--line); border-radius: 11px; cursor: pointer; }
+  .mq .opt .l { flex: none; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); font: 700 12px var(--text); margin-top: 1px; }
+  .mq .opt:hover:not(:disabled) { border-color: var(--amber); }
+  .mq .opt:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .mq .opt.ok { border-color: var(--teal); background: var(--teal-soft); }
+  .mq .opt.ok .l { background: var(--teal); color: #fff; }
+  .mq .opt.bad { border-color: var(--coral); background: var(--coral-soft); }
+  .mq .opt.bad .l { background: var(--coral); color: #fff; }
+  .mq .opt:disabled { cursor: default; }
+  .mq.done .opt:not(.ok):not(.bad) { opacity: .5; }
+  .mq .fb { display: none; margin-top: 7px; padding: 6px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--fg); }
+  .mq .fb.ok { display: block; background: var(--teal-soft); border-left: 4px solid var(--teal); }
+  .mq .fb.bad { display: block; background: var(--coral-soft); border-left: 4px solid var(--coral); }
+  .xp { font-size: 14px !important; line-height: 1.4 !important; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -304,19 +323,19 @@
   <div class="hd" style="position:relative">
     <p class="eyebrow">Módulo 1 · Unidad 1 · Componentes fundamentales · Reflexión · Momento individual</p>
     <h1>Preguntas sobre <em>redes neuronales</em></h1>
-    <p class="lead">Siete preguntas para pensar con lo que ya viste. Cada una trae una actividad para explorar antes de responder.</p>
-    <div class="meta"><span>Deep Learning</span><span>7 preguntas</span><span>Actividades interactivas</span></div>
+    <p class="lead">Siete preguntas de selección múltiple para repasar lo que viste en la Experiencia. Cada una trae una actividad para explorar antes de responder.</p>
+    <div class="meta"><span>Deep Learning</span><span>7 preguntas</span><span>Selección múltiple</span><span>Respuesta inmediata</span></div>
   </div>
 </section>
 
 <section class="slide" data-title="Cómo responder">
   <div class="hd"><p class="eyebrow">Antes de empezar</p><h2>Preguntas de profundización</h2>
-    <p class="lead" style="font-size:20px">Resuelve cada ítem de forma individual. La actividad sirve para observar; la respuesta la construyes tú, con tus palabras.</p></div>
+    <p class="lead" style="font-size:20px">Resuelve cada pregunta de forma individual. La actividad sirve para observar y la respuesta la eliges tú. Esta actividad no es calificable: está para que compruebes qué entendiste.</p></div>
   <div class="bd">
     <div class="grid3">
-      <div class="card"><span class="tag t-teal">1 · Lee</span><p style="font-size:18px">Cada diapositiva plantea una pregunta a la izquierda. Léela completa antes de tocar nada.</p></div>
-      <div class="card"><span class="tag t-amber">2 · Explora</span><p style="font-size:18px">A la derecha hay una actividad. Sigue las instrucciones de «Prueba» y anota qué ves cambiar.</p></div>
-      <div class="card"><span class="tag t-indigo">3 · Responde</span><p style="font-size:18px">Formula tu respuesta con tus palabras. Si te atascas, abre «Pista».</p></div>
+      <div class="card"><span class="tag t-teal">1 · Lee</span><p style="font-size:18px">Cada diapositiva plantea una pregunta con cuatro opciones a la izquierda. Léela completa antes de tocar nada.</p></div>
+      <div class="card"><span class="tag t-amber">2 · Explora</span><p style="font-size:18px">A la derecha hay una actividad. Sigue las instrucciones de «Explora» y fíjate en qué cambia.</p></div>
+      <div class="card"><span class="tag t-indigo">3 · Elige</span><p style="font-size:18px">Marca la opción que creas correcta. Verás al instante si acertaste y por qué; si fallas, prueba con otra.</p></div>
     </div>
   </div>
 </section>
@@ -327,9 +346,8 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Una neurona calcula \(\hat{y} = w_0 + w_1 x_1 + \dots + w_n x_n\). Explica con tus palabras <b>qué hace cada peso</b> y <b>qué hace el sesgo</b>. ¿En qué caso la neurona es exactamente la recta de la regresión lineal?</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Mueve \(w_1\) y mira qué cambia. 2. Mueve \(w_0\) y compara. 3. Pon \(w_1 = 0\).</p>
-        <details class="hint"><summary>Pista</summary><p>Fíjate en qué parte de la recta se inclina y qué parte solo la desplaza hacia arriba o abajo.</p></details>
+        <div class="mq" data-q="1"></div>
+        <p class="txt xp"><b>Explora:</b> mueve \(w_1\), luego \(w_0\) y pon \(w_1 = 0\).</p>
         <div class="grid3" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Predicción</div><div class="v" id="n1Y" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente</div><div class="v" id="n1S" style="font-size:24px">–</div></div>
@@ -355,9 +373,8 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Una red tiene <b>10 capas y todas son lineales</b>. Un compañero dice que, con tantos parámetros, ya puede ajustar curvas complejas. ¿Tiene razón? Justifica <b>sustituyendo</b> la salida de una neurona en la siguiente.</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Mueve los cuatro pesos. 2. Mira si la salida deja de ser recta. 3. Compara con la recta equivalente.</p>
-        <details class="hint"><summary>Pista</summary><p>Escribe \(\hat{y}\) en función de \(x\) reemplazando \(h\). ¿Qué forma tiene el resultado? ¿Cambia con diez capas?</p></details>
+        <div class="mq" data-q="2"></div>
+        <p class="txt xp"><b>Explora:</b> mueve los cuatro pesos y compara la salida con la recta equivalente.</p>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente equivalente</div><div class="v" id="n2S" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Sesgo equivalente</div><div class="v" id="n2C" style="font-size:24px">–</div></div>
@@ -383,9 +400,8 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Qué cambia en la fórmula de una neurona al incluir una <b>función de activación</b> \(g(z)\)? Explica <b>por qué ese cambio permite formar curvas</b> y por qué se aplica entre capas.</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Deja la activación en «Ninguna» y mueve los pesos de salida. 2. Cambia a ReLU o tanh y repite. 3. Mira el indicador.</p>
-        <details class="hint"><summary>Pista</summary><p>Con la activación, la salida de cada neurona oculta es \(h_k = g(z_k)\). Observa las curvas individuales: ¿qué forma tiene cada una?</p></details>
+        <div class="mq" data-q="3"></div>
+        <p class="txt xp"><b>Explora:</b> con «Ninguna», mueve los pesos de salida; luego cambia a ReLU o tanh.</p>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Activación</div><div class="v" id="n3G" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">¿La salida es una recta?</div><div class="v" id="n3L" style="font-size:24px">–</div></div>
@@ -411,9 +427,8 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Una red usa <b>sigmoide en todas sus capas ocultas</b> y aprende muy lento. Usa las ideas de <b>saturación</b> y <b>gradiente</b> para explicar la causa probable. ¿Qué activación probarías primero y por qué?</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Elige sigmoide y lleva \(z\) a un extremo. 2. Sube el número de capas. 3. Repite con ReLU.</p>
-        <details class="hint"><summary>Pista</summary><p>El indicador de abajo multiplica la pendiente de la activación una vez por capa. ¿Qué le pasa a un número menor que 1 al multiplicarlo muchas veces?</p></details>
+        <div class="mq" data-q="4"></div>
+        <p class="txt xp"><b>Explora:</b> elige sigmoide, lleva \(z\) a un extremo y sube las capas; repite con ReLU.</p>
         <div class="grid3" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">\(g(z)\)</div><div class="v" id="n4G" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente \(g'(z)\)</div><div class="v" id="n4D" style="font-size:24px">–</div></div>
@@ -439,8 +454,8 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Para cada problema, elige <b>neuronas de salida</b>, <b>activación</b> y <b>loss</b>. Luego explica la diferencia entre el caso <b>c</b> y el caso <b>d</b>.</p></div>
-        <details class="hint"><summary>Pista</summary><p>En c solo una clase es correcta; en d pueden serlo varias a la vez. ¿Las probabilidades deben sumar 1 en cada caso?</p></details>
+        <div class="mq" data-q="5"></div>
+        <p class="txt xp"><b>Explora:</b> completa primero la tabla de la derecha y pulsa «Comprobar».</p>
       </div>
       <div class="col" style="gap:8px">
         <div class="card" style="padding:12px 16px">
@@ -459,9 +474,8 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Compara el entrenamiento de una <b>regresión lineal</b> con el de una <b>red profunda</b>: qué <b>se mantiene</b> (loss, optimizador, ciclo) y qué <b>cambia</b> (parámetros, gradiente). ¿Qué hace el <b>backward</b>?</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Pulsa «Animar» y sigue el ciclo. 2. Cambia capas y neuronas y mira los parámetros.</p>
-        <details class="hint"><summary>Pista</summary><p>Piensa en qué pieza del ciclo se repite igual y en cuántos números debe mover el step.</p></details>
+        <div class="mq" data-q="6"></div>
+        <p class="txt xp"><b>Explora:</b> pulsa «Animar», sigue el ciclo y cambia capas y neuronas.</p>
       </div>
       <div class="col" style="gap:10px">
         <div class="cycle" id="n6Cyc" style="grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr">
@@ -494,8 +508,9 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.88fr 1.12fr;align-items:stretch;gap:20px">
       <div class="col" style="gap:8px;justify-content:flex-start">
-        <div class="card" style="padding:10px 18px"><p style="font-size:16px;line-height:1.4;color:var(--fg)">Los datos no siguen una recta. Entrena con <b>0</b> y con <b>2 capas ocultas</b>, luego con <b>minibatch</b> de \(m=1\) y de \(m=50\). Pulsa «Guardar» al terminar cada corrida y explica <b>qué aportan las capas ocultas</b> y <b>cómo cambia la curva de loss con \(m\)</b>.</p></div>
-        <table class="runs"><thead><tr><th>Capas</th><th>Batch</th><th>\(\eta\)</th><th>Entren.</th><th>Test</th></tr></thead><tbody id="n7Runs"><tr><td colspan="5" style="color:var(--muted);font-size:14px">Sin corridas guardadas.</td></tr></tbody></table>
+        <div class="mq" data-q="7"></div>
+        <p class="txt xp"><b>Explora:</b> pulsa «Entrenar» con 0 y con 2 capas ocultas, y con \(m=1\) y \(m=50\) (usa «Reiniciar» entre corridas) y compara las curvas.</p>
+        <table class="runs" style="display:none"><thead><tr><th>Capas</th><th>Batch</th><th>\(\eta\)</th><th>Entren.</th><th>Test</th></tr></thead><tbody id="n7Runs"><tr><td colspan="5" style="color:var(--muted);font-size:14px">Sin corridas guardadas.</td></tr></tbody></table>
         <div class="grid3" style="gap:8px">
           <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Época</div><div class="v" id="n7Ep" style="font-size:22px">0</div></div>
           <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Loss entren.</div><div class="v" id="n7Tr" style="font-size:22px">–</div></div>
@@ -513,7 +528,7 @@
             <div class="f"><span>Batch size \(m\)</span><select id="n7M"><option value="1">1</option><option value="10">10</option><option value="50" selected>50</option></select></div>
             <div class="f"><span>Learning rate \(\eta\)</span><select id="n7E"><option value="0.003">0.003</option><option value="0.01">0.01</option><option value="0.03" selected>0.03</option><option value="0.1">0.1</option></select></div>
           </div>
-          <div class="btns"><button type="button" id="n7Play">▶ Entrenar</button><button type="button" id="n7Reset">Reiniciar</button><button type="button" id="n7Save">Guardar corrida</button></div>
+          <div class="btns"><button type="button" id="n7Play">▶ Entrenar</button><button type="button" id="n7Reset">Reiniciar</button><button type="button" id="n7Save" style="display:none">Guardar corrida</button></div>
         </div>
       </div>
     </div>
@@ -746,7 +761,7 @@
         if (!s.value) { empty++; return; }
         if (s.value === rows[r].a[c]) { s.classList.add("ok"); ok++; } else s.classList.add("bad");
       });
-      $("n5Msg").textContent = empty ? "Faltan " + empty + " opciones por elegir. Aciertos hasta ahora: " + ok + " de 12." : (ok === 12 ? "¡Los 12 aciertos! Ahora explica por qué c y d usan activaciones distintas." : "Aciertos: " + ok + " de 12. Revisa las marcadas en rojo y vuelve a comprobar.");
+      $("n5Msg").textContent = empty ? "Faltan " + empty + " opciones por elegir. Aciertos hasta ahora: " + ok + " de 12." : (ok === 12 ? "¡Los 12 aciertos! Ahora responde la pregunta de la izquierda sobre c y d." : "Aciertos: " + ok + " de 12. Revisa las marcadas en rojo y vuelve a comprobar.");
     });
     $("n5Reset").addEventListener("click", function () { sels().forEach(function (s) { s.value = ""; s.classList.remove("ok", "bad"); }); $("n5Msg").textContent = "Elige las tres opciones de cada fila y pulsa «Comprobar»."; });
     build();
@@ -866,6 +881,79 @@
 
 })();
 [].forEach.call(document.querySelectorAll("select"), function (s) { s.addEventListener("keydown", function (e) { e.stopPropagation(); }); });
+</script>
+<script>
+(function () {
+  /* cada opción: [texto, ¿correcta?, explicación]. */
+  var QS = {
+    1: { q: "Una neurona con una entrada calcula \\(\\hat{y} = w_0 + w_1 x\\). Al mover \\(w_1\\) y \\(w_0\\) en la gráfica, ¿qué observas?", o: [
+      ["\\(w_1\\) desplaza la recta hacia arriba o abajo y \\(w_0\\) la inclina.", 0, "Es al revés: \\(w_0\\) es el valor de \\(\\hat{y}\\) cuando \\(x=0\\), por eso desplaza la recta; \\(w_1\\) multiplica a \\(x\\), por eso la inclina."],
+      ["\\(w_1\\) inclina la recta (es su pendiente) y \\(w_0\\) la desplaza hacia arriba o abajo (es el corte con el eje).", 1, "Con una sola entrada y sin función de activación, la neurona es exactamente la recta de la regresión lineal: el peso es la pendiente y el sesgo \\(w_0\\) el corte con el eje."],
+      ["Los dos solo cambian la inclinación; no hay diferencia entre un peso y el sesgo.", 0, "El sesgo no multiplica a ninguna entrada: con \\(w_1\\) en cero la recta queda horizontal en \\(w_0\\), no desaparece."],
+      ["Si \\(w_1 = 0\\), la predicción sigue cambiando con \\(x\\).", 0, "Con \\(w_1 = 0\\) la salida es siempre \\(w_0\\), sin importar \\(x\\): una recta horizontal."]
+    ]},
+    2: { q: "Una red tiene <b>10 capas y todas son lineales</b> (sin función de activación). Un compañero dice que, con tantos parámetros, ya puede ajustar curvas complejas. ¿Qué es cierto?", o: [
+      ["Sí: cada capa nueva le agrega una curva más a la salida.", 0, "Una capa lineal no agrega curvas: solo multiplica y suma."],
+      ["Sí, pero solo si cada capa tiene muchas neuronas.", 0, "El ancho no cambia nada: una suma de rectas sigue siendo una recta, tenga la capa 2 o 2000 neuronas."],
+      ["Sí, ajusta lo mismo que una red con activación, solo que entrena más lento.", 0, "No es cuestión de velocidad: sin activación la red no tiene la capacidad de formar curvas."],
+      ["No: al sustituir la salida de una capa en la siguiente queda otra función lineal, así que equivale a una sola recta (o plano).", 1, "Por ejemplo, \\(w^{[2]}(w^{[1]}x + b^{[1]}) + b^{[2]} = ax + c\\). Se ve en la gráfica: la recta verde punteada coincide siempre con la salida. Por eso necesitamos la activación."]
+    ]},
+    3: { q: "¿Qué cambia en una neurona al incluir una <b>función de activación</b> \\(g(z)\\), y por qué eso permite formar curvas?", o: [
+      ["La neurona calcula \\(g(w_0 + w_1 x_1 + \\dots)\\): como \\(g\\) no es lineal (ReLU, tanh…), cada neurona oculta aporta una curva y al combinarlas la red forma curvas.", 1, "Es lo que se ve en la gráfica: con «Ninguna» la salida es una recta; con ReLU o tanh el indicador cambia y la salida se curva. Por eso se aplica entre capas."],
+      ["La activación agrega más parámetros a la neurona y por eso puede ajustar curvas.", 0, "La activación no tiene parámetros que aprender; lo que importa es que es no lineal."],
+      ["La activación se usa solo en la última capa; las capas ocultas siguen siendo lineales.", 0, "Si las capas ocultas fueran lineales, toda la red seguiría siendo una recta. La activación debe aplicarse entre capas."],
+      ["La activación escala las entradas al rango [0, 1] antes de entrar a la red.", 0, "Escalar las entradas es otro paso (normalización). La activación se aplica a la suma ponderada \\(z\\) de cada neurona."]
+    ]},
+    4: { q: "Una red usa <b>sigmoide en todas sus capas ocultas</b> y aprende muy lento. ¿Cuál es la causa más probable y qué activación probarías primero?", o: [
+      ["Tiene demasiados parámetros; hay que quitar capas y subir el learning rate hasta 10.", 0, "Un learning rate tan alto suele hacer que la loss explote. El indicador de la actividad apunta a otra causa."],
+      ["La sigmoide devuelve valores negativos y el gradiente descendente no puede usarlos.", 0, "La sigmoide devuelve valores entre 0 y 1; el problema no es el signo."],
+      ["Con valores grandes de \\(|z|\\) la sigmoide se satura: su pendiente \\(g'(z)\\) es casi 0 y, al multiplicarla capa tras capa en el backward, el gradiente casi desaparece. Probaría ReLU.", 1, "Fíjate en «Producto en las capas»: con sigmoide cae hacia 0 al subir las capas; con ReLU, la pendiente es 1 para \\(z>0\\) y no se achica."],
+      ["El gradiente se hace enorme y la red se desborda; hay que bajar el learning rate.", 0, "La pendiente de la sigmoide es como máximo 0.25: multiplicada por muchas capas el gradiente se achica, no explota."]
+    ]},
+    5: { q: "En el caso <b>c</b> (una especie entre 10) y en el <b>d</b> (varios objetos en una foto) la capa de salida tiene \\(C\\) neuronas. ¿Por qué no usan la misma activación?", o: [
+      ["Porque c usa sigmoide y d softmax: d tiene más clases posibles.", 0, "Es al revés, y el número de clases no es la razón."],
+      ["Porque en c solo una clase es correcta (softmax: las probabilidades compiten y suman 1) y en d pueden ser verdaderas varias a la vez (una sigmoide por salida, independientes).", 1, "Con softmax, subir la probabilidad de una clase obliga a bajar las demás; en d eso no tiene sentido, porque una foto puede tener varios objetos."],
+      ["No hay diferencia: ambos usan softmax y entropía cruzada.", 0, "En d las probabilidades no tienen por qué sumar 1; por eso se usa sigmoide con entropía cruzada binaria."],
+      ["Porque c es un problema de regresión y d de clasificación.", 0, "Los dos son de clasificación (con \\(C\\) clases o etiquetas). Cambia que las clases sean excluyentes o no."]
+    ]},
+    6: { q: "Se compara el entrenamiento de una <b>regresión lineal</b> con el de una <b>red profunda</b>. ¿Qué afirmación es correcta?", o: [
+      ["En la red profunda el ciclo es el mismo (forward, loss, backward, step); cambia que hay muchos más parámetros, y el backward calcula el gradiente de la loss respecto a todos, de la salida hacia la entrada.", 1, "Fíjate en «Parámetros red» frente a «Parámetros recta»: el ciclo se repite igual, pero ahora el step mueve todos esos parámetros."],
+      ["La red profunda no usa loss: solo calcula gradientes.", 0, "La loss es la que mide el error y de la que sale el gradiente; sin ella no habría qué minimizar."],
+      ["El backward actualiza los parámetros usando el learning rate.", 0, "Eso lo hace el step. El backward solo calcula los gradientes."],
+      ["El backward calcula la predicción \\(\\hat{y}\\) capa por capa.", 0, "Eso es el forward. El backward va en sentido contrario, de la salida hacia la entrada."]
+    ]},
+    7: { q: "Los datos <b>no siguen una recta</b>. Entrenas con 0 y con 2 capas ocultas, y con minibatch \\(m=1\\) y \\(m=50\\). ¿Qué observas?", o: [
+      ["Con 0 capas ocultas el ajuste es igual de bueno; el batch solo cambia el tiempo de cómputo.", 0, "Sin capas ocultas el modelo es una recta y no puede seguir la curva de los datos."],
+      ["Con 0 capas ocultas queda una recta que no sigue los datos, y con 2 capas la curva sí los sigue; con \\(m=1\\) la curva de loss es más ruidosa que con \\(m=50\\).", 1, "Las capas ocultas (con activación) permiten curvas. Con \\(m=1\\) cada step usa un solo ejemplo, así que da más steps por época pero con un gradiente más ruidoso."],
+      ["Con 2 capas ocultas el ajuste siempre empeora porque hay más parámetros.", 0, "Más capas con activación permiten seguir la curva; mira la loss de entrenamiento y la de test."],
+      ["Con \\(m=1\\) la curva de loss es más suave que con \\(m=50\\) porque se actualiza más veces.", 0, "Se actualiza más veces, pero cada step usa un solo ejemplo y es más ruidoso, por lo que la curva sube y baja más."]
+    ]}
+  };
+  var LET = "ABCD";
+  [].forEach.call(document.querySelectorAll(".mq"), function (box) {
+    var d = QS[box.dataset.q], h = '<p class="q">' + d.q + '</p>';
+    d.o.forEach(function (o, i) { h += '<button type="button" class="opt" data-i="' + i + '"><span class="l">' + LET[i] + '</span><span>' + o[0] + '</span></button>'; });
+    box.innerHTML = h + '<div class="fb" role="status" aria-live="polite"></div>';
+    var fb = box.querySelector(".fb");
+    [].forEach.call(box.querySelectorAll(".opt"), function (b) {
+      b.addEventListener("click", function () {
+        var o = d.o[+b.dataset.i];
+        if (o[1]) {
+          b.classList.add("ok"); box.classList.add("done");
+          [].forEach.call(box.querySelectorAll(".opt"), function (x) { x.disabled = true; });
+          fb.className = "fb ok"; fb.innerHTML = "<b>✔ Correcto.</b> " + o[2];
+        } else {
+          b.classList.add("bad"); b.disabled = true;
+          fb.className = "fb bad"; fb.innerHTML = "<b>✘ Todavía no.</b> " + o[2] + " Prueba con otra opción.";
+        }
+        if (window.renderMathInElement) renderMathInElement(box, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false });
+      });
+    });
+  });
+  function tex() { if (window.renderMathInElement) [].forEach.call(document.querySelectorAll(".mq"), function (b) {
+    renderMathInElement(b, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false }); }); }
+  window.addEventListener("load", tex); if (document.readyState === "complete") tex();
+})();
 </script>
 </body>
 </html>
