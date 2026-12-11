@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimizadores más rápidos · Experiencia M1 U2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  .ctl select,.ctl input[type=number]{font:600 16px var(--text);padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);width:100%}
+  :root {
+    --bg: #EFEADF;
+    --paper: #FFFDF8;
+    --paper-2: #F3EEE2;
+    --fg: #1A1D3B;
+    --muted: #4F5380;
+    --line: rgba(26, 29, 59, .13);
+    --grid: rgba(26, 29, 59, .09);
+    --axis: #7A7EA6;
+    --indigo: #3A47B5;
+    --teal: #0B8570;
+    --amber: #B86A00;
+    --coral: #C03F32;
+    --teal-soft: #D3F0E8;
+    --amber-soft: #F8E5C2;
+    --coral-soft: #F8D9D4;
+    --indigo-soft: #DDE0F7;
+    --shadow: 0 1px 2px rgba(26,29,59,.06), 0 8px 24px rgba(26,29,59,.07);
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #090B1C;
+    --paper: #151834;
+    --paper-2: #1C2043;
+    --fg: #F3EFE6;
+    --muted: #AEB4E2;
+    --line: rgba(243, 239, 230, .14);
+    --grid: rgba(243, 239, 230, .09);
+    --axis: #8B91C4;
+    --indigo: #8E9BFF;
+    --teal: #4FE3C8;
+    --amber: #FFB547;
+    --coral: #FF7F70;
+    --teal-soft: #103A36;
+    --amber-soft: #3A2B12;
+    --coral-soft: #3F1F23;
+    --indigo-soft: #22275A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--text); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+  /* escenario 16:9 escalado a la ventana */
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: 0 0; background: var(--bg); overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 50px 80px 70px; display: none; flex-direction: column;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide::before {            /* franja de color a la izquierda */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: linear-gradient(180deg, var(--teal), var(--indigo) 55%, var(--amber));
+  }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; color: var(--fg); }
+  p { margin: 0; }
+  .eyebrow {
+    font: 700 15px var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--amber);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 3px; border-radius: 2px; background: currentColor; }
+  h2 { font-size: 40px; line-height: 1.12; letter-spacing: -.01em; margin-bottom: 10px; }
+  .lead { font-size: 23px; line-height: 1.5; color: var(--muted); max-width: 900px; }
+  .lead b, .txt b { color: var(--fg); font-weight: 600; }
+  .txt { font-size: 21px; line-height: 1.55; color: var(--fg); }
+  .bd { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; min-height: 0; }
+  .row2.wide-l { grid-template-columns: 1.05fr 1fr; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .grow { flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .card h3 { font-size: 26px; margin-bottom: 8px; }
+  .card p { font-size: 19px; line-height: 1.5; color: var(--muted); }
+  .chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
+  .chartbox .cap { font-size: 16px; color: var(--muted); padding: 4px 10px 8px; line-height: 1.4; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .chart .gr { stroke: var(--grid); stroke-width: 1; }
+  .chart .ax { stroke: var(--axis); stroke-width: 1.6; }
+  .chart text { font-family: var(--text); }
+  .chart .tk { fill: var(--muted); font-size: 16px; font-weight: 500; }
+  .chart .lb { fill: var(--fg); font-size: 18px; font-weight: 500; }
+  .chart .lg { fill: var(--fg); font-size: 17px; font-weight: 500; }
+  .chart .an { fill: var(--fg); font-size: 18px; font-weight: 600; }
+  .chart .an-teal { fill: var(--teal); font-size: 18px; font-weight: 700; }
+  .chart .lgbg { fill: var(--paper); stroke: var(--line); }
+  .s-indigo { stroke: var(--indigo); } .s-teal { stroke: var(--teal); } .s-amber { stroke: var(--amber); }
+  .s-coral { stroke: var(--coral); } .s-muted { stroke: var(--axis); }
+  .f-indigo { fill: var(--indigo); } .f-teal { fill: var(--teal); } .f-amber { fill: var(--amber); } .f-coral { fill: var(--coral); }
+  .chart circle.f-teal, .chart circle.f-coral, .chart circle.f-amber { stroke: var(--paper); stroke-width: 2; }
+
+  /* ecuaciones */
+  .eq {
+    background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--indigo);
+    border-radius: 16px; padding: 14px 26px 16px; box-shadow: var(--shadow);
+  }
+  .eq .lbl { font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+  .eq .math { font-size: 27px; text-align: center; color: var(--fg); overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .eq .note { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+  .eq .note .katex { font-size: 1.05em; }
+  .katex { color: inherit; }
+  .katex-display { margin: .15em 0 !important; }
+  .defs3 { display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .defs3 div { padding: 11px 22px; font-size: 18px; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--line); }
+  .defs3 div:first-child { border-top: none; }
+  .defs3 b { font-family: var(--display); font-size: 21px; color: var(--fg); margin-right: 6px; }
+  .defs3 i { font-size: 15px; }
+  .defs3.compact div { padding: 7px 18px; font-size: 16px; }
+  .defs3.compact b { font-size: 18px; }
+  .hl-c { color: var(--coral); } .hl-t { color: var(--teal); } .hl-a { color: var(--amber); } .hl-i { color: var(--indigo); }
+  .tag {
+    display: inline-block; font: 700 14px var(--text); letter-spacing: .09em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .t-teal { background: var(--teal-soft); color: var(--teal); } .t-coral { background: var(--coral-soft); color: var(--coral); }
+  .t-amber { background: var(--amber-soft); color: var(--amber); } .t-indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* piezas específicas */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .big-num { font-family: var(--display); font-size: 54px; line-height: 1; font-weight: 600; }
+  sub { font-size: 0.6em; line-height: 0; vertical-align: -0.35em; }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 12px 22px; box-shadow: var(--shadow); }
+  .kpi .k { font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .kpi .v { font-family: var(--display); font-size: 36px; font-weight: 600; margin-top: 4px; line-height: 1.1; }
+  .kpi .s { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  /* portada */
+  .cover { justify-content: center; }
+  .cover h1 { font-size: 84px; line-height: 1.02; letter-spacing: -.02em; max-width: 700px; }
+  .cover h1 em { font-style: italic; color: var(--teal); font-weight: 500; }
+  .cover .lead { margin-top: 26px; max-width: 600px; font-size: 25px; }
+  .cover .meta { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cover .meta span { font: 600 16px var(--text); padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+  svg.chart.cover-art { position: absolute; right: 0; bottom: 0; width: 720px; height: auto; opacity: .95;
+    -webkit-mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); }
+
+  /* agenda */
+  .agenda { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 16px 24px; flex: 1; margin-bottom: 8px; }
+  .ag { display: flex; align-items: center; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow); }
+  .ag .n { font-family: var(--display); font-size: 44px; color: var(--amber); width: 38px; text-align: center; font-weight: 600; }
+  .ag b { display: block; font-size: 23px; font-weight: 600; margin-bottom: 2px; }
+  .ag span { font-size: 18px; color: var(--muted); }
+
+  /* idea central */
+  .big-idea { font-family: var(--display); font-size: 50px; line-height: 1.18; max-width: 1000px; font-weight: 500; }
+  .big-idea span { color: var(--teal); }
+  .steps-v { display: flex; gap: 14px; align-items: stretch; }
+  .steps-v .card { flex: 1; padding: 18px 22px; }
+  .steps-v .arrow { align-self: center; font-size: 28px; color: var(--amber); }
+
+  /* ciclo */
+  .cycle { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+  .cycle .link { align-self: center; text-align: center; font-size: 28px; color: var(--amber); }
+  .cycle .card { padding: 22px 20px; display: flex; flex-direction: column; }
+  .cycle .card p { margin-bottom: 14px; }
+  .cycle .n { font-family: var(--display); font-size: 46px; line-height: 1; color: var(--amber); display: block; margin-bottom: 8px; }
+  .loopback { width: 100%; height: 60px; display: block; margin-top: -6px; }
+  .loopback path { stroke: var(--teal); }
+  .loopback text { fill: var(--teal); font: 600 18px var(--text); }
+
+  /* lr */
+  .lrcard { padding: 16px 20px 18px; }
+  .lrcard .tag { margin-bottom: 8px; }
+  .lrcard h3 { font-size: 24px; margin-bottom: 6px; }
+  .lrcard p { font-size: 17px; }
+  .lrcard svg.chart { margin: 2px 0 8px; }
+
+  /* batches */
+  .blocks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .blocks div {
+    border-radius: 12px; padding: 16px 0 12px; text-align: center; background: var(--teal-soft); color: var(--teal);
+    border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  }
+  .blocks div:nth-child(even) { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 35%, transparent); }
+  .blocks b { display: block; font: 700 22px var(--text); }
+  .blocks small { font: 500 13px var(--text); opacity: .85; }
+  .epoch-br { height: 16px; border: 2px solid var(--amber); border-top: none; border-radius: 0 0 12px 12px; margin: 0 2px; }
+  .epoch-cap { text-align: center; font-size: 19px; color: var(--amber); font-weight: 600; margin-top: 8px; }
+  .def { border-left: 5px solid var(--amber); padding: 4px 0 4px 18px; }
+  .def h3 { font-size: 28px; margin-bottom: 6px; }
+  .def p { font-size: 19px; line-height: 1.45; color: var(--muted); }
+
+  /* tabla */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  th { text-align: left; font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 12px 22px; background: var(--paper-2); }
+  td { padding: 9px 22px; border-top: 1px solid var(--line); line-height: 1.35; color: var(--fg); }
+  td:first-child { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--amber); white-space: nowrap; width: 250px; }
+
+  /* preguntas */
+  .qs { display: grid; gap: 10px; counter-reset: q; padding: 0; margin: 0; list-style: none; }
+  .qs li {
+    counter-increment: q; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    padding: 12px 24px 12px 78px; position: relative; font-size: 21px; line-height: 1.45;
+  }
+  .qs details { margin-top: 8px; }
+  .qs summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 17px; }
+  .qs details p { font-size: 17px; margin-top: 6px; color: var(--muted); line-height: 1.45; }
+  .qs li::before { content: counter(q); position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-family: var(--display); font-size: 40px; color: var(--teal); font-weight: 600; }
+
+  .ctl { padding: 12px 20px; display: grid; gap: 8px; }
+  .ctl label { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; font: 600 20px var(--display); }
+  .ctl label small { font: 500 13px var(--text); color: var(--muted); display: block; }
+  .ctl output { font: 600 18px var(--text); text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .ctl input[type=range] { width: 100%; accent-color: var(--amber); height: 26px; }
+  .btns { display: flex; gap: 10px; margin-top: 2px; }
+  .btns button { flex: 1; font: 600 16px var(--text); padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); cursor: pointer; }
+  .btns button:hover { border-color: var(--amber); } .btns button.on { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btns button:focus-visible, .ctl input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  /* pie, controles */
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font: 500 14px var(--text); color: var(--muted); }
+  .foot .pg { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--teal), var(--indigo), var(--amber)); transition: width .35s ease; z-index: 5; }
+  .ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 50; opacity: .0; transition: opacity .25s; }
+  body:hover .ui, .ui:focus-within { opacity: 1; }
+  .ui button {
+    border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 999px; height: 38px; min-width: 38px;
+    padding: 0 14px; font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow);
+  }
+  .ui button:hover { border-color: var(--amber); }
+  .ui button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  /* animación de entrada */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.active .hd, .slide.active .bd > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .slide.active .bd > *:nth-child(2) { animation-delay: .07s; }
+    .slide.active .bd > *:nth-child(3) { animation-delay: .14s; }
+    .slide.active .bd > *:nth-child(4) { animation-delay: .21s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* impresión / PDF: una diapositiva por página */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: none; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
+    .slide .hd, .slide .bd > * { animation: none !important; }
+    .ui, .bar { display: none; }
+  }
+
+  /* laboratorio 2 */
+  .pg-bar { display: flex; gap: 16px; align-items: flex-end; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px 14px; }
+  .pg-bar .f { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .pg-bar .f > span { font: 600 13px var(--text); color: var(--muted); height: 20px; line-height: 20px; white-space: nowrap; }
+  .pg-bar select { width: 100%; height: 38px; font: 600 15px var(--text); padding: 5px 4px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); }
+  .pg-bar .rb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); font: 600 16px var(--text); cursor: pointer; padding: 0; }
+  .pg-bar .rb.play { background: var(--amber); color: #fff; border-color: var(--amber); width: 46px; height: 46px; }
+  .pg-bar .rb:hover { border-color: var(--amber); }
+  .pg-bar .ep { font: 600 26px var(--display); min-width: 74px; line-height: 1.1; }
+  .pg-mini { position: absolute; top: 0; display: flex; align-items: center; gap: 4px; font: 600 15px var(--text); color: var(--fg); }
+  .pg-mini button, .pg-lay button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); cursor: pointer; font: 700 15px var(--text); color: var(--fg); line-height: 1; padding: 0; }
+  .pg-mini button:hover, .pg-lay button:hover { border-color: var(--amber); }
+  .pg-lay { display: flex; align-items: center; gap: 6px; font: 600 15px var(--text); }
+  .pg-thumb { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--line); cursor: pointer; background: var(--paper); }
+  .pg-thumb.on { border-color: var(--amber); }
+  .pg-side label { font: 600 13px var(--text); color: var(--muted); display: block; }
+  .pg-side input[type=range] { width: 100%; accent-color: var(--amber); }
+  .pg-bar .ep input { width: 78px; height: 34px; font: 600 18px var(--text); padding: 2px 6px; border-radius: 9px; border: 2px solid var(--amber); background: var(--paper-2); color: var(--fg); vertical-align: middle; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide cover" data-title="Portada">
+  <svg class="chart cover-art" id="opCover" viewBox="0 0 720 520" role="img" aria-label="Dos caminos hacia el mínimo de un tazón alargado: uno en zigzag y otro directo"></svg>
+  <div class="hd" style="position:relative">
+    <p class="eyebrow">Unidad 2 · Buenas prácticas · Parte 3</p>
+    <h1>Optimizadores <em>más rápidos</em></h1>
+    <p class="lead">Momentum, Nesterov, AdaGrad, RMSProp y Adam: cómo usan el gradiente para llegar antes al mínimo, y cómo cambiar la tasa de aprendizaje durante el entrenamiento.</p>
+    <div class="meta"><span>Deep Learning</span><span>Parte 3 · Optimizadores</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Ruta">
+  <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Cinco etapas: del descenso por gradiente a Adam</h2>
+    <p class="lead" style="font-size:19px">En la Parte 2 vimos cómo hacer que el gradiente llegue con un buen tamaño a todas las capas: pesos iniciales, activación, Batch Normalization y recorte. Todo eso también acelera el entrenamiento. Falta otra pieza: el <b>optimizador</b>, el algoritmo que usa el gradiente para mover los pesos en cada step. Cada etapa responde una pregunta.</p></div>
+  <div class="bd">
+    <div class="agenda" style="gap:8px 24px;grid-template-columns:1fr">
+      <div class="ag" style="padding:8px 20px"><span class="n">1</span><div><b>El problema</b><span>¿Por qué el descenso por gradiente puede ser lento?</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">2</span><div><b>Momentum</b><span>¿Cómo aprovechar los gradientes de las iteraciones anteriores?</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">3</span><div><b>Tasa de aprendizaje adaptativa</b><span>¿Cómo darle a cada peso un step a su medida?</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">4</span><div><b>Adam</b><span>¿Cómo se juntan las dos ideas y qué optimizador usar?</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">5</span><div><b>Programar la tasa de aprendizaje</b><span>¿Conviene cambiar \(\eta\) durante el entrenamiento?</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Recuerda: el descenso por gradiente">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>Recuerda: el descenso por gradiente</h2>
+    <p class="lead" style="font-size:20px">En la Unidad 1, el optimizador fue siempre el <b>descenso por gradiente</b> (con minibatches, el <b>SGD</b>). En cada step, cada peso se mueve en contra de su gradiente:</p></div>
+  <div class="bd">
+    <div class="eq" style="padding:8px 26px 10px"><div class="lbl">El step del descenso por gradiente, para cada peso</div>
+      <div class="math" style="font-size:24px">\[ w_1 \;\leftarrow\; w_1 - \eta\, \nabla_{w_1} L \]</div>
+      <div class="note" style="font-size:17px">\(w_1\): un peso cualquiera de la red. \(\nabla_{w_1} L\): su parte del gradiente, es decir, cuánto sube la pérdida \(L\) si \(w_1\) aumenta un poco (calculada con el minibatch actual). \(\eta\): la tasa de aprendizaje, el tamaño del paso.</div></div>
+    <p class="txt" style="font-size:19px;margin:0">Es sencillo y funciona, pero puede ser <b>muy lento</b>. Tiene tres limitaciones:</p>
+    <div class="grid3" style="gap:16px">
+      <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Solo mira el presente</span><p style="font-size:17px">Usa únicamente el gradiente de esta iteración. No recuerda hacia dónde apuntaban los gradientes anteriores.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Zonas planas</span><p style="font-size:17px">Si el gradiente es diminuto, el step también. En una zona casi plana de la pérdida avanza muy despacio.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-coral" style="margin-bottom:6px">Una sola tasa</span><p style="font-size:17px">Todos los pesos usan la misma \(\eta\), aunque la pérdida sea muy empinada para unos y casi plana para otros.</p></div>
+    </div>
+    <p class="txt" style="font-size:18px;margin:0">Las tres se ven a la vez con solo dos pesos, en lo que se llama un <b>tazón alargado</b>.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="El tazón alargado">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema</p><h2>El tazón alargado</h2>
+    <p class="lead" style="font-size:19px">En la Unidad 1 vimos que, con dos pesos, la pérdida tiene forma de <b>tazón</b>. Aquí lo miramos desde arriba: cada óvalo une los puntos con la <b>misma pérdida</b>, como las curvas de nivel de un mapa, y el centro es el mínimo.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b>¿Por qué alargado?</b> Si un peso cambia mucho la pérdida y otro muy poco, el tazón se estira. A la derecha, es <b>empinado</b> en la dirección de \(w_0\) (óvalos muy juntos) y casi <b>plano</b> en la de \(w_1\) (óvalos separados). Pasa cuando las variables de entrada tienen escalas muy distintas, y en las capas de una red sin Batch Normalization.</p>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b>¿Hacia dónde va el step?</b> Las flechas ámbar son el step \(-\eta\,\nabla L\): apuntan hacia donde la pérdida baja <b>más rápido</b>. En este tazón, eso casi nunca es hacia el mínimo: apuntan sobre todo hacia el <b>fondo del valle</b>, por la pared empinada.</p>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b>Qué pasa entonces:</b> el descenso baja rápido la pared y después tarda muchísimo en recorrer el valle casi plano hasta el mínimo. Compruébalo en la actividad.</p>
+      </div>
+      <div class="chartbox" style="padding:8px 12px 2px">
+        <p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--amber);font-size:20px">➜</span> step del descenso &nbsp; <span style="color:var(--teal);font-size:20px">◆</span> mínimo &nbsp; <span style="color:var(--teal)">- - -</span> dirección al mínimo</p>
+        <svg class="chart" id="opBowl" viewBox="0 0 620 300" role="img" aria-label="Curvas de nivel de un tazón alargado con las flechas del step del descenso por gradiente"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Actividad 1: descenso en el tazón">
+  <div class="hd"><p class="eyebrow">Etapa 1 · El problema · Actividad 1</p><h2>¿Hay una tasa \(\eta\) que sirva en las dos direcciones?</h2>
+    <p class="lead" style="font-size:18px"><b>Objetivo:</b> ver el descenso por gradiente en el tazón alargado. El punto rojo es el inicio y cada punto pequeño, una iteración. Escoge \(\eta\) y pulsa ▶.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:20px">
+      <div class="col" style="gap:10px">
+        <div class="pg-bar" style="padding:8px 14px"><button type="button" class="rb play" id="opAP" aria-label="Entrenar">▶</button><div class="f"><span>Tasa \(\eta\)</span><select id="opAE" aria-label="Tasa de aprendizaje"><option value="0.1">0,1</option><option value="0.5" selected>0,5</option><option value="0.95">0,95</option><option value="1.05">1,05</option></select></div><div class="f" style="flex:.8"><span>Iteración</span><div class="ep" id="opAI" style="font-size:24px">0</div></div></div>
+        <div class="kpi" style="padding:8px 16px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida \(L\) (en el mínimo vale 0)</div><div class="v" id="opAL" style="font-size:28px">–</div></div>
+        <div class="col" style="gap:6px">
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>1.</b> Con \(\eta\) = 0,5: baja la pared de inmediato y luego <b>se arrastra</b> por el valle.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>2.</b> Con \(\eta\) = 0,1: más lento aún.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>3.</b> Con \(\eta\) = 0,95: avanza algo más rápido por el valle, pero en <b>zigzag</b> de pared a pared.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>4.</b> Con \(\eta\) = 1,05: el zigzag crece y el descenso <b>diverge</b>.</p>
+        </div>
+        <div class="card" style="padding:9px 18px"><p style="font-size:16px;color:var(--fg)"><b>Conclusión:</b> la dirección plana pide un \(\eta\) grande y la empinada uno pequeño. Haría falta conservar la velocidad en lo que se repite (el valle) y calmar lo que cambia de signo (el zigzag).</p></div>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opA" viewBox="0 0 620 300" role="img" aria-label="Descenso por gradiente en el tazón alargado"></svg>
+        <p class="cap">Pérdida \(L = \tfrac12(0{,}04\,w_1^2 + 2\,w_0^2)\): la pared en \(w_0\) es 50 veces más empinada que el valle en \(w_1\).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Momentum">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum</p><h2>Momentum: el gradiente cambia la velocidad</h2>
+    <p class="lead" style="font-size:19px">El descenso por gradiente olvida lo anterior. <b>Momentum</b>, propuesto por <b>Boris Polyak</b> en 1964, sí recuerda: cada peso lleva una <b>velocidad</b> \(v\) que acumula los gradientes anteriores. El gradiente actual solo la corrige.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <div class="eq" style="margin:0;padding:8px 20px 10px"><div class="lbl">Momentum, para cada peso</div>
+          <div class="math" style="font-size:22px">\[ v \;\leftarrow\; \beta\,v - \eta\,\nabla_{w_1} L \qquad w_1 \;\leftarrow\; w_1 + v \]</div>
+          <div class="note" style="font-size:16px">\(v\): la velocidad de \(w_1\); empieza en 0. \(\beta\): el <b>momentum</b>, un hiperparámetro entre 0 y 1 que dice cuánto se conserva de la velocidad anterior. Con \(\beta = 0\) queda el descenso por gradiente.</div></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">La idea</span><p style="font-size:16.5px">El gradiente ya no es el step: es una <b>aceleración</b>. Si apunta hacia el mismo lado en varias iteraciones, la velocidad crece y el step se hace más grande.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">La fricción</span><p style="font-size:16.5px">\(\beta\) cerca de 0 es mucha fricción (casi no hay memoria); cerca de 1, casi ninguna. El valor típico es \(\beta = 0{,}9\). <span style="color:var(--muted)">En el libro guía, \(v\) se llama \(m\); aquí usamos \(v\) porque \(m\) es el tamaño del batch.</span></p></div>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="opMv" viewBox="0 0 560 330" role="img" aria-label="Con gradiente constante, el step de momentum crece hasta 10 veces el del descenso por gradiente"></svg>
+        <p class="cap">Si el gradiente no cambia, el step de momentum crece hasta \(\eta\,\nabla_{w_1} L / (1-\beta)\). Con \(\beta = 0{,}9\), <b>10 veces</b> el del descenso por gradiente: así sale mucho más rápido de las zonas planas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Por qué momentum ayuda">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum</p><h2>Lo que se repite acelera, lo que cambia de signo se cancela</h2>
+    <p class="lead" style="font-size:19px">La velocidad \(v\) es una <b>suma de los gradientes anteriores</b>, en la que los más recientes pesan más. En el tazón alargado, el gradiente se comporta distinto en cada dirección, y la suma lo aprovecha:</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:.85fr 1.15fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b style="color:var(--amber)">En el valle (\(w_1\)).</b> El gradiente apunta siempre hacia el mismo lado: en la suma <b>se acumula</b>, y el step crece iteración tras iteración (gráfica de arriba).</p>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b style="color:var(--amber)">En la pared (\(w_0\)).</b> En el zigzag, el gradiente cambia de signo en cada iteración: en la suma <b>se cancela</b>, y el step se achica (gráfica de abajo).</p>
+        <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Cuidado</span><p style="font-size:16.5px">Por la velocidad acumulada, momentum puede <b>pasarse</b> del mínimo, volver, pasarse de nuevo y oscilar un rato antes de quedarse. Por eso \(\beta\) es menor que 1: un poco de fricción apaga esas oscilaciones.</p></div>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--axis);font-size:18px">■</span> step del descenso por gradiente &nbsp; <span style="color:var(--amber);font-size:18px">■</span> step de momentum (\(v\), con \(\beta = 0{,}9\))</p>
+        <svg class="chart" id="opMs" viewBox="0 0 600 340" role="img" aria-label="Steps por iteración en las dos direcciones, sin y con momentum"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Actividad 2: momentum">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum · Actividad 2</p><h2>Momentum en el tazón alargado</h2>
+    <p class="lead" style="font-size:18px"><b>Objetivo:</b> comparar el descenso por gradiente (gris) con momentum (ámbar), los dos con la misma tasa \(\eta = 0{,}1\). Escoge \(\beta\) y pulsa ▶.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:start;gap:20px">
+      <div class="col" style="gap:10px">
+        <div class="pg-bar" style="padding:8px 14px"><button type="button" class="rb play" id="opBP" aria-label="Entrenar">▶</button><div class="f"><span>Momentum \(\beta\)</span><select id="opBB" aria-label="Momentum"><option value="0">0</option><option value="0.5">0,5</option><option value="0.9" selected>0,9</option><option value="0.99">0,99</option></select></div><div class="f" style="flex:.8"><span>Iteración</span><div class="ep" id="opBI" style="font-size:24px">0</div></div></div>
+        <div class="grid2" style="gap:10px"><div class="kpi" style="padding:8px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida, descenso</div><div class="v" id="opBL0" style="font-size:26px;color:var(--axis)">–</div></div><div class="kpi" style="padding:8px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida, momentum</div><div class="v" id="opBL1" style="font-size:26px;color:var(--amber)">–</div></div></div>
+        <div class="col" style="gap:6px">
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>1.</b> Con \(\beta\) = 0,9: momentum llega al mínimo mientras el descenso apenas avanza por el valle.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>2.</b> Con \(\beta\) = 0: no hay memoria y es el mismo descenso por gradiente (los caminos coinciden).</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>3.</b> Con \(\beta\) = 0,5: poca memoria, ayuda poco.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>4.</b> Con \(\beta\) = 0,99: casi sin fricción, se pasa del mínimo y <b>oscila</b> mucho.</p>
+        </div>
+        <p class="txt" style="font-size:16px;color:var(--muted);margin:0">La única desventaja de momentum es un hiperparámetro más, \(\beta\); pero 0,9 suele funcionar bien.</p>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opB" viewBox="0 0 620 300" role="img" aria-label="Descenso por gradiente y momentum en el tazón alargado"></svg>
+        <p class="cap">El mismo tazón de la Actividad 1, desde el mismo punto de partida.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Nesterov">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Momentum</p><h2>Nesterov: medir el gradiente un poco más adelante</h2>
+    <p class="lead" style="font-size:19px">Una pequeña variante de momentum, propuesta por <b>Yurii Nesterov</b> en 1983, casi siempre es más rápida: el <b>Nesterov Accelerated Gradient</b> (NAG). Mide el gradiente no donde está el peso, sino <b>donde la velocidad lo va a llevar</b>.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <div class="eq" style="margin:0;padding:8px 20px 10px"><div class="lbl">Nesterov: solo cambia dónde se mide el gradiente</div>
+          <div class="math" style="font-size:22px">\[ \begin{aligned} v &\;\leftarrow\; \beta\,v - \eta\,\nabla L(w_1 + \beta v)\\ w_1 &\;\leftarrow\; w_1 + v \end{aligned} \]</div>
+          <div class="note" style="font-size:16px">\(\nabla L(w_1 + \beta v)\): el gradiente medido en el punto \(w_1 + \beta v\), un poco más adelante en la dirección de la velocidad. Lo demás es igual a momentum.</div></div>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b>Por qué funciona.</b> La velocidad suele apuntar en la buena dirección, así que el gradiente medido más adelante es <b>más preciso</b>. En la gráfica, la velocidad (ámbar) lleva el peso a cruzar el valle. El gradiente del punto de partida (gris) lo sigue empujando hacia afuera; el medido más adelante (verde) lo empuja <b>de vuelta hacia el fondo</b>.</p>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0">Así, Nesterov <b>oscila menos</b> y, con el tiempo, esas pequeñas ventajas se suman: llega antes que momentum.</p>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="opN" viewBox="0 0 560 360" role="img" aria-label="Un step de momentum frente a uno de Nesterov sobre el tazón alargado"></svg>
+        <p class="cap">Un solo step, ampliado. <span style="color:var(--amber)">■</span> \(\beta v\): lo que aporta la velocidad. <span style="color:var(--axis)">■</span> \(-\eta\nabla_1\): gradiente medido en el punto de partida (momentum). <span style="color:var(--teal)">■</span> \(-\eta\nabla_2\): medido más adelante (Nesterov).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="AdaGrad">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa de aprendizaje adaptativa</p><h2>AdaGrad: un step a la medida de cada peso</h2>
+    <p class="lead" style="font-size:19px">En el tazón alargado, el descenso baja primero la pared empinada, que no apunta al mínimo. Sería mejor <b>corregir la dirección desde el principio</b>. <b>AdaGrad</b> (<b>John Duchi</b> y sus colegas, 2011) lo logra achicando el step en las direcciones empinadas.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <div class="eq" style="margin:0;padding:8px 20px 10px"><div class="lbl">AdaGrad, para cada peso</div>
+          <div class="math" style="font-size:21px">\[ \begin{aligned} s &\;\leftarrow\; s + (\nabla_{w_1} L)^2\\ w_1 &\;\leftarrow\; w_1 - \eta\,\frac{\nabla_{w_1} L}{\sqrt{s + \varepsilon}} \end{aligned} \]</div>
+          <div class="note" style="font-size:16px">\(s\): la suma de los cuadrados de <b>todos</b> los gradientes de \(w_1\) hasta ahora; empieza en 0. \(\varepsilon\): un número diminuto (por ejemplo \(10^{-10}\)) para no dividir por 0.</div></div>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b>Cómo lo resuelve.</b> En la dirección empinada los gradientes son grandes: \(s\) crece rápido y el step se divide por un número grande. En la dirección plana, \(s\) es pequeño y el step se achica menos. Las dos direcciones avanzan parejo y el camino <b>apunta al mínimo</b> (gráfica).</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0">Cada peso tiene su propia tasa, \(\eta/\sqrt{s}\), que se ajusta sola: es una <b>tasa de aprendizaje adaptativa</b>. Ventaja extra: hay que ajustar menos el \(\eta\).</p>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--axis);font-size:20px">●</span> descenso por gradiente &nbsp; <span style="color:var(--amber);font-size:20px">●</span> AdaGrad</p>
+        <svg class="chart" id="opAg" viewBox="0 0 620 300" role="img" aria-label="Caminos del descenso por gradiente y de AdaGrad en el tazón alargado"></svg>
+        <p class="cap">Primeras 25 iteraciones de cada uno, desde el mismo punto. El descenso va primero al valle; AdaGrad gira antes hacia el mínimo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="AdaGrad frena">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa de aprendizaje adaptativa</p><h2>AdaGrad frena antes de tiempo</h2>
+    <p class="lead" style="font-size:19px">AdaGrad funciona bien en problemas sencillos, como la regresión lineal. Pero al entrenar redes profundas suele <b>detenerse antes de llegar al mínimo</b>.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <p class="txt" style="font-size:17.5px;line-height:1.5;margin:0"><b>Por qué.</b> \(s\) suma los cuadrados de los gradientes <b>desde la primera iteración</b> y nunca olvida: solo puede crecer. Entonces la tasa de cada peso, \(\eta/\sqrt{s}\), solo puede bajar.</p>
+        <p class="txt" style="font-size:17.5px;line-height:1.5;margin:0"><b>En la gráfica:</b> un peso cuyo gradiente vale siempre lo mismo. El descenso por gradiente da siempre el mismo step. Con AdaGrad el step cae: tras 100 iteraciones es 10 veces menor; tras 10 000, 100 veces menor.</p>
+        <p class="txt" style="font-size:17.5px;line-height:1.5;margin:0">Una red se entrena durante miles de iteraciones: la tasa se vuelve tan pequeña que los pesos dejan de moverse, aunque <b>falte camino</b>.</p>
+        <div class="card" style="padding:10px 18px"><p style="font-size:16.5px;color:var(--fg)">Por eso AdaGrad <b>no se usa</b> para entrenar redes profundas. Pero su idea, dividir por el tamaño de los gradientes, es la base de los dos optimizadores que siguen.</p></div>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="opAf" viewBox="0 0 600 330" role="img" aria-label="Con AdaGrad el step cae como uno sobre la raíz de la iteración"></svg>
+        <p class="cap">Gradiente constante. Step de cada iteración, comparado con el del descenso por gradiente (= 1).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="RMSProp">
+  <div class="hd"><p class="eyebrow">Etapa 3 · Tasa de aprendizaje adaptativa</p><h2>RMSProp: un AdaGrad que olvida</h2>
+    <p class="lead" style="font-size:19px"><b>RMSProp</b> (<b>Geoffrey Hinton</b> y <b>Tijmen Tieleman</b>, 2012) arregla el freno de AdaGrad: en \(s\) solo cuentan los gradientes de las <b>iteraciones recientes</b>.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <div class="eq" style="margin:0;padding:8px 20px 10px"><div class="lbl">RMSProp: solo cambia la suma acumulada</div>
+          <div class="math" style="font-size:22px">\[ s \;\leftarrow\; \beta\,s + (1-\beta)\,(\nabla_{w_1} L)^2 \]</div>
+          <div class="note" style="font-size:16px">\(\beta\): la tasa de olvido, entre 0 y 1; el valor típico es 0,9. El step es el mismo de AdaGrad: \(w_1 \leftarrow w_1 - \eta\,\nabla_{w_1} L / \sqrt{s+\varepsilon}\).</div></div>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0"><b>Cómo lo resuelve.</b> En cada iteración, lo acumulado se multiplica por \(\beta\). Con \(\beta = 0{,}9\), un gradiente de hace 10 iteraciones pesa <span style="white-space:nowrap">\(0{,}9^{10} \approx 0{,}35\)</span>, y uno de hace 50, casi nada (gráfica). Es un <b>promedio que olvida</b> (promedio móvil exponencial).</p>
+        <p class="txt" style="font-size:17px;line-height:1.5;margin:0">Así, \(s\) sigue el tamaño <b>reciente</b> del gradiente y la tasa \(\eta/\sqrt{s}\) ya no se apaga. Salvo en problemas muy simples, RMSProp funciona mucho mejor que AdaGrad; fue el favorito de muchos investigadores hasta que llegó Adam.</p>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--axis);font-size:18px">■</span> AdaGrad: todos pesan igual &nbsp; <span style="color:var(--amber);font-size:18px">■</span> RMSProp con \(\beta = 0{,}9\)</p>
+        <svg class="chart" id="opRw" viewBox="0 0 580 320" role="img" aria-label="Cuánto pesa en s cada gradiente pasado: igual en AdaGrad, cada vez menos en RMSProp"></svg>
+        <p class="cap">Cuánto pesa en \(s\) el gradiente de hace \(k\) iteraciones, comparado con el más reciente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Adam">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Adam</p><h2>Adam: momentum y RMSProp juntos</h2>
+    <p class="lead" style="font-size:19px"><b>Adam</b> (<i>adaptive moment estimation</i>; <b>Diederik Kingma</b> y <b>Jimmy Ba</b>, 2014) junta las dos ideas: lleva una velocidad \(v\), como momentum, y una escala \(s\), como RMSProp. Las dos son promedios que olvidan.</p></div>
+  <div class="bd">
+    <div class="eq" style="padding:6px 26px 10px"><div class="lbl">Adam, para cada peso</div>
+      <div class="math" style="font-size:21px">\[ \begin{aligned} v &\;\leftarrow\; \beta_1\,v - (1-\beta_1)\,\nabla_{w_1} L && \text{la velocidad, como en momentum}\\ s &\;\leftarrow\; \beta_2\,s + (1-\beta_2)\,(\nabla_{w_1} L)^2 && \text{la escala, como en RMSProp}\\ w_1 &\;\leftarrow\; w_1 + \eta\,\frac{\hat v}{\sqrt{\hat s + \varepsilon}} && \text{el step} \end{aligned} \]</div>
+      <div class="note" style="font-size:16px">\(\hat v\) y \(\hat s\): \(v\) y \(s\) corregidos al inicio. Como empiezan en 0, en las primeras iteraciones quedan demasiado pequeños; Adam los agranda: \(\hat v = v/(1-\beta_1^{\,t})\) y \(\hat s = s/(1-\beta_2^{\,t})\), con \(t\) la iteración. Con las iteraciones, la corrección desaparece.</div></div>
+    <div class="grid3" style="gap:16px">
+      <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">Dirección</span><p style="font-size:16.5px">\(v\) suaviza el camino: lo que se repite acelera y el zigzag se cancela.</p></div>
+      <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Escala</span><p style="font-size:16.5px">\(s\) da a cada peso un step a su medida, según el tamaño reciente de su gradiente.</p></div>
+      <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Valores típicos</span><p style="font-size:16.5px">\(\beta_1 = 0{,}9\), \(\beta_2 = 0{,}999\) y \(\eta = 0{,}001\). Como es adaptativo, casi no hay que ajustar \(\eta\).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Variantes de Adam">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Adam</p><h2>Variantes de Adam</h2>
+    <p class="lead" style="font-size:19px">Adam se volvió el punto de partida de varios optimizadores. Estas tres variantes están en PyTorch:</p></div>
+  <div class="bd">
+    <table style="font-size:17px">
+      <thead><tr><th style="padding:8px 16px">Variante</th><th style="padding:8px 16px">Qué cambia frente a Adam</th><th style="padding:8px 16px">Cuándo probarla</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 16px">Nadam</td><td style="padding:9px 16px">Adam con el truco de Nesterov: mide el gradiente un poco más adelante. (Timothy Dozat, 2016)</td><td style="padding:9px 16px">Suele llegar un poco más rápido que Adam.</td></tr>
+        <tr><td style="padding:9px 16px">AdaMax</td><td style="padding:9px 16px">En \(s\) guarda el <b>máximo</b> de los gradientes recientes, en lugar del promedio de sus cuadrados. (El mismo artículo de Adam)</td><td style="padding:9px 16px">A veces es más estable que Adam; depende de los datos.</td></tr>
+        <tr><td style="padding:9px 16px">AdamW</td><td style="padding:9px 16px">Corrige la forma en que Adam aplica la <b>regularización</b> de los pesos, un tema de más adelante. (Ilya Loshchilov y Frank Hutter, 2019)</td><td style="padding:9px 16px">Muy usada hoy para entrenar redes grandes.</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="padding:12px 22px"><span class="tag t-coral" style="margin-bottom:6px">Cuidado con los adaptativos</span><p style="font-size:17px">RMSProp, Adam y sus variantes suelen llegar rápido a una buena solución. Pero en algunos conjuntos de datos esa solución <b>generaliza peor</b> (Ashia Wilson y sus colegas, 2017): va bien en entrenamiento y peor en validación, como en el sobreajuste de la Parte 1. Si el desempeño decepciona, prueba Nesterov.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cuál optimizador usar">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Adam</p><h2>¿Qué optimizador usar?</h2>
+    <p class="lead" style="font-size:19px">La tabla compara los optimizadores en dos aspectos: qué tan <b>rápido</b> llegan y qué tan <b>buena</b> es la solución a la que llegan. Una estrella es malo, dos regular y tres bueno.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:1.15fr .85fr;align-items:start;gap:22px">
+      <table style="font-size:17px">
+        <thead><tr><th style="padding:7px 16px">Optimizador</th><th style="padding:7px 16px">Velocidad</th><th style="padding:7px 16px">Calidad de la solución</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:7px 16px">Descenso por gradiente</td><td style="padding:7px 16px">★</td><td style="padding:7px 16px">★★★</td></tr>
+          <tr><td style="padding:7px 16px">Momentum</td><td style="padding:7px 16px">★★</td><td style="padding:7px 16px">★★★</td></tr>
+          <tr><td style="padding:7px 16px">Nesterov</td><td style="padding:7px 16px">★★</td><td style="padding:7px 16px">★★★</td></tr>
+          <tr><td style="padding:7px 16px">AdaGrad</td><td style="padding:7px 16px">★★★</td><td style="padding:7px 16px">★ <span style="color:var(--muted);font-size:15px">(frena antes de tiempo)</span></td></tr>
+          <tr><td style="padding:7px 16px">RMSProp</td><td style="padding:7px 16px">★★★</td><td style="padding:7px 16px">★★ o ★★★</td></tr>
+          <tr><td style="padding:7px 16px">Adam, Nadam, AdaMax</td><td style="padding:7px 16px">★★★</td><td style="padding:7px 16px">★★ o ★★★</td></tr>
+        </tbody>
+      </table>
+      <div class="col" style="gap:12px">
+        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:4px">Para empezar</span><p style="font-size:16.5px"><b>Adam</b> con \(\eta = 0{,}001\) es el que menos ajuste necesita. El libro guía recomienda por defecto <b>momentum</b> (o RMSProp, o Nadam), junto con el programa de tasa <b>1cycle</b> de la Etapa 5.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-coral" style="margin-bottom:4px">Si generaliza mal</span><p style="font-size:16.5px">Si con un adaptativo la pérdida de validación queda alta, prueba momentum o Nesterov con \(\beta = 0{,}9\).</p></div>
+        <p class="txt" style="font-size:16px;color:var(--muted);margin:0">En PyTorch, cambiar de optimizador es cambiar una línea: lo verás en el notebook.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Laboratorio: compara los optimizadores">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Adam · Laboratorio</p><h2>Laboratorio: compara los optimizadores</h2>
+    <p class="lead" style="font-size:18px"><b>Objetivo:</b> poner dos optimizadores a competir en el tazón alargado, desde el mismo punto. Escoge cada uno con su tasa \(\eta\) y pulsa ▶.</p></div>
+  <div class="bd noclick" style="gap:10px">
+    <div class="pg-bar" style="padding:7px 14px;gap:12px">
+      <button type="button" class="rb play" id="opLP" aria-label="Entrenar">▶</button>
+      <div class="f" style="flex:1.4"><span style="color:var(--amber)">● Optimizador 1</span><select id="opLA" aria-label="Optimizador 1"></select></div>
+      <div class="f" style="flex:.7"><span>Tasa \(\eta\)</span><select id="opLEA" aria-label="Tasa del optimizador 1"></select></div>
+      <div class="f" style="flex:1.4"><span style="color:var(--indigo)">● Optimizador 2</span><select id="opLB" aria-label="Optimizador 2"></select></div>
+      <div class="f" style="flex:.7"><span>Tasa \(\eta\)</span><select id="opLEB" aria-label="Tasa del optimizador 2"></select></div>
+      <div class="f" style="flex:.7"><span>Iteración</span><div class="ep" id="opLI" style="font-size:24px">0</div></div>
+    </div>
+    <div class="row2 grow" style="grid-template-columns:.72fr 1.28fr;align-items:start;gap:18px">
+      <div class="col" style="gap:10px">
+        <div class="grid2" style="gap:10px"><div class="kpi" style="padding:7px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Pérdida, 1</div><div class="v" id="opLLA" style="font-size:24px;color:var(--amber)">–</div></div><div class="kpi" style="padding:7px 14px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)">Pérdida, 2</div><div class="v" id="opLLB" style="font-size:24px;color:var(--indigo)">–</div></div></div>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>1.</b> Descenso (\(\eta\) 0,5) contra momentum (\(\eta\) 0,1).</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>2.</b> Momentum contra Nesterov, los dos con \(\eta\) 0,1: Nesterov oscila menos.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>3.</b> RMSProp contra Adam (\(\eta\) 0,3): los dos van casi derecho al mínimo.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>4.</b> Sube \(\eta\) de cualquiera a 1: ¿quién lo aguanta?</p>
+        <p class="txt" style="font-size:14.5px;line-height:1.4;color:var(--muted);margin:0">Ojo: es un tazón sencillo con dos pesos. Aquí AdaGrad luce muy bien; en una red con millones de pesos frenaría.</p>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opL" viewBox="0 0 620 300" role="img" aria-label="Dos optimizadores en el tazón alargado"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Por qué cambiar la tasa">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Programar la tasa de aprendizaje</p><h2>¿Y si \(\eta\) cambia durante el entrenamiento?</h2>
+    <p class="lead" style="font-size:19px">Escoger \(\eta\) es muy importante, con cualquier optimizador. La gráfica muestra la pérdida al entrenar con distintas tasas fijas, cuando el gradiente de cada minibatch trae algo de ruido.</p></div>
+  <div class="bd">
+    <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:10px">
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--coral)">Muy grande:</b> la pérdida sube: el entrenamiento diverge.</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--axis)">Pequeña:</b> la pérdida baja sin problemas, pero tarda muchísimo.</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--amber)">Un poco grande:</b> baja muy rápido al principio, pero luego <b>baila alrededor del mínimo</b> sin asentarse: la pérdida se queda alta.</p>
+        <p class="txt" style="font-size:16.5px;line-height:1.45;margin:0"><b style="color:var(--indigo)">Buena:</b> un equilibrio entre las dos anteriores.</p>
+        <div class="card" style="padding:10px 18px"><p style="font-size:16.5px;color:var(--fg)"><b style="color:var(--teal)">Grande y luego pequeña:</b> empieza rápido y, cuando el progreso se frena, \(\eta\) baja y la pérdida sigue cayendo. Llega antes que la mejor tasa fija. Las estrategias para cambiar \(\eta\) durante el entrenamiento se llaman <b>programas de la tasa de aprendizaje</b> (<i>learning rate schedules</i>).</p></div>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="opLr" viewBox="0 0 600 340" role="img" aria-label="Curvas de pérdida con distintas tasas de aprendizaje"></svg>
+        <p class="cap">Simulación: descenso por gradiente con ruido sobre una pérdida en forma de tazón. Escala logarítmica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Programas de la tasa de aprendizaje">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Programar la tasa de aprendizaje</p><h2>Cinco programas de la tasa de aprendizaje</h2>
+    <p class="lead" style="font-size:19px">Un programa dice qué valor tiene \(\eta\) en cada momento del entrenamiento. Escoge uno en el desplegable: a la izquierda, cómo funciona; a la derecha, cómo cambia \(\eta\).</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:start;gap:22px">
+      <div class="col" style="gap:12px">
+        <div class="pg-bar" style="padding:8px 14px"><div class="f"><span>Programa</span><select id="opSS" aria-label="Programa de la tasa de aprendizaje"><option value="pow">Por potencia</option><option value="exp">Exponencial</option><option value="pw">Constante por tramos</option><option value="perf">Por desempeño</option><option value="one">1cycle</option></select></div></div>
+        <div class="card" style="padding:12px 20px"><div id="opSD" style="font-size:16.5px;line-height:1.5;color:var(--fg)"></div></div>
+        <p class="txt" style="font-size:16px;line-height:1.45;margin:0"><b>¿Cuál usar?</b> En las comparaciones del libro guía, el <b>exponencial</b>, el <b>por desempeño</b> y el <b>1cycle</b> aceleran mucho el entrenamiento; el 1cycle suele ser el mejor.</p>
+      </div>
+      <div class="chartbox" style="padding:6px 12px 2px">
+        <svg class="chart" id="opS" viewBox="0 0 600 330" role="img" aria-label="Valor de la tasa de aprendizaje a lo largo del entrenamiento según el programa"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Resumen">
+  <div class="hd"><p class="eyebrow">Resumen</p><h2>Las cinco preguntas, respondidas</h2></div>
+  <div class="bd">
+    <div class="agenda" style="gap:8px 24px;grid-template-columns:1fr">
+      <div class="ag" style="padding:8px 20px"><span class="n">1</span><div><b>El problema</b><span>El descenso por gradiente solo mira el gradiente actual y usa la misma \(\eta\) para todos los pesos: es lento en zonas planas y en un tazón alargado.</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">2</span><div><b>Momentum</b><span>Acumula los gradientes en una velocidad \(v\) (\(\beta \approx 0{,}9\)): lo que se repite acelera y el zigzag se cancela. Nesterov mide el gradiente un poco más adelante.</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">3</span><div><b>Tasa de aprendizaje adaptativa</b><span>AdaGrad divide el step de cada peso por el tamaño de sus gradientes, pero frena antes de tiempo. RMSProp solo recuerda los gradientes recientes.</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">4</span><div><b>Adam</b><span>Momentum y RMSProp juntos; con \(\eta = 0{,}001\) suele funcionar. Variantes: Nadam, AdaMax, AdamW. Si generaliza mal, prueba Nesterov.</span></div></div>
+      <div class="ag" style="padding:8px 20px"><span class="n">5</span><div><b>Programar la tasa</b><span>Empezar con \(\eta\) grande y reducirla: por potencia, exponencial, por tramos, por desempeño o 1cycle.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><span>Deep Learning · Unidad 2 · Buenas prácticas · Parte 3: Optimizadores más rápidos</span><span class="pg" id="pg"></span></div>
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="ui">
+  <button id="bPrev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="bNext" type="button" aria-label="Diapositiva siguiente">→</button>
+  <button id="bFs" type="button" aria-label="Pantalla completa (F)">Pantalla</button>
+  <button id="bTheme" type="button" aria-label="Cambiar tema (T)">Tema</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script><script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var AMB = "var(--amber)", IND = "var(--indigo)", TEA = "var(--teal)", COR = "var(--coral)", MUT = "var(--axis)";
+  var defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.style.position = "absolute";
+  defs.innerHTML = ["Amb:var(--amber)", "Mut:var(--axis)", "Tea:var(--teal)", "Ind:var(--indigo)", "Cor:var(--coral)"].map(function (d) {
+    var p = d.split(":");
+    return '<defs><marker id="dk' + p[0] + '" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" style="fill:' + p[1] + '"/></marker></defs>';
+  }).join("");
+  document.body.appendChild(defs);
+  function rect(x, y, w, h, fill, stroke, sw, rx, op) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx === undefined ? 8 : rx) + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (sw || 1.5) + (op !== undefined ? ';opacity:' + op : '') + '"/>';
+  }
+  function text(x, y, t, cls, anchor, fill, size, weight) {
+    return '<text x="' + x + '" y="' + y + '" class="' + (cls || "lb") + '" text-anchor="' + (anchor || "middle") + '" style="' + (fill ? 'fill:' + fill + ';' : '') + (size ? 'font-size:' + size + 'px;' : '') + (weight ? 'font-weight:' + weight + ';' : '') + '">' + t + '</text>';
+  }
+  function line(x1, y1, x2, y2, color, mk, w, dash, op) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" style="stroke:' + color + ';stroke-width:' + (w || 2) + (dash ? ';stroke-dasharray:' + dash : '') + (op !== undefined ? ';opacity:' + op : '') + '"' + (mk ? ' marker-end="url(#dk' + mk + ')"' : '') + '/>';
+  }
+  function poly(pts, color, w, dash) {
+    return '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" style="fill:none;stroke:' + color + ';stroke-width:' + (w || 3) + ';stroke-linejoin:round;stroke-linecap:round' + (dash ? ';stroke-dasharray:' + dash : '') + '"/>';
+  }
+  function circ(x, y, r, fill, stroke, sw) {
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (sw || 1.5) + '"/>';
+  }
+  function diamond(x, y, r, fill) {
+    return '<rect x="' + (x - r).toFixed(1) + '" y="' + (y - r).toFixed(1) + '" width="' + 2 * r + '" height="' + 2 * r + '" transform="rotate(45 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" style="fill:' + fill + ';stroke:var(--paper);stroke-width:2"/>';
+  }
+  function vlabel(x, y, t, size) {
+    return '<text x="' + x + '" y="' + y + '" class="tk" text-anchor="middle" transform="rotate(-90 ' + x + ' ' + y + ')" style="font-size:' + (size || 15) + 'px">' + t + '</text>';
+  }
+  function fmt(v, d) { return v.toFixed(d === undefined ? 2 : d).replace(".", ","); }
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function gauss() { var u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  function sci(v) {
+    if (!isFinite(v)) return "∞";
+    if (v >= 0.01 && v < 1000) return fmt(v, v < 1 ? 3 : 1);
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    return fmt(m, 1) + " × 10<sup>" + String(e).replace("-", "−") + "</sup>";
+  }
+  function sciS(v) {
+    if (v >= 0.01 && v < 1000) return fmt(v, v < 1 ? 3 : 1);
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    return fmt(m, 1) + " × 10<tspan dy='-7' style='font-size:10px'>" + String(e).replace("-", "−") + "</tspan><tspan dy='7'> </tspan>";
+  }
+  function pow10(e) { return "10<tspan dy='-7' style='font-size:10px'>" + String(e).replace("-", "−") + "</tspan>"; }
+  function kx(s) { // \( ... \) -> KaTeX en textos que cambian
+    return s.replace(/\\\((.+?)\\\)/g, function (a, b) { return window.katex ? katex.renderToString(b) : b; });
+  }
+  function stopClick(el) { el.addEventListener("click", function (e) { e.stopPropagation(); }); }
+
+  /* ---------- el tazón alargado: L = ½(K1·w1² + K0·w0²) ---------- */
+  var K1 = 0.04, K0 = 2, START = [-5, 2];
+  function Lf(w) { return 0.5 * (K1 * w[0] * w[0] + K0 * w[1] * w[1]); }
+  function Gf(w) { return [K1 * w[0], K0 * w[1]]; }
+  var OPT = {
+    gd: "Descenso por gradiente", mom: "Momentum (β = 0,9)", nag: "Nesterov (β = 0,9)",
+    ada: "AdaGrad", rms: "RMSProp (β = 0,9)", adam: "Adam"
+  };
+  // corre un optimizador N iteraciones desde START; devuelve los puntos (se corta si diverge)
+  function runOpt(opt, eta, N, beta) {
+    var b = beta === undefined ? 0.9 : beta, b2 = 0.999, eps = 1e-8;
+    var w = START.slice(), v = [0, 0], s = [0, 0], P = [w.slice()], t, i, g;
+    for (t = 1; t <= N; t++) {
+      g = opt === "nag" ? Gf([w[0] + b * v[0], w[1] + b * v[1]]) : Gf(w);
+      for (i = 0; i < 2; i++) {
+        if (opt === "gd") w[i] -= eta * g[i];
+        else if (opt === "mom" || opt === "nag") { v[i] = b * v[i] - eta * g[i]; w[i] += v[i]; }
+        else if (opt === "ada") { s[i] += g[i] * g[i]; w[i] -= eta * g[i] / Math.sqrt(s[i] + eps); }
+        else if (opt === "rms") { s[i] = b * s[i] + (1 - b) * g[i] * g[i]; w[i] -= eta * g[i] / Math.sqrt(s[i] + eps); }
+        else if (opt === "adam") {
+          v[i] = b * v[i] - (1 - b) * g[i]; s[i] = b2 * s[i] + (1 - b2) * g[i] * g[i];
+          w[i] += eta * (v[i] / (1 - Math.pow(b, t))) / Math.sqrt(s[i] / (1 - Math.pow(b2, t)) + eps);
+        }
+      }
+      P.push(w.slice());
+      if (Math.abs(w[0]) > 60 || Math.abs(w[1]) > 60) break;
+    }
+    return P;
+  }
+  // geometría de la gráfica del tazón (viewBox 620 x 300, misma escala en los dos ejes)
+  var BU = 46.5, BCX = 320, BCY = 146, BX0 = 40, BX1 = 600, BY0 = 22, BY1 = 270;
+  function bx(w1) { return BCX + w1 * BU; } function by(w0) { return BCY - w0 * BU; }
+  function bowlBase(id) {
+    var s = '<defs><clipPath id="cl' + id + '"><rect x="' + BX0 + '" y="' + BY0 + '" width="' + (BX1 - BX0) + '" height="' + (BY1 - BY0) + '"/></clipPath></defs>';
+    s += '<g clip-path="url(#cl' + id + ')">';
+    [0.03, 0.12, 0.3, 0.6, 1.1, 2, 3.2, 4.5, 6.5, 9].forEach(function (l) {
+      s += '<ellipse cx="' + BCX + '" cy="' + BCY + '" rx="' + (Math.sqrt(2 * l / K1) * BU).toFixed(1) + '" ry="' + (Math.sqrt(2 * l / K0) * BU).toFixed(1) + '" style="fill:none;stroke:var(--indigo);stroke-width:1.3;opacity:.32"/>';
+    });
+    s += '</g>';
+    s += line(BX0 - 6, BY1 + 6, BX1, BY1 + 6, MUT, "Mut", 1.4) + line(BX0 - 6, BY1 + 6, BX0 - 6, BY0 - 4, MUT, "Mut", 1.4);
+    s += text(BX1, BY1 + 26, "peso w₁ (dirección casi plana: el valle)", "tk", "end", null, 13, 700);
+    s += vlabel(BX0 - 20, (BY0 + BY1) / 2, "peso w₀ (empinada)", 13);
+    s += diamond(bx(0), by(0), 7, TEA);
+    return s;
+  }
+  function clipG(id, inner) { return '<g clip-path="url(#cl' + id + ')">' + inner + '</g>'; }
+  function trail(id, P, upto, fr, col, rHead) {
+    var s = "", n = Math.min(upto, P.length - 1), pts = [], i;
+    for (i = 0; i <= n; i++) pts.push([bx(P[i][0]), by(P[i][1])]);
+    var head = pts[n];
+    if (n < P.length - 1 && fr > 0) { var a = P[n], b = P[n + 1]; head = [bx(a[0] + (b[0] - a[0]) * fr), by(a[1] + (b[1] - a[1]) * fr)]; pts.push(head); }
+    s += poly(pts, col, 2.2);
+    for (i = 1; i <= n; i++) s += circ(pts[i][0], pts[i][1], 2.6, col, col, 0.5);
+    s += circ(head[0], head[1], rHead || 7, col, "var(--paper)", 2);
+    return clipG(id, s);
+  }
+  function lossTxt(P, it) {
+    var i = Math.min(it, P.length - 1), l = Lf(P[i]);
+    if (P.length - 1 < it || l > 1e3) return "diverge";
+    return l >= 0.01 ? fmt(l, 2) : (l >= 0.0001 ? fmt(l, 4) : "≈ 0");
+  }
+  // animación de varias trayectorias sobre el tazón
+  function race(o) {
+    var runs = [], it = 0, f = 0, raf = null, t0 = null;
+    function reset() { runs = o.build(); it = 0; f = 0; }
+    function draw() {
+      var s = bowlBase(o.svg);
+      s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
+      runs.forEach(function (r) { s += trail(o.svg, r.P, it, f, r.col, r.r); });
+      $(o.svg).innerHTML = s;
+      $(o.it).textContent = it;
+      if (o.after) o.after(runs, it);
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; $(o.btn).textContent = "▶"; }
+    function tick(ts) {
+      if (t0 === null) t0 = ts;
+      var e = (ts - t0) / o.dur; it = Math.min(o.N, Math.floor(e)); f = it >= o.N ? 0 : e - it;
+      draw();
+      var alive = runs.some(function (r) { return r.P.length - 1 > it; });
+      if (it < o.N && alive) raf = requestAnimationFrame(tick); else { if (!alive) f = 0; stop(); draw(); }
+    }
+    $(o.btn).onclick = function (e) {
+      e.stopPropagation();
+      if (raf) { stop(); return; }
+      var alive = runs.some(function (r) { return r.P.length - 1 > it; });
+      if (it >= o.N || !alive) reset();
+      t0 = performance.now() - (it + f) * o.dur; $(o.btn).textContent = "❚❚"; raf = requestAnimationFrame(tick);
+    };
+    o.selects.forEach(function (id) { $(id).onchange = function () { stop(); reset(); draw(); }; stopClick($(id)); });
+    reset(); draw();
+  }
+
+  /* ---------- portada ---------- */
+  (function () {
+    var s = "", cx = 400, cy = 270, U = 52;
+    [0.12, 0.5, 1.2, 2.3, 3.8, 5.6].forEach(function (l) {
+      s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (Math.sqrt(2 * l / K1) * U * 0.55).toFixed(1) + '" ry="' + (Math.sqrt(2 * l / K0) * U * 1.4).toFixed(1) + '" style="fill:none;stroke:var(--indigo);stroke-width:2;opacity:.28"/>';
+    });
+    function pts(P) { return P.map(function (p) { return [cx + p[0] * U * 0.55, cy - p[1] * U * 1.4]; }); }
+    s += poly(pts(runOpt("gd", 0.6, 40)), MUT, 3.5) + poly(pts(runOpt("adam", 0.3, 40)), AMB, 5);
+    s += circ(cx + START[0] * U * 0.55, cy - START[1] * U * 1.4, 10, COR, "var(--paper)", 2.5) + diamond(cx, cy, 10, TEA);
+    $("opCover").innerHTML = s;
+  })();
+
+  /* ---------- el tazón alargado: flechas del step ---------- */
+  (function () {
+    var s = bowlBase("opBowl");
+    s += line(bx(START[0]), by(START[1]), bx(0), by(0), TEA, null, 2, "6 5");
+    s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
+    [[-3.2, -1.6], [-1.2, 1.9], [2.2, 1.2], [4.6, -1.7], [3.6, 2.2], [-4.8, -0.7]].forEach(function (p) {
+      var g = Gf(p), dx = -g[0], dy = g[1], n = Math.sqrt(dx * dx + dy * dy), L = 44;
+      var x = bx(p[0]), y = by(p[1]);
+      s += circ(x, y, 4.5, AMB, "var(--paper)", 1.5) + line(x, y, x + dx / n * L, y + dy / n * L, AMB, "Amb", 3);
+    });
+    s += text(bx(START[0]) + 12, by(START[1]) - 10, "inicio", "tk", "start", COR, 13.5, 700);
+    s += text(bx(0) + 12, by(0) - 10, "mínimo", "tk", "start", TEA, 13.5, 700);
+    $("opBowl").innerHTML = s;
+  })();
+
+  /* ---------- Actividad 1: descenso por gradiente ---------- */
+  race({
+    svg: "opA", btn: "opAP", it: "opAI", N: 60, dur: 160, selects: ["opAE"],
+    build: function () { return [{ P: runOpt("gd", +$("opAE").value, 60), col: AMB }]; },
+    after: function (runs, it) { $("opAL").textContent = lossTxt(runs[0].P, it); $("opAL").style.color = $("opAL").textContent === "diverge" ? "var(--coral)" : ""; }
+  });
+
+  /* ---------- Momentum: con gradiente constante, el step crece ---------- */
+  (function () {
+    var x0 = 60, x1 = 540, y0 = 290, y1 = 30, T = 40, ym = 11;
+    function X(t) { return x0 + t / T * (x1 - x0); } function Y(v) { return y0 - v / ym * (y0 - y1); }
+    var s = "";
+    [0, 2, 4, 6, 8, 10].forEach(function (v) { s += line(x0, Y(v), x1, Y(v), "var(--grid)", null, 1) + text(x0 - 8, Y(v) + 5, String(v), "tk", "end", null, 13); });
+    [0, 10, 20, 30, 40].forEach(function (t) { s += text(X(t), y0 + 20, String(t), "tk", "middle", null, 13); });
+    s += line(x0, y0, x1, y0, MUT, null, 1.4) + text(x1, y0 + 40, "iteración", "tk", "end", null, 13, 700) + vlabel(18, (y0 + y1) / 2, "tamaño del step", 13);
+    s += line(x0, Y(10), x1, Y(10), TEA, null, 2, "6 5") + text(x0 + 6, Y(10) - 8, "velocidad máxima: 10 × el step del descenso", "tk", "start", TEA, 13.5, 700);
+    var gd = [], mo = [], v = 0, t;
+    for (t = 1; t <= T; t++) { v = 0.9 * v + 1; gd.push([X(t), Y(1)]); mo.push([X(t), Y(v)]); }
+    s += poly(gd, MUT, 3) + poly(mo, AMB, 3);
+    gd.forEach(function (p) { s += circ(p[0], p[1], 3, MUT, "var(--paper)", 1); });
+    mo.forEach(function (p) { s += circ(p[0], p[1], 3, AMB, "var(--paper)", 1); });
+    s += text(X(26), Y(1) - 10, "descenso por gradiente", "tk", "middle", MUT, 13.5, 700);
+    s += text(X(9) + 8, Y(6.3), "momentum (β = 0,9)", "tk", "start", AMB, 13.5, 700);
+    $("opMv").innerHTML = s;
+  })();
+
+  /* ---------- Por qué momentum ayuda: steps por dirección ---------- */
+  (function () {
+    var T = 20, x0 = 70, x1 = 585, s = "";
+    function X(t) { return x0 + (t - 0.5) / T * (x1 - x0); }
+    var bw = (x1 - x0) / T * 0.34;
+    function panel(yTop, hh, lo, hi, ticks, steps, title) {
+      function Y(v) { return yTop + (hi - v) / (hi - lo) * hh; }
+      ticks.forEach(function (v) { s += line(x0, Y(v), x1, Y(v), v === 0 ? MUT : "var(--grid)", null, v === 0 ? 1.3 : 1) + text(x0 - 8, Y(v) + 5, fmt(v, v % 1 ? 1 : 0).replace("-", "−"), "tk", "end", null, 12.5); });
+      s += text(x0, yTop - 8, title, "tk", "start", null, 13.5, 700);
+      var v = 0;
+      steps.forEach(function (g, k) {
+        v = 0.9 * v + g;
+        var xa = X(k + 1) - bw - 1, xb = X(k + 1) + 1;
+        s += rect(xa, Math.min(Y(0), Y(g)), bw, Math.abs(Y(g) - Y(0)), MUT, MUT, 0.5, 2) + rect(xb, Math.min(Y(0), Y(v)), bw, Math.abs(Y(v) - Y(0)), AMB, AMB, 0.5, 2);
+      });
+    }
+    var a = [], b = [], k;
+    for (k = 0; k < T; k++) { a.push(0.3); b.push(k % 2 ? -1 : 1); }
+    panel(26, 112, 0, 3, [0, 1, 2, 3], a, "En el valle (w₁): el gradiente apunta siempre igual → momentum acelera");
+    panel(186, 112, -1.1, 1.1, [-1, 0, 1], b, "En la pared (w₀): el gradiente cambia de signo → momentum lo calma");
+    [1, 5, 10, 15, 20].forEach(function (t) { s += text(X(t), 322, String(t), "tk", "middle", null, 12.5); });
+    s += text(x1, 338, "iteración", "tk", "end", null, 13, 700);
+    $("opMs").innerHTML = s;
+  })();
+
+  /* ---------- Actividad 2: descenso y momentum ---------- */
+  race({
+    svg: "opB", btn: "opBP", it: "opBI", N: 60, dur: 160, selects: ["opBB"],
+    build: function () { return [{ P: runOpt("gd", 0.1, 60), col: MUT, r: 9 }, { P: runOpt("mom", 0.1, 60, +$("opBB").value), col: AMB }]; },
+    after: function (runs, it) { $("opBL0").textContent = lossTxt(runs[0].P, it); $("opBL1").textContent = lossTxt(runs[1].P, it); }
+  });
+
+  /* ---------- Nesterov: un step ampliado ---------- */
+  (function () {
+    var W1a = -4.5, W1b = -2.3, W0a = -1.1, W0b = 1.95, x0 = 30, x1 = 540, y0 = 340, y1 = 14, s = "";
+    function X(w) { return x0 + (w - W1a) / (W1b - W1a) * (x1 - x0); } function Y(w) { return y0 - (w - W0a) / (W0b - W0a) * (y0 - y1); }
+    var sx = (x1 - x0) / (W1b - W1a), sy = (y0 - y1) / (W0b - W0a);
+    s += '<defs><clipPath id="clopN"><rect x="' + x0 + '" y="' + y1 + '" width="' + (x1 - x0) + '" height="' + (y0 - y1) + '"/></clipPath></defs><g clip-path="url(#clopN)">';
+    [0.12, 0.3, 0.6, 1.1, 2].forEach(function (l) {
+      s += '<ellipse cx="' + X(0).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" rx="' + (Math.sqrt(2 * l / K1) * sx).toFixed(1) + '" ry="' + (Math.sqrt(2 * l / K0) * sy).toFixed(1) + '" style="fill:none;stroke:var(--indigo);stroke-width:1.3;opacity:.32"/>';
+    });
+    s += '</g>';
+    s += line(x0, Y(0), x1, Y(0), TEA, null, 1.6, "6 5") + text(x0 + 6, Y(0) + 20, "fondo del valle", "tk", "start", TEA, 13, 700) + text(x1 - 4, Y(0) - 8, "hacia el mínimo →", "tk", "end", TEA, 13, 700);
+    var th = [-4, -0.8], bv = [0.9, 1.44], eta = 0.6, la = [th[0] + bv[0], th[1] + bv[1]];
+    var g1 = Gf(th), g2 = Gf(la), eM = [la[0] - eta * g1[0], la[1] - eta * g1[1]], eN = [la[0] - eta * g2[0], la[1] - eta * g2[1]];
+    s += line(X(th[0]), Y(th[1]), X(la[0]), Y(la[1]), AMB, "Amb", 3.5);
+    s += line(X(la[0]), Y(la[1]), X(eM[0]), Y(eM[1]), MUT, "Mut", 3.5);
+    s += line(X(la[0]), Y(la[1]), X(eN[0]), Y(eN[1]), TEA, "Tea", 3.5);
+    s += circ(X(th[0]), Y(th[1]), 7, COR, "var(--paper)", 2) + circ(X(la[0]), Y(la[1]), 5, AMB, "var(--paper)", 1.5);
+    s += circ(X(eM[0]), Y(eM[1]), 7, MUT, "var(--paper)", 2) + circ(X(eN[0]), Y(eN[1]), 7, TEA, "var(--paper)", 2);
+    s += text(X(th[0]) + 12, Y(th[1]) + 5, "w₁ (inicio del step)", "tk", "start", COR, 13.5, 700);
+    s += text((X(th[0]) + X(la[0])) / 2 - 12, (Y(th[1]) + Y(la[1])) / 2 - 24, "βv", "tk", "end", AMB, 15, 700);
+    s += text(X(la[0]) - 12, Y(la[1]) - 4, "w₁ + βv", "tk", "end", AMB, 13.5, 700);
+    s += text(X(eM[0]) + 12, Y(eM[1]) + 5, "final con momentum", "tk", "start", MUT, 13.5, 700);
+    s += text(X(eN[0]) + 12, Y(eN[1]) + 22, "final con Nesterov", "tk", "start", TEA, 13.5, 700);
+    s += text(X(la[0]) + 30, (Y(la[1]) + Y(eM[1])) / 2 + 4, "−η∇₁", "tk", "start", MUT, 14, 700);
+    s += text(X(la[0]) + 30, (Y(la[1]) + Y(eN[1])) / 2 + 4, "−η∇₂", "tk", "start", TEA, 14, 700);
+    $("opN").innerHTML = s;
+  })();
+
+  /* ---------- AdaGrad: caminos ---------- */
+  (function () {
+    var s = bowlBase("opAg");
+    s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
+    s += trail("opAg", runOpt("gd", 0.4, 25), 25, 0, MUT, 6) + trail("opAg", runOpt("ada", 1, 25), 25, 0, AMB, 6);
+    s += text(bx(START[0]) + 12, by(START[1]) - 10, "inicio", "tk", "start", COR, 13.5, 700) + text(bx(0) + 10, by(0) - 12, "mínimo", "tk", "start", TEA, 13.5, 700);
+    $("opAg").innerHTML = s;
+  })();
+
+  /* ---------- AdaGrad frena ---------- */
+  (function () {
+    var x0 = 64, x1 = 575, y0 = 280, y1 = 24, T = 200, s = "";
+    function X(t) { return x0 + t / T * (x1 - x0); } function Y(v) { return y0 - v / 1.15 * (y0 - y1); }
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { s += line(x0, Y(v), x1, Y(v), "var(--grid)", null, 1) + text(x0 - 8, Y(v) + 5, fmt(v, v % 1 ? 2 : 0), "tk", "end", null, 13); });
+    [1, 50, 100, 150, 200].forEach(function (t) { s += text(X(t), y0 + 20, String(t), "tk", "middle", null, 13); });
+    s += line(x0, y0, x1, y0, MUT, null, 1.4) + text(x1, y0 + 40, "iteración", "tk", "end", null, 13, 700) + vlabel(18, (y0 + y1) / 2, "tamaño del step", 13);
+    var a = [], t;
+    for (t = 1; t <= T; t++) a.push([X(t), Y(1 / Math.sqrt(t))]);
+    s += line(X(1), Y(1), X(T), Y(1), MUT, null, 3) + text(X(150), Y(1) - 10, "descenso por gradiente", "tk", "middle", MUT, 13.5, 700);
+    s += poly(a, AMB, 3) + text(X(150), Y(1 / Math.sqrt(150)) - 14, "AdaGrad", "tk", "middle", AMB, 14, 700);
+    s += circ(X(100), Y(0.1), 5, AMB, "var(--paper)", 1.5) + text(X(100), Y(0.1) - 14, "0,1 en la iteración 100", "tk", "middle", COR, 13, 700);
+    $("opAf").innerHTML = s;
+  })();
+
+  /* ---------- RMSProp: cuánto pesa cada gradiente pasado ---------- */
+  (function () {
+    var x0 = 60, x1 = 565, y0 = 270, y1 = 30, K = 40, s = "";
+    function X(k) { return x0 + (k + 0.5) / (K + 1) * (x1 - x0); } function Y(v) { return y0 - v / 1.1 * (y0 - y1); }
+    var bw = (x1 - x0) / (K + 1) * 0.7;
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { s += line(x0, Y(v), x1, Y(v), "var(--grid)", null, 1) + text(x0 - 8, Y(v) + 5, fmt(v, v % 1 ? 2 : 0), "tk", "end", null, 13); });
+    for (var k = 0; k <= K; k++) s += rect(X(k) - bw / 2, Y(Math.pow(0.9, k)), bw, y0 - Y(Math.pow(0.9, k)), AMB, AMB, 0.5, 2);
+    s += line(X(0) - bw / 2, Y(1), X(K) + bw / 2, Y(1), MUT, null, 3);
+    [0, 10, 20, 30, 40].forEach(function (k) { s += text(X(k), y0 + 20, String(k), "tk", "middle", null, 13); });
+    s += line(x0, y0, x1, y0, MUT, null, 1.4) + text(x1, y0 + 40, "iteraciones atrás (k)", "tk", "end", null, 13, 700) + vlabel(18, (y0 + y1) / 2, "peso en s", 13);
+    s += text(X(10) + 6, Y(0.349) - 12, "0,9¹⁰ ≈ 0,35", "tk", "start", AMB, 13.5, 700);
+    s += text(X(30), Y(1) - 10, "AdaGrad: todos pesan 1", "tk", "middle", MUT, 13.5, 700);
+    $("opRw").innerHTML = s;
+  })();
+
+  /* ---------- Laboratorio ---------- */
+  (function () {
+    var etas = ["0.01", "0.03", "0.1", "0.3", "0.5", "1"];
+    function fill(id, def) { $(id).innerHTML = Object.keys(OPT).map(function (k) { return '<option value="' + k + '"' + (k === def ? " selected" : "") + '>' + OPT[k] + '</option>'; }).join(""); }
+    function fillE(id, def) { $(id).innerHTML = etas.map(function (e) { return '<option value="' + e + '"' + (e === def ? " selected" : "") + '>' + e.replace(".", ",") + '</option>'; }).join(""); }
+    fill("opLA", "gd"); fillE("opLEA", "0.5"); fill("opLB", "adam"); fillE("opLEB", "0.3");
+    race({
+      svg: "opL", btn: "opLP", it: "opLI", N: 80, dur: 120, selects: ["opLA", "opLEA", "opLB", "opLEB"],
+      build: function () { return [{ P: runOpt($("opLA").value, +$("opLEA").value, 80), col: AMB, r: 9 }, { P: runOpt($("opLB").value, +$("opLEB").value, 80), col: IND }]; },
+      after: function (runs, it) {
+        [["opLLA", 0], ["opLLB", 1]].forEach(function (q) { var t = lossTxt(runs[q[1]].P, it); $(q[0]).textContent = t; });
+      }
+    });
+  })();
+
+  /* ---------- ¿Por qué cambiar η? curvas de pérdida ---------- */
+  (function () {
+    var T = 200, x0 = 66, x1 = 580, y0 = 292, y1 = 20, lo = -2.5, hi = 2, s = "";
+    function X(t) { return x0 + t / T * (x1 - x0); } function Y(l) { return y0 - (Math.max(lo, Math.min(hi + 0.3, Math.log10(l))) - lo) / (hi - lo) * (y0 - y1); }
+    function run(ef) { var E = 50, o = [[X(0), Y(25)]], t; for (t = 0; t < T; t++) { var e = ef(t); E = (1 - e) * (1 - e) * E + e * e; o.push([X(t + 1), Y(0.5 * E)]); if (0.5 * E > 200) break; } return o; }
+    for (var e = lo; e <= hi; e += 0.5) if (Math.abs(e % 1) < 1e-9) s += line(x0, Y(Math.pow(10, e)), x1, Y(Math.pow(10, e)), "var(--grid)", null, 1) + text(x0 - 8, Y(Math.pow(10, e)) + 5, e === 0 ? "1" : (e > 0 ? (e === 1 ? "10" : "100") : (e === -1 ? "0,1" : "0,01")), "tk", "end", null, 13);
+    [0, 50, 100, 150, 200].forEach(function (t) { s += text(X(t), y0 + 20, String(t), "tk", "middle", null, 13); });
+    s += line(x0, y0, x1, y0, MUT, null, 1.4) + text(x1, y0 + 40, "iteración", "tk", "end", null, 13, 700) + vlabel(18, (y0 + y1) / 2, "pérdida L", 13);
+    s += '<defs><clipPath id="clopLr"><rect x="' + x0 + '" y="' + (y1 - 4) + '" width="' + (x1 - x0) + '" height="' + (y0 - y1 + 4) + '"/></clipPath></defs><g clip-path="url(#clopLr)">';
+    s += poly(run(function () { return 2.1; }), COR, 3) + poly(run(function () { return 0.01; }), MUT, 3) + poly(run(function () { return 1.2; }), AMB, 3);
+    s += poly(run(function () { return 0.05; }), IND, 3) + poly(run(function (t) { return Math.max(0.8 * Math.pow(0.96, t), 0.003); }), TEA, 3.5);
+    s += '</g>';
+    s += text(X(14), Y(60), "muy grande", "tk", "start", COR, 13.5, 700) + text(X(62), Y(7.5) - 10, "pequeña", "tk", "middle", MUT, 13.5, 700);
+    s += text(X(150), Y(0.75) + 22, "un poco grande", "tk", "middle", AMB, 13.5, 700) + text(X(120), Y(0.0128) - 10, "buena", "tk", "middle", IND, 13.5, 700);
+    s += text(X(6), Y(0.009), "grande y luego pequeña", "tk", "start", TEA, 13.5, 700);
+    $("opLr").innerHTML = s;
+  })();
+
+  /* ---------- Programas de la tasa de aprendizaje ---------- */
+  (function () {
+    var D = {
+      pow: { f: function (t) { return 1 / (1 + t / 10); }, d: "<b>Por potencia.</b> \\(\\eta(t) = \\eta_0 / (1 + t/s)^c\\), con \\(t\\) la iteración. Tras \\(s\\) iteraciones, \\(\\eta\\) vale \\(\\eta_0/2\\); tras \\(2s\\), \\(\\eta_0/3\\); luego \\(\\eta_0/4\\)… Baja rápido al principio y cada vez más despacio. Hiperparámetros: \\(\\eta_0\\), \\(s\\) y \\(c\\) (casi siempre 1)." },
+      exp: { f: function (t) { return Math.pow(0.1, t / 50); }, d: "<b>Exponencial.</b> \\(\\eta(t) = \\eta_0 \\cdot 0{,}1^{\\,t/s}\\). Cada \\(s\\) iteraciones, \\(\\eta\\) se divide por 10. A diferencia del de potencia, sigue bajando al mismo ritmo." },
+      pw: { f: function (t) { return t < 30 ? 1 : (t < 70 ? 0.4 : 0.1); }, d: "<b>Constante por tramos.</b> Una tasa fija durante unas épocas (por ejemplo \\(\\eta_0\\)), luego otra más pequeña durante otras épocas, y así. Funciona muy bien, pero hay que probar qué valores usar y cuántas épocas dura cada uno." },
+      perf: { f: function (t) { return t < 22 ? 1 : (t < 48 ? 0.5 : (t < 75 ? 0.25 : 0.125)); }, marks: [22, 48, 75], d: "<b>Por desempeño.</b> Se mide la pérdida de validación cada cierto número de épocas, como en la parada temprana. Cuando deja de bajar (marcas rojas), \\(\\eta\\) se multiplica por un factor \\(\\lambda\\) menor que 1 (aquí, \\(\\lambda = 0{,}5\\))." },
+      one: { f: function (t) { return t <= 45 ? 0.1 + 0.9 * t / 45 : (t <= 90 ? 1 - 0.9 * (t - 45) / 45 : 0.1 - 0.099 * (t - 90) / 10); }, one: true, d: "<b>1cycle</b> (Leslie Smith, 2018). Al revés de los demás: \\(\\eta\\) <b>sube</b> en línea recta de \\(\\eta_0\\) a \\(\\eta_1\\) en la primera mitad, <b>baja</b> de nuevo a \\(\\eta_0\\) en la segunda y, en las últimas épocas, cae mucho más. \\(\\eta_1\\) es la mejor tasa encontrada probando y \\(\\eta_0\\) unas 10 veces menor. Con momentum, \\(\\beta\\) hace lo contrario: baja y luego sube." }
+    };
+    var x0 = 66, x1 = 575, y0 = 280, y1 = 26, T = 100;
+    function X(t) { return x0 + t / T * (x1 - x0); } function Y(v) { return y0 - v / 1.12 * (y0 - y1); }
+    function draw() {
+      var k = $("opSS").value, P = D[k], s = "", pts = [], t;
+      [0.25, 0.5, 0.75, 1].forEach(function (v) { s += line(x0, Y(v), x1, Y(v), "var(--grid)", null, 1); });
+      s += line(x0, y0, x1, y0, MUT, null, 1.4) + line(x0, y0, x0, y1, MUT, null, 1.4);
+      s += text(x0 - 8, Y(1) + 5, P.one ? "η₁" : "η₀", "tk", "end", AMB, 14, 700) + text(x0 - 8, y0 + 5, "0", "tk", "end", null, 13);
+      if (P.one) s += line(x0, Y(0.1), x1, Y(0.1), MUT, null, 1, "4 4") + text(x0 - 8, Y(0.1) + 5, "η₀", "tk", "end", AMB, 14, 700);
+      [0, 25, 50, 75, 100].forEach(function (q) { s += text(X(q), y0 + 20, q + " %", "tk", "middle", null, 13); });
+      s += text(x1, y0 + 40, "avance del entrenamiento", "tk", "end", null, 13, 700) + vlabel(18, (y0 + y1) / 2, "tasa de aprendizaje η", 13);
+      for (t = 0; t <= T; t += 0.25) pts.push([X(t), Y(P.f(t))]);
+      s += poly(pts, AMB, 3.5);
+      (P.marks || []).forEach(function (m) { s += '<polygon points="' + X(m) + ',' + (Y(P.f(m - 0.1)) - 8) + ' ' + (X(m) - 7) + ',' + (Y(P.f(m - 0.1)) - 20) + ' ' + (X(m) + 7) + ',' + (Y(P.f(m - 0.1)) - 20) + '" style="fill:var(--coral)"/>'; });
+      $("opS").innerHTML = s;
+      $("opSD").innerHTML = kx(P.d);
+    }
+    $("opSS").onchange = draw; stopClick($("opSS"));
+    draw();
+    window.addEventListener("load", draw);
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  var stage = document.getElementById("stage"), slides = [].slice.call(document.querySelectorAll(".slide"));
+  var pg = document.getElementById("pg"), bar = document.getElementById("bar"), cur = 0;
+  var root = document.documentElement;
+
+  try { var t = localStorage.getItem("deck-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = "scale(" + s + ") translate(-50%, -50%)";
+    stage.style.left = "50%"; stage.style.top = "50%";
+  }
+  function show(i, noHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); });
+    pg.textContent = (cur + 1) + " / " + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    document.querySelector(".foot").style.display = cur === 0 ? "none" : "flex";
+    if (!noHash) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  function go(d) { show(cur + d); }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (e.target && e.target.tagName === "INPUT" && k.indexOf("Arrow") === 0) return;
+    if (e.target && e.target.tagName === "BUTTON" && (k === " " || k === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(k) > -1) { e.preventDefault(); go(1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(k) > -1) { e.preventDefault(); go(-1); }
+    else if (k === "Home") show(0); else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") toggleFs(); else if (k === "t" || k === "T") toggleTheme();
+  });
+  stage.addEventListener("click", function (e) {
+    if (e.target.closest("a,button,input,summary,.noclick")) return;
+    var r = stage.getBoundingClientRect();
+    (e.clientX - r.left) / r.width < 0.25 ? go(-1) : go(1);
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+  function toggleFs() { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen && root.requestFullscreen(); }
+  function toggleTheme() {
+    var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", n); try { localStorage.setItem("deck-theme", n); } catch (e) {}
+  }
+  document.getElementById("bPrev").onclick = function (e) { e.stopPropagation(); go(-1); };
+  document.getElementById("bNext").onclick = function (e) { e.stopPropagation(); go(1); };
+  document.getElementById("bFs").onclick = toggleFs;
+  document.getElementById("bTheme").onclick = toggleTheme;
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", function () { var n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1, true); });
+
+  function typeset() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, { delimiters: [
+        { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }
+      ], throwOnError: false });
+    }
+  }
+
+
+
+
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+  window.addEventListener("load", typeset);
+  if (document.readyState === "complete") typeset();
+})();
+</script>
+</body>
+</html>
