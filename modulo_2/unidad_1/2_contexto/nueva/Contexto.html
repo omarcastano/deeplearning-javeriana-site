@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contexto · M2 U1</title>
+      <script src="https://kit.fontawesome.com/43bc24b73f.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m2.css">
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><p class="titulo_contenido">Contexto<span class="icono_momento" id="contexto"></span></p>
+<div class="separa_titulo"></div>
+<p class="btn_recurso" data-cambio="nuevo"><span class="num_recurso"><i class="fa-regular fa-file-lines"></i></span>Redes convolucionales y libro guía</p>
+<div id="recurso_1" class="contenedor_recurso">
+<p class="cuerpo_txt" data-cambio="nuevo"><span class="subtitulo_conte"></span>Bienvenidos. En el Módulo 1 vimos que una red totalmente conectada puede clasificar imágenes, pero trata cada píxel por separado. Las <strong>redes convolucionales</strong> nacieron para aprovechar la forma de las imágenes y hoy son la base de la visión por computador. Con el fin de entender a profundidad cómo funcionan, los invito a que estudiemos el libro guía del curso: “<strong>Hands-On Machine Learning with Scikit-Learn and PyTorch</strong>” del autor Aurélien Géron. Para esta unidad, la lectura obligatoria es el <strong>capítulo 12</strong>, <em>Deep Computer Vision Using Convolutional Neural Networks</em>. Allí encontrarás lo que vamos a estudiar:</p>
+<ul class="cuerpo_txt" data-cambio="nuevo">
+<li><strong>Capas convolucionales y capas de pooling:</strong> las secciones <em>Convolutional Layers</em> y <em>Pooling Layers</em>, con su implementación en PyTorch.</li>
+<li><strong>Arquitecturas conocidas:</strong> la sección <em>CNN Architectures</em> (AlexNet, GoogLeNet, ResNet, entre otras).</li>
+<li><strong>Transfer learning:</strong> las secciones <em>Using TorchVision's Pretrained Models</em> y <em>Pretrained Models for Transfer Learning</em>, y, en el capítulo 11, <em>Reusing Pretrained Layers</em>.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo">El data augmentation y Hugging Face no están en el capítulo: los veremos directamente en la Experiencia. Las secciones sobre detección de objetos y segmentación semántica del final del capítulo son opcionales para esta unidad.</p>
+<a href="https://oreilly.com/library/view/hands-on-machine-learning/9798341607972/" target="_blank" class="btn_03" rel="noopener" data-cambio="nuevo">Hands-On Machine Learning with Scikit-Learn and PyTorch</a>
+<p class="nota" data-cambio="nuevo"><a class="btn_nota"><span class="icono_nota"><i class="fa-solid fa-thumbtack"></i></span>Nota</a><strong>Es posible que para acceder al recurso tengas que iniciar sesión con tu usuario y contraseña de Javeriana Cali. </strong>Para una mejor experiencia de visualización, te recomendamos utilizar el navegador Google Chrome.</p>
+</div>
+<p class="btn_recurso"><span class="num_recurso"><i class="fa-regular fa-circle-play"></i></span>Redes convolucionales</p>
+<div id="recurso_2" class="contenedor_recurso">
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Bienvenidos. En este primer momento los invito a que observemos el siguiente video acerca de las motivaciones para el desarrollo de las redes convolucionales."><span class="subtitulo_conte"></span>Observaremos el siguiente video acerca de las motivaciones para el desarrollo de las <strong>redes convolucionales</strong>.</p>
+<div class="container"><iframe width="560" height="315" src="https://www.youtube.com/embed/kvoWenDHLcg?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" class="video" allowfullscreen="allowfullscreen"></iframe></div>
+<br><br></div><!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
+<style>
+body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}
+body.rev [data-cambio=nuevo]{--c:#1a9b6b} body.rev [data-cambio=modificado]{--c:#d98a00}
+body.rev .rev-b{position:absolute;top:-13px;right:-6px;z-index:5;font:700 11px/1 verdana,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--c);border:0;border-radius:10px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.rev .rev-b::after{content:" ▾"}
+body.rev .rev-p{display:none;position:absolute;top:10px;right:-6px;z-index:6;width:min(420px,90vw);max-height:260px;overflow:auto;background:#fffdf5;color:#222;border:2px solid var(--c);border-radius:8px;padding:10px 12px;font:13px/1.45 verdana,sans-serif;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+body.rev .rev-p b{display:block;margin-bottom:4px;color:var(--c)} body.rev .rev-p.on{display:block}
+#rev-t{display:none}
+body.rev-ok #rev-t{display:block;position:fixed;top:10px;left:10px;z-index:9;font:700 12px verdana,sans-serif;background:#2f2f2f;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+body:not(.rev) .rev-b,body:not(.rev) .rev-p{display:none!important}
+</style>
+<button id="rev-t" type="button">Ocultar marcas de cambios</button>
+<script>
+(function(){
+  if(!/[?&]revision=1/.test(location.search))return;
+  var b=document.body; b.classList.add("rev","rev-ok");
+  document.querySelectorAll("[data-cambio]").forEach(function(el){
+    var nuevo=el.getAttribute("data-cambio")==="nuevo", antes=el.getAttribute("data-antes");
+    var bt=document.createElement("button"); bt.type="button"; bt.className="rev-b";
+    bt.textContent=nuevo?"Nuevo":"Modificado";
+    var p=document.createElement("div"); p.className="rev-p";
+    p.innerHTML=nuevo?"<b>Nuevo</b>Este texto no estaba en la versión anterior."
+                     :"<b>Modificado. Antes decía:</b>"+(antes||"");
+    bt.onclick=function(e){e.preventDefault();e.stopPropagation();p.classList.toggle("on");};
+    el.appendChild(bt); el.appendChild(p);
+  });
+  var t=document.getElementById("rev-t");
+  t.onclick=function(){var on=b.classList.toggle("rev");t.textContent=on?"Ocultar marcas de cambios":"Mostrar marcas de cambios";};
+})();
+</script>
+</body></html>
