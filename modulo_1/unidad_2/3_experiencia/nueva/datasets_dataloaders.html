@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
+  .ctl label button.mmB{font:600 15px var(--text);padding:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);cursor:pointer}
+  .ctl label button.mmB:hover{border-color:var(--amber)}
   .ctl select,.ctl input[type=number]{font:600 16px var(--text);padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);width:100%}
   :root {
     --bg: #EFEADF;
@@ -390,30 +392,32 @@ train_loader = DataLoader(<span class="k">TensorDataset</span>(x_train, y_train)
 <section class="slide" data-title="Actividad: cuánta memoria">
   <div class="hd"><p class="eyebrow">Etapa 2 · El problema</p><h2>Actividad: ¿cuánta memoria hace falta?</h2></div>
   <div class="bd noclick">
-    <div class="row2 grow" style="grid-template-columns:.92fr 1.08fr;align-items:stretch;gap:22px">
-      <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:18px;line-height:1.42">Se comparan dos formas de entrenar: cargar las \(N\) muestras en memoria (como en la Unidad 1) o tener en memoria solo el batch del step actual, \(m\) muestras.</p>
-        <div class="card ctl" style="padding:8px 18px;gap:6px">
-          <label style="grid-template-columns:150px 1fr"><span>Conjunto</span>
+    <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:9px;justify-content:flex-start">
+        <p class="lead" style="font-size:17px;line-height:1.42">Se comparan dos formas de entrenar: cargar las \(N\) muestras en memoria (como en la Unidad 1) o tener en memoria solo el batch del step actual, \(m\) muestras.</p>
+        <div class="card ctl" style="padding:8px 16px;gap:6px">
+          <label style="grid-template-columns:130px 1fr"><span>Conjunto</span>
             <select id="mmPre" aria-label="Conjunto de datos">
               <option value="mnist">MNIST: dígitos 28×28, gris</option>
               <option value="fotos">Fotos: 224×224, color</option>
               <option value="imagenet" selected>ImageNet: 224×224, color</option>
               <option value="custom">Personalizado</option>
             </select></label>
-          <label style="grid-template-columns:150px 1fr"><span>\(N\) <small>número de muestras</small></span><input type="number" id="mmN" min="1" step="1" value="1281167"></label>
-          <label style="grid-template-columns:150px 1fr"><span>Valores <small>por muestra</small></span><input type="number" id="mmV" min="1" step="1" value="150528"></label>
-          <label style="grid-template-columns:150px 1fr"><span>\(m\) <small>tamaño del batch</small></span><input type="number" id="mmM" min="1" step="1" value="32"></label>
+          <label style="grid-template-columns:130px 1fr"><span>Valores <small>por muestra</small></span><input type="number" id="mmV" min="1" step="1" value="150528"></label>
+          <label style="grid-template-columns:130px 1fr"><span>\(N\) <small>número de muestras</small></span><input type="number" id="mmN" min="1" step="1" value="1281167"></label>
+          <div class="btns" style="margin-top:0"><button type="button" data-mm="N" data-f="0.1">÷10</button><button type="button" data-mm="N" data-f="0.5">÷2</button><button type="button" data-mm="N" data-f="2">×2</button><button type="button" data-mm="N" data-f="10">×10</button></div>
+          <label style="grid-template-columns:130px 1fr 56px 56px"><span>\(m\) <small>tamaño del batch</small></span><input type="number" id="mmM" min="1" step="1" value="32">
+            <button type="button" class="mmB" data-mm="M" data-f="0.5">÷2</button><button type="button" class="mmB" data-mm="M" data-f="2">×2</button></label>
         </div>
         <div class="grid2" style="gap:8px">
-          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Todo en memoria (N muestras)</div><div class="v" id="mmAll" style="font-size:24px">–</div></div>
-          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Solo el batch (m muestras)</div><div class="v" id="mmBatch" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:5px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Todas las muestras</div><div class="v" id="mmAll" style="font-size:23px">–</div></div>
+          <div class="kpi" style="padding:5px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Solo el batch</div><div class="v" id="mmBatch" style="font-size:23px">–</div></div>
         </div>
-        <p class="txt" style="font-size:16px;line-height:1.42"><b>Objetivo:</b> ver qué cabe en un computador. 1. Elige un conjunto de datos. 2. Cambia \(N\): solo crece la barra de arriba. 3. Cambia \(m\): solo cambia la de abajo.</p>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Objetivo:</b> ver qué cabe en un computador. 1. Elige un conjunto. 2. Duplica \(N\) con «×2»: se duplican los portátiles. 3. Cambia \(m\): solo cambia la barra de abajo.</p>
       </div>
-      <div class="chartbox" style="padding:12px 16px;align-self:center">
-        <div class="cap">Memoria necesaria. Cada marca del eje vale mil veces la anterior. Verde: cabe en la RAM; rojo: no cabe.</div>
-        <svg class="chart" id="mmSvg" viewBox="0 0 560 330" role="img" aria-label="Barras con la memoria necesaria para todo el conjunto y para un batch, frente a la RAM de un portátil"></svg>
+      <div class="chartbox" style="padding:10px 16px;align-self:center">
+        <div class="cap">Cada cuadro es la RAM de un portátil, 16 GB. Arriba, cuántas RAM llenarían las \(N\) muestras; abajo, cuánto de <b>una</b> RAM ocupa un batch.</div>
+        <svg class="chart" id="mmSvg" viewBox="0 0 580 330" role="img" aria-label="Cuadros que representan la RAM de un portátil: cuántos llena el conjunto de datos y qué fracción de uno ocupa un batch"></svg>
       </div>
     </div>
   </div>
@@ -837,51 +841,65 @@ val_loader   = DataLoader(val_ds, batch_size=<span class="s">256</span>)    <spa
   /* ---------- Actividad: cuánta memoria ---------- */
   (function () {
     var PRE = { mnist: [60000, 784], fotos: [100000, 150528], imagenet: [1281167, 150528] };
-    var RAM = 16e9, W = 560, ml = 24, mr = 24, lo = 3, hi = 13;
-    function X(b) { var e = Math.log10(Math.max(b, Math.pow(10, lo))); return ml + (Math.min(e, hi) - lo) / (hi - lo) * (W - ml - mr); }
+    var RAM = 16e9, MAXN = 1e10;
     function human(b) {
       var u = ["bytes", "KB", "MB", "GB", "TB", "PB"], k = 0;
       while (b >= 1000 && k < u.length - 1) { b /= 1000; k++; }
       var d = b >= 100 || k === 0 ? 0 : 1;
       return b.toFixed(d).replace(".", ",") + " " + u[k];
     }
+    function many(v) { return v >= 100 ? Math.round(v).toLocaleString("es-CO") : v.toFixed(v >= 10 ? 0 : 1).replace(".", ","); }
     function num(id) { var v = Math.floor(+$(id).value); return isFinite(v) && v >= 1 ? v : 1; }
+    function pct(f) { return f >= 0.1 ? (100 * f).toFixed(f >= 0.1 ? 0 : 1).replace(".", ",") + " %" : (100 * f < 0.01 ? "menos del 0,01 %" : (100 * f).toFixed(2).replace(".", ",") + " %"); }
     function draw() {
       var N = num("mmN"), V = num("mmV"), M = Math.min(num("mmM"), N);
-      var all = N * V * 4, bat = M * V * 4, s = "";
-      [3, 6, 9, 12].forEach(function (e, j) {
-        s += line(X(Math.pow(10, e)), 40, X(Math.pow(10, e)), 262, "var(--line)", null, 1);
-        s += text(X(Math.pow(10, e)), 286, ["1 KB", "1 MB", "1 GB", "1 TB"][j], "tk", "middle", null, 15);
-      });
-      s += line(ml, 262, W - mr, 262, MUT, null, 2);
-      function bar(y, b, label) {
-        var c = b > RAM ? COR : TEA;
-        s += text(ml, y - 10, label, "lb", "start", null, 16, 700);
-        s += rect(ml, y, Math.max(X(b) - ml, 4), 44, c, c, 1, 8, 0.9);
-        var tx = X(b) + 8, anchor = "start";
-        if (tx > W - 130) { tx = X(b) - 10; anchor = "end"; }
-        s += text(tx, y + 28, human(b), "lb", anchor, anchor === "end" ? "var(--paper)" : c, 17, 700);
+      var all = N * V * 4, bat = M * V * 4, s = "", rams = all / RAM;
+      // arriba: cuántas RAM llena el conjunto completo (un cuadro = 1, 10, 100... RAM)
+      var unit = 1; while (rams / unit > 100) unit *= 10;
+      var boxes = rams / unit, cols = 20, sz = 22, gp = 5, x0 = 14, y0 = 46, col = rams > 1 ? COR : TEA;
+      s += text(x0, 20, "Todo en memoria: " + human(all), "lb", "start", null, 17, 700);
+      s += text(566, 20, rams > 1 ? "= " + many(rams) + " portátiles" : "cabe en uno (" + pct(rams) + ")", "lb", "end", col, 17, 700);
+      if (rams <= 1) {      // cabe: una sola RAM, llenada en proporción
+        s += rect(x0, y0 + 30, 552, 40, "var(--paper-2)", MUT, 1.5, 8);
+        s += rect(x0, y0 + 30, Math.max(552 * rams, 3), 40, TEA, TEA, 1, 8, 0.9);
+        s += text(x0, y0 + 92, "0", "tk", "start", null, 14) + text(566, y0 + 92, "16 GB: la RAM completa", "tk", "end", null, 14);
       }
-      bar(82, all, "Todo en memoria");
-      bar(188, bat, "Solo un batch");
-      s += line(X(RAM), 34, X(RAM), 262, AMB, null, 2.5, "6 5");
-      s += text(X(RAM) - 6, 26, "RAM de un portátil: 16 GB", "tk", "middle", AMB, 14, 700);
+      var shown = rams <= 1 ? 0 : Math.ceil(boxes - 1e-9);
+      for (var k = 0; k < shown; k++) {
+        var x = x0 + (k % cols) * (sz + gp), y = y0 + Math.floor(k / cols) * (sz + gp), f = Math.min(1, boxes - k);
+        s += rect(x, y, sz, sz, "var(--paper-2)", MUT, 1.2, 4);
+        if (f > 0) s += rect(x, y + sz * (1 - f), sz, Math.max(sz * f, 1.2), col, col, 1, 4, 0.9);
+      }
+      if (unit > 1) s += text(x0, 196, "Aquí cada cuadro vale " + unit.toLocaleString("es-CO") + " RAM de 16 GB.", "tk", "start", COR, 14, 700);
+      // abajo: un batch dentro de una sola RAM (escala lineal)
+      var fb = Math.min(bat / RAM, 1), bw = 552, by = 252;
+      s += line(x0, 214, 566, 214, "var(--line)", null, 1.5);
+      s += text(x0, 238, "Solo un batch: " + human(bat), "lb", "start", null, 17, 700);
+      s += text(566, 238, pct(bat / RAM) + " de una RAM", "lb", "end", bat > RAM ? COR : TEA, 17, 700);
+      s += rect(x0, by, bw, 40, "var(--paper-2)", MUT, 1.5, 8);
+      s += rect(x0, by, Math.max(bw * fb, 3), 40, bat > RAM ? COR : TEA, bat > RAM ? COR : TEA, 1, 8, 0.9);
+      s += text(x0, 314, "0", "tk", "start", null, 14) + text(566, 314, "16 GB: la RAM completa", "tk", "end", null, 14);
       $("mmSvg").innerHTML = s;
       $("mmAll").textContent = human(all); $("mmAll").style.color = all > RAM ? COR : TEA;
       $("mmBatch").textContent = human(bat); $("mmBatch").style.color = bat > RAM ? COR : TEA;
+    }
+    function syncPre() {
+      var N = num("mmN"), V = num("mmV"), hit = "custom";
+      Object.keys(PRE).forEach(function (k) { if (PRE[k][0] === N && PRE[k][1] === V) hit = k; });
+      $("mmPre").value = hit;
     }
     $("mmPre").addEventListener("change", function () {
       var p = PRE[this.value]; if (!p) return;
       $("mmN").value = p[0]; $("mmV").value = p[1]; draw();
     });
-    ["mmN", "mmV"].forEach(function (id) {
-      $(id).addEventListener("input", function () {
-        var N = num("mmN"), V = num("mmV"), hit = "custom";
-        Object.keys(PRE).forEach(function (k) { if (PRE[k][0] === N && PRE[k][1] === V) hit = k; });
-        $("mmPre").value = hit; draw();
+    ["mmN", "mmV"].forEach(function (id) { $(id).addEventListener("input", function () { syncPre(); draw(); }); });
+    $("mmM").addEventListener("input", draw);
+    [].forEach.call(document.querySelectorAll("[data-mm]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-mm") === "N" ? "mmN" : "mmM", v = Math.round(num(id) * +b.getAttribute("data-f"));
+        $(id).value = Math.max(1, Math.min(MAXN, v)); syncPre(); draw();
       });
     });
-    $("mmM").addEventListener("input", draw);
     draw();
   })();
 
