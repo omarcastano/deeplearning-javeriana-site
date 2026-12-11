@@ -285,7 +285,7 @@
 <section class="slide cover" data-title="Portada">
   <svg class="chart cover-art" id="cvCover" style="opacity:.9" viewBox="0 0 720 520" role="img" aria-label="Ilustración de un filtro recorriendo una imagen"></svg>
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 1 · Componentes fundamentales</p>
+    <p class="eyebrow">Módulo 2 · Unidad 1 · Redes convolucionales · Experiencia · Parte 1</p>
     <h1>Redes neuronales <em>convolucionales</em></h1>
     <p class="lead">Cómo una red aprende a mirar imágenes: filtros que recorren la entrada y detectan patrones.</p>
     <div class="meta"><span>Deep Learning</span><span>Redes neuronales convolucionales</span></div>
@@ -320,7 +320,7 @@
       <div class="card" style="padding:14px 18px"><span class="tag t-coral">Series de tiempo</span><p style="font-size:17px">Valores ordenados, donde los vecinos se parecen.</p></div>
     </div>
     <p class="txt" style="font-size:19px;line-height:1.5;color:var(--muted)">Lo común es que los datos tienen <b>estructura local</b>: los valores cercanos se relacionan. Esta sesión usa las <b>imágenes</b> para explicar la idea, que se extiende a los demás.</p>
-    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Por qué importa</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">En una tabla, cada columna es una variable con significado propio y se puede cambiar el orden de las columnas sin perder información. En una imagen, un video o un audio no: el significado está en <b>qué valores quedan al lado de cuáles</b>. Una red densa recibe los valores como una lista sin orden; una red convolucional aprovecha esa vecindad. Lo que cambia es el tipo de capa, no el entrenamiento: sigue siendo forward, pérdida, backward y step.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Por qué importa</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">En una tabla, cada columna es una variable con significado propio y se puede cambiar el orden de las columnas sin perder información. En una imagen, un video o un audio no: el significado está en <b>qué valores quedan al lado de cuáles</b>. Una red densa recibe los valores como una lista sin orden; una red convolucional aprovecha esa vecindad. Lo que cambia es el tipo de capa, no el entrenamiento: sigue siendo forward, loss, backward y step.</p></div>
   </div>
 </section>
 
@@ -349,15 +349,15 @@
     <p class="lead" style="font-size:20px">Como una imagen es una matriz de píxeles, una red densa tendría que conectar cada neurona con todos ellos. Con tantas entradas ese diseño se vuelve un problema.</p></div>
   <div class="bd">
     <div class="eq"><div class="lbl">Conexiones de una capa densa</div>
-      <div class="math">\[ \text{pesos} = (H \cdot W \cdot C)\,M + (L-1)\,M\cdot M + M\cdot S \]</div>
+      <div class="math">\[ \text{pesos} = (H \cdot W \cdot C)\,n + (n_{\text{capas}}-1)\,n\cdot n + n\cdot n_{\text{clases}} \]</div>
       <div style="font-size:18px;line-height:1.45;margin-top:6px;text-align:left">
         <div style="margin-bottom:3px">\(H\) y \(W\): el alto y el ancho de la imagen, en píxeles.</div>
         <div style="margin-bottom:3px">\(C\): los canales de la imagen (uno en gris, tres en color).</div>
-        <div>\(L\) capas ocultas de \(M\) neuronas cada una: la primera se conecta con las \(H\cdot W\cdot C\) entradas, y cada una de las otras \(L-1\) con las \(M\) de la capa anterior.</div>
-      <div style="margin-top:3px">\(S\): las neuronas de la capa de salida. Cada conexión es un peso (los sesgos se suman aparte).</div></div></div>
+        <div>\(n_{\text{capas}}\) capas ocultas de \(n\) neuronas cada una: la primera se conecta con las \(H\cdot W\cdot C\) entradas, y cada una de las otras \(n_{\text{capas}}-1\) con las \(n\) de la capa anterior.</div>
+      <div style="margin-top:3px">\(n_{\text{clases}}\): las neuronas de la capa de salida (una por clase). Cada conexión es un peso (los sesgos se suman aparte).</div></div></div>
     <div class="grid3">
-      <div class="card" style="padding:14px 20px"><span class="tag t-coral">Demasiados pesos</span><p style="font-size:18px">Crecen con el cuadrado del tamaño de la imagen: son costosos de entrenar y se sobreajustan.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Se pierde la vecindad</span><p style="font-size:18px">Al aplanar (<i>flatten</i>) la imagen en un vector, la red no sabe qué píxeles estaban juntos.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-coral">Demasiados pesos</span><p style="font-size:18px">Crecen con el cuadrado del tamaño de la imagen: son costosos de entrenar y favorecen el overfitting.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Se pierde la vecindad</span><p style="font-size:18px">Al aplicar <i>flatten</i> a la imagen en un vector, la red no sabe qué píxeles estaban juntos.</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Sin tolerancia</span><p style="font-size:18px">Si el objeto se mueve un poco, las entradas cambian y hay que aprenderlo de nuevo.</p></div>
     </div>
   </div>
@@ -368,16 +368,16 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:17px;line-height:1.45">Usa la ecuación anterior con una capa de salida de \(S=10\) neuronas. Se cuentan solo los pesos entre capas.</p>
+        <p class="lead" style="font-size:17px;line-height:1.45">Usa la ecuación anterior con una capa de salida de \(n_{\text{clases}}=10\) neuronas. Se cuentan solo los pesos entre capas.</p>
         <div class="card ctl" style="padding:8px 18px;gap:4px">
           <label style="grid-template-columns:150px 1fr 50px"><span>\(H\) <small>alto de la imagen</small></span><input type="range" id="dnH" min="8" max="256" step="8" value="32"><output id="dnOH">32</output></label>
           <label style="grid-template-columns:150px 1fr 50px"><span>\(W\) <small>ancho de la imagen</small></span><input type="range" id="dnW" min="8" max="256" step="8" value="32"><output id="dnOW">32</output></label>
           <label style="grid-template-columns:150px 1fr 50px"><span>\(C\) <small>canales</small></span><input type="range" id="dnC" min="1" max="3" step="2" value="3"><output id="dnOC">3</output></label>
-          <label style="grid-template-columns:150px 1fr 50px"><span>\(L\) <small>capas ocultas</small></span><input type="range" id="dnL" min="1" max="6" step="1" value="2"><output id="dnOL">2</output></label>
-          <label style="grid-template-columns:150px 1fr 50px"><span>\(M\) <small>neuronas por capa</small></span><input type="range" id="dnM" min="16" max="512" step="16" value="128"><output id="dnOM">128</output></label>
+          <label style="grid-template-columns:150px 1fr 50px"><span>\(n_{\text{capas}}\) <small>capas ocultas</small></span><input type="range" id="dnL" min="1" max="6" step="1" value="2"><output id="dnOL">2</output></label>
+          <label style="grid-template-columns:150px 1fr 50px"><span>\(n\) <small>neuronas por capa</small></span><input type="range" id="dnM" min="16" max="512" step="16" value="128"><output id="dnOM">128</output></label>
           <div class="btns"><button type="button" id="dnPlay">▶ Agrandar imagen</button><button type="button" id="dnReset">Reiniciar</button></div>
         </div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Objetivo:</b> ver qué hace crecer el número de pesos. <b>1.</b> Pulsa «Agrandar imagen». <b>2.</b> Sube \(L\) y \(M\) y observa la barra roja. <b>3.</b> Compara con la barra verde: una capa convolucional con \(M\) filtros de \(3\times3\), que no depende de \(H\) ni de \(W\).</p>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Objetivo:</b> ver qué hace crecer el número de pesos. <b>1.</b> Pulsa «Agrandar imagen». <b>2.</b> Sube \(n_{\text{capas}}\) y \(n\) y observa la barra roja. <b>3.</b> Compara con la barra verde: una capa convolucional con \(K = n\) filtros de \(3\times3\), que no depende de \(H\) ni de \(W\).</p>
       </div>
       <div class="chartbox" style="padding:12px 16px;align-self:center">
         <div class="cap">Número de pesos en escala logarítmica: cada marca vale 100 veces la anterior.</div>
@@ -387,9 +387,9 @@
   </div>
 </section>
 
-<section class="slide" data-title="Aplanar una imagen">
-  <div class="hd"><p class="eyebrow">Etapa 1 · Datos y problema</p><h2>Qué pasa al aplanar una imagen</h2>
-    <p class="lead" style="font-size:20px">Para dársela a una red densa, la imagen (una matriz) debe convertirse en un vector: se <b>aplana</b> poniendo las filas una detrás de otra.</p></div>
+<section class="slide" data-title="Flatten de una imagen">
+  <div class="hd"><p class="eyebrow">Etapa 1 · Datos y problema</p><h2>Qué pasa al aplicar flatten a una imagen</h2>
+    <p class="lead" style="font-size:20px">Para dársela a una red densa, la imagen (una matriz) debe convertirse en un vector con <b>flatten</b>, que pone las filas una detrás de otra.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1fr 1fr;align-items:center;gap:24px">
       <div class="col" style="gap:12px">
@@ -398,8 +398,8 @@
         <div class="card" style="padding:14px 20px"><span class="tag t-teal">Qué se necesita</span><p style="font-size:17px;line-height:1.5">Una capa que mire <b>parches pequeños</b> de la imagen conservando su forma de cuadrícula y que reutilice los mismos pesos.</p></div>
       </div>
       <div class="chartbox" style="padding:12px 16px;align-self:center">
-        <div class="cap">Una matriz de \(4\times4\) aplanada: los vecinos de arriba y abajo (ámbar) quedan a 4 posiciones de distancia.</div>
-        <svg class="chart" id="cvFlat" viewBox="0 0 560 300" role="img" aria-label="Matriz aplanada en un vector"></svg>
+        <div class="cap">Una matriz de \(4\times4\) después del flatten: los vecinos de arriba y abajo (ámbar) quedan a 4 posiciones de distancia.</div>
+        <svg class="chart" id="cvFlat" viewBox="0 0 560 300" role="img" aria-label="Matriz convertida en un vector con flatten"></svg>
       </div>
     </div>
   </div>
@@ -419,7 +419,7 @@
         <svg class="chart" id="cvIdea" style="max-height:150px" viewBox="0 0 560 290" role="img" aria-label="Un mismo filtro aplicado a dos parches de la entrada"></svg>
       </div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">La propuesta</span><p style="font-size:16px;line-height:1.45;color:var(--fg);margin-top:2px">De aquí sale el <b>filtro</b>: una cuadrícula pequeña de pesos que se desliza por la imagen y funciona como un <b>detector de patrones</b>. En cada posición mira solo su parche (<b>conexión local</b>), siempre con los mismos pesos (<b>pesos compartidos</b>), y entrega un valor que dice cuánto se parece el parche al patrón. Todos esos valores forman un mapa que muestra <b>dónde aparece</b> el patrón. Con varios filtros se extraen varios patrones, y apilando capas se combinan en patrones más complejos. Es una <b>intuición</b>, no una demostración: funciona porque las imágenes reales cumplen esas propiedades.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">La propuesta</span><p style="font-size:16px;line-height:1.45;color:var(--fg);margin-top:2px">De aquí sale el <b>filtro</b>: una cuadrícula pequeña de pesos que se desliza por la imagen y funciona como un <b>detector de patrones</b>. En cada posición mira solo su parche (<b>conexión local</b>), siempre con los mismos pesos (<b>pesos compartidos</b>), y entrega un valor que dice cuánto se parece el parche al patrón. Todos esos valores forman un feature map que muestra <b>dónde aparece</b> el patrón. Con varios filtros se extraen varios patrones, y apilando capas se combinan en patrones más complejos. Es una <b>intuición</b>, no una demostración: funciona porque las imágenes reales cumplen esas propiedades.</p></div>
   </div>
 </section>
 
@@ -539,7 +539,7 @@
         <div class="eq" style="padding:10px 16px"><div class="lbl">Convolución</div>
           <div class="math" style="font-size:22px">\[ o_{i,j} = w_0 + \sum_{a}\sum_{b} w_{a,b}\; x_{i+a,\,j+b} \]</div>
           <div style="font-size:16px;line-height:1.4;margin-top:2px;text-align:left">
-            \(x\): la entrada. \(w_{a,b}\): los pesos del <b>filtro</b> (una cuadrícula pequeña). \(w_0\): el sesgo (aquí vale 0). \(o_{i,j}\): el valor de la salida, que se guarda en el <b>mapa de características</b>.
+            \(x\): la entrada. \(w_{a,b}\): los pesos del <b>filtro</b> (una cuadrícula pequeña). \(w_0\): el sesgo (aquí vale 0). \(o_{i,j}\): el valor de la salida, que se guarda en el <b>feature map</b>.
           </div></div>
         <div class="card ctl" style="padding:8px 16px;gap:6px">
           <div class="btns"><button type="button" id="cvF0" class="on">Borde vertical</button><button type="button" id="cvF1">Borde horizontal</button><button type="button" id="cvF2">Suavizado</button></div>
@@ -553,7 +553,7 @@
       </div>
       <div class="col" style="gap:10px;align-self:center"><div class="chartbox" style="padding:12px 16px">
         <div class="cap">En cada posición se multiplica el parche por el filtro y se suma. Azul: valor positivo; rojo: negativo; ámbar: posición actual.</div>
-        <svg class="chart" id="cvSvg" viewBox="0 0 560 300" role="img" aria-label="Entrada, filtro y mapa de características"></svg>
+        <svg class="chart" id="cvSvg" viewBox="0 0 560 300" role="img" aria-label="Entrada, filtro y feature map"></svg>
       </div><p class="txt" style="font-size:16px;line-height:1.45"><b>Observa:</b> los bordes dan valores grandes solo donde el patrón coincide con el filtro. El suavizado calcula el promedio de los 9 vecinos, así que no detecta bordes: entrega una versión borrosa de la imagen.</p></div>
     </div>
   </div>
@@ -585,14 +585,14 @@
       <div class="col" style="gap:10px">
         <div class="eq" style="padding:10px 16px"><div class="lbl">Actualización de un peso del filtro</div>
           <div class="math" style="font-size:23px">\[ w_{a,b} \leftarrow w_{a,b} - \eta\,\nabla_{w_{a,b}} L \]</div>
-          <div style="font-size:16px;line-height:1.4;margin-top:2px;text-align:left">\(w_{a,b}\): un peso del filtro (en la figura, \(w_1,\dots,w_9\)). \(\eta\): tasa de aprendizaje. \(\nabla_{w_{a,b}}L\): la parte del gradiente de ese peso.</div></div>
+          <div style="font-size:16px;line-height:1.4;margin-top:2px;text-align:left">\(w_{a,b}\): un peso del filtro (en la figura, \(w_1,\dots,w_9\)). \(\eta\): learning rate. \(\nabla_{w_{a,b}}L\): la parte del gradiente de ese peso.</div></div>
       </div>
       <div class="chartbox" style="padding:12px 16px;align-self:center">
         <div class="cap">Ahora el filtro no tiene números fijos: tiene nueve parámetros por aprender.</div>
         <svg class="chart" id="cvAdapt" style="max-height:160px" viewBox="0 0 560 270" role="img" aria-label="Imagen convolucionada con un filtro de parámetros w1 a w9"></svg>
       </div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-teal">El cambio de enfoque</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Ya no es una persona quien elige los números del filtro. Los pesos empiezan con valores al azar, se calcula la pérdida y, con el gradiente, cada peso se mueve en la dirección que la reduce. Tras muchas iteraciones el filtro detecta lo que sirve para la tarea, que puede ser un borde u otro patrón. Como el filtro se reutiliza en todas las posiciones, el gradiente de cada peso reúne lo ocurrido en todas ellas. Así se aprenden patrones de <b>bajo nivel</b> (líneas, esquinas, bordes) y de <b>alto nivel</b> (rostros, formas) que nadie sabría escribir a mano.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-teal">El cambio de enfoque</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Ya no es una persona quien elige los números del filtro. Los pesos empiezan con valores al azar, se calcula la loss y, con el gradiente, cada peso se mueve en la dirección que la reduce. Tras muchas iteraciones el filtro detecta lo que sirve para la tarea, que puede ser un borde u otro patrón. Como el filtro se reutiliza en todas las posiciones, el gradiente de cada peso reúne lo ocurrido en todas ellas. Así se aprenden patrones de <b>bajo nivel</b> (líneas, esquinas, bordes) y de <b>alto nivel</b> (rostros, formas) que nadie sabría escribir a mano.</p></div>
   </div>
 </section>
 
@@ -603,8 +603,8 @@
     <div class="grid3" style="gap:14px">
       <div class="card" style="padding:12px 18px"><span class="tag t-teal">1 · Filtro</span><p style="font-size:17px;line-height:1.45">Una cuadrícula pequeña de pesos que funciona como detector de un patrón.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-teal">2 · Convolución</span><p style="font-size:17px;line-height:1.45">El filtro se desliza por la imagen; en cada posición multiplica y suma.</p></div>
-      <div class="card" style="padding:12px 18px"><span class="tag t-teal">3 · Mapa de características</span><p style="font-size:17px;line-height:1.45">Los valores de salida muestran dónde aparece el patrón y con qué fuerza.</p></div>
-      <div class="card" style="padding:12px 18px"><span class="tag t-indigo">4 · Varios filtros</span><p style="font-size:17px;line-height:1.45">Cada filtro extrae un patrón distinto: \(K\) filtros dan \(K\) mapas.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-teal">3 · Feature map</span><p style="font-size:17px;line-height:1.45">Los valores de salida muestran dónde aparece el patrón y con qué fuerza.</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-indigo">4 · Varios filtros</span><p style="font-size:17px;line-height:1.45">Cada filtro extrae un patrón distinto: \(K\) filtros dan \(K\) feature maps.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-indigo">5 · Filtros aprendidos</span><p style="font-size:17px;line-height:1.45">Sus pesos son parámetros que se entrenan con el gradiente; nadie los diseña a mano.</p></div>
       <div class="card" style="padding:12px 18px;background:var(--amber-soft)"><span class="tag t-amber">6 · La pregunta</span><p style="font-size:17px;line-height:1.45;color:var(--fg)">¿Cómo se convierte todo esto en una <b>red neuronal</b>?</p></div>
     </div>
@@ -665,7 +665,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:17px;line-height:1.45">La salida de una capa (sus \(K\) mapas) es la entrada de la siguiente. Apilar capas convolucionales ya es una <b>red neuronal convolucional</b>.</p>
+        <p class="lead" style="font-size:17px;line-height:1.45">La salida de una capa (sus \(K\) feature maps) es la entrada de la siguiente. Apilar capas convolucionales ya es una <b>red neuronal convolucional</b>.</p>
         <div class="card ctl" style="padding:8px 16px;gap:6px">
           <div class="btns"><button type="button" id="cnMinus">− capa</button><button type="button" id="cnPlus">+ capa</button><button type="button" id="cnPlay">▶ Animar</button></div>
         </div>
@@ -677,7 +677,7 @@
       </div>
       <div class="col" style="gap:8px;align-self:center">
         <div class="chartbox" style="padding:10px 14px">
-          <div class="cap">Cada bloque es una capa: convolución con sus filtros y activación. Cada cuadro apilado es un mapa de características.</div>
+          <div class="cap">Cada bloque es una capa: convolución con sus filtros y activación. Cada cuadro apilado es un feature map.</div>
           <svg class="chart" id="cnSvg" viewBox="0 0 640 270" role="img" aria-label="Red formada por capas convolucionales apiladas"></svg>
         </div>
         <p class="txt" style="font-size:15px;line-height:1.4"><b>Qué se ve:</b> las primeras capas detectan patrones simples; cada capa siguiente combina los de la anterior en patrones más complejos. Los filtros de cada capa se aprenden, y cada capa suele tener más filtros que la anterior.</p>
@@ -691,9 +691,9 @@
     <p class="lead" style="font-size:20px">Una red solo de convoluciones ya extrae patrones, pero al usarla aparecen tres preguntas. Cada una se resuelve con una pieza que se ve a continuación.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:14px">
-      <div class="card" style="padding:14px 18px"><span class="tag t-amber">¿Cuánto mide la salida?</span><p style="font-size:17px;line-height:1.5">Cada convolución sin relleno encoge el mapa, y el filtro siempre avanza de a un píxel. El <b>padding</b> y el <b>stride</b> permiten decidir cuánto mide la salida de cada capa, y el padding evita que la convolución encoja la imagen sin querer.</p></div>
+      <div class="card" style="padding:14px 18px"><span class="tag t-amber">¿Cuánto mide la salida?</span><p style="font-size:17px;line-height:1.5">Cada convolución sin padding encoge el feature map, y el filtro siempre avanza de a un píxel. El <b>padding</b> y el <b>stride</b> permiten decidir cuánto mide la salida de cada capa, y el padding evita que la convolución encoja la imagen sin querer.</p></div>
       <div class="card" style="padding:14px 18px"><span class="tag t-teal">¿Cómo se resume?</span><p style="font-size:17px;line-height:1.5">Después de detectar patrones conviene reducir el tamaño y quedarse con lo esencial, para gastar menos cálculo y tolerar pequeños desplazamientos: el <b>pooling</b>, que encoge a propósito.</p></div>
-      <div class="card" style="padding:14px 18px"><span class="tag t-indigo">¿Cómo se responde?</span><p style="font-size:17px;line-height:1.5">Al final hay que convertir los mapas en una respuesta, como una clase o un valor. Se aplana el último mapa y se usan capas densas: la <b>arquitectura completa</b>.</p></div>
+      <div class="card" style="padding:14px 18px"><span class="tag t-indigo">¿Cómo se responde?</span><p style="font-size:17px;line-height:1.5">Al final hay que convertir los feature maps en una respuesta, como una clase o un valor. Se aplica flatten al último feature map y se usan capas densas: la <b>arquitectura completa</b>.</p></div>
     </div>
     <div class="card" style="padding:12px 22px"><span class="tag t-amber">Lo que sigue</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px"><b>Etapa 4:</b> padding y stride. <b>Etapa 5:</b> la capa convolucional completa (sesgo, activación y varios filtros). <b>Etapa 6:</b> pooling. <b>Etapa 7:</b> la arquitectura completa. <b>Etapa 8:</b> cuántos parámetros hay y cómo se entrenan. <i>Padding y pooling parecen opuestos, pero no lo son: se aclara en la etapa 6.</i></p></div>
   </div>
@@ -720,7 +720,7 @@
 </section>
 
 <section class="slide" data-title="Padding">
-  <div class="hd"><p class="eyebrow">Etapa 4 · Padding y stride</p><h2>Relleno (padding): rodear la entrada con ceros</h2>
+  <div class="hd"><p class="eyebrow">Etapa 4 · Padding y stride</p><h2>Padding: rodear la entrada con ceros</h2>
     <p class="lead" style="font-size:20px">Una alternativa es <b>rellenar</b> la imagen para que el resultado de la convolución tenga el mismo tamaño que la original. El <b>padding</b> \(p\) añade \(p\) filas y columnas de ceros alrededor.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:center;gap:24px">
@@ -740,17 +740,17 @@
 
 <section class="slide" data-title="Valid y same">
   <div class="hd"><p class="eyebrow">Etapa 4 · Padding y stride</p><h2>Dos opciones habituales: valid y same</h2>
-    <p class="lead" style="font-size:20px">En la práctica no se elige \(p\) número por número: se usan dos opciones relacionadas con la cantidad de relleno.</p></div>
+    <p class="lead" style="font-size:20px">En la práctica no se elige \(p\) número por número: se usan dos opciones relacionadas con la cantidad de padding.</p></div>
   <div class="bd">
     <table>
-      <thead><tr><th>Opción</th><th>Relleno</th><th>Tamaño de la salida</th><th>Consecuencia</th></tr></thead>
+      <thead><tr><th>Opción</th><th>Padding</th><th>Tamaño de la salida</th><th>Consecuencia</th></tr></thead>
       <tbody>
         <tr><td>Valid</td><td>Ninguno: \(p=0\)</td><td>\(H-f+1\) por \(W-f+1\) (más pequeña)</td><td>El resultado tiene pérdida de información.</td></tr>
         <tr><td>Same</td><td>El necesario: \(p=\tfrac{f-1}{2}\)</td><td>\(H\) por \(W\) (igual a la entrada)</td><td>La salida conserva el tamaño original.</td></tr>
       </tbody>
     </table>
-    <div class="card" style="padding:14px 20px"><span class="tag t-amber">Hiperparámetro</span><p style="font-size:18px">El relleno se elige <b>antes de entrenar</b>, no se aprende: es un hiperparámetro. Falta otro: de cuánto en cuánto se mueve el filtro.</p></div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Cuál elegir</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px"><b>Valid</b> es más simple y encoge la imagen en cada capa, lo que a veces se busca. <b>Same</b> conserva el tamaño, lo que facilita apilar muchas capas sin que la imagen desaparezca. El padding no busca agrandar la imagen: solo compensa lo que la convolución le quita. En ambos casos el relleno se decide antes de entrenar.</p></div>
+    <div class="card" style="padding:14px 20px"><span class="tag t-amber">Hiperparámetro</span><p style="font-size:18px">El padding se elige <b>antes de entrenar</b>, no se aprende: es un hiperparámetro. Falta otro: de cuánto en cuánto se mueve el filtro.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Cuál elegir</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px"><b>Valid</b> es más simple y encoge la imagen en cada capa, lo que a veces se busca. <b>Same</b> conserva el tamaño, lo que facilita apilar muchas capas sin que la imagen desaparezca. El padding no busca agrandar la imagen: solo compensa lo que la convolución le quita. En ambos casos el padding se decide antes de entrenar.</p></div>
   </div>
 </section>
 
@@ -828,15 +828,15 @@
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:center;gap:24px">
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:14px 20px"><span class="tag t-amber">Filtros</span><p style="font-size:18px">A la entrada se le aplican, <b>de forma independiente</b>, tantas convoluciones como filtros: \(K\) filtros dan \(K\) mapas.</p></div>
+        <div class="card" style="padding:14px 20px"><span class="tag t-amber">Filtros</span><p style="font-size:18px">A la entrada se le aplican, <b>de forma independiente</b>, tantas convoluciones como filtros: \(K\) filtros dan \(K\) feature maps.</p></div>
         <div class="card" style="padding:14px 20px"><span class="tag t-teal">Canales</span><p style="font-size:18px">Si la entrada tiene \(C\) canales, cada filtro tiene \(C\) capas de pesos y <b>mira todos los canales</b>.</p></div>
       </div>
       <div class="chartbox" style="padding:12px 16px;align-self:center">
-        <div class="cap">Una capa convolucional: entrada con \(C\) canales, \(K\) filtros y \(K\) mapas de salida.</div>
-        <svg class="chart" id="cvChan" style="max-height:185px" viewBox="0 0 600 300" role="img" aria-label="Entrada con canales, filtros y mapas de salida"></svg>
+        <div class="cap">Una capa convolucional: entrada con \(C\) canales, \(K\) filtros y \(K\) feature maps de salida.</div>
+        <svg class="chart" id="cvChan" style="max-height:185px" viewBox="0 0 600 300" role="img" aria-label="Entrada con canales, filtros y feature maps de salida"></svg>
       </div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-teal">Ejemplo</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Una capa con 7 filtros de \(3\times3\) aplica 7 convoluciones independientes a la misma entrada y obtiene 7 mapas. Cada filtro tiene sus propios pesos, así que puede aprender un patrón distinto: uno puede especializarse en bordes verticales y otro en esquinas. <i>Los \(K\) mapas son los canales de la salida, así que las capas se pueden apilar.</i></p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-teal">Ejemplo</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Una capa con 7 filtros de \(3\times3\) aplica 7 convoluciones independientes a la misma entrada y obtiene 7 feature maps. Cada filtro tiene sus propios pesos, así que puede aprender un patrón distinto: uno puede especializarse en bordes verticales y otro en esquinas. <i>Los \(K\) feature maps son los canales de la salida, así que las capas se pueden apilar.</i></p></div>
   </div>
 </section>
 
@@ -851,14 +851,14 @@
     <div class="grid3">
       <div class="card" style="padding:12px 18px"><span class="tag t-indigo">Tamaño</span><p style="font-size:17px">\(o=\lfloor (5+0-3)/1\rfloor+1=3\), así que la salida es \(3\times3\times7\).</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-amber">Parámetros</span><p style="font-size:17px">Cada filtro tiene 9 pesos y un sesgo: \(7\,(3\cdot3+1)=70\) parámetros.</p></div>
-      <div class="card" style="padding:12px 18px"><span class="tag t-teal">Siguiente capa</span><p style="font-size:17px">Esos 7 mapas son la entrada de la siguiente capa, que tendrá \(C=7\).</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-teal">Siguiente capa</span><p style="font-size:17px">Esos 7 feature maps son la entrada de la siguiente capa, que tendrá \(C=7\).</p></div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="Pooling">
   <div class="hd"><p class="eyebrow">Etapa 6 · Pooling</p><h2>Pooling: resumir cada región en un solo valor</h2>
-    <p class="lead" style="font-size:20px">El <b>pooling</b> reduce el tamaño de la representación para acelerar el cálculo y hacer las características más robustas. Recorre el mapa con una ventana y entrega un valor por región.</p></div>
+    <p class="lead" style="font-size:20px">El <b>pooling</b> reduce el tamaño de la representación para acelerar el cálculo y hacer las características más robustas. Recorre el feature map con una ventana y entrega un valor por región.</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:center;gap:24px">
       <div class="col" style="gap:12px">
@@ -872,7 +872,7 @@
         <svg class="chart" id="cvPool" style="max-height:185px" viewBox="0 0 560 270" role="img" aria-label="Max pooling y average pooling sobre una cuadrícula de 4 por 4"></svg>
       </div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-teal">Cómo se calcula</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Con \(f=s=2\) el mapa se divide en regiones de \(2\times2\) que no se solapan y cada región se reemplaza por un valor. El máximo conserva la respuesta más fuerte: si el patrón apareció en la región, se mantiene aunque cambie un poco de lugar. Un mapa de \(4\times4\) queda de \(2\times2\); con \(K\) canales, siguen siendo \(K\). A diferencia del padding, que evita una pérdida no deseada, el pooling reduce a propósito.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-teal">Cómo se calcula</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Con \(f=s=2\) el feature map se divide en regiones de \(2\times2\) que no se solapan y cada región se reemplaza por un valor. El máximo conserva la respuesta más fuerte: si el patrón apareció en la región, se mantiene aunque cambie un poco de lugar. Un feature map de \(4\times4\) queda de \(2\times2\); con \(K\) canales, siguen siendo \(K\). A diferencia del padding, que evita una loss no deseada, el pooling reduce a propósito.</p></div>
   </div>
 </section>
 
@@ -885,12 +885,12 @@
       <thead><tr><th>Pregunta</th><th>Padding</th><th>Pooling</th></tr></thead>
       <tbody>
         <tr><td>¿Para qué sirve?</td><td>Evitar que la convolución encoja la imagen sin que lo hayamos decidido, y no perder los bordes.</td><td>Reducir el tamaño a propósito, quedándose con lo esencial.</td></tr>
-        <tr><td>¿Cuándo actúa?</td><td>Antes de la convolución: rodea la entrada con ceros.</td><td>Después de la convolución: resume un mapa que ya detectó patrones.</td></tr>
+        <tr><td>¿Cuándo actúa?</td><td>Antes de la convolución: rodea la entrada con ceros.</td><td>Después de la convolución: resume un feature map que ya detectó patrones.</td></tr>
         <tr><td>¿Cambia el tamaño?</td><td>No lo agranda: solo compensa lo que la convolución quita.</td><td>Sí, en una cantidad conocida (con \(f=s=2\), a la mitad).</td></tr>
         <tr><td>¿Qué pasa con la información?</td><td>Protege la de los bordes.</td><td>Descarta detalle y conserva lo más fuerte.</td></tr>
       </tbody>
     </table>
-    <div class="card" style="padding:12px 22px"><span class="tag t-amber">La idea clave</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">La convolución encoge la imagen <b>por accidente</b>, y eso es difícil de controlar. El padding quita ese efecto, de modo que el único que cambia el tamaño es el pooling, que lo hace <b>a propósito y en una cantidad conocida</b>. Una evita una pérdida; la otra la busca.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-amber">La idea clave</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">La convolución encoge la imagen <b>por accidente</b>, y eso es difícil de controlar. El padding quita ese efecto, de modo que el único que cambia el tamaño es el pooling, que lo hace <b>a propósito y en una cantidad conocida</b>. Una evita una loss; la otra la busca.</p></div>
   </div>
 </section>
 
@@ -899,7 +899,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.8fr 1.2fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:17px;line-height:1.45">Una red con dos bloques: convolución de \(3\times3\) y pooling de \(2\times2\), dos veces. Mira cuánto mide el mapa en cada paso.</p>
+        <p class="lead" style="font-size:17px;line-height:1.45">Una red con dos bloques: convolución de \(3\times3\) y pooling de \(2\times2\), dos veces. Mira cuánto mide el feature map en cada paso.</p>
         <div class="card ctl" style="padding:8px 16px;gap:6px">
           <label style="grid-template-columns:90px 1fr 46px"><span>\(H\) <small>alto</small></span><input type="range" id="pjH" min="16" max="64" step="8" value="32"><output id="pjOH">32</output></label>
           <label style="grid-template-columns:90px 1fr 46px"><span>\(W\) <small>ancho</small></span><input type="range" id="pjW" min="16" max="64" step="8" value="32"><output id="pjOW">32</output></label>
@@ -914,7 +914,7 @@
       <div class="col" style="gap:8px;align-self:center">
         <div class="chartbox" style="padding:10px 14px">
           <div class="cap">Rojo: encoge sin que lo pidamos. Verde: encoge a propósito. Gris: no cambia.</div>
-          <svg class="chart" id="pjSvg" viewBox="0 0 640 260" role="img" aria-label="Tamaño del mapa en cada paso con y sin padding"></svg>
+          <svg class="chart" id="pjSvg" viewBox="0 0 640 260" role="img" aria-label="Tamaño del feature map en cada paso con y sin padding"></svg>
         </div>
         <p class="txt" style="font-size:15px;line-height:1.4"><b>Qué se ve:</b> con padding, el tamaño final es predecible: el pooling lo divide a la mitad en cada bloque. Sin padding, cada convolución además se come los bordes, y el resultado es más difícil de planear.</p>
       </div>
@@ -946,7 +946,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.85fr 1.15fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:17px;line-height:1.45">Ahora que tenemos todas las piezas del extractor (convolución, padding, stride, pooling y capas apiladas), nos falta el <b>final</b>: convertir los \(K\) mapas que salen en una <b>respuesta</b>. Esa parte es el clasificador.</p>
+        <p class="lead" style="font-size:17px;line-height:1.45">Ahora que tenemos todas las piezas del extractor (convolución, padding, stride, pooling y capas apiladas), nos falta el <b>final</b>: convertir los \(K\) feature maps que salen en una <b>respuesta</b>. Esa parte es el clasificador.</p>
         <div class="card ctl" style="padding:8px 16px;gap:6px">
           <div class="btns"><button type="button" id="clPrev">← Anterior</button><button type="button" id="clNext">Siguiente →</button><button type="button" id="clPlay">▶ Animar</button></div>
         </div>
@@ -954,8 +954,8 @@
       </div>
       <div class="col" style="gap:8px;align-self:center">
         <div class="chartbox" style="padding:10px 14px">
-          <div class="cap">Cada color es un mapa de características. Se despliegan en un vector, pasan por una capa densa y salen como respuesta.</div>
-          <svg class="chart" id="clSvg" viewBox="0 0 600 290" role="img" aria-label="De los mapas finales a la respuesta de la red"></svg>
+          <div class="cap">Cada color es un feature map. Se despliegan en un vector, pasan por una capa densa y salen como respuesta.</div>
+          <svg class="chart" id="clSvg" viewBox="0 0 600 290" role="img" aria-label="De los feature maps finales a la respuesta de la red"></svg>
         </div>
         <p class="txt" style="font-size:15px;line-height:1.45"><b>Por qué una capa densa:</b> una neurona densa mira <b>todos</b> los patrones detectados en toda la imagen a la vez. Esa visión global es la que permite decidir qué combinación de patrones significa «esta clase» o «este valor», algo que un filtro pequeño, que solo ve un parche, no puede hacer. <i>Con el clasificador, la red queda completa: a continuación se ve de punta a punta.</i></p>
       </div>
@@ -1023,13 +1023,13 @@
     <div class="cycle">
       <div class="card"><span class="n">1</span><h3>Forward</h3><p>La imagen pasa por convoluciones, activaciones, pooling y capas densas hasta la predicción \(\hat{y}\).</p></div>
       <div class="link">→</div>
-      <div class="card"><span class="n">2</span><h3>Pérdida</h3><p>Se mide el error con la misma pérdida \(L\) de siempre.</p></div>
+      <div class="card"><span class="n">2</span><h3>Loss</h3><p>Se mide el error con la misma loss \(L\) de siempre.</p></div>
       <div class="link">→</div>
       <div class="card"><span class="n">3</span><h3>Backward</h3><p>El gradiente de un peso del filtro reúne la contribución de todas sus posiciones.</p></div>
       <div class="link">→</div>
       <div class="card"><span class="n">4</span><h3>Step</h3><p>El optimizador actualiza los pesos con \(\eta\) y \(\nabla L\); los filtros se ajustan solos.</p></div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Detalle del backward</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Como un mismo peso se usa en todas las posiciones, su gradiente es la suma de las contribuciones de cada posición. En el max pooling, el gradiente pasa solo a la posición que tuvo el valor máximo; en el average pooling se reparte por igual. Al repetirlo con muchos batches, cada filtro termina detectando el patrón que más ayuda a reducir la pérdida.</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Detalle del backward</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Como un mismo peso se usa en todas las posiciones, su gradiente es la suma de las contribuciones de cada posición. En el max pooling, el gradiente pasa solo a la posición que tuvo el valor máximo; en el average pooling se reparte por igual. Al repetirlo con muchos batches, cada filtro termina detectando el patrón que más ayuda a reducir la loss.</p></div>
   </div>
 </section>
 
@@ -1038,7 +1038,7 @@
   <div class="bd">
     <div class="agenda">
       <div class="ag"><span class="n">1</span><div><b>Datos y problema</b><span>Una imagen es una matriz de píxeles; las capas densas la ignoran: se usan parches locales.</span></div></div>
-      <div class="ag"><span class="n">2</span><div><b>El filtro</b><span>Los mismos pesos recorren la entrada y producen un mapa; los valores del filtro se aprenden.</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>El filtro</b><span>Los mismos pesos recorren la entrada y producen un feature map; los valores del filtro se aprenden.</span></div></div>
       <div class="ag"><span class="n">3</span><div><b>De la convolución a la red</b><span>Un filtro es una neurona de pesos compartidos; apilar capas convolucionales da una red.</span></div></div>
       <div class="ag"><span class="n">4</span><div><b>Padding y stride</b><span>\(o=\lfloor (H+2p-f)/s\rfloor+1\): controlan el tamaño de la salida.</span></div></div>
       <div class="ag"><span class="n">5</span><div><b>La capa convolucional</b><span>\(g(X\circledast F+w_0)\) con \(K\) filtros: salida \(o_h\times o_w\times K\).</span></div></div>
@@ -1049,7 +1049,7 @@
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 1 · Redes neuronales convolucionales</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 2 · Unidad 1 · Parte 1: Redes neuronales convolucionales</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
@@ -1107,7 +1107,7 @@
     s += grid(ox, oy, 5, 5, oc, { fill: function (r, k) { return r === 2 && k === 2 ? "var(--amber-soft)" : "var(--paper-2)"; } });
     s += line(x + 3.5 * c, y + 5 * c + 6, ox + 2.5 * oc, oy - 6, AMB, "Amb", 3, "6 5");
     s += text(x + 3.5 * c, y + 7 * c + 24, "entrada", "tk");
-    s += text(ox + 2.5 * oc, oy + 5 * oc + 24, "mapa de características", "tk");
+    s += text(ox + 2.5 * oc, oy + 5 * oc + 24, "feature map", "tk");
     $("cvCover").innerHTML = s;
   })();
 
@@ -1218,13 +1218,13 @@
   (function () {
     var blocks = [
       { x: 20, w: 18, h: 130, c: "var(--paper)", st: MUT, l: "Imagen", t: "H \u00D7 W \u00D7 C", tag: "Imagen", tx: "Entra la imagen como un arreglo de alto \u00D7 ancho \u00D7 canales. Todav\u00EDa son solo p\u00EDxeles." },
-      { x: 150, w: 30, h: 120, c: "var(--indigo-soft)", st: IND, l: "Conv + ReLU", t: "K\u2081 filtros", tag: "Convoluci\u00F3n + ReLU", tx: "Los K\u2081 filtros detectan patrones simples (bordes, esquinas) y ReLU a\u00F1ade la no linealidad. Salen K\u2081 mapas de caracter\u00EDsticas." },
-      { x: 290, w: 30, h: 80, c: "var(--teal-soft)", st: TEA, l: "Pooling", t: "mitad del tama\u00F1o", tag: "Pooling", tx: "Resume cada regi\u00F3n: el mapa se reduce a la mitad, se calcula menos y la red tolera peque\u00F1os desplazamientos." },
-      { x: 430, w: 46, h: 76, c: "var(--indigo-soft)", st: IND, l: "Conv + ReLU", t: "K\u2082 filtros", tag: "Convoluci\u00F3n + ReLU", tx: "Estos filtros ven los mapas anteriores y combinan patrones simples en formas m\u00E1s complejas. Suele haber m\u00E1s filtros (K\u2082 > K\u2081)." },
-      { x: 570, w: 46, h: 48, c: "var(--teal-soft)", st: TEA, l: "Pooling", t: "mitad del tama\u00F1o", tag: "Pooling", tx: "Vuelve a reducir el tama\u00F1o. Ahora los mapas son peque\u00F1os pero ricos en informaci\u00F3n: aqu\u00ED termina el extractor de caracter\u00EDsticas." },
-      { x: 710, w: 12, h: 120, c: "var(--paper-2)", st: MUT, l: "Flatten", t: "vector", tag: "Flatten", tx: "Los mapas se despliegan en un solo vector para poder entrar a una capa densa. No aprende nada: solo reordena los valores." },
+      { x: 150, w: 30, h: 120, c: "var(--indigo-soft)", st: IND, l: "Conv + ReLU", t: "K\u2081 filtros", tag: "Convoluci\u00F3n + ReLU", tx: "Los K\u2081 filtros detectan patrones simples (bordes, esquinas) y ReLU a\u00F1ade la no linealidad. Salen K\u2081 feature maps." },
+      { x: 290, w: 30, h: 80, c: "var(--teal-soft)", st: TEA, l: "Pooling", t: "mitad del tama\u00F1o", tag: "Pooling", tx: "Resume cada regi\u00F3n: el feature map se reduce a la mitad, se calcula menos y la red tolera peque\u00F1os desplazamientos." },
+      { x: 430, w: 46, h: 76, c: "var(--indigo-soft)", st: IND, l: "Conv + ReLU", t: "K\u2082 filtros", tag: "Convoluci\u00F3n + ReLU", tx: "Estos filtros ven los feature maps anteriores y combinan patrones simples en formas m\u00E1s complejas. Suele haber m\u00E1s filtros (K\u2082 > K\u2081)." },
+      { x: 570, w: 46, h: 48, c: "var(--teal-soft)", st: TEA, l: "Pooling", t: "mitad del tama\u00F1o", tag: "Pooling", tx: "Vuelve a reducir el tama\u00F1o. Ahora los feature maps son peque\u00F1os pero ricos en informaci\u00F3n: aqu\u00ED termina el extractor de caracter\u00EDsticas." },
+      { x: 710, w: 12, h: 120, c: "var(--paper-2)", st: MUT, l: "Flatten", t: "vector", tag: "Flatten", tx: "Los feature maps se despliegan en un solo vector para poder entrar a una capa densa. No aprende nada: solo reordena los valores." },
       { x: 830, w: 12, h: 90, c: "var(--amber-soft)", st: AMB, l: "Densa", t: "M neuronas", tag: "Capa densa (clasificador)", tx: "Cada neurona mira todos los patrones detectados en toda la imagen y aprende qu\u00E9 combinaciones importan para la tarea." },
-      { x: 960, w: 12, h: 50, c: "var(--coral-soft)", st: COR, l: "Salida", t: "\u0177", tag: "Salida", tx: "Entrega la respuesta seg\u00FAn la tarea: una probabilidad por clase (clasificaci\u00F3n) o un n\u00FAmero (regresi\u00F3n), con la activaci\u00F3n y la p\u00E9rdida ya vistas." }
+      { x: 960, w: 12, h: 50, c: "var(--coral-soft)", st: COR, l: "Salida", t: "\u0177", tag: "Salida", tx: "Entrega la respuesta seg\u00FAn la tarea: una probabilidad por clase (clasificaci\u00F3n) o un n\u00FAmero (regresi\u00F3n), con la activaci\u00F3n y la loss ya vistas." }
     ], cur = 0, timer = null, acc = 0;
     function draw() {
       var s = "", i, b, yc = 95, on;
@@ -1262,9 +1262,9 @@
   (function () {
     var step = 0, timer = null, acc = 0, cols = [["var(--teal-soft)", TEA], ["var(--indigo-soft)", IND], ["var(--amber-soft)", AMB]];
     var TX = [
-      ["D\u00F3nde estamos", "Hasta ahora la imagen pasa por bloques de convoluci\u00F3n (con su padding y stride) y pooling, y salen mapas peque\u00F1os. Pero una red tiene que dar una respuesta, como \u00ABeste d\u00EDgito es un 7\u00BB. Falta convertir esos mapas en esa respuesta."],
-      ["Paso 1 \u00B7 Los mapas finales", "Tras las convoluciones y el pooling quedan K mapas peque\u00F1os. Dicen qu\u00E9 patrones hay y d\u00F3nde, pero no qu\u00E9 significan juntos."],
-      ["Paso 2 \u00B7 Flatten", "Los mapas se despliegan en un vector: cada valor conserva su color. Una capa densa necesita una lista, no una cuadr\u00EDcula."],
+      ["D\u00F3nde estamos", "Hasta ahora la imagen pasa por bloques de convoluci\u00F3n (con su padding y stride) y pooling, y salen feature maps peque\u00F1os. Pero una red tiene que dar una respuesta, como \u00ABeste d\u00EDgito es un 7\u00BB. Falta convertir esos feature maps en esa respuesta."],
+      ["Paso 1 \u00B7 Los feature maps finales", "Tras las convoluciones y el pooling quedan K feature maps peque\u00F1os. Dicen qu\u00E9 patrones hay y d\u00F3nde, pero no qu\u00E9 significan juntos."],
+      ["Paso 2 \u00B7 Flatten", "Los feature maps se despliegan en un vector: cada valor conserva su color. Una capa densa necesita una lista, no una cuadr\u00EDcula."],
       ["Paso 3 \u00B7 Capa densa", "Cada neurona recibe todos los valores del vector y aprende qu\u00E9 combinaci\u00F3n de patrones es importante."],
       ["Paso 4 \u00B7 La respuesta", "La capa de salida entrega el resultado: aqu\u00ED, una probabilidad para cada clase. La m\u00E1s alta es la predicci\u00F3n."]
     ];
@@ -1272,7 +1272,7 @@
     function draw() {
       var st = step - 1, s = "", m, r, k, i, j, vy = 40, vc = 16, vx = 176, dx = 330, ox = 470, dn = [], on = [];
       if (step === 0) {
-        var hs = [90, 84, 60, 56, 40, 44, 44, 44], nm = ["Imagen", "Conv+ReLU", "Pooling", "Conv+ReLU", "Pooling", "K mapas", "?", "respuesta"], xx, hh, ex;
+        var hs = [90, 84, 60, 56, 40, 44, 44, 44], nm = ["Imagen", "Conv+ReLU", "Pooling", "Conv+ReLU", "Pooling", "K feature maps", "?", "respuesta"], xx, hh, ex;
         for (i = 0; i < 8; i++) {
           xx = 12 + i * 72; hh = hs[i]; ex = i >= 6;
           s += '<rect x="' + xx + '" y="' + (150 - hh / 2) + '" width="46" height="' + hh + '" rx="5" style="fill:' + (ex ? "var(--coral-soft)" : i === 0 ? "var(--paper)" : i === 5 ? "var(--teal-soft)" : i % 2 === 1 ? "var(--indigo-soft)" : "var(--teal-soft)") + ';stroke:' + (ex ? COR : i === 0 ? MUT : i % 2 === 1 ? IND : TEA) + ';stroke-width:2.5' + (ex ? ";stroke-dasharray:6 4" : "") + '"/>';
@@ -1284,7 +1284,7 @@
         $("clSvg").innerHTML = s; $("clTag").textContent = TX[0][0]; $("clTxt").textContent = TX[0][1]; return;
       }
       for (m = 0; m < 3; m++) for (r = 0; r < 2; r++) for (k = 0; k < 2; k++) s += rect(24 + m * 14 + k * 20, 96 + m * 14 + r * 20 - 14, 20, 20, cols[m][0], cols[m][1], 1.5);
-      s += text(66, 78, "3 mapas de 2\u00D72", "tk");
+      s += text(66, 58, "3 feature maps", "tk") + text(66, 78, "de 2\u00D72", "tk");
       if (st >= 1) {
         for (i = 0; i < 12; i++) s += rect(vx, vy + i * vc, 28, vc, cols[Math.floor(i / 4)][0], cols[Math.floor(i / 4)][1], 1.5);
         s += line(110, 120, vx - 6, 130, MUT, "Mut", 2.5) + text(vx + 14, vy - 8, "vector de 12", "tk") + text(vx + 14, vy + 12 * vc + 18, "flatten", "an", "middle", MUT, 15);
@@ -1465,11 +1465,11 @@
     draw();
   })();
 
-  /* ---------- aplanar ---------- */
+  /* ---------- flatten ---------- */
   (function () {
     var s = grid(212, 28, 4, 4, 34, { txt: function (r, k) { return r * 4 + k + 1; }, fs: 15, fill: function (r, k) { var q = r * 4 + k + 1; return q === 6 || q === 10 ? "var(--amber-soft)" : "var(--paper)"; } });
     s += text(280, 20, "Matriz 4 \u00D7 4", "lb");
-    s += line(280, 172, 280, 204, MUT, "Mut", 2.5) + text(360, 194, "aplanar", "tk", "start");
+    s += line(280, 172, 280, 204, MUT, "Mut", 2.5) + text(360, 194, "flatten", "tk", "start");
     s += grid(40, 214, 1, 16, 30, { txt: function (r, k) { return k + 1; }, fs: 13, fill: function (r, k) { return k === 5 || k === 9 ? "var(--amber-soft)" : "var(--paper)"; } });
     s += '<path d="M205 250 V268 H325 V250" style="fill:none;stroke:' + AMB + ';stroke-width:2.5"/>' + text(265, 292, "distancia de 4 posiciones", "an", "middle", AMB, 16);
     $("cvFlat").innerHTML = s;

@@ -17,14 +17,14 @@
 <li><strong>División y normalización:</strong> los tres conjuntos y la tabla de media y desviación de cada variable, calculadas por partes con el entrenamiento.</li>
 <li><strong><code>Dataset</code> y <code>DataLoader</code>:</strong> la clase que lee del disco, las formas de un batch y el tiempo de lectura de una época.</li>
 <li><strong>La red:</strong> capas, activación con su inicialización, Batch Normalization y dropout; la forma de la salida y el número de parámetros.</li>
-<li><strong>Entrenamiento:</strong> la clase con optimizador, regularización L2, recorte del gradiente, learning rate scheduler y parada temprana; las curvas de pérdida y accuracy, y las de <code>lr</code> y <code>grad_norm</code>.</li>
-<li><strong>Diagnóstico, ajuste y test:</strong> el diagnóstico con las curvas, el ajuste con su justificación y sus curvas, y la accuracy de test de la red escogida frente al 63.9 % de la regresión logística.</li>
+<li><strong>Entrenamiento:</strong> la clase con optimizador, regularización L2, recorte del gradiente, learning rate scheduler y early stopping; las curvas de loss y accuracy, y las de <code>lr</code> y <code>grad_norm</code>.</li>
+<li><strong>Diagnóstico, ajuste y test:</strong> el diagnóstico con las curvas, el ajuste con su justificación y sus curvas, y el accuracy de test de la red escogida frente al 63.9 % de la regresión logística.</li>
 </ol>
 <p class="cuerpo_txt" data-cambio="nuevo"><strong>Para el debate.</strong> En su entrada, apóyense en los resultados del notebook y respondan:</p>
 <ol class="items_curso" data-cambio="nuevo">
 <li><strong>Su red y sus decisiones.</strong> ¿Qué red construyeron y con qué valores la entrenaron? Escojan las dos decisiones que más les costó tomar y expliquen por qué escogieron lo que escogieron. ¿Qué accuracy de test obtuvieron frente al 63.9 % de la regresión logística?</li>
-<li><strong>¿Qué les dijeron las curvas?</strong> ¿Qué diagnóstico hicieron, qué ajuste probaron y funcionó? Con dropout, la accuracy de entrenamiento puede quedar por debajo de la de validación: ¿les pasó, y por qué ocurre?</li>
-<li><strong>Cada herramienta, en su red.</strong> Escojan dos de las herramientas que usaron y muestren, con sus gráficas, qué hicieron durante el entrenamiento: por ejemplo, cómo cambió la tasa de aprendizaje con el scheduler, si la norma del gradiente llegó al valor de recorte o en qué época actuó la parada temprana.</li>
+<li><strong>¿Qué les dijeron las curvas?</strong> ¿Qué diagnóstico hicieron, qué ajuste probaron y funcionó? Con dropout, el accuracy de entrenamiento puede quedar por debajo del de validación: ¿les pasó, y por qué ocurre?</li>
+<li><strong>Cada herramienta, en su red.</strong> Escojan dos de las herramientas que usaron y muestren, con sus gráficas, qué hicieron durante el entrenamiento: por ejemplo, cómo cambió el learning rate con el scheduler, si la norma del gradiente llegó al valor de recorte o en qué época actuó el early stopping.</li>
 <li><strong>Datos desde el disco.</strong> ¿Cuánto tardaba una época, y cuánto de ese tiempo era solo leer los datos? Si el conjunto tuviera 10 veces más choques, ¿qué cambiaría en su solución y qué seguiría igual?</li>
 </ol>
 </div>

@@ -288,9 +288,9 @@
 <div id="stage">
 <section class="slide cover" data-title="Portada">
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 1 · Componentes fundamentales</p>
+    <p class="eyebrow">Módulo 2 · Unidad 1 · Redes convolucionales · Experiencia · Parte 3</p>
     <h1>Hugging <em>Face</em></h1>
-    <p class="lead">El lugar donde hoy viven los modelos pre-entrenados: qué es, qué contiene y cómo usarlo para transfer learning.</p>
+    <p class="lead">El lugar donde hoy viven los modelos pretrained: qué es, qué contiene y cómo usarlo para transfer learning.</p>
     <div class="meta"><span>Deep Learning</span><span>Hugging Face</span></div>
   </div>
 </section>
@@ -300,7 +300,7 @@
   <div class="bd">
     <div class="grid3">
       <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Modelos</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Los pesos ya entrenados</b><p style="font-size:17px;line-height:1.45">Cientos de miles de modelos que se descargan con una línea de código. Cada uno tiene su <b>ficha</b> (model card): para qué sirve, con qué datos se entrenó y sus límites.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-teal">Datasets</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Los datos para entrenar</b><p style="font-size:17px;line-height:1.45">Conjuntos de datos compartidos de imágenes, texto y audio, listos para cargar y usar con el mismo estilo de código.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-teal">Datasets</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Los datos para entrenar</b><p style="font-size:17px;line-height:1.45">Datasets compartidos de imágenes, texto y audio, listos para cargar y usar con el mismo estilo de código.</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-amber">Spaces</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Demos que se prueban en el navegador</b><p style="font-size:17px;line-height:1.45">Pequeñas aplicaciones web donde se prueba un modelo subiendo una imagen, sin instalar nada.</p></div>
     </div>
     <div class="card" style="padding:12px 22px"><span class="tag t-coral">La idea</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Así como en GitHub se comparte <b>código</b>, en Hugging Face se comparte el <b>resultado de un entrenamiento</b>: los pesos. Cada modelo se nombra <span class="mid">usuario/modelo</span> y esa dirección basta para descargarlo.</p></div>
@@ -339,11 +339,11 @@
   <div class="bd">
     <div class="grid2" style="gap:16px">
       <div class="card" style="padding:14px 20px"><span class="tag t-indigo">transformers</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Cargar modelos</b><p style="font-size:18px;line-height:1.45">Descarga un modelo del Hub y lo deja como un módulo de PyTorch. Es la que usamos en el notebook, aunque su nombre sugiere texto, también sirve para visión.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-teal">datasets</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Cargar datos</b><p style="font-size:18px;line-height:1.45">Descarga y prepara conjuntos de datos del Hub con pocas líneas.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-teal">datasets</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Cargar datos</b><p style="font-size:18px;line-height:1.45">Descarga y prepara datasets del Hub con pocas líneas.</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-amber">diffusers</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Generar imágenes</b><p style="font-size:18px;line-height:1.45">Modelos que crean imágenes nuevas a partir de texto.</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-coral">peft y accelerate</span><b style="display:block;font:600 20px var(--display);margin:6px 0 2px">Entrenar con pocos recursos</b><p style="font-size:18px;line-height:1.45">Adaptar modelos grandes cambiando pocos parámetros y entrenar en varias GPU. Solo se mencionan; no se usan en esta unidad.</p></div>
     </div>
-    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Para nosotros</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Un modelo del Hub <b>es un módulo de PyTorch</b>: se entrena con el mismo ciclo que ya conoces (forward, pérdida, backward, step).</p></div>
+    <div class="card" style="padding:12px 22px"><span class="tag t-indigo">Para nosotros</span><p style="font-size:17px;line-height:1.5;color:var(--fg);margin-top:2px">Un modelo del Hub <b>es un módulo de PyTorch</b>: se entrena con el mismo ciclo que ya conoces (forward, loss, backward, step).</p></div>
   </div>
 </section>
 <section class="slide" data-title="Modelos de visión">
@@ -439,7 +439,7 @@ model = AutoModel.from_pretrained(MODEL_NAME)</div>
     </div>
   </div>
 </section>
-<div class="foot"><span>Deep Learning · Unidad 1 · Hugging Face</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 2 · Unidad 1 · Parte 3: Hugging Face</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 

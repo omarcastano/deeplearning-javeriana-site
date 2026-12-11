@@ -301,7 +301,7 @@
 
 <section class="slide cover" data-title="Portada">
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 2 · Reflexión · Momento individual</p>
+    <p class="eyebrow">Módulo 1 · Unidad 2 · Buenas prácticas · Reflexión · Momento individual</p>
     <h1>Preguntas sobre cómo <em>entrenar redes profundas</em></h1>
     <p class="lead">Nueve preguntas para pensar con lo que ya viste. Cada una trae una actividad para explorar antes de responder.</p>
     <div class="meta"><span>Deep Learning</span><span>9 preguntas</span><span>Actividades interactivas</span></div>
@@ -317,31 +317,31 @@
       <div class="card"><span class="tag t-amber">2 · Explora</span><p style="font-size:18px">A la derecha hay una actividad. Sigue las instrucciones de «Prueba» y anota qué ves cambiar.</p></div>
       <div class="card"><span class="tag t-indigo">3 · Responde</span><p style="font-size:18px">Formula tu respuesta con tus palabras. Si te atascas, abre «Pista».</p></div>
     </div>
-    <div class="card" style="padding:16px 24px"><p style="font-size:18px">Las preguntas siguen el orden de la unidad: <b>subajuste y sobreajuste</b> (1), <b>gradientes inestables</b> y cómo evitarlos (2 a 5), <b>optimizadores y learning rate schedulers</b> (6 y 7) y <b>regularización</b> (8 y 9).</p></div>
+    <div class="card" style="padding:16px 24px"><p style="font-size:18px">Las preguntas siguen el orden de la unidad: <b>underfitting y overfitting</b> (1), <b>gradientes inestables</b> y cómo evitarlos (2 a 5), <b>optimizadores y learning rate schedulers</b> (6 y 7) y <b>regularización</b> (8 y 9).</p></div>
   </div>
 </section>
 
 <!-- 1 -->
 <section class="slide" data-title="Pregunta 1">
-  <div class="hd"><p class="eyebrow">Pregunta 1 de 9 · Subajuste y sobreajuste</p><h2>Leer las curvas de pérdida</h2></div>
+  <div class="hd"><p class="eyebrow">Pregunta 1 de 9 · Underfitting y overfitting</p><h2>Leer las curvas de loss</h2></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Tres redes se entrenaron con los mismos datos. Para cada una, di si hay <b>subajuste</b>, <b>ajuste adecuado</b> o <b>sobreajuste</b>, y <b>qué cambiarías</b> en la red o en el entrenamiento. ¿Por qué la curva que decide es la de <b>validación</b> y no la de entrenamiento?</p></div>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Tres redes se entrenaron con los mismos datos. Para cada una, di si hay <b>underfitting</b>, <b>ajuste adecuado</b> o <b>overfitting</b>, y <b>qué cambiarías</b> en la red o en el entrenamiento. ¿Por qué la curva que decide es la de <b>validación</b> y no la de entrenamiento?</p></div>
         <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Mira las curvas de la red A, B y C. 2. Escoge un diagnóstico para cada una. 3. Lee qué te dice el color.</p>
-        <details class="hint"><summary>Pista</summary><p>Fíjate en dos cosas: qué tan alta queda la pérdida de entrenamiento, y qué tan lejos queda la de validación. ¿En cuál la validación empieza a subir mientras el entrenamiento sigue bajando?</p></details>
+        <details class="hint"><summary>Pista</summary><p>Fíjate en dos cosas: qué tan alta queda la loss de entrenamiento, y qué tan lejos queda la de validación. ¿En cuál la validación empieza a subir mientras el entrenamiento sigue bajando?</p></details>
         <div class="card" style="padding:6px 14px">
           <table class="qz"><thead><tr><th>Red</th><th>Diagnóstico</th></tr></thead><tbody>
-            <tr><td><b>A</b></td><td><select data-ok="sub" id="q1sA"><option value="">Escoge…</option><option value="sub">Subajuste</option><option value="ok">Ajuste adecuado</option><option value="sobre">Sobreajuste</option></select></td></tr>
-            <tr><td><b>B</b></td><td><select data-ok="sobre" id="q1sB"><option value="">Escoge…</option><option value="sub">Subajuste</option><option value="ok">Ajuste adecuado</option><option value="sobre">Sobreajuste</option></select></td></tr>
-            <tr><td><b>C</b></td><td><select data-ok="ok" id="q1sC"><option value="">Escoge…</option><option value="sub">Subajuste</option><option value="ok">Ajuste adecuado</option><option value="sobre">Sobreajuste</option></select></td></tr>
+            <tr><td><b>A</b></td><td><select data-ok="sub" id="q1sA"><option value="">Escoge…</option><option value="sub">Underfitting</option><option value="ok">Ajuste adecuado</option><option value="sobre">Overfitting</option></select></td></tr>
+            <tr><td><b>B</b></td><td><select data-ok="sobre" id="q1sB"><option value="">Escoge…</option><option value="sub">Underfitting</option><option value="ok">Ajuste adecuado</option><option value="sobre">Overfitting</option></select></td></tr>
+            <tr><td><b>C</b></td><td><select data-ok="ok" id="q1sC"><option value="">Escoge…</option><option value="sub">Underfitting</option><option value="ok">Ajuste adecuado</option><option value="sobre">Overfitting</option></select></td></tr>
           </tbody></table>
         </div>
       </div>
       <div class="col" style="gap:10px">
         <div class="btns" id="q1Btns"><button type="button" data-k="A" class="on">Red A</button><button type="button" data-k="B">Red B</button><button type="button" data-k="C">Red C</button></div>
-        <div class="chartbox" style="padding:10px 14px"><div class="cap">Pérdida por época. Índigo: entrenamiento. Coral: validación.</div>
-          <svg class="chart" id="q1Svg" viewBox="0 0 520 300" role="img" aria-label="Curvas de pérdida de entrenamiento y validación"></svg></div>
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Loss por época. Índigo: entrenamiento. Coral: validación.</div>
+          <svg class="chart" id="q1Svg" viewBox="0 0 520 300" role="img" aria-label="Curvas de loss de entrenamiento y validación"></svg></div>
       </div>
     </div>
   </div>
@@ -355,7 +355,7 @@
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">En backpropagation, el gradiente viaja de la última capa hacia la primera y en cada capa se multiplica por un factor. Explica por qué, en una red con <b>muchas capas</b>, el gradiente de las primeras capas puede <b>desvanecerse</b> o <b>explotar</b> aunque el de la última sea normal. ¿Qué le pasa al <b>aprendizaje</b> de esas capas en cada caso?</p></div>
         <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con factor 0.8, sube las capas de 5 a 30. 2. Repite con factor 1.2. 3. Pon el factor en 1.0.</p>
-        <details class="hint"><summary>Pista</summary><p>Con 30 capas, el gradiente de la primera capa es el de la última multiplicado 29 veces por el factor. ¿Cuánto es \(0.8^{29}\)? ¿Y \(1.2^{29}\)? Recuerda que el paso de cada peso es \(\eta\) por su gradiente.</p></details>
+        <details class="hint"><summary>Pista</summary><p>Con 30 capas, el gradiente de la primera capa es el de la última multiplicado 29 veces por el factor. ¿Cuánto es \(0.8^{29}\)? ¿Y \(1.2^{29}\)? Recuerda que el step de cada peso es \(\eta\) por su gradiente.</p></details>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Gradiente en la última capa</div><div class="v" style="font-size:24px">1</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Gradiente en la primera capa</div><div class="v" id="q2G" style="font-size:24px">–</div></div>
@@ -439,7 +439,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Qué problema resuelve <b>recortar el gradiente</b>? Recortar <b>por valor</b> y <b>por norma</b>, ¿en qué se diferencian? ¿Cuál conserva la <b>dirección</b> del gradiente, y por qué eso importa para el paso que dan los pesos?</p></div>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Qué problema resuelve <b>recortar el gradiente</b>? Recortar <b>por valor</b> y <b>por norma</b>, ¿en qué se diferencian? ¿Cuál conserva la <b>dirección</b> del gradiente, y por qué eso importa para el step que dan los pesos?</p></div>
         <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con \(g=(3,\,1)\) y umbral 1, compara los dos recortes. 2. Pon \(g=(0.5,\,0.3)\): ¿se recorta algo? 3. Prueba otro gradiente.</p>
         <details class="hint"><summary>Pista</summary><p>Por valor, cada componente se corta por separado a \([-u,\,u]\). Por norma, si \(\lVert g\rVert &gt; u\), todo el vector se multiplica por \(u/\lVert g\rVert\). Mira el ángulo de cada flecha.</p></details>
         <div class="grid3" style="gap:8px">
@@ -469,21 +469,21 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">En un valle alargado, ¿por qué el <b>descenso por gradiente</b> avanza muy lento con una tasa pequeña y se dispara apenas la tasa crece un poco? ¿Qué cambia <b>momentum</b> y qué cambia <b>Adam</b> en la forma de dar cada paso? ¿Por qué Adam suele ser una buena primera opción?</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Descenso por gradiente con \(\eta\) = 0.01, 0.09 y 0.11. 2. Momentum con esas mismas tasas. 3. Adam con \(\eta\) = 0.3 y 1.</p>
-        <details class="hint"><summary>Pista</summary><p>El valle es mucho más empinado de arriba abajo que de izquierda a derecha. Momentum acumula los pasos: los que van y vuelven se cancelan y los que van en la misma dirección se suman. Adam además ajusta el paso de cada peso según el tamaño de su gradiente.</p></details>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">En un valle alargado, ¿por qué el <b>descenso por gradiente</b> avanza muy lento con un learning rate pequeño y se dispara apenas el learning rate crece un poco? ¿Qué cambia <b>momentum</b> y qué cambia <b>Adam</b> en la forma de dar cada paso? ¿Por qué Adam suele ser una buena primera opción?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Descenso por gradiente con \(\eta\) = 0.01, 0.09 y 0.11. 2. Momentum con esos mismos learning rates. 3. Adam con \(\eta\) = 0.3 y 1.</p>
+        <details class="hint"><summary>Pista</summary><p>El valle es mucho más empinado de arriba abajo que de izquierda a derecha. Momentum acumula los pasos: los que van y vuelven se cancelan y los que van en la misma dirección se suman. Adam además ajusta el step de cada peso según el tamaño de su gradiente.</p></details>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pasos hasta el mínimo</div><div class="v" id="q6N" style="font-size:24px">–</div></div>
-          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida tras 100 pasos</div><div class="v" id="q6L" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Loss tras 100 pasos</div><div class="v" id="q6L" style="font-size:24px">–</div></div>
         </div>
       </div>
       <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:10px 14px"><div class="cap">Curvas de nivel de la pérdida \(L = \tfrac12(w_1^2 + 20\,w_2^2)\) y los primeros 100 pasos. El mínimo está en el centro.</div>
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Curvas de nivel de la loss \(L = \tfrac12(w_1^2 + 20\,w_2^2)\) y los primeros 100 pasos. El mínimo está en el centro.</div>
           <svg class="chart" id="q6Svg" viewBox="0 0 520 240" role="img" aria-label="Trayectoria del optimizador en un valle alargado"></svg></div>
         <div class="card" style="padding:8px 18px">
           <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
             <div class="f"><span>Optimizador</span><select id="q6O"><option value="gd">Descenso por gradiente</option><option value="mom">Momentum (β = 0.9)</option><option value="adam">Adam</option></select></div>
-            <div class="f"><span>Tasa \(\eta\)</span><select id="q6E"><option selected>0.01</option><option>0.03</option><option>0.09</option><option>0.11</option><option>0.3</option><option>1</option></select></div>
+            <div class="f"><span>Learning rate \(\eta\)</span><select id="q6E"><option selected>0.01</option><option>0.03</option><option>0.09</option><option>0.11</option><option>0.3</option><option>1</option></select></div>
           </div>
         </div>
       </div>
@@ -493,24 +493,24 @@
 
 <!-- 7 -->
 <section class="slide" data-title="Pregunta 7">
-  <div class="hd"><p class="eyebrow">Pregunta 7 de 9 · Learning rate schedulers</p><h2>Que la tasa cambie al entrenar</h2></div>
+  <div class="hd"><p class="eyebrow">Pregunta 7 de 9 · Learning rate schedulers</p><h2>Que el learning rate cambie al entrenar</h2></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Por qué conviene una tasa de aprendizaje <b>grande al principio</b> y <b>pequeña al final</b>? Compara el scheduler <b>exponencial</b> con el <b>por desempeño</b>: ¿de qué depende en cada uno que \(\eta\) baje? ¿Qué hace distinto al <b>1cycle</b>?</p></div>
-        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Escoge cada scheduler y mira cómo cambia \(\eta\). 2. En «Por desempeño», mira cuándo baja \(\eta\) frente a la pérdida de validación. 3. Cambia la paciencia.</p>
-        <details class="hint"><summary>Pista</summary><p>Con \(\eta\) grande se avanza rápido, pero cerca del mínimo los pasos lo saltan. El exponencial baja \(\eta\) según la época, pase lo que pase; el por desempeño solo cuando la pérdida de validación deja de mejorar durante varias épocas.</p></details>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Por qué conviene un learning rate <b>grande al principio</b> y <b>pequeño al final</b>? Compara el scheduler <b>exponencial</b> con el <b>por desempeño</b>: ¿de qué depende en cada uno que \(\eta\) baje? ¿Qué hace distinto al <b>1cycle</b>?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Escoge cada scheduler y mira cómo cambia \(\eta\). 2. En «Por desempeño», mira cuándo baja \(\eta\) frente a la loss de validación. 3. Cambia la paciencia.</p>
+        <details class="hint"><summary>Pista</summary><p>Con \(\eta\) grande se avanza rápido, pero cerca del mínimo los pasos lo saltan. El exponencial baja \(\eta\) según la época, pase lo que pase; el por desempeño solo cuando la loss de validación deja de mejorar durante varias épocas.</p></details>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">\(\eta\) en la época 1</div><div class="v" id="q7A" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">\(\eta\) en la época 40</div><div class="v" id="q7B" style="font-size:24px">–</div></div>
         </div>
       </div>
       <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:10px 14px"><div class="cap">Ámbar: \(\eta\) en cada época. Coral (solo en «Por desempeño»): pérdida de validación, en otra escala.</div>
-          <svg class="chart" id="q7Svg" viewBox="0 0 520 240" role="img" aria-label="Tasa de aprendizaje por época según el scheduler"></svg></div>
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Ámbar: \(\eta\) en cada época. Coral (solo en «Por desempeño»): loss de validación, en otra escala.</div>
+          <svg class="chart" id="q7Svg" viewBox="0 0 520 240" role="img" aria-label="Learning rate por época según el scheduler"></svg></div>
         <div class="card" style="padding:8px 18px">
           <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
-            <div class="f"><span>Scheduler</span><select id="q7S"><option value="const">Sin scheduler (tasa fija)</option><option value="pow">Por potencia</option><option value="exp" selected>Exponencial</option><option value="step">Constante por tramos</option><option value="perf">Por desempeño</option><option value="one">1cycle</option></select></div>
+            <div class="f"><span>Scheduler</span><select id="q7S"><option value="const">Sin scheduler (learning rate fijo)</option><option value="pow">Por potencia</option><option value="exp" selected>Exponencial</option><option value="step">Constante por tramos</option><option value="perf">Por desempeño</option><option value="one">1cycle</option></select></div>
             <div class="f"><span>Paciencia (por desempeño)</span><select id="q7P"><option>2</option><option selected>3</option><option>5</option></select></div>
           </div>
         </div>
@@ -525,9 +525,9 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Por qué apagar neuronas al azar en cada step ayuda contra el <b>sobreajuste</b>? ¿Qué pasa con el dropout al <b>predecir</b>? Con dropout, la accuracy de entrenamiento puede quedar <b>por debajo</b> de la de validación: ¿por qué? Y la <b>regularización L2</b>, ¿qué castiga y qué tipo de red prefiere?</p></div>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Por qué apagar neuronas al azar en cada step ayuda contra el <b>overfitting</b>? ¿Qué pasa con el dropout al <b>predecir</b>? Con dropout, el accuracy de entrenamiento puede quedar <b>por debajo</b> del de validación: ¿por qué? Y la <b>regularización L2</b>, ¿qué castiga y qué tipo de red prefiere?</p></div>
         <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con \(p=0.5\), pulsa «Otro step» varias veces. 2. Cambia a «Predicción». 3. Sube \(p\) a 0.8.</p>
-        <details class="hint"><summary>Pista</summary><p>En cada step se entrena una red distinta, más pequeña. Ninguna neurona puede contar con que su vecina esté. La accuracy de entrenamiento se mide mientras se entrena, con neuronas apagadas; la de validación, con la red completa. L2 suma a la pérdida \(\lambda\sum w^2\).</p></details>
+        <details class="hint"><summary>Pista</summary><p>En cada step se entrena una red distinta, más pequeña. Ninguna neurona puede contar con que su vecina esté. El accuracy de entrenamiento se mide mientras se entrena, con neuronas apagadas; la de validación, con la red completa. L2 suma a la loss \(\lambda\sum w^2\).</p></details>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Neuronas ocultas activas</div><div class="v" id="q8N" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Modo</div><div class="v" id="q8M" style="font-size:24px">–</div></div>
@@ -550,21 +550,21 @@
 
 <!-- 9 -->
 <section class="slide" data-title="Pregunta 9">
-  <div class="hd"><p class="eyebrow">Pregunta 9 de 9 · Regularización</p><h2>Parada temprana</h2></div>
+  <div class="hd"><p class="eyebrow">Pregunta 9 de 9 · Regularización</p><h2>Early stopping</h2></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Cómo decide la <b>parada temprana</b> cuándo detener el entrenamiento, y qué <b>pesos</b> conserva al final? ¿Qué pasa si la <b>paciencia</b> es muy pequeña o muy grande? ¿Por qué se vigila la pérdida de <b>validación</b> y no la de test?</p></div>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Cómo decide el <b>early stopping</b> cuándo detener el entrenamiento, y qué <b>pesos</b> conserva al final? ¿Qué pasa si la <b>paciencia</b> es muy pequeña o muy grande? ¿Por qué se vigila la loss de <b>validación</b> y no la de test?</p></div>
         <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con paciencia 1, mira dónde para. 2. Sube la paciencia a 5 y a 10. 3. Compara la época en que para con la de los pesos que conserva.</p>
-        <details class="hint"><summary>Pista</summary><p>La pérdida de validación sube y baja un poco de una época a otra. Con paciencia 1, una sola época mala detiene todo. El conjunto de test se usa una sola vez, al final, para medir la red escogida.</p></details>
+        <details class="hint"><summary>Pista</summary><p>La loss de validación sube y baja un poco de una época a otra. Con paciencia 1, una sola época mala detiene todo. El conjunto de test se usa una sola vez, al final, para medir la red escogida.</p></details>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Se detiene en la época</div><div class="v" id="q9S" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Conserva los pesos de la época</div><div class="v" id="q9B" style="font-size:24px">–</div></div>
         </div>
       </div>
       <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:10px 14px"><div class="cap">Índigo: pérdida de entrenamiento. Coral: validación. Verde: mejor época. Línea punteada: donde se detiene.</div>
-          <svg class="chart" id="q9Svg" viewBox="0 0 520 250" role="img" aria-label="Curvas de pérdida con parada temprana"></svg></div>
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Índigo: loss de entrenamiento. Coral: validación. Verde: mejor época. Línea punteada: donde se detiene.</div>
+          <svg class="chart" id="q9Svg" viewBox="0 0 520 250" role="img" aria-label="Curvas de loss con early stopping"></svg></div>
         <div class="card" style="padding:8px 18px">
           <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
             <div class="f"><span>Paciencia (épocas sin mejorar)</span><select id="q9P"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></div>
@@ -575,7 +575,7 @@
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 2 · Preguntas sobre cómo entrenar redes profundas</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 1 · Unidad 2 · Preguntas sobre cómo entrenar redes profundas</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
@@ -716,7 +716,7 @@
     var P = Plot("q1Svg", 520, 300, 48, 14, 12, 36, [0, 40], [0, 1.25], [0, 10, 20, 30, 40], [0, .25, .5, .75, 1, 1.25]);
     var cur = "A";
     function draw() {
-      P.set(P.base("época", "pérdida") + P.line(E, C[cur][0], "s-indigo", 3.5) + P.line(E, C[cur][1], "s-coral", 3.5) +
+      P.set(P.base("época", "loss") + P.line(E, C[cur][0], "s-indigo", 3.5) + P.line(E, C[cur][1], "s-coral", 3.5) +
         legend(350, 20, [["s-indigo", "Entrenamiento"], ["s-coral", "Validación"]]));
     }
     [].forEach.call($("q1Btns").querySelectorAll("button"), function (b) {
@@ -957,7 +957,7 @@
     newMask(); draw();
   })();
 
-  /* ---- 9: parada temprana ---- */
+  /* ---- 9: early stopping ---- */
   (function () {
     var E = [], T = 40, t, r = rng(9), tr = [], va = [];
     for (t = 1; t <= T; t++) {
@@ -968,7 +968,7 @@
       var pat = +$("q9P").value, best = 1e9, bi = 0, stop = T;
       for (t = 0; t < T; t++) { if (va[t] < best) { best = va[t]; bi = t; } else if (t - bi >= pat) { stop = t + 1; break; } }
       var P = Plot("q9Svg", 520, 250, 48, 14, 12, 36, [0, 40], [0, 1.1], [0, 10, 20, 30, 40], [0, .25, .5, .75, 1]);
-      var s = P.base("época", "pérdida");
+      var s = P.base("época", "loss");
       s += P.line(E.slice(stop), tr.slice(stop), "s-indigo", 2, "3 5") + P.line(E.slice(stop), va.slice(stop), "s-coral", 2, "3 5");
       s += P.line(E.slice(0, stop), tr.slice(0, stop), "s-indigo", 3.5) + P.line(E.slice(0, stop), va.slice(0, stop), "s-coral", 3.5);
       s += P.vline(stop, "s-muted", "6 4");

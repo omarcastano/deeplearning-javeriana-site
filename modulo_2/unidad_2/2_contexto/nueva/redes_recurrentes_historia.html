@@ -286,7 +286,7 @@
 <section class="slide cover" data-title="Portada">
   <svg class="chart cover-art" id="hsCover" style="opacity:.9" viewBox="0 0 720 520" role="img" aria-label="Ilustración de una red recurrente leyendo una secuencia"></svg>
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 2 · Redes neuronales recurrentes · Introducción</p>
+    <p class="eyebrow">Módulo 2 · Unidad 2 · Redes recurrentes · Contexto</p>
     <h1>Historia <em>y aplicaciones</em></h1>
     <p class="lead">Por qué los datos que llegan en orden necesitaron un tipo de red propio, cómo llegaron las redes recurrentes al celular de millones de personas y para qué se usan hoy.</p>
     <div class="meta"><span>Deep Learning</span><span>Introducción · Historia y aplicaciones</span></div>
@@ -380,12 +380,12 @@
     <p class="lead" style="font-size:20px">Las primeras redes recurrentes recordaban bien lo de hace pocos pasos, pero lo de hace muchos se les borraba. Por eso tardaron casi veinte años en volverse útiles.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:12px 16px">
-      <div class="cap">Cuánto queda del primer dato en la memoria a medida que la red avanza (ilustración). Coral: red recurrente simple. Verde: red con compuertas (LSTM).</div>
+      <div class="cap">Cuánto queda del primer dato en la memoria a medida que la red avanza (ilustración). Coral: red recurrente simple. Verde: red con gates (LSTM).</div>
       <svg class="chart" id="hsMem" viewBox="0 0 1080 175" role="img" aria-label="Memoria de la red simple frente a la LSTM"></svg>
     </div>
     <div class="grid2" style="gap:20px">
-      <div class="card" style="padding:12px 20px"><span class="tag t-coral">El problema</span><p style="font-size:17px">«Crecí en Bogotá, y aunque llevo años viviendo en otros países, mi acento es…». Para completar la frase hay que recordar una palabra lejana. Al entrenar, la señal que corrige a la red se debilita en cada paso hacia atrás y casi no llega al comienzo.</p></div>
-      <div class="card" style="padding:12px 20px"><span class="tag t-teal">La solución</span><p style="font-size:17px">La <b>LSTM</b> (1997) y luego la <b>GRU</b> (2014) añaden <b>compuertas</b>: pequeñas partes de la red que deciden qué guardar, qué olvidar y qué usar. En la Experiencia verás cómo funcionan por dentro.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-coral">El problema</span><p style="font-size:17px">«Crecí en Bogotá, y aunque llevo años viviendo en otros países, mi acento es…». Para completar la frase hay que recordar una palabra lejana. Al entrenar, la señal que corrige a la red se debilita en cada paso del backpropagation y casi no llega al comienzo.</p></div>
+      <div class="card" style="padding:12px 20px"><span class="tag t-teal">La solución</span><p style="font-size:17px">La <b>LSTM</b> (1997) y luego la <b>GRU</b> (2014) añaden <b>gates</b>: pequeñas partes de la red que deciden qué guardar, qué olvidar y qué usar. En la Experiencia verás cómo funcionan por dentro.</p></div>
     </div>
   </div>
 </section>
@@ -444,7 +444,7 @@
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 2 · Redes recurrentes · Introducción: historia y aplicaciones</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 2 · Unidad 2 · Historia y aplicaciones</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
@@ -598,9 +598,9 @@
     var E = [
       { y: "1982", yr: 1982, t: "Redes con conexiones que vuelven", d: "John Hopfield propone una red cuyas neuronas se conectan en ciclo: la salida vuelve a entrar. La red puede guardar patrones y recuperarlos a partir de una versión incompleta. Es una de las primeras redes con algo parecido a una memoria." },
       { y: "1986–1990", yr: 1988, t: "Las primeras redes recurrentes", d: "Michael Jordan (1986) y Jeffrey Elman (1990) proponen redes que, en cada paso, reciben un dato nuevo junto con lo que la red calculó en el paso anterior. Se entrenan con el mismo descenso por gradiente de las redes densas, «desenrollando» la red en el tiempo." },
-      { y: "1991–1994", yr: 1992.5, t: "Descubren la memoria corta", d: "Sepp Hochreiter (1991) y Yoshua Bengio y su grupo (1994) muestran por qué estas redes no aprenden relaciones entre datos muy separados: al entrenar, la señal que corrige a la red se debilita (o se dispara) en cada paso hacia atrás." },
-      { y: "1997", yr: 1997, t: "Llega la LSTM", d: "Sepp Hochreiter y Jürgen Schmidhuber presentan la LSTM (Long Short-Term Memory), una neurona con una memoria aparte y compuertas que deciden qué guardar y qué usar. Ese mismo año aparecen las redes bidireccionales, que leen la secuencia en los dos sentidos." },
-      { y: "2009–2013", yr: 2011, t: "Primeras victorias", d: "Las LSTM ganan competencias de reconocimiento de escritura a mano (2009) y alcanzan récords en reconocimiento de voz (2013). Ayudan las GPU y conjuntos de datos mucho más grandes." },
+      { y: "1991–1994", yr: 1992.5, t: "Descubren la memoria corta", d: "Sepp Hochreiter (1991) y Yoshua Bengio y su grupo (1994) muestran por qué estas redes no aprenden relaciones entre datos muy separados: al entrenar, la señal que corrige a la red se debilita (o se dispara) en cada paso del backpropagation." },
+      { y: "1997", yr: 1997, t: "Llega la LSTM", d: "Sepp Hochreiter y Jürgen Schmidhuber presentan la LSTM (Long Short-Term Memory), una neurona con una memoria aparte y gates que deciden qué guardar y qué usar. Ese mismo año aparecen las redes bidireccionales, que leen la secuencia en los dos sentidos." },
+      { y: "2009–2013", yr: 2011, t: "Primeras victorias", d: "Las LSTM ganan competencias de reconocimiento de escritura a mano (2009) y alcanzan récords en reconocimiento de voz (2013). Ayudan las GPU y datasets mucho más grandes." },
       { y: "2014", yr: 2014, t: "GRU y secuencia a secuencia", d: "Aparece la GRU, una versión más sencilla de la LSTM con resultados parecidos. También se proponen los modelos codificador–decodificador: una red lee una secuencia y otra genera una nueva, por ejemplo una frase traducida." },
       { y: "2015–2016", yr: 2015.5, t: "En el bolsillo de millones", d: "El buscador por voz de Google (2015) y Google Translate (2016) pasan a funcionar con LSTM. Las redes recurrentes llegan a productos que se usan todos los días." },
       { y: "2017", yr: 2017.5, t: "El Transformer", d: "Se publica el Transformer, una red que no lee un dato a la vez sino que mira toda la secuencia a la vez con un mecanismo de atención. En pocos años reemplaza a las redes recurrentes en la mayoría de tareas de texto." },

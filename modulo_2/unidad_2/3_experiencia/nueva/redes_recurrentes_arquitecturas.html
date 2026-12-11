@@ -291,7 +291,7 @@
 <section class="slide cover" data-title="Portada">
   <svg class="chart cover-art" id="rnCover" style="opacity:.9" viewBox="0 0 720 520" role="img" aria-label="Ilustración de una red recurrente desenrollada en el tiempo"></svg>
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 2 · Redes neuronales recurrentes · Parte 3</p>
+    <p class="eyebrow">Módulo 2 · Unidad 2 · Redes recurrentes · Experiencia · Parte 3</p>
     <h1>Arquitecturas</h1>
     <p class="lead">Cómo se conectan las entradas y salidas de una red recurrente según el problema, dónde se usan y qué decisiones hay que tomar para armar una.</p>
     <div class="meta"><span>Deep Learning</span><span>Parte 3 · Arquitecturas</span></div>
@@ -379,7 +379,7 @@
       <div class="col" style="gap:10px">
         <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Cómo funciona</span><p style="font-size:16px">En cada paso, la misma capa densa convierte el estado \(h_t\) en una predicción \(\hat y_t\). Se usan todas.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Ejemplo</span><p style="font-size:16px">Precio de una acción: después de leer el precio de cada día, predecir el del día siguiente. Si entran \(x_1,\dots,x_{30}\), las respuestas correctas son \(x_2,\dots,x_{31}\).</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Ventaja</span><p style="font-size:16px">La pérdida suma los errores de todos los pasos, no solo del último: la red tiene más ejemplos de los que aprender y entrena más rápido.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Ventaja</span><p style="font-size:16px">La loss suma los errores de todos los pasos, no solo del último: la red tiene más muestras de los que aprender y entrena más rápido.</p></div>
       </div>
     </div>
   </div>
@@ -465,9 +465,9 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.85fr 1.15fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:17px;line-height:1.45">Se pronostican los próximos \(H\) valores de una serie con las dos formas de la diapositiva anterior: <b style="color:var(--indigo)">directa</b> y <b style="color:var(--coral)">autorregresiva</b>. Para que solo cambie la forma, las dos usan el mismo modelo sencillo, que mira los últimos \(P\) valores (con una red la idea es la misma).</p>
+        <p class="lead" style="font-size:17px;line-height:1.45">Se pronostican los próximos \(T_y\) valores de una serie con las dos formas de la diapositiva anterior: <b style="color:var(--indigo)">directa</b> y <b style="color:var(--coral)">autorregresiva</b>. Para que solo cambie la forma, las dos usan el mismo modelo sencillo, que mira los últimos \(P\) valores (con una red la idea es la misma).</p>
         <div class="card ctl" style="padding:8px 18px;gap:6px">
-          <label style="grid-template-columns:190px 1fr"><span>\(H\) <small>pasos a pronosticar</small></span>
+          <label style="grid-template-columns:190px 1fr"><span>\(T_y\) <small>pasos a pronosticar</small></span>
             <select id="msH"><option>5</option><option selected>15</option><option>30</option></select></label>
           <label style="grid-template-columns:190px 1fr"><span>Inicio <small>último valor conocido</small></span><input type="number" id="msS" min="20" max="85" step="1" value="50"></label>
           <label style="grid-template-columns:190px 1fr"><span>\(P\) <small>valores que mira el modelo</small></span>
@@ -499,8 +499,8 @@
         <svg class="chart" id="ecSvg" viewBox="0 0 600 310" role="img" aria-label="Arquitectura codificador-decodificador"></svg>
       </div>
       <div class="col" style="gap:10px">
-        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Cómo funciona</span><p style="font-size:16px">El último estado del codificador es el <b>contexto</b>: un vector que resume los \(T\) valores de entrada. El decodificador parte de él y genera los \(H\) valores de salida, uno por paso.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Ejemplo</span><p style="font-size:16px">Ventas de una tienda: con las ventas de los últimos 30 días <span style="white-space:nowrap">(\(T=30\)),</span> predecir las de los próximos 7 <span style="white-space:nowrap">(\(H=7\)).</span></p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:6px">Cómo funciona</span><p style="font-size:16px">El último estado del codificador es el <b>contexto</b>: un vector que resume los \(T\) valores de entrada. El decodificador parte de él y genera los \(T_y\) valores de salida, uno por paso.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-teal" style="margin-bottom:6px">Ejemplo</span><p style="font-size:16px">Ventas de una tienda: con las ventas de los últimos 30 días <span style="white-space:nowrap">(\(T=30\)),</span> predecir las de los próximos 7 <span style="white-space:nowrap">(\(T_y=7\)).</span></p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:6px">Al entrenar</span><p style="font-size:16px">En cada paso el decodificador recibe el valor <b>real</b> anterior, no su predicción (<i>teacher forcing</i>). Al pronosticar de verdad usa sus propias predicciones.</p></div>
         <p class="txt" style="font-size:15px;color:var(--muted);line-height:1.4"><b style="color:var(--coral)">Límite:</b> toda la entrada cabe en un solo vector; con secuencias largas se pierde información. La actividad «Seguir la información» lo muestra.</p>
       </div>
@@ -538,11 +538,11 @@
       <div class="col" style="gap:8px">
         <div class="card ctl" style="padding:6px 16px;gap:4px">
           <label style="grid-template-columns:170px 1fr"><span>\(T\) <small>valores de entrada</small></span><input type="number" id="aeT" min="2" max="9" step="1" value="6"></label>
-          <label style="grid-template-columns:170px 1fr"><span>\(H\) <small>valores de salida</small></span><input type="number" id="aeH" min="1" max="6" step="1" value="3"></label>
+          <label style="grid-template-columns:170px 1fr"><span>\(T_y\) <small>valores de salida</small></span><input type="number" id="aeH" min="1" max="6" step="1" value="3"></label>
         </div>
         <div class="btns"><button type="button" id="aePlay">▶ Recorrer</button><button type="button" id="aeReset">Reiniciar</button></div>
       </div>
-      <div class="card" style="padding:8px 18px"><p style="font-size:15px;color:var(--fg);line-height:1.4"><b>1.</b> Pulsa <b>Recorrer</b> con \(T=6\): llega el 33 %. <b>2.</b> Pon \(T=9\): llega el 17 %; con más entrada se recuerda menos el inicio. <b>3.</b> Cambia \(H\): no cambia nada, porque el contexto solo depende del codificador.</p><p style="font-size:14.5px;line-height:1.4;margin-top:6px"><b style="color:var(--coral)">Por qué importa:</b> con entradas largas, el pronóstico casi no usa los primeros valores. LSTM y GRU lo atenúan; los modelos con <b>atención</b> (fuera de esta unidad) lo resuelven dejando al decodificador mirar todos los estados.</p></div>
+      <div class="card" style="padding:8px 18px"><p style="font-size:15px;color:var(--fg);line-height:1.4"><b>1.</b> Pulsa <b>Recorrer</b> con \(T=6\): llega el 33 %. <b>2.</b> Pon \(T=9\): llega el 17 %; con más entrada se recuerda menos el inicio. <b>3.</b> Cambia \(T_y\): no cambia nada, porque el contexto solo depende del codificador.</p><p style="font-size:14.5px;line-height:1.4;margin-top:6px"><b style="color:var(--coral)">Por qué importa:</b> con entradas largas, el pronóstico casi no usa los primeros valores. LSTM y GRU lo atenúan; los modelos con <b>atención</b> (fuera de esta unidad) lo resuelven dejando al decodificador mirar todos los estados.</p></div>
       <div class="kpi" style="padding:8px 16px;display:flex;flex-direction:column;justify-content:center"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Aporte de \(x_1\) que llega al contexto</div><div class="v" id="aeK" style="color:var(--amber)">–</div></div>
     </div>
   </div>
@@ -559,7 +559,7 @@
       </div>
       <div class="col" style="gap:9px">
         <div class="card" style="padding:9px 18px"><span class="tag t-amber" style="margin-bottom:5px">Para qué</span><p style="font-size:15.5px">Cada capa extra permite aprender patrones más complejos de la serie, como en las redes densas con varias capas ocultas.</p></div>
-        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:5px">Cuántas</span><p style="font-size:15.5px">Lo usual es 1 o 2 capas. Más capas hacen la red más lenta de entrenar y más propensa al sobreajuste: se agregan solo si la pérdida de validación mejora.</p></div>
+        <div class="card" style="padding:9px 18px"><span class="tag t-teal" style="margin-bottom:5px">Cuántas</span><p style="font-size:15.5px">Lo usual es 1 o 2 capas. Más capas hacen la red más lenta de entrenar y más propensa al overfitting: se agregan solo si la loss de validación mejora.</p></div>
         <div class="card" style="padding:9px 18px"><span class="tag t-indigo" style="margin-bottom:5px">En PyTorch</span><p style="font-size:15.5px"><code style="font-size:14px">nn.GRU(input_size=1, hidden_size=32, num_layers=2, batch_first=True)</code><br>Una red de 2 capas con 32 neuronas GRU cada una. <code style="font-size:14px">nn.LSTM</code> y <code style="font-size:14px">nn.RNN</code> usan los mismos argumentos.</p></div>
       </div>
     </div>
@@ -568,7 +568,7 @@
 
 <section class="slide" data-title="Cómo armar una red recurrente">
   <div class="hd"><p class="eyebrow">Etapa 2 · En la práctica</p><h2>Cómo armar una red recurrente</h2>
-    <p class="lead" style="font-size:20px">Las decisiones de diseño, en el orden en que se toman. Lo que no aparece aquí (pérdida, optimizador, entrenamiento) es igual que en las redes que ya conoces.</p></div>
+    <p class="lead" style="font-size:20px">Las decisiones de diseño, en el orden en que se toman. Lo que no aparece aquí (loss, optimizador, entrenamiento) es igual que en las redes que ya conoces.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:14px">
       <div class="card" style="padding:12px 18px"><span class="tag t-amber">1 · Separar en el tiempo</span><p style="font-size:16px">Entrenamiento, validación y test son <b>periodos distintos</b>, en orden. Mezclar al azar deja que el modelo vea el futuro.</p></div>
@@ -576,7 +576,7 @@
       <div class="card" style="padding:12px 18px"><span class="tag t-amber">3 · Línea base</span><p style="font-size:16px">Compararse con un pronóstico trivial, como decir que mañana será igual que hoy. Si la red no le gana, no vale la pena.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-teal">4 · Arquitectura</span><p style="font-size:16px">Según la tarea: solo codificador, secuencia → secuencia, decodificador o codificador–decodificador.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-teal">5 · Celda y tamaño</span><p style="font-size:16px">Empezar con LSTM o GRU, una o dos capas y pocas decenas de neuronas por capa; crecer solo si la validación mejora.</p></div>
-      <div class="card" style="padding:12px 18px"><span class="tag t-coral">6 · Cuidar el entrenamiento</span><p style="font-size:16px"><b>Gradient clipping</b> contra el gradiente que explota, <b>dropout</b> (apagar neuronas al azar al entrenar) contra el sobreajuste y <b>early stopping</b> (parar cuando la pérdida de validación deja de bajar).</p></div>
+      <div class="card" style="padding:12px 18px"><span class="tag t-coral">6 · Cuidar el entrenamiento</span><p style="font-size:16px"><b>Gradient clipping</b> contra el gradiente que explota, <b>dropout</b> (apagar neuronas al azar al entrenar) contra el overfitting y <b>early stopping</b> (parar cuando la loss de validación deja de bajar).</p></div>
     </div>
   </div>
 </section>
@@ -591,7 +591,7 @@
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 2 · Redes recurrentes · Parte 3: arquitecturas</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 2 · Unidad 2 · Parte 3: Arquitecturas</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 

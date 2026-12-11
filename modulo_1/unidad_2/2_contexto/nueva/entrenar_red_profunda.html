@@ -284,9 +284,9 @@
 <body>
 <div id="stage">
 <section class="slide cover" data-title="Portada">
-  <svg class="chart cover-art" id="drCover" viewBox="0 0 720 520" role="img" aria-label="Curvas de pérdida de entrenamiento y validación que se separan"></svg>
+  <svg class="chart cover-art" id="drCover" viewBox="0 0 720 520" role="img" aria-label="Curvas de loss de entrenamiento y validación que se separan"></svg>
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 2 · Buenas prácticas · Contexto</p>
+    <p class="eyebrow">Módulo 1 · Unidad 2 · Buenas prácticas · Contexto</p>
     <h1>Entrenar una <em>red profunda</em></h1>
     <p class="lead">Qué puede salir mal al entrenar una red y por qué importa.</p>
     <div class="meta"><span>Deep Learning</span><span>Contexto · Entrenar una red profunda</span></div>
@@ -312,13 +312,13 @@
     <p class="lead" style="font-size:20px">Los puntos siguen una forma (el patrón) con algo de ruido. El modelo es la línea naranja: puede quedarse corto, acertar el patrón o perseguir cada punto.</p></div>
   <div class="bd">
     <div class="grid3" style="gap:18px">
-      <div class="card" style="padding:10px 16px"><span class="tag t-amber">Subajuste</span>
+      <div class="card" style="padding:10px 16px"><span class="tag t-amber">Underfitting</span>
         <svg class="chart" id="ctxFit0" viewBox="0 0 300 170" role="img" aria-label="Una recta que no sigue la forma de los datos"></svg>
         <p style="font-size:17px">Demasiado simple: no sigue la forma. Falla con los datos de entrenamiento y con los nuevos.</p></div>
       <div class="card" style="padding:10px 16px"><span class="tag t-teal">Ajuste adecuado</span>
         <svg class="chart" id="ctxFit1" viewBox="0 0 300 170" role="img" aria-label="Una curva que sigue la forma general de los datos"></svg>
         <p style="font-size:17px">Sigue la forma general sin perseguir cada punto. Es el que sirve con datos nuevos.</p></div>
-      <div class="card" style="padding:10px 16px"><span class="tag t-coral">Sobreajuste</span>
+      <div class="card" style="padding:10px 16px"><span class="tag t-coral">Overfitting</span>
         <svg class="chart" id="ctxFit2" viewBox="0 0 300 170" role="img" aria-label="Una curva que pasa por cada punto"></svg>
         <p style="font-size:17px">Pasa por cada punto, ruido incluido: memoriza. Acierta en entrenamiento, pero falla con datos nuevos.</p></div>
     </div>
@@ -337,7 +337,7 @@
       <div class="card" style="padding:12px 18px"><span class="tag t-indigo" style="margin-bottom:6px">1 · Predice</span>
         <p style="font-size:17px">Los datos entran y pasan capa por capa hasta la salida, que da una predicción.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-coral" style="margin-bottom:6px">2 · Mide el error</span>
-        <p style="font-size:17px">La pérdida compara la predicción con la respuesta correcta. El error solo se conoce al final.</p></div>
+        <p style="font-size:17px">La loss compara la predicción con la respuesta correcta. El error solo se conoce al final.</p></div>
       <div class="card" style="padding:12px 18px"><span class="tag t-amber" style="margin-bottom:6px">3 · Corrige hacia atrás</span>
         <p style="font-size:17px">El <b>gradiente</b> le dice a cada peso hacia dónde moverse y cuánto. Se calcula de la salida hacia la entrada: la capa 1 es la última en recibirlo.</p></div>
     </div>
@@ -374,15 +374,15 @@
   <div class="bd">
     <table>
       <tr><th>Problema</th><th>En pocas palabras</th></tr>
-      <tr><td>Subajuste</td><td>La red aprende muy poco: es demasiado simple para el patrón.</td></tr>
-      <tr><td>Sobreajuste</td><td>La red memoriza el ruido. Suele pasar con muchos parámetros y pocos datos.</td></tr>
+      <tr><td>Underfitting</td><td>La red aprende muy poco: es demasiado simple para el patrón.</td></tr>
+      <tr><td>Overfitting</td><td>La red memoriza el ruido. Suele pasar con muchos parámetros y pocos datos.</td></tr>
       <tr><td>Gradientes que explotan</td><td>El gradiente crece capa a capa y el entrenamiento se descontrola.</td></tr>
       <tr><td>Gradientes que se desvanecen</td><td>El gradiente se apaga capa a capa y las primeras capas no aprenden.</td></tr>
     </table>
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 2 · Buenas prácticas · Contexto</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 1 · Unidad 2 · Entrenar una red profunda</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
@@ -439,7 +439,7 @@
   for (k0 = 0; k0 < NTR; k0++) { var x_ = (k0 + 0.15 + 0.7 * rnd()) / NTR; xs.push(x_); ys.push(f(x_) + 0.28 * gauss()); }
   for (k0 = 0; k0 < NVA; k0++) { var z_ = (k0 + 0.15 + 0.7 * rnd()) / NVA; xv.push(z_); yv.push(f(z_) + 0.28 * gauss()); }
 
-  /* curvas de pérdida genéricas (épocas 0..1) */
+  /* curvas de loss genéricas (épocas 0..1) */
   function lossCurves(kind, n) {
     var tr = [], va = [], k, t;
     for (k = 0; k <= n; k++) {
@@ -451,15 +451,15 @@
     return [tr, va];
   }
 
-  var REF = 0.3;  /* línea de referencia de la pérdida: un valor de ejemplo, no un umbral real */
+  var REF = 0.3;  /* línea de referencia de la loss: un valor de ejemplo, no un umbral real */
 
-  /* gráfico grande de curvas de pérdida con etiquetas sobre las curvas */
+  /* gráfico grande de curvas de loss con etiquetas sobre las curvas */
   function lossChart(id, kind) {
     var x0 = 66, y0 = 372, w = 410, h = 316, n = 60, c = lossCurves(kind, n), s = "";
     function X(k) { return x0 + k / n * w; } function Y(v) { return y0 - Math.min(v, 1.05) / 1.05 * h; }
     s += line(x0, y0, x0 + w + 6, y0, MUT, "Mut", 1.6) + line(x0, y0, x0, y0 - h - 8, MUT, "Mut", 1.6);
     s += text(x0 + w / 2, y0 + 30, "épocas (el entrenamiento avanza →)", "tk", "middle", null, 15);
-    s += vlabel(26, y0 - h / 2, "pérdida L (más abajo = menos error)", 15);
+    s += vlabel(26, y0 - h / 2, "loss L (más abajo = menos error)", 15);
     s += text(x0 - 10, y0 + 5, "0", "tk", "end", null, 15, 600);
     if (kind !== 2) {
       s += line(x0, Y(REF), x0 + w, Y(REF), MUT, null, 1.6, "6 6");
@@ -473,7 +473,7 @@
       s += text(X(kb) - 8, 30, "aprende el patrón", "tk", "end", null, 15, 700);
       s += text(X(kb) + 8, 30, "memoriza el ruido", "tk", "start", COR, 15, 700);
       s += text(X(kb) + 8, y0 - h + 20, "mínimo de validación:", "tk", "start", AMB, 15, 700);
-      s += text(X(kb) + 8, y0 - h + 39, "aquí empieza el sobreajuste", "tk", "start", AMB, 15, 700);
+      s += text(X(kb) + 8, y0 - h + 39, "aquí empieza el overfitting", "tk", "start", AMB, 15, 700);
     }
     s += poly(c[0].map(function (v, k) { return [X(k), Y(v)]; }), IND, 3.5);
     s += poly(c[1].map(function (v, k) { return [X(k), Y(v)]; }), TEA, 3.5);

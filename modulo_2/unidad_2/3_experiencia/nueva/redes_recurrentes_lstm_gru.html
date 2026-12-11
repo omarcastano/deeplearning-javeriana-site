@@ -285,7 +285,7 @@
 <section class="slide cover" data-title="Portada">
   <svg class="chart cover-art" id="rnCover" style="opacity:.9" viewBox="0 0 720 520" role="img" aria-label="Ilustración de una red recurrente desenrollada en el tiempo"></svg>
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 2 · Redes neuronales recurrentes · Parte 2</p>
+    <p class="eyebrow">Módulo 2 · Unidad 2 · Redes recurrentes · Experiencia · Parte 2</p>
     <h1>Memoria de <em>largo plazo</em></h1>
     <p class="lead">Neuronas recurrentes LSTM y GRU.</p>
     <div class="meta"><span>Deep Learning</span><span>Parte 2 · LSTM · GRU</span></div>
@@ -415,14 +415,14 @@
   </div>
 </section>
 
-<section class="slide" data-title="Idea 2: compuerta de olvido">
+<section class="slide" data-title="Idea 2: forget gate">
   <div class="hd"><p class="eyebrow">Etapa 2 · LSTM · Idea 2</p><h2>Idea 2: un control para borrar</h2>
     <p class="lead" style="font-size:20px">La idea 1 conserva todo, pero nunca borra nada. Agregamos un número \(f_t\) que multiplica la memoria antes de sumar lo nuevo. A diferencia de \(w_h\), <b>cambia en cada paso</b>: la red lo calcula según lo que está leyendo.</p></div>
   <div class="bd noclick">
     <div class="row2" style="grid-template-columns:1.45fr .55fr;gap:18px;align-items:stretch">
       <div class="chartbox" style="padding:10px 16px">
         <div class="cap"><b style="color:var(--amber)">Ámbar</b>: cuánto cuenta \(x_1\). <b style="color:var(--indigo)">Índigo</b>: los demás datos. Sobre cada flecha, el valor de \(f_t\).</div>
-        <svg class="chart" id="i2Svg" style="max-height:225px" viewBox="0 30 1000 285" role="img" aria-label="Memoria con compuerta de olvido"></svg>
+        <svg class="chart" id="i2Svg" style="max-height:225px" viewBox="0 30 1000 285" role="img" aria-label="Memoria con forget gate"></svg>
       </div>
       <div class="col" style="gap:10px;justify-content:center">
         <div class="eq" style="padding:8px 16px"><div class="lbl">Memoria con control de borrado</div>
@@ -434,20 +434,20 @@
       </div>
     </div>
     <div class="grid2" style="gap:16px">
-      <div class="card" style="padding:10px 20px"><span class="tag t-indigo">Compuerta de olvido</span><p style="font-size:17px">\(f_t\) va de 0 a 1: <b>1</b> conserva toda la memoria, <b>0</b> la borra toda, <b>0,5</b> deja la mitad. <b>Prueba:</b> pon \(f_4 = 0\) y mira qué le pasa a \(x_1\).</p></div>
+      <div class="card" style="padding:10px 20px"><span class="tag t-indigo">Forget gate</span><p style="font-size:17px">\(f_t\) va de 0 a 1: <b>1</b> conserva toda la memoria, <b>0</b> la borra toda, <b>0,5</b> deja la mitad. <b>Prueba:</b> pon \(f_4 = 0\) y mira qué le pasa a \(x_1\).</p></div>
       <div class="card" style="padding:10px 20px"><span class="tag t-coral">Lo que aún falta</span><p style="font-size:17px">Ahora la red decide <b>cuándo borrar</b>. Pero cada dato nuevo se sigue escribiendo completo, sirva o no: la memoria se llena de cosas sin importancia.</p></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Idea 3: compuerta de entrada">
+<section class="slide" data-title="Idea 3: input gate">
   <div class="hd"><p class="eyebrow">Etapa 2 · LSTM · Idea 3</p><h2>Idea 3: un control para escribir</h2>
     <p class="lead" style="font-size:20px">Agregamos un segundo número, \(i_t\), que multiplica el dato nuevo antes de guardarlo. Así la red decide también <b>cuánto escribir</b>: puede guardar \(x_1\) e ignorar los datos que no aportan.</p></div>
   <div class="bd noclick">
     <div class="row2" style="grid-template-columns:1.3fr .7fr;gap:18px;align-items:stretch">
       <div class="chartbox" style="padding:10px 16px">
         <div class="cap"><b style="color:var(--amber)">Ámbar</b>: \(x_1\). <b style="color:var(--indigo)">Índigo</b>: los demás datos. Sobre cada flecha, \(f_t\). Junto a cada entrada, \(i_t\).</div>
-        <svg class="chart" id="i3Svg" style="max-height:225px" viewBox="0 30 1000 285" role="img" aria-label="Memoria con compuertas de olvido y de entrada"></svg>
+        <svg class="chart" id="i3Svg" style="max-height:225px" viewBox="0 30 1000 285" role="img" aria-label="Memoria con forget gate e input gate"></svg>
       </div>
       <div class="col" style="gap:10px;justify-content:center">
         <div class="eq" style="padding:8px 16px"><div class="lbl">Memoria con los dos controles</div>
@@ -458,40 +458,40 @@
       </div>
     </div>
     <div class="grid2" style="gap:16px">
-      <div class="card" style="padding:10px 20px"><span class="tag t-indigo">Compuerta de entrada</span><p style="font-size:17px">\(i_t\) también va de 0 a 1: cuánto del dato nuevo se escribe. <b>Prueba:</b> pon \(i_4 = 1\) para guardar también \(x_4\), y luego \(f_5 = 0\) para borrarlo todo.</p></div>
+      <div class="card" style="padding:10px 20px"><span class="tag t-indigo">Input gate</span><p style="font-size:17px">\(i_t\) también va de 0 a 1: cuánto del dato nuevo se escribe. <b>Prueba:</b> pon \(i_4 = 1\) para guardar también \(x_4\), y luego \(f_5 = 0\) para borrarlo todo.</p></div>
       <div class="card" style="padding:10px 20px"><span class="tag t-teal">Ya tenemos la memoria de la LSTM</span><p style="font-size:17px">Con \(f_t\) e \(i_t\) la red elige qué conservar, qué borrar y qué escribir. Solo falta decidir qué parte de la memoria sale como \(h_t\): un tercer control.</p></div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="La idea de la LSTM">
-  <div class="hd"><p class="eyebrow">Etapa 2 · LSTM</p><h2>LSTM: una memoria con compuertas</h2>
-    <p class="lead" style="font-size:20px">Las tres ideas, más un control para la salida, forman la <b>LSTM</b> (<i>Long Short-Term Memory</i>). Los controles se llaman <b>compuertas</b>: olvido \(f\) (idea 2), entrada \(i\) (idea 3) y salida \(o\).</p></div>
+  <div class="hd"><p class="eyebrow">Etapa 2 · LSTM</p><h2>LSTM: una memoria con gates</h2>
+    <p class="lead" style="font-size:20px">Las tres ideas, más un control para la salida, forman la <b>LSTM</b> (<i>Long Short-Term Memory</i>). Los controles se llaman <b>gates</b>: <i>forget gate</i> \(f\) (idea 2), <i>input gate</i> \(i\) (idea 3) y <i>output gate</i> \(o\).</p></div>
   <div class="bd">
     <div class="row2 grow" style="grid-template-columns:1.1fr .9fr;align-items:center;gap:22px">
       <div class="chartbox" style="padding:12px 16px">
-        <div class="cap">La celda LSTM. Arriba, la memoria de largo plazo \(c_t\) (verde). Abajo, el estado de corto plazo \(h_t\) (ámbar). Los círculos son las compuertas.</div>
+        <div class="cap">La celda LSTM. Arriba, la memoria de largo plazo \(c_t\) (verde). Abajo, el estado de corto plazo \(h_t\) (ámbar). Los círculos son las gates.</div>
         <svg class="chart" id="lsSvg" viewBox="0 0 600 330" role="img" aria-label="Esquema de una celda LSTM"></svg>
       </div>
       <div class="col" style="gap:10px">
         <div class="card" style="padding:10px 18px"><span class="tag t-coral">Olvido · f</span><p style="font-size:16px">Decide qué parte de la memoria \(c_{t-1}\) se conserva: 1 = conservar todo, 0 = borrar todo.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-indigo">Entrada · i</span><p style="font-size:16px">Decide qué parte de la información nueva se escribe en la memoria.</p></div>
         <div class="card" style="padding:10px 18px"><span class="tag t-amber">Salida · o</span><p style="font-size:16px">Decide qué parte de la memoria se muestra como \(h_t\) en este paso.</p></div>
-        <p class="txt" style="font-size:16px;color:var(--muted)">Cada compuerta es una pequeña capa densa con <b>sigmoide</b>: da números entre 0 (cerrada) y 1 (abierta), calculados a partir de \(x_t\) y \(h_{t-1}\).</p>
+        <p class="txt" style="font-size:16px;color:var(--muted)">Cada gate es una pequeña capa densa con <b>sigmoide</b>: da números entre 0 (cerrada) y 1 (abierta), calculados a partir de \(x_t\) y \(h_{t-1}\).</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="Compuertas de la LSTM">
-  <div class="hd"><p class="eyebrow">Etapa 2 · LSTM</p><h2>Cómo se calcula cada compuerta</h2>
-    <p class="lead" style="font-size:20px">Cada compuerta se calcula como la celda simple (pesos para \(x_t\), pesos para \(h_{t-1}\) y un sesgo), con sus propios pesos y con <b>sigmoide</b> \(\sigma\) en vez de tanh, para que dé un número entre 0 y 1. Las letras vienen del inglés: <i>forget</i>, <i>input</i>, <i>output</i>.</p></div>
+<section class="slide" data-title="Gates de la LSTM">
+  <div class="hd"><p class="eyebrow">Etapa 2 · LSTM</p><h2>Cómo se calcula cada gate</h2>
+    <p class="lead" style="font-size:20px">Cada gate se calcula como la celda simple (pesos para \(x_t\), pesos para \(h_{t-1}\) y un sesgo), con sus propios pesos y con <b>sigmoide</b> \(\sigma\) en vez de tanh, para que dé un número entre 0 y 1. Las letras vienen del inglés: <i>forget</i>, <i>input</i>, <i>output</i>.</p></div>
   <div class="bd">
     <div class="row2" style="grid-template-columns:1.15fr .85fr;gap:22px;align-items:center">
       <div class="eq" style="padding:12px 24px"><div class="lbl">Las cuatro piezas, en el paso t</div>
-        <div class="math" style="font-size:22px">\[ \begin{aligned} f_t &= \sigma\big(W_{xf}\,x_t + W_{hf}\,h_{t-1} + w_{0f}\big) &&\text{olvido}\\ i_t &= \sigma\big(W_{xi}\,x_t + W_{hi}\,h_{t-1} + w_{0i}\big) &&\text{entrada}\\ o_t &= \sigma\big(W_{xo}\,x_t + W_{ho}\,h_{t-1} + w_{0o}\big) &&\text{salida}\\ \tilde c_t &= \tanh\big(W_{xc}\,x_t + W_{hc}\,h_{t-1} + w_{0c}\big) &&\text{candidato} \end{aligned} \]</div></div>
+        <div class="math" style="font-size:22px">\[ \begin{aligned} f_t &= \sigma\big(W_{xf}\,x_t + W_{hf}\,h_{t-1} + w_{0f}\big) &&\text{forget gate}\\ i_t &= \sigma\big(W_{xi}\,x_t + W_{hi}\,h_{t-1} + w_{0i}\big) &&\text{input gate}\\ o_t &= \sigma\big(W_{xo}\,x_t + W_{ho}\,h_{t-1} + w_{0o}\big) &&\text{output gate}\\ \tilde c_t &= \tanh\big(W_{xc}\,x_t + W_{hc}\,h_{t-1} + w_{0c}\big) &&\text{candidato} \end{aligned} \]</div></div>
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:12px 20px"><span class="tag t-teal">Una compuerta es un porcentaje</span><p style="font-size:17px">Un valor de compuerta multiplica a otro: 1 deja pasar todo, 0 no deja pasar nada, 0,9 deja pasar el 90 %.</p></div>
+        <div class="card" style="padding:12px 20px"><span class="tag t-teal">Una gate es un porcentaje</span><p style="font-size:17px">Un valor de gate multiplica a otro: 1 deja pasar todo, 0 no deja pasar nada, 0,9 deja pasar el 90 %.</p></div>
         <div class="card" style="padding:12px 20px"><span class="tag t-amber">El candidato</span><p style="font-size:17px">\(\tilde c_t\) es la información nueva que se <i>propone</i> guardar. Usa tanh, como la celda simple, y queda entre −1 y 1.</p></div>
         <p class="txt" style="font-size:17px;color:var(--muted)">La siguiente diapositiva muestra cómo se combinan estas cuatro piezas.</p>
       </div>
@@ -501,19 +501,19 @@
 
 <section class="slide" data-title="Ecuaciones de la LSTM">
   <div class="hd"><p class="eyebrow">Etapa 2 · LSTM</p><h2>Cómo se actualiza la memoria de la LSTM</h2>
-    <p class="lead" style="font-size:20px">Con las compuertas \(f_t\), \(i_t\), \(o_t\) y el candidato \(\tilde c_t\) ya calculados, la celda actualiza sus dos estados:</p></div>
+    <p class="lead" style="font-size:20px">Con las gates \(f_t\), \(i_t\), \(o_t\) y el candidato \(\tilde c_t\) ya calculados, la celda actualiza sus dos estados:</p></div>
   <div class="bd">
     <div class="row2" style="grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">
       <div class="eq"><div class="lbl">Memoria de largo plazo</div>
         <div class="math">\[ c_t = f_t \odot c_{t-1} \;+\; i_t \odot \tilde c_t \]</div>
-        <div style="font-size:17px;line-height:1.45;text-align:left">Se conserva lo que deja la compuerta de olvido y se suma lo nuevo que deja la de entrada. \(\odot\): multiplicación elemento a elemento.</div></div>
+        <div style="font-size:17px;line-height:1.45;text-align:left">Se conserva lo que deja la forget gate y se suma lo nuevo que deja la input gate. \(\odot\): multiplicación elemento a elemento.</div></div>
       <div class="eq"><div class="lbl">Estado de corto plazo (salida)</div>
         <div class="math">\[ h_t = o_t \odot \tanh(c_t) \]</div>
-        <div style="font-size:17px;line-height:1.45;text-align:left">La compuerta de salida decide qué parte de la memoria se muestra en este paso.</div></div>
+        <div style="font-size:17px;line-height:1.45;text-align:left">La output gate decide qué parte de la memoria se muestra en este paso.</div></div>
     </div>
     <div class="grid3">
       <div class="card" style="padding:14px 20px"><span class="tag t-teal">Suma, no producto</span><p style="font-size:17px">La memoria avanza sumando. Si \(f_t\) vale casi 1, \(c_t\) pasa casi intacta muchos pasos (idea 1).</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Las compuertas se aprenden</span><p style="font-size:17px">La red aprende cuándo recordar, cuándo escribir y cuándo olvidar a partir de los datos.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-amber">Las gates se aprenden</span><p style="font-size:17px">La red aprende cuándo recordar, cuándo escribir y cuándo olvidar a partir de los datos.</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Más parámetros</span><p style="font-size:17px">Cuatro bloques de pesos en vez de uno: unas cuatro veces los parámetros de la celda simple.</p></div>
     </div>
   </div>
@@ -525,15 +525,15 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <p class="lead" style="font-size:18px;line-height:1.45">En una red entrenada, las compuertas salen de sus pesos. Aquí las fijas tú a mano, entre 0 y 1, para ver qué hace cada una con la memoria.</p>
+        <p class="lead" style="font-size:18px;line-height:1.45">En una red entrenada, las gates salen de sus pesos. Aquí las fijas tú a mano, entre 0 y 1, para ver qué hace cada una con la memoria.</p>
         <div class="card ctl" style="padding:8px 18px;gap:5px">
           <label style="grid-template-columns:200px 1fr"><span>Situación</span>
             <select id="lgPre"><option value="0">Guardar lo que hay</option><option value="1">Escribir algo nuevo</option><option value="2">Olvidar</option><option value="3">Reemplazar</option><option value="4">Guardar sin mostrar</option></select></label>
           <label style="grid-template-columns:200px 1fr"><span>\(c_{t-1}\) <small>memoria anterior</small></span><input type="number" id="lgC" min="-1" max="1" step="0.1"></label>
           <label style="grid-template-columns:200px 1fr"><span>\(\tilde c_t\) <small>propuesta nueva</small></span><input type="number" id="lgN" min="-1" max="1" step="0.1"></label>
-          <label style="grid-template-columns:200px 1fr"><span>\(f_t\) <small>olvido (0 a 1)</small></span><input type="number" id="lgF" min="0" max="1" step="0.1"></label>
-          <label style="grid-template-columns:200px 1fr"><span>\(i_t\) <small>entrada (0 a 1)</small></span><input type="number" id="lgI" min="0" max="1" step="0.1"></label>
-          <label style="grid-template-columns:200px 1fr"><span>\(o_t\) <small>salida (0 a 1)</small></span><input type="number" id="lgO" min="0" max="1" step="0.1"></label>
+          <label style="grid-template-columns:200px 1fr"><span>\(f_t\) <small>forget gate (0 a 1)</small></span><input type="number" id="lgF" min="0" max="1" step="0.1"></label>
+          <label style="grid-template-columns:200px 1fr"><span>\(i_t\) <small>input gate (0 a 1)</small></span><input type="number" id="lgI" min="0" max="1" step="0.1"></label>
+          <label style="grid-template-columns:200px 1fr"><span>\(o_t\) <small>output gate (0 a 1)</small></span><input type="number" id="lgO" min="0" max="1" step="0.1"></label>
         </div>
         <p class="txt" style="font-size:16px;line-height:1.45"><b>Prueba:</b> recorre las situaciones del desplegable y luego cambia un valor a la vez.</p>
       </div>
@@ -575,28 +575,28 @@
 
 <section class="slide" data-title="GRU">
   <div class="hd"><p class="eyebrow">Etapa 3 · GRU</p><h2>GRU: la misma idea con menos piezas</h2>
-    <p class="lead" style="font-size:20px">La LSTM funciona, pero tiene muchas piezas: dos memorias y tres compuertas. La <b>GRU</b> (<i>Gated Recurrent Unit</i>) se propuso como una versión más simple: una sola memoria \(h_t\) y dos compuertas. Con menos parámetros, a menudo funciona tan bien como la LSTM. Su idea central es una mezcla entre lo viejo y lo nuevo:</p></div>
+    <p class="lead" style="font-size:20px">La LSTM funciona, pero tiene muchas piezas: dos memorias y tres gates. La <b>GRU</b> (<i>Gated Recurrent Unit</i>) se propuso como una versión más simple: una sola memoria \(h_t\) y dos gates. Con menos parámetros, a menudo funciona tan bien como la LSTM. Su idea central es una mezcla entre lo viejo y lo nuevo:</p></div>
   <div class="bd">
     <div class="eq"><div class="lbl">Estado de la GRU</div>
       <div class="math">\[ h_t = (1 - z_t)\odot h_{t-1} \;+\; z_t \odot \tilde h_t \]</div>
       <div style="font-size:18px;line-height:1.5;margin-top:4px;text-align:left">
-        <div style="margin-bottom:3px">\(z_t\) (entre 0 y 1): la <b>compuerta de actualización</b>. Con \(z_t\) cerca de 0 se conserva la memoria; cerca de 1 se reemplaza por lo nuevo.</div>
-        <div>\(\tilde h_t\): el candidato nuevo, calculado con tanh a partir de \(x_t\) y de la parte de \(h_{t-1}\) que deja pasar la <b>compuerta de reinicio</b> \(r_t\).</div>
+        <div style="margin-bottom:3px">\(z_t\) (entre 0 y 1): la <b>update gate</b>. Con \(z_t\) cerca de 0 se conserva la memoria; cerca de 1 se reemplaza por lo nuevo.</div>
+        <div>\(\tilde h_t\): el candidato nuevo, calculado con tanh a partir de \(x_t\) y de la parte de \(h_{t-1}\) que deja pasar la <b>reset gate</b> \(r_t\).</div>
       </div></div>
     <div class="grid3">
-      <div class="card" style="padding:14px 20px"><span class="tag t-teal">Un solo control</span><p style="font-size:17px">\(z_t\) hace a la vez de olvido y de entrada: lo que se borra es justo lo que se escribe.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-teal">Un solo control</span><p style="font-size:17px">\(z_t\) hace a la vez de forget gate y de input gate: lo que se borra es justo lo que se escribe.</p></div>
       <div class="card" style="padding:14px 20px"><span class="tag t-amber">Reinicio</span><p style="font-size:17px">\(r_t\) permite ignorar el pasado al proponer lo nuevo, por ejemplo cuando la serie cambia de comportamiento de golpe y lo anterior ya no ayuda.</p></div>
-      <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Una sola memoria</span><p style="font-size:17px">La memoria y la salida son el mismo \(h_t\); no hay compuerta de salida.</p></div>
+      <div class="card" style="padding:14px 20px"><span class="tag t-indigo">Una sola memoria</span><p style="font-size:17px">La memoria y la salida son el mismo \(h_t\); no hay output gate.</p></div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="Ecuaciones de la GRU">
   <div class="hd"><p class="eyebrow">Etapa 3 · GRU</p><h2>Cómo se calculan las piezas de la GRU</h2>
-    <p class="lead" style="font-size:20px">Como en la LSTM, cada compuerta es una celda simple con sigmoide y sus propios pesos. La GRU tiene tres piezas en vez de cuatro.</p></div>
+    <p class="lead" style="font-size:20px">Como en la LSTM, cada gate es una celda simple con sigmoide y sus propios pesos. La GRU tiene tres piezas en vez de cuatro.</p></div>
   <div class="bd">
     <div class="eq" style="padding:12px 24px"><div class="lbl">En el paso t</div>
-      <div class="math" style="font-size:22px">\[ \begin{aligned} z_t &= \sigma\big(W_{xz}\,x_t + W_{hz}\,h_{t-1} + w_{0z}\big) &&\text{actualización}\\ r_t &= \sigma\big(W_{xr}\,x_t + W_{hr}\,h_{t-1} + w_{0r}\big) &&\text{reinicio}\\ \tilde h_t &= \tanh\big(W_{xh}\,x_t + W_{hh}\,(r_t \odot h_{t-1}) + w_{0h}\big) &&\text{candidato}\\ h_t &= (1 - z_t)\odot h_{t-1} + z_t \odot \tilde h_t &&\text{nuevo estado} \end{aligned} \]</div></div>
+      <div class="math" style="font-size:22px">\[ \begin{aligned} z_t &= \sigma\big(W_{xz}\,x_t + W_{hz}\,h_{t-1} + w_{0z}\big) &&\text{update gate}\\ r_t &= \sigma\big(W_{xr}\,x_t + W_{hr}\,h_{t-1} + w_{0r}\big) &&\text{reset gate}\\ \tilde h_t &= \tanh\big(W_{xh}\,x_t + W_{hh}\,(r_t \odot h_{t-1}) + w_{0h}\big) &&\text{candidato}\\ h_t &= (1 - z_t)\odot h_{t-1} + z_t \odot \tilde h_t &&\text{nuevo estado} \end{aligned} \]</div></div>
     <div class="grid2" style="gap:20px">
       <div class="card" style="padding:12px 20px"><span class="tag t-amber">El reinicio actúa antes</span><p style="font-size:17px">\(r_t\) multiplica a \(h_{t-1}\) <b>dentro</b> del candidato: con \(r_t\) cerca de 0, el candidato se calcula casi solo con \(x_t\), como si se empezara de nuevo.</p></div>
       <div class="card" style="padding:12px 20px"><span class="tag t-teal">La actualización mezcla</span><p style="font-size:17px">El nuevo estado es un promedio entre lo viejo y lo nuevo. Con \(z_t=0{,}2\): 80 % de \(h_{t-1}\) y 20 % de \(\tilde h_t\). PyTorch usa la convención inversa (\(z_t\) multiplica a lo viejo); la idea es la misma.</p></div>
@@ -637,13 +637,13 @@
       <thead><tr><th></th><th>RNN simple</th><th>LSTM</th><th>GRU</th></tr></thead>
       <tbody>
         <tr><td>Estados</td><td>\(h_t\)</td><td>\(h_t\) y \(c_t\)</td><td>\(h_t\)</td></tr>
-        <tr><td>Compuertas</td><td>Ninguna</td><td>Olvido, entrada, salida</td><td>Actualización, reinicio</td></tr>
+        <tr><td>Gates</td><td>Ninguna</td><td>Forget, input, output</td><td>Update, reset</td></tr>
         <tr><td>Parámetros</td><td>1 bloque de pesos</td><td>4 bloques</td><td>3 bloques</td></tr>
         <tr><td>Memoria</td><td>Corta (unos 10 pasos)</td><td>Mucho más larga</td><td>Mucho más larga</td></tr>
         <tr><td>Cuándo</td><td>Secuencias cortas o como punto de partida</td><td>Opción por defecto en secuencias largas</td><td>Cuando se quiere algo más liviano y rápido</td></tr>
       </tbody>
     </table>
-    <p class="txt" style="font-size:18px;color:var(--muted)">En la práctica se prueban LSTM y GRU y se elige la que dé mejor pérdida de validación. Aun así, les cuesta aprender patrones de cientos de pasos (audio, series muy largas). Para eso existen otras opciones que no se ven en esta unidad, como las convoluciones en una dimensión (un filtro que se desliza sobre el tiempo) o los modelos de <b>atención</b>.</p>
+    <p class="txt" style="font-size:18px;color:var(--muted)">En la práctica se prueban LSTM y GRU y se elige la que dé mejor loss de validación. Aun así, les cuesta aprender patrones de cientos de pasos (audio, series muy largas). Para eso existen otras opciones que no se ven en esta unidad, como las convoluciones en una dimensión (un filtro que se desliza sobre el tiempo) o los modelos de <b>atención</b>.</p>
   </div>
 </section>
 
@@ -652,13 +652,13 @@
   <div class="bd">
     <div class="agenda" style="gap:10px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>El problema: memoria corta</b><span>En cada paso la memoria se multiplica por \(w_h\): lo que entró hace muchos pasos se borra (o crece sin control), y la red no puede elegir qué guardar. Recuerda bien solo unos pocos pasos.</span></div></div>
-      <div class="ag"><span class="n">2</span><div><b>LSTM</b><span>Una memoria \(c_t\) que avanza sumando, sin pasar por \(W_h\) ni por tanh, y tres compuertas que deciden qué olvidar, qué escribir y qué mostrar.</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>GRU y comparación</b><span>Una sola memoria y dos compuertas (actualización y reinicio). LSTM, GRU y RNN simple tienen 4, 3 y 1 bloques de pesos; se prueban LSTM y GRU y se elige con la pérdida de validación.</span></div></div>
+      <div class="ag"><span class="n">2</span><div><b>LSTM</b><span>Una memoria \(c_t\) que avanza sumando, sin pasar por \(W_h\) ni por tanh, y tres gates que deciden qué olvidar, qué escribir y qué mostrar.</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>GRU y comparación</b><span>Una sola memoria y dos gates (update y reset). LSTM, GRU y RNN simple tienen 4, 3 y 1 bloques de pesos; se prueban LSTM y GRU y se elige con la loss de validación.</span></div></div>
     </div>
   </div>
 </section>
 
-<div class="foot"><span>Deep Learning · Unidad 2 · Redes recurrentes · Parte 2: LSTM y GRU</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 2 · Unidad 2 · Parte 2: LSTM y GRU</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
@@ -752,10 +752,10 @@
       var t;
       if (f > 0.7 && i < 0.3) t = ["Guardar", "La memoria pasa casi intacta y no se escribe nada: así una LSTM recuerda un dato durante muchos pasos."];
       else if (f < 0.3 && i > 0.7) t = ["Reemplazar", "Se borra lo anterior y se escribe lo nuevo: la memoria cambia por completo."];
-      else if (f < 0.3 && i < 0.3) t = ["Olvidar", "Compuertas de olvido y de entrada cerradas: la memoria queda en cero."];
+      else if (f < 0.3 && i < 0.3) t = ["Olvidar", "Forget gate e input gate cerradas: la memoria queda en cero."];
       else if (f > 0.7 && i > 0.7) t = ["Acumular", "Se conserva lo anterior y se suma lo nuevo: la memoria acumula información."];
-      else t = ["Mezcla", "Las compuertas están a medio abrir: se conserva una parte y se escribe otra."];
-      if (o < 0.3) t[1] += " Con la compuerta de salida cerrada, la salida h es casi 0 aunque la memoria tenga información: se guarda sin mostrarla.";
+      else t = ["Mezcla", "Las gates están a medio abrir: se conserva una parte y se escribe otra."];
+      if (o < 0.3) t[1] += " Con la output gate cerrada, la salida h es casi 0 aunque la memoria tenga información: se guarda sin mostrarla.";
       $("lgTag").textContent = t[0]; $("lgTxt").textContent = t[1];
     }
     $("lgPre").addEventListener("change", load);
@@ -978,13 +978,13 @@
       var g = line(x, 246, x, 112, col, mk, 2.5, "5 4") + circ(x, 90, 18, "var(--paper)", col, 3) + text(x, 97, "×", "lb", "middle", col, 22, 700);
       return g + rect(x - 34, 160, 68, 34, "var(--paper)", col, 2, 8) + text(x, 183, lab, "lb", "middle", col, 15, 700);
     }
-    s += gate(170, "olvido", COR, "Cor");
-    s += line(300, 246, 300, 198, IND, "Ind", 2.5, "5 4") + rect(266, 160, 68, 34, "var(--paper)", IND, 2, 8) + text(300, 183, "entrada", "lb", "middle", IND, 15, 700);
+    s += gate(170, "forget", COR, "Cor");
+    s += line(300, 246, 300, 198, IND, "Ind", 2.5, "5 4") + rect(266, 160, 68, 34, "var(--paper)", IND, 2, 8) + text(300, 183, "input", "lb", "middle", IND, 15, 700);
     s += line(300, 158, 300, 134, IND, "Ind", 2.5, "5 4");
     s += circ(300, 116, 16, "var(--paper)", IND, 3) + text(300, 123, "×", "lb", "middle", IND, 20, 700);
     s += circ(370, 90, 18, "var(--paper)", TEA, 3) + text(370, 97, "+", "lb", "middle", TEA, 22, 700);
     s += line(314, 108, 354, 98, TEA, "Tea", 2.5);
-    s += rect(400, 160, 68, 34, "var(--paper)", AMB, 2, 8) + text(434, 183, "salida", "lb", "middle", AMB, 15, 700);
+    s += rect(400, 160, 68, 34, "var(--paper)", AMB, 2, 8) + text(434, 183, "output", "lb", "middle", AMB, 15, 700);
     s += line(434, 246, 434, 198, AMB, "Amb", 2.5, "5 4");
     s += path("M 450 92 L 450 140 L 450 156", TEA, "Tea", 2.5, "5 4");
     s += line(434, 194, 520, 246, AMB, "Amb", 2.5);

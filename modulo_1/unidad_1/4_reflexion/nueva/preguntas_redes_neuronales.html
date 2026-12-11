@@ -302,7 +302,7 @@
 
 <section class="slide cover" data-title="Portada">
   <div class="hd" style="position:relative">
-    <p class="eyebrow">Unidad 1 · Experiencia 3 · Momento individual</p>
+    <p class="eyebrow">Módulo 1 · Unidad 1 · Componentes fundamentales · Reflexión · Momento individual</p>
     <h1>Preguntas sobre <em>redes neuronales</em></h1>
     <p class="lead">Siete preguntas para pensar con lo que ya viste. Cada una trae una actividad para explorar antes de responder.</p>
     <div class="meta"><span>Deep Learning</span><span>7 preguntas</span><span>Actividades interactivas</span></div>
@@ -439,7 +439,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.9fr 1.1fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Para cada problema, elige <b>neuronas de salida</b>, <b>activación</b> y <b>pérdida</b>. Luego explica la diferencia entre el caso <b>c</b> y el caso <b>d</b>.</p></div>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Para cada problema, elige <b>neuronas de salida</b>, <b>activación</b> y <b>loss</b>. Luego explica la diferencia entre el caso <b>c</b> y el caso <b>d</b>.</p></div>
         <details class="hint"><summary>Pista</summary><p>En c solo una clase es correcta; en d pueden serlo varias a la vez. ¿Las probabilidades deben sumar 1 en cada caso?</p></details>
       </div>
       <div class="col" style="gap:8px">
@@ -459,7 +459,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
-        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Compara el entrenamiento de una <b>regresión lineal</b> con el de una <b>red profunda</b>: qué <b>se mantiene</b> (pérdida, optimizador, ciclo) y qué <b>cambia</b> (parámetros, gradiente). ¿Qué hace el <b>backward</b>?</p></div>
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Compara el entrenamiento de una <b>regresión lineal</b> con el de una <b>red profunda</b>: qué <b>se mantiene</b> (loss, optimizador, ciclo) y qué <b>cambia</b> (parámetros, gradiente). ¿Qué hace el <b>backward</b>?</p></div>
         <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Pulsa «Animar» y sigue el ciclo. 2. Cambia capas y neuronas y mira los parámetros.</p>
         <details class="hint"><summary>Pista</summary><p>Piensa en qué pieza del ciclo se repite igual y en cuántos números debe mover el step.</p></details>
       </div>
@@ -467,7 +467,7 @@
         <div class="cycle" id="n6Cyc" style="grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr">
           <div class="card cs" style="padding:12px 10px"><span class="tag t-teal" style="margin-bottom:6px">1</span><h3 style="font-size:20px;margin-bottom:4px">Forward</h3><p style="font-size:15px;line-height:1.35">Calcula \(\hat{y}\) capa por capa.</p></div>
           <div class="link" style="font-size:22px">→</div>
-          <div class="card cs" style="padding:12px 10px"><span class="tag t-coral" style="margin-bottom:6px">2</span><h3 style="font-size:20px;margin-bottom:4px">Pérdida</h3><p style="font-size:15px;line-height:1.35">Resume el error en \(L\).</p></div>
+          <div class="card cs" style="padding:12px 10px"><span class="tag t-coral" style="margin-bottom:6px">2</span><h3 style="font-size:20px;margin-bottom:4px">Loss</h3><p style="font-size:15px;line-height:1.35">Resume el error en \(L\).</p></div>
           <div class="link" style="font-size:22px">→</div>
           <div class="card cs" style="padding:12px 10px"><span class="tag t-indigo" style="margin-bottom:6px">3</span><h3 style="font-size:20px;margin-bottom:4px">Backward</h3><p style="font-size:15px;line-height:1.35">Calcula \(\nabla L\) de salida a entrada.</p></div>
           <div class="link" style="font-size:22px">→</div>
@@ -494,24 +494,24 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.88fr 1.12fr;align-items:stretch;gap:20px">
       <div class="col" style="gap:8px;justify-content:flex-start">
-        <div class="card" style="padding:10px 18px"><p style="font-size:16px;line-height:1.4;color:var(--fg)">Los datos no siguen una recta. Entrena con <b>0</b> y con <b>2 capas ocultas</b>, luego con <b>minibatch</b> de \(m=1\) y de \(m=50\). Pulsa «Guardar» al terminar cada corrida y explica <b>qué aportan las capas ocultas</b> y <b>cómo cambia la curva de pérdida con \(m\)</b>.</p></div>
-        <table class="runs"><thead><tr><th>Capas</th><th>Batch</th><th>Tasa</th><th>Entren.</th><th>Prueba</th></tr></thead><tbody id="n7Runs"><tr><td colspan="5" style="color:var(--muted);font-size:14px">Sin corridas guardadas.</td></tr></tbody></table>
+        <div class="card" style="padding:10px 18px"><p style="font-size:16px;line-height:1.4;color:var(--fg)">Los datos no siguen una recta. Entrena con <b>0</b> y con <b>2 capas ocultas</b>, luego con <b>minibatch</b> de \(m=1\) y de \(m=50\). Pulsa «Guardar» al terminar cada corrida y explica <b>qué aportan las capas ocultas</b> y <b>cómo cambia la curva de loss con \(m\)</b>.</p></div>
+        <table class="runs"><thead><tr><th>Capas</th><th>Batch</th><th>\(\eta\)</th><th>Entren.</th><th>Test</th></tr></thead><tbody id="n7Runs"><tr><td colspan="5" style="color:var(--muted);font-size:14px">Sin corridas guardadas.</td></tr></tbody></table>
         <div class="grid3" style="gap:8px">
           <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Época</div><div class="v" id="n7Ep" style="font-size:22px">0</div></div>
-          <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Pérdida entren.</div><div class="v" id="n7Tr" style="font-size:22px">–</div></div>
-          <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Pérdida prueba</div><div class="v" id="n7Te" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Loss entren.</div><div class="v" id="n7Tr" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:4px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">Loss test</div><div class="v" id="n7Te" style="font-size:22px">–</div></div>
         </div>
       </div>
       <div class="col" style="gap:8px">
-        <div class="chartbox" style="padding:8px 12px"><div class="cap" style="padding:2px 8px 4px;font-size:14px">Puntos: entrenamiento (índigo) y prueba (coral). Curva ámbar: predicción \(\hat{y}\).</div>
+        <div class="chartbox" style="padding:8px 12px"><div class="cap" style="padding:2px 8px 4px;font-size:14px">Puntos: entrenamiento (índigo) y test (coral). Curva ámbar: predicción \(\hat{y}\).</div>
           <svg class="chart" id="n7Fit" viewBox="0 0 520 150" role="img" aria-label="Datos y curva ajustada por la red"></svg></div>
         <div class="chartbox" style="padding:8px 12px">
-          <svg class="chart" id="n7Loss" viewBox="0 0 520 112" role="img" aria-label="Pérdida por época"></svg></div>
+          <svg class="chart" id="n7Loss" viewBox="0 0 520 112" role="img" aria-label="Loss por época"></svg></div>
         <div class="card ctl" style="padding:6px 14px;gap:5px">
           <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:10px">
             <div class="f"><span>Capas ocultas</span><select id="n7L"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option></select></div>
             <div class="f"><span>Batch size \(m\)</span><select id="n7M"><option value="1">1</option><option value="10">10</option><option value="50" selected>50</option></select></div>
-            <div class="f"><span>Tasa \(\eta\)</span><select id="n7E"><option value="0.003">0.003</option><option value="0.01">0.01</option><option value="0.03" selected>0.03</option><option value="0.1">0.1</option></select></div>
+            <div class="f"><span>Learning rate \(\eta\)</span><select id="n7E"><option value="0.003">0.003</option><option value="0.01">0.01</option><option value="0.03" selected>0.03</option><option value="0.1">0.1</option></select></div>
           </div>
           <div class="btns"><button type="button" id="n7Play">▶ Entrenar</button><button type="button" id="n7Reset">Reiniciar</button><button type="button" id="n7Save">Guardar corrida</button></div>
         </div>
@@ -521,7 +521,7 @@
 </section>
 
 
-<div class="foot"><span>Deep Learning · Unidad 1 · Preguntas sobre redes neuronales</span><span class="pg" id="pg"></span></div>
+<div class="foot"><span>Deep Learning · Módulo 1 · Unidad 1 · Preguntas sobre redes neuronales</span><span class="pg" id="pg"></span></div>
 <div class="bar" id="bar"></div>
 </div>
 
@@ -726,7 +726,7 @@
     var opts = [["1", "C (una por clase o etiqueta)"], ["Ninguna (lineal)", "Sigmoide", "Sigmoide en cada una", "Softmax"], ["Error cuadrático medio", "Entropía cruzada binaria", "Entropía cruzada"]];
     var vals = [["1", "C"], null, null];
     function build() {
-      var h = '<thead><tr><th>Problema</th><th>Neuronas</th><th>Activación</th><th>Pérdida</th></tr></thead><tbody>';
+      var h = '<thead><tr><th>Problema</th><th>Neuronas</th><th>Activación</th><th>Loss</th></tr></thead><tbody>';
       rows.forEach(function (r, i) {
         h += '<tr><td><b>' + "abcd"[i] + '</b>' + r.t + '</td>';
         for (var j = 0; j < 3; j++) {
@@ -835,7 +835,7 @@
       Pf.set(s);
       var d = "", d2 = "", h = hist.length;
       hist.forEach(function (v, i) { d += (i ? "L" : "M") + Pl.sx(i).toFixed(1) + " " + Pl.sy(Math.min(v[0], 0.8)).toFixed(1); d2 += (i ? "L" : "M") + Pl.sx(i).toFixed(1) + " " + Pl.sy(Math.min(v[1], 0.8)).toFixed(1); });
-      Pl.set(Pl.base() + '<path d="' + d + '" fill="none" class="s-indigo" stroke-width="3" clip-path="url(#n7Lossc)"/><path d="' + d2 + '" fill="none" class="s-coral" stroke-width="3" clip-path="url(#n7Lossc)"/>' + Pl.text(Pl.W - 20, 24, 'Entrenamiento', 'an', 'end').replace('class="an"','class="an" style="fill:var(--indigo)"') + Pl.text(Pl.W - 20, 44, 'Prueba', 'an', 'end').replace('class="an"','class="an" style="fill:var(--coral)"'));
+      Pl.set(Pl.base() + '<path d="' + d + '" fill="none" class="s-indigo" stroke-width="3" clip-path="url(#n7Lossc)"/><path d="' + d2 + '" fill="none" class="s-coral" stroke-width="3" clip-path="url(#n7Lossc)"/>' + Pl.text(Pl.W - 20, 24, 'Entrenamiento', 'an', 'end').replace('class="an"','class="an" style="fill:var(--indigo)"') + Pl.text(Pl.W - 20, 44, 'Test', 'an', 'end').replace('class="an"','class="an" style="fill:var(--coral)"'));
       var last = hist[h - 1];
       $("n7Ep").textContent = epoch + " / " + MAXE; $("n7Tr").textContent = fmt(last[0]); $("n7Te").textContent = fmt(last[1]);
     }
