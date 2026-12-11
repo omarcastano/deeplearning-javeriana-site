@@ -374,18 +374,22 @@
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="mq" data-q="2"></div>
         <div class="grid2" style="gap:8px">
-          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente equivalente</div><div class="v" id="n2S" style="font-size:24px">–</div></div>
-          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Sesgo equivalente</div><div class="v" id="n2C" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente de la recta equivalente</div><div class="v" id="n2S" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Sesgo de la recta equivalente</div><div class="v" id="n2C" style="font-size:24px">–</div></div>
         </div>
       </div>
-      <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:10px 14px"><div class="cap">Dos neuronas lineales en fila. Índigo: salida \(\hat{y}\). Verde punteada: recta equivalente. Gris: salida \(h\) de la primera.</div>
-          <svg class="chart" id="n2Svg" viewBox="0 0 520 175" role="img" aria-label="Dos neuronas lineales en fila equivalen a una recta"></svg></div>
-        <div class="card ctl" style="padding:8px 18px;gap:5px">
-          <label style="grid-template-columns:150px 1fr 52px"><span>\(w^{[1]}_{1,1}\) <small>peso capa 1</small></span><input type="range" id="n2A1" min="-2" max="2" step="0.1" value="1.5"><output id="n2OA1">1.5</output></label>
-          <label style="grid-template-columns:150px 1fr 52px"><span>\(w^{[1]}_{1,0}\) <small>sesgo capa 1</small></span><input type="range" id="n2B1" min="-2" max="2" step="0.1" value="-0.5"><output id="n2OB1">-0.5</output></label>
-          <label style="grid-template-columns:150px 1fr 52px"><span>\(w^{[2]}_{1,1}\) <small>peso capa 2</small></span><input type="range" id="n2A2" min="-2" max="2" step="0.1" value="-1"><output id="n2OA2">-1.0</output></label>
-          <label style="grid-template-columns:150px 1fr 52px"><span>\(w^{[2]}_{1,0}\) <small>sesgo capa 2</small></span><input type="range" id="n2B2" min="-2" max="2" step="0.1" value="1"><output id="n2OB2">1.0</output></label>
+      <div class="col" style="gap:8px">
+        <div class="chartbox" style="padding:6px 10px"><div class="cap" style="padding:2px 8px 2px;font-size:13px">Cada círculo es una neurona lineal: arriba su salida para el \(x\) elegido, abajo su peso \(w\) y su sesgo \(b\).</div>
+          <svg class="chart" id="n2Net" viewBox="0 0 520 92" role="img" aria-label="Cadena de neuronas lineales"></svg></div>
+        <div class="chartbox" style="padding:6px 10px"><div class="cap" style="padding:2px 8px 2px;font-size:13px">Índigo: salida \(\hat{y}\) de toda la red. Verde punteada: la recta equivalente. Gris: salida de la primera neurona.</div>
+          <svg class="chart" id="n2Svg" viewBox="0 0 520 118" role="img" aria-label="La red de neuronas lineales equivale a una recta"></svg></div>
+        <div class="card ctl" style="padding:6px 14px;gap:2px 16px;grid-template-columns:1fr 1fr">
+          <label style="grid-template-columns:78px 1fr 34px;font-size:17px"><span>Capas</span><input type="range" id="n2L" min="2" max="10" step="1" value="4"><output id="n2OL">4</output></label>
+          <label style="grid-template-columns:78px 1fr 34px;font-size:17px"><span>\(x\) </span><input type="range" id="n2X" min="-3" max="3" step="0.1" value="1"><output id="n2OX">1.0</output></label>
+          <label style="grid-template-columns:78px 1fr 34px;font-size:17px"><span>\(w^{[1]}\)</span><input type="range" id="n2A1" min="-2" max="2" step="0.1" value="1.5"><output id="n2OA1">1.5</output></label>
+          <label style="grid-template-columns:78px 1fr 34px;font-size:17px"><span>\(b^{[1]}\) </span><input type="range" id="n2B1" min="-2" max="2" step="0.1" value="-0.5"><output id="n2OB1">-0.5</output></label>
+          <label style="grid-template-columns:78px 1fr 34px;font-size:17px"><span>\(w^{[2]}\) </span><input type="range" id="n2A2" min="-2" max="2" step="0.1" value="-1"><output id="n2OA2">-1.0</output></label>
+          <label style="grid-template-columns:78px 1fr 34px;font-size:17px"><span>\(b^{[2]}\) </span><input type="range" id="n2B2" min="-2" max="2" step="0.1" value="1"><output id="n2OB2">1.0</output></label>
         </div>
       </div>
     </div>
@@ -665,18 +669,49 @@
 
   /* ---- 2: apilar capas lineales ---- */
   (function () {
-    var P = Plot("n2Svg", 520, 175, 44, 14, 12, 34, [-3, 3], [-6, 6], [-3, -2, -1, 0, 1, 2, 3], [-6, -3, 0, 3, 6]);
-    function draw() {
-      var a1 = +$("n2A1").value, b1 = +$("n2B1").value, a2 = +$("n2A2").value, b2 = +$("n2B2").value;
-      out("n2OA1", a1, f1); out("n2OB1", b1, f1); out("n2OA2", a2, f1); out("n2OB2", b2, f1);
-      var s = a2 * a1, c = a2 * b1 + b2;
-      $("n2S").textContent = f2(s); $("n2C").textContent = f2(c);
-      P.set(P.base() + P.curve(function (t) { return a1 * t + b1; }, "s-muted", 2, "4 5") +
-        P.curve(function (t) { return a2 * (a1 * t + b1) + b2; }, "s-indigo", 4.5) +
-        P.curve(function (t) { return s * t + c; }, "s-teal", 2, "7 6") +
-        P.text(P.W - 24, 30, "Siempre una recta", "an-teal", "end"));
+    var P = Plot("n2Svg", 520, 118, 44, 14, 8, 26, [-3, 3], [-6, 6], [-3, -2, -1, 0, 1, 2, 3], [-6, 0, 6]);
+    var EA = [1.1, -0.9, 1.2, -1, 0.9, 1.1, -1.1, 0.8], EB = [0.3, -0.2, 0.1, 0.2, -0.3, 0.1, 0.2, -0.1];
+    function f2s(v) { return (Math.round(v * 100) / 100).toFixed(1).replace("-", "\u2212"); }
+    function net(L, x, A, B) {
+      var h = '<defs><marker id="n2ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--axis)"/></marker></defs>';
+      var x0 = 78, x1 = 440, cy = 40, k, xs = [], v = x, vals = [];
+      for (k = 0; k < L; k++) { xs.push(x0 + (L === 1 ? 0 : (x1 - x0) * k / (L - 1))); v = A[k] * v + B[k]; vals.push(v); }
+      var pts = [30].concat(xs).concat([494]);
+      for (k = 0; k < pts.length - 1; k++) {
+        var from = pts[k] + (k === 0 ? 14 : 15), to = pts[k + 1] - (k === pts.length - 2 ? 16 : 16);
+        h += '<line x1="' + from + '" y1="' + cy + '" x2="' + to + '" y2="' + cy + '" stroke="var(--axis)" stroke-width="1.6" marker-end="url(#n2ar)"/>';
+      }
+      h += '<rect x="14" y="' + (cy - 14) + '" width="32" height="28" rx="7" fill="var(--paper-2)" stroke="var(--axis)"/><text class="tk" x="30" y="' + (cy + 5) + '" text-anchor="middle" style="font-size:13px">x</text>';
+      h += '<text class="tk" x="30" y="' + (cy - 20) + '" text-anchor="middle" style="font-size:12px;fill:var(--fg)">' + f2s(x) + '</text>';
+      for (k = 0; k < L; k++) {
+        h += '<circle cx="' + xs[k] + '" cy="' + cy + '" r="15" fill="' + (k < 2 ? "var(--indigo-soft)" : "var(--paper-2)") + '" stroke="var(--indigo)" stroke-width="' + (k < 2 ? 2.2 : 1.4) + '"/>';
+        h += '<text class="tk" x="' + xs[k] + '" y="' + (cy + 5) + '" text-anchor="middle" style="font-size:13px;fill:var(--indigo);font-weight:700">' + (k + 1) + '</text>';
+        h += '<text class="tk" x="' + xs[k] + '" y="' + (cy - 21) + '" text-anchor="middle" style="font-size:11.5px;fill:var(--fg)">' + f2s(vals[k]) + '</text>';
+        h += '<text class="tk" x="' + xs[k] + '" y="' + (cy + 31) + '" text-anchor="middle" style="font-size:10.5px">w ' + f2s(A[k]) + '</text>';
+        h += '<text class="tk" x="' + xs[k] + '" y="' + (cy + 43) + '" text-anchor="middle" style="font-size:10.5px">b ' + f2s(B[k]) + '</text>';
+      }
+      h += '<rect x="478" y="' + (cy - 14) + '" width="34" height="28" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/><text class="tk" x="494" y="' + (cy + 5) + '" text-anchor="middle" style="font-size:14px;fill:var(--teal);font-weight:700">\u0177</text>';
+      h += '<text class="tk" x="494" y="' + (cy - 20) + '" text-anchor="middle" style="font-size:12px;fill:var(--fg)">' + f2s(vals[L - 1]) + '</text>';
+      $("n2Net").innerHTML = h;
     }
-    bind(["n2A1", "n2B1", "n2A2", "n2B2"], draw); draw();
+    function draw() {
+      var L = +$("n2L").value, x = +$("n2X").value;
+      var a1 = +$("n2A1").value, b1 = +$("n2B1").value, a2 = +$("n2A2").value, b2 = +$("n2B2").value;
+      var A = [a1, a2].concat(EA).slice(0, L), B = [b1, b2].concat(EB).slice(0, L);
+      $("n2OL").textContent = L; out("n2OX", x, f1);
+      out("n2OA1", a1, f1); out("n2OB1", b1, f1); out("n2OA2", a2, f1); out("n2OB2", b2, f1);
+      var s = 1, c = 0, k;
+      for (k = 0; k < L; k++) { s *= A[k]; c = A[k] * c + B[k]; }
+      $("n2S").textContent = f2(s); $("n2C").textContent = f2(c);
+      function run(t, upto) { var v = t; for (var j = 0; j < upto; j++) v = A[j] * v + B[j]; return v; }
+      net(L, x, A, B);
+      P.set(P.base() + P.curve(function (t) { return run(t, 1); }, "s-muted", 2, "4 5") +
+        P.curve(function (t) { return run(t, L); }, "s-indigo", 4.5) +
+        P.curve(function (t) { return s * t + c; }, "s-teal", 2, "7 6") +
+        P.pts([[x, run(x, L)]], "f-teal", 5) +
+        P.text(P.W - 24, 28, "Siempre una recta", "an-teal", "end"));
+    }
+    bind(["n2L", "n2X", "n2A1", "n2B1", "n2A2", "n2B2"], draw); draw();
   })();
 
   /* ---- 3: activación ---- */
@@ -887,7 +922,7 @@
       ["Los dos solo cambian la inclinación; no hay diferencia entre un peso y el sesgo.", 0, "El sesgo no multiplica a ninguna entrada: con \\(w_1\\) en cero la recta queda horizontal en \\(w_0\\), no desaparece."],
       ["Si \\(w_1 = 0\\), la predicción sigue cambiando con \\(x\\).", 0, "Con \\(w_1 = 0\\) la salida es siempre \\(w_0\\), sin importar \\(x\\): una recta horizontal."]
     ]},
-    2: { q: "En la gráfica hay <b>dos neuronas lineales en fila</b>. Mueve los cuatro pesos y compara la salida \\(\\hat{y}\\) (índigo) con la recta verde punteada. ¿Qué observas y qué implica para una red de <b>10 capas lineales</b>?", o: [
+    2: { q: "La gráfica muestra una <b>cadena de neuronas lineales</b>. Cambia el número de capas, mueve los pesos y compara la salida \\(\\hat{y}\\) (índigo) con la recta verde punteada. ¿Qué observas y qué implica para una red de <b>10 capas lineales</b>?", o: [
       ["\\(\\hat{y}\\) es una curva cuando los pesos son grandes; con 10 capas lineales se curvaría todavía más.", 0, "Mueve los pesos hasta los extremos: la salida sigue siendo una recta. Más capas lineales no agregan curvatura."],
       ["\\(\\hat{y}\\) es una recta con dos capas, pero con 10 capas lineales ya se pueden ajustar curvas.", 0, "Si dos capas lineales dan una recta, diez también: se sustituye la salida de cada capa en la siguiente y siempre queda una función lineal."],
       ["\\(\\hat{y}\\) es siempre una recta que coincide con la recta equivalente; con 10 capas lineales también sería una sola recta (o plano).", 1, "Por ejemplo, \\(w^{[2]}(w^{[1]}x + b^{[1]}) + b^{[2]} = ax + c\\): mira «Pendiente equivalente» y «Sesgo equivalente», que coinciden con la salida. Por eso necesitamos la función de activación."],
