@@ -24,13 +24,19 @@
 <li>Presentaciones interactivas y un notebook de PyTorch por tema.</li>
 </ul></li>
 <li><strong>Reflexión:</strong> preguntas interactivas, cada una con una actividad para explorar, para consolidar lo aprendido (sin nota).</li>
-<li><strong>Acción:</strong> notebook de PyTorch para detectar el bosón de Higgs a partir de choques de partículas.
+<li><strong>Acción:</strong> notebook guiado de PyTorch con MNIST (dígitos escritos a mano), con una sola red que aplica todo lo de la unidad.
 <ul>
-<li>Trabajamos con 11 millones de choques simulados, leídos desde el disco.</li>
-<li>Reunimos en una sola red todas las técnicas de la unidad, justificando cada decisión.</li>
-<li>Comparamos el accuracy de test con el de una regresión logística.</li>
+<li>Leemos los datos desde el disco con un <code>Dataset</code> y un <code>DataLoader</code> propios.</li>
+<li>Armamos una red con ReLU y su inicialización, Batch Normalization y dropout.</li>
+<li>La entrenamos con regularización L2, gradient clipping, learning rate scheduler y early stopping.</li>
+<li>Leemos las curvas y la evaluamos en test.</li>
 </ul></li>
-<li><strong>Evaluación:</strong> entrega del notebook de la Acción, ejecutado y con la justificación de cada decisión.</li>
+<li><strong>Evaluación:</strong> actividad en grupo con un problema nuevo, detectar el bosón de Higgs.
+<ul>
+<li>Construimos una red con todas las herramientas de la unidad, tomando como guía el notebook de la Acción.</li>
+<li>Los datos (11 millones de choques) se leen desde el disco.</li>
+<li>Entregamos el notebook ejecutado y con la justificación de cada decisión.</li>
+</ul></li>
 </ul>
 <p class="cuerpo_txt" data-cambio="modificado" data-antes="Comprender los procesos que potencian el funcionamiento de las redes neuronales profundas a través del ajuste de sus componentes para obtener resultados favorables de forma sistemática."><span class="subtitulo_conte">Objetivo</span>Comprender los procesos que mejoran el funcionamiento de las redes neuronales profundas (reconocer el underfitting, el overfitting y los gradientes inestables, y corregirlos) a través del ajuste de sus componentes para obtener resultados favorables de forma sistemática en PyTorch.</p>
 </div>
