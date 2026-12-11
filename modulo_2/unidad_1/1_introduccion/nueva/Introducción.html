@@ -7,14 +7,13 @@
 </head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><div class="presentacion_curso">
 <p class="titulo_contenido">Redes neuronales<br>convolucionales</p>
 <div class="separa_titulo"></div>
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="En esta unidad comprenderemos los principales conceptos de las redes neuronales convolucionales y cómo este tipo de arquitecturas ha favorecido la evolución del área de visión por computador. Al finalizar esta unidad estaremos en la capacidad de elegir la arquitectura más adecuada para la solución de un problema específico de visión por computador."><span class="subtitulo_conte">Introducción</span>En el Módulo 1 trabajamos con imágenes, como los dígitos de MNIST y las prendas de Fashion-MNIST, pero una red totalmente conectada las recibe como una lista larga de píxeles: no sabe qué píxeles son vecinos y necesita muchísimos parámetros. Las <strong>redes neuronales convolucionales</strong> resuelven esto con capas que recorren la imagen con filtros pequeños (capas convolucionales) y la resumen (capas de pooling), así reutilizan los mismos pesos en toda la imagen y detectan patrones como bordes y formas. En esta unidad veremos cómo funcionan estas capas y cómo se entrena una red convolucional en PyTorch, conoceremos redes famosas como AlexNet, VGG, GoogLeNet y ResNet, y aprenderemos a reutilizarlas con <strong>transfer learning</strong> cuando tenemos pocos datos y poco cómputo. Al finalizar estaremos en la capacidad de <strong>elegir, construir y entrenar la red convolucional más adecuada para un problema de visión por computador</strong>, usando PyTorch.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="En esta unidad comprenderemos los principales conceptos de las redes neuronales convolucionales y cómo este tipo de arquitecturas ha favorecido la evolución del área de visión por computador. Al finalizar esta unidad estaremos en la capacidad de elegir la arquitectura más adecuada para la solución de un problema específico de visión por computador."><span class="subtitulo_conte">Introducción</span>En el Módulo 1 trabajamos con imágenes, como los dígitos de MNIST y las prendas de Fashion-MNIST, pero una red totalmente conectada las recibe como una lista larga de píxeles: no sabe qué píxeles son vecinos y necesita muchísimos parámetros. Las <strong>redes neuronales convolucionales</strong> resuelven esto con capas que recorren la imagen con filtros pequeños (capas convolucionales) y la resumen (capas de pooling), así reutilizan los mismos pesos en toda la imagen y detectan patrones como bordes y formas. En esta unidad veremos cómo funcionan estas capas y cómo se entrena una red convolucional en PyTorch, conoceremos redes famosas como AlexNet, VGG, GoogLeNet y ResNet, y aprenderemos a reutilizarlas con <strong>transfer learning</strong> y a ampliar nuestros datos con <strong>data augmentation</strong> cuando tenemos pocos datos y poco cómputo. Al finalizar estaremos en la capacidad de <strong>elegir, construir y entrenar la red convolucional más adecuada para un problema de visión por computador</strong>, usando PyTorch.</p>
 <p class="cuerpo_txt" data-cambio="nuevo"><span class="subtitulo_conte">¿Cómo está organizada la unidad?</span>Avanzaremos en cinco momentos:</p>
 <ul class="cuerpo_txt" data-cambio="nuevo">
 <li><strong>Contexto:</strong> por qué se desarrollaron las redes convolucionales.
 <ul>
 <li>Video con las motivaciones para su desarrollo.</li>
 <li>Lectura del libro guía (capítulo 12).</li>
-<li>Notebook de PyTorch con data augmentation.</li>
 </ul></li>
 <li><strong>Experiencia:</strong> cómo funciona una red convolucional y cómo reutilizar una ya entrenada.
 <ul>
@@ -22,6 +21,7 @@
 <li>Arquitecturas conocidas (AlexNet, VGG, GoogLeNet y ResNet) y transfer learning.</li>
 <li>Transfer learning en un notebook de PyTorch.</li>
 <li>Hugging Face: dónde conseguir modelos pretrained y cómo usar uno (ResNet-50) con gatos y perros.</li>
+<li>Data augmentation: notebook de PyTorch para entrenar con pocos datos.</li>
 </ul></li>
 <li><strong>Reflexión:</strong> propuesta, en grupo, de cómo resolver el reconocimiento de captchas (una imagen con 5 caracteres).</li>
 <li><strong>Acción:</strong> notebook de PyTorch con el reconocimiento de captchas.
@@ -31,7 +31,7 @@
 </ul></li>
 <li><strong>Evaluación:</strong> entrega del notebook de la Acción y participación en el debate «Consolidación del aprendizaje».</li>
 </ul>
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Implementar arquitecturas de aprendizaje profundo a través del estudio de las redes convolucionales, con sus principales variaciones, para la solución de problemas de visión por computador."><span class="subtitulo_conte">Objetivo</span>Implementar arquitecturas de aprendizaje profundo a través del estudio de las redes convolucionales, con sus principales variaciones (transfer learning), para la solución de problemas de visión por computador en PyTorch.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Implementar arquitecturas de aprendizaje profundo a través del estudio de las redes convolucionales, con sus principales variaciones, para la solución de problemas de visión por computador."><span class="subtitulo_conte">Objetivo</span>Implementar arquitecturas de aprendizaje profundo a través del estudio de las redes convolucionales, con sus principales variaciones (transfer learning y data augmentation), para la solución de problemas de visión por computador en PyTorch.</p>
 </div>
 <div class="contenedor_fecha">
 <div class="icono_fecha" style="text-align: center;"></div>
