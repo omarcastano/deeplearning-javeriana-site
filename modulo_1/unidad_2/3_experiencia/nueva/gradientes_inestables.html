@@ -707,12 +707,11 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.75fr 1.25fr;align-items:start;gap:20px">
       <div class="col" style="gap:12px">
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">Cómo leer la gráfica</span>
-          <p style="font-size:16px">Mira <b>una sola neurona</b> de una capa oculta. Por cada muestra del minibatch calcula un \(z\): son los <b>puntos</b> sobre el eje. La <b>campana</b> resume dónde caen. Arriba, la sigmoide: en las zonas rojas es plana.</p></div>
         <div class="pg-bar" style="padding:8px 14px"><button type="button" class="rb play" id="drDrP" aria-label="Animar el entrenamiento">▶</button><div class="f"><span>Momento del entrenamiento</span><select id="drDrS" aria-label="Momento del entrenamiento"><option value="0">Al comienzo (step 0)</option><option value="1">Después de 1000 steps</option><option value="2">Después de 5000 steps</option></select></div></div>
-        <div class="kpi" style="padding:10px 18px"><div class="s" id="drDrV" style="font-size:16.5px;color:var(--fg);line-height:1.5;margin:0"></div></div>
+        <div class="grid2" style="gap:12px"><div class="kpi" style="padding:10px 16px"><div class="k">z en zona plana</div><div class="v" id="drDrF">0 %</div><div class="s">de los z del minibatch</div></div><div class="kpi" style="padding:10px 16px"><div class="k">Pendiente media</div><div class="v" id="drDrM">0,21</div><div class="s">la máxima es 0,25</div></div></div>
+        <p class="txt" id="drDrV" style="font-size:16.5px;line-height:1.45;margin:0"></p>
       </div>
-      <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="drDr" viewBox="0 0 640 300" role="img" aria-label="Campana de los z de una neurona sobre la sigmoide, en distintos momentos del entrenamiento"></svg><p class="cap">La <b>pendiente media</b> es el promedio de la pendiente de la sigmoide en esos \(z\): la parte del factor peso × pendiente que pone la activación. Pulsa ▶ para ver avanzar el entrenamiento.</p></div>
+      <div class="chartbox" style="padding:6px 12px 2px"><p class="cap" style="padding-bottom:0;color:var(--fg)"><span style="color:var(--amber);font-size:20px">●</span> Cada punto es el \(z\) de una muestra del minibatch. <b>Toca uno</b> para ver la pendiente de la sigmoide en ese \(z\).</p><svg class="chart" id="drDr" viewBox="0 0 640 300" role="img" aria-label="Campana de los z de una neurona sobre la sigmoide, en distintos momentos del entrenamiento"></svg><p class="cap">Una neurona de una capa oculta. La <b>pendiente media</b> es el promedio de las pendientes de todos sus puntos: la parte del factor peso × pendiente que pone la activación.</p></div>
     </div>
   </div>
 </section>
@@ -1437,12 +1436,22 @@
       pts.push([X(R1), yB]);
       var ptxt = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
       s += b.ghost ? '<polyline points="' + ptxt + '" style="fill:none;stroke:var(--axis);stroke-width:2;stroke-dasharray:6 5"/>' : '<polygon points="' + ptxt + '" style="fill:' + b.col + ';fill-opacity:.3;stroke:' + b.col + ';stroke-width:2.5"/>';
-      if (b.dots) BNQ.forEach(function (q, j) { var z = b.m + b.sd * q; if (z > R0 && z < R1) s += circ(X(z), yB - 7 - (j % 3) * 8, 4.2, b.col, "var(--paper)", 1.2); });
+      if (b.dots) BNQ.forEach(function (q, j) { var z = b.m + b.sd * q; if (z > R0 && z < R1) s += '<circle data-j="' + j + '" cx="' + X(z).toFixed(1) + '" cy="' + (yB - 7 - (j % 3) * 8) + '" r="' + (b.pick ? 5.2 : 4.2) + '" style="fill:' + b.col + ';stroke:var(--paper);stroke-width:1.2' + (b.pick ? ';cursor:pointer' : '') + '"/>'; });
+      if (b.pick !== undefined) { // punto elegido: su z sobre la sigmoide y la pendiente ahí
+        var zj = b.m + b.sd * BNQ[b.pick], xj = X(zj), yj = yB - 7 - (b.pick % 3) * 8, sj = sgm(zj), kj = sj * (1 - sj), yc = yS - sj * hS;
+        var dx = 32, dy = kj * hS / (w / (R1 - R0)) * dx, flat = kj < 0.05;
+        s += line(xj, yj - 7, xj, yc + 7, AMB, null, 1.8, "5 4");
+        s += line(xj - dx, yc + dy, xj + dx, yc - dy, flat ? COR : TEA, null, 3.2);
+        s += circ(xj, yc, 6, AMB, "var(--paper)", 2) + circ(xj, yj, 8.5, "none", AMB, 2.4);
+        var lx = xj < 420 ? xj + 14 : xj - 14, la = xj < 420 ? "start" : "end";
+        s += text(lx, yc + 30, "pendiente " + fmt(kj, 2), "lb", la, flat ? COR : TEA, 16, 700);
+        s += text(lx, yc + 48, "z = " + fmt(zj, 1).replace("-", "−"), "tk", la, AMB, 13.5, 700);
+      }
     });
     [-10, -5, 0, 5, 10, 15, 20].forEach(function (t) { s += text(X(t), yB + 18, String(t).replace("-", "−"), "tk", "middle", null, 12.5 * fs); });
     s += text(x0 + w, yB + 34, "z", "tk", "end", null, 13 * fs, 700);
-    s += text(x0 + 4, yB - hB - 10, "campana de los z", "tk", "start", MUT, 12.5 * fs, 700);
     if (note) s += text(x0 + w - 4, 82, note, "lb", "end", AMB, 15 * fs, 700);
+    s += text(x0 + 4, yB - hB - 10, "campana de los z", "tk", "start", MUT, 12.5 * fs, 700);
     $(id).innerHTML = s;
   }
   // cómo se corren los z de la neurona sin BN: [step, media, desviación]
@@ -1474,11 +1483,19 @@
   }
 
   /* problema: la campana se corre */
-  trainPlayer($("drDrP"), $("drDrS"), function (st, anim) {
-    var q = drAt(st), ok = bellInfo(q[0], q[1])[1] > 0.15;
-    bellPlot("drDr", [{ m: q[0], sd: q[1], col: ok ? TEA : COR, dots: 1 }], anim ? "step " + st : null);
-    $("drDrV").innerHTML = "<b>" + stepTxt(st).replace(/^./, function (c) { return c.toUpperCase(); }) + "</b>, los z de la neurona tienen media <b>" + fmt(q[0], 1) + "</b> y desviación <b>" + fmt(q[1], 1) + "</b>. " + infoTxt(q[0], q[1]) + ". " + verdict(q[0], q[1]);
-  });
+  (function () {
+    var pick = BNQ.reduce(function (p, q, j) { return Math.abs(q - 0.6) < Math.abs(BNQ[p] - 0.6) ? j : p; }, 0), last = 0;
+    function draw(st, anim) {
+      last = st;
+      var q = drAt(st), i = bellInfo(q[0], q[1]), ok = i[1] > 0.15;
+      bellPlot("drDr", [{ m: q[0], sd: q[1], col: ok ? TEA : COR, dots: 1, pick: pick }], anim ? "step " + st : null);
+      $("drDrF").textContent = Math.round(i[0]) + " %"; $("drDrF").style.color = i[0] > 10 ? "var(--coral)" : "var(--teal)";
+      $("drDrM").textContent = fmt(i[1], 2); $("drDrM").style.color = ok ? "var(--teal)" : "var(--coral)";
+      $("drDrV").innerHTML = "<b>" + stepTxt(st).replace(/^./, function (c) { return c.toUpperCase(); }) + "</b>: " + (ok ? "casi todos los z caen donde la sigmoide tiene pendiente. " : "muchos z cayeron en la zona plana. ") + verdict(q[0], q[1]);
+    }
+    $("drDr").addEventListener("click", function (e) { e.stopPropagation(); var j = e.target.getAttribute("data-j"); if (j !== null) { pick = +j; draw(last, false); } });
+    trainPlayer($("drDrP"), $("drDrS"), draw);
+  })();
 
   /* dónde va BN: la red y la lupa */
   (function () {
