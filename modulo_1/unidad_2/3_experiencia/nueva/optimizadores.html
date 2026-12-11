@@ -650,6 +650,24 @@
   </div>
 </section>
 
+<section class="slide" data-title="La carrera final">
+  <div class="hd"><p class="eyebrow">Etapa 4 · Adam · Comparación final</p><h2>La carrera final: todos los optimizadores</h2>
+    <p class="lead" style="font-size:18px">Los seis salen del mismo punto, cada uno con la \(\eta\) de su comparación. El color dice qué le agregan al descenso por gradiente: <b style="color:var(--amber)">memoria</b>, <b style="color:var(--indigo)">una tasa por peso</b> o <b style="color:var(--teal)">las dos</b>.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.92fr 1.08fr;align-items:start;gap:18px">
+      <div class="col" style="gap:9px">
+        <table style="font-size:15px;width:100%"><thead><tr><th style="padding:5px 10px">Optimizador</th><th style="padding:5px 10px">Tasa</th><th style="padding:5px 10px">Llegada</th></tr></thead><tbody><tr><td style="padding:6px 10px;white-space:nowrap;font:500 15.5px var(--text);color:var(--fg)"><svg width="30" height="10" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--axis);stroke-width:3.5"/></svg>Descenso por gradiente</td><td style="padding:5px 10px;white-space:nowrap">\(\eta = 0{,}95\)</td><td style="padding:5px 10px;white-space:nowrap" id="opTS0">en camino…</td></tr><tr><td style="padding:6px 10px;white-space:nowrap;font:500 15.5px var(--text);color:var(--fg)"><svg width="30" height="10" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--amber);stroke-width:3.5"/></svg>Momentum</td><td style="padding:5px 10px;white-space:nowrap">\(\eta = 0{,}3\)</td><td style="padding:5px 10px;white-space:nowrap" id="opTS1">en camino…</td></tr><tr><td style="padding:6px 10px;white-space:nowrap;font:500 15.5px var(--text);color:var(--fg)"><svg width="30" height="10" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--amber);stroke-width:3.5;stroke-dasharray:5 4"/></svg>Nesterov</td><td style="padding:5px 10px;white-space:nowrap">\(\eta = 0{,}3\)</td><td style="padding:5px 10px;white-space:nowrap" id="opTS2">en camino…</td></tr><tr><td style="padding:6px 10px;white-space:nowrap;font:500 15.5px var(--text);color:var(--fg)"><svg width="30" height="10" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--indigo);stroke-width:3.5;stroke-dasharray:5 4"/></svg>AdaGrad</td><td style="padding:5px 10px;white-space:nowrap">\(\eta = 1\)</td><td style="padding:5px 10px;white-space:nowrap" id="opTS3">en camino…</td></tr><tr><td style="padding:6px 10px;white-space:nowrap;font:500 15.5px var(--text);color:var(--fg)"><svg width="30" height="10" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--indigo);stroke-width:3.5"/></svg>RMSProp</td><td style="padding:5px 10px;white-space:nowrap">\(\eta = 0{,}1\)</td><td style="padding:5px 10px;white-space:nowrap" id="opTS4">en camino…</td></tr><tr><td style="padding:6px 10px;white-space:nowrap;font:500 15.5px var(--text);color:var(--fg)"><svg width="30" height="10" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="5" x2="29" y2="5" style="stroke:var(--teal);stroke-width:3.5"/></svg>Adam</td><td style="padding:5px 10px;white-space:nowrap">\(\eta = 0{,}3\)</td><td style="padding:5px 10px;white-space:nowrap" id="opTS5">en camino…</td></tr></tbody></table>
+        <p class="txt" style="font-size:15.5px;line-height:1.42;margin:0"><b>Qué mirar:</b> el descenso por gradiente (gris) llega de último, tras rebotar en la pared y arrastrarse por el valle. Los de <b style="color:var(--amber)">memoria</b> aceleran por el valle, pero ondulan; los de <b style="color:var(--indigo)">tasa por peso</b> giran hacia el mínimo desde el principio; <b style="color:var(--teal)">Adam</b> hace las dos cosas.</p>
+        <p class="txt" style="font-size:14.5px;line-height:1.4;color:var(--muted);margin:0">El orden entre ellos depende del problema y de \(\eta\) (aquí, un tazón sencillo; en una red profunda AdaGrad frenaría). Lo que no cambia: todos le ganan de lejos al descenso por gradiente.</p>
+      </div>
+      <div class="col" style="gap:8px">
+        <div class="pg-bar" style="padding:6px 12px;align-items:center"><button type="button" class="rb play" id="opTP" aria-label="Entrenar">▶</button><div class="f" style="flex:.45"><span>Iteración</span><div class="ep" id="opTI" style="font-size:22px">0</div></div><p style="flex:2;font-size:14px;color:var(--muted);margin:0;line-height:1.35">Pulsa ▶. <b>Llegar</b> = entrar al círculo verde del mínimo y quedarse; allí cada punto se detiene.</p></div>
+        <div class="chartbox" style="padding:4px 10px 0"><svg class="chart" id="opT" viewBox="0 0 620 300" role="img" aria-label="Carrera de los seis optimizadores en el tazón alargado"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="Cuál optimizador usar">
   <div class="hd"><p class="eyebrow">Etapa 4 · Adam</p><h2>¿Qué optimizador usar?</h2>
     <p class="lead" style="font-size:19px">Cada optimizador le agrega algo al descenso por gradiente. La tabla resume qué, y cómo los califica el libro guía: qué tan <b>rápido</b> llegan y qué tan <b>buena</b> es la solución (una estrella es malo, dos regular y tres bueno).</p></div>
@@ -733,6 +751,32 @@
       </div>
       <div class="chartbox" style="padding:6px 12px 2px">
         <svg class="chart" id="opS" viewBox="0 0 600 330" role="img" aria-label="Valor de la tasa de aprendizaje a lo largo del entrenamiento según el scheduler"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Actividad 3: un scheduler en acción">
+  <div class="hd"><p class="eyebrow">Etapa 5 · Learning rate schedulers · Actividad 3</p><h2>Un scheduler en acción</h2>
+    <p class="lead" style="font-size:18px"><b>Objetivo:</b> ver qué cambia con un scheduler. Dos descensos por gradiente con el <b>mismo ruido</b> de minibatch, en un tazón redondo: uno con \(\eta\) fija (gris) y otro con el scheduler que escojas (ámbar). Los dos empiezan con la misma \(\eta\).</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.82fr 1.18fr;align-items:start;gap:18px">
+      <div class="col" style="gap:9px">
+        <div class="pg-bar" style="padding:7px 12px"><button type="button" class="rb play" id="opXP" aria-label="Entrenar">▶</button><div class="f"><span>Scheduler</span><select id="opXS" aria-label="Learning rate scheduler"><option value="exp" selected>Exponencial</option><option value="pow">Por potencia</option><option value="pw">Constante por tramos</option><option value="perf">Por desempeño</option><option value="one">1cycle</option></select></div><div class="f" style="flex:.55"><span>Iteración</span><div class="ep" id="opXI" style="font-size:22px">0</div></div></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--axis)">\(\eta\) fija</div><div class="v" id="opXL0" style="font-size:22px;color:var(--axis)">–</div><div class="s" id="opXE0" style="font-size:13.5px;margin:0"></div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--amber)">Con scheduler</div><div class="v" id="opXL1" style="font-size:22px;color:var(--amber)">–</div><div class="s" id="opXE1" style="font-size:13.5px;margin:0"></div></div>
+        </div>
+        <p class="txt" style="font-size:13.5px;color:var(--muted);margin:-3px 0 0">Número grande: pérdida media de las últimas 10 iteraciones.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>1.</b> Al principio los dos bajan igual de rápido.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>2.</b> Con \(\eta\) fija, el punto gris <b>nunca se asienta</b>: el ruido de cada minibatch lo hace bailar alrededor del mínimo.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>3.</b> Cuando el scheduler baja \(\eta\) (gráfica de abajo), los steps se achican y el punto ámbar <b>se queda cerca del mínimo</b>.</p>
+        <p class="txt" style="font-size:15.5px;line-height:1.4;margin:0"><b>4.</b> Prueba 1cycle: \(\eta\) empieza pequeña, sube y luego baja.</p>
+      </div>
+      <div class="chartbox" style="padding:4px 10px 2px">
+        <p class="cap" style="padding-bottom:0;color:var(--fg);font-size:14.5px"><span style="color:var(--axis);font-size:19px">●</span> \(\eta\) fija &nbsp; <span style="color:var(--amber);font-size:19px">●</span> con scheduler &nbsp; <span style="color:var(--teal)">◌</span> cerca del mínimo &nbsp;·&nbsp; se ven las últimas 20 iteraciones</p>
+        <svg class="chart" id="opX" viewBox="0 0 620 300" role="img" aria-label="Descenso con η fija y con scheduler en un tazón redondo con ruido" style="max-height:268px"></svg>
+        <svg class="chart" id="opXe" viewBox="0 0 620 118" role="img" aria-label="Valor de η en cada iteración, fija y con scheduler"></svg>
       </div>
     </div>
   </div>
@@ -864,13 +908,13 @@
     return s;
   }
   function clipG(id, inner) { return '<g clip-path="url(#cl' + id + ')">' + inner + '</g>'; }
-  function trail(id, P, upto, fr, col, rHead) {
-    var s = "", n = Math.min(upto, P.length - 1), pts = [], i;
-    for (i = 0; i <= n; i++) pts.push([bx(P[i][0]), by(P[i][1])]);
-    var head = pts[n];
+  function trail(id, P, upto, fr, col, rHead, dash, nodots, tail) {
+    var s = "", n = Math.min(upto, P.length - 1), pts = [], i, i0 = tail ? Math.max(0, n - tail) : 0;
+    for (i = i0; i <= n; i++) pts.push([bx(P[i][0]), by(P[i][1])]);
+    var head = pts[pts.length - 1];
     if (n < P.length - 1 && fr > 0) { var a = P[n], b = P[n + 1]; head = [bx(a[0] + (b[0] - a[0]) * fr), by(a[1] + (b[1] - a[1]) * fr)]; pts.push(head); }
-    s += poly(pts, col, 1.8);
-    for (i = 1; i <= n; i++) s += circ(pts[i][0], pts[i][1], 1.9, col, col, 0.3);
+    s += poly(pts, col, nodots ? 2.6 : 1.8, dash);
+    if (!nodots) for (i = 1; i < pts.length; i++) s += circ(pts[i][0], pts[i][1], 1.9, col, col, 0.3);
     s += circ(head[0], head[1], rHead || 7, col, "var(--paper)", 2);
     if (P.arr !== undefined && upto >= P.arr) s += '<circle cx="' + head[0].toFixed(1) + '" cy="' + head[1].toFixed(1) + '" r="' + ((rHead || 7) + 3) + '" style="fill:none;stroke:var(--teal);stroke-width:2"/>';
     return clipG(id, s);
@@ -899,9 +943,9 @@
     var runs = [], it = 0, f = 0, raf = null, t0 = null, from = 0;
     function reset() { runs = o.build(); it = 0; f = 0; }
     function draw() {
-      var s = bowlBase(o.svg);
-      s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
-      runs.forEach(function (r) { s += trail(o.svg, r.P, it, f, r.col, r.r); });
+      var s = o.base ? o.base() : bowlBase(o.svg);
+      if (!o.base) s += circ(bx(START[0]), by(START[1]), 7, COR, "var(--paper)", 2);
+      runs.forEach(function (r) { s += trail(o.svg, r.P, it, f, r.col, r.r, r.dash, r.nodots, r.tail); });
       var gone = runs.filter(function (r) { return r.P.out && it >= r.P.length - 1; });
       if (gone.length) s += rect(BX0 + 150, BY0 + 6, 270, 30, "var(--coral-soft)", "var(--coral)", 1.5, 8) + text(BX0 + 285, BY0 + 26, (gone.length > 1 ? "Divergen" : (runs.length > 1 ? "Uno diverge" : "Diverge")) + ": el punto salió de la gráfica", "tk", "middle", COR, 13.5, 700);
       $(o.svg).innerHTML = s;
@@ -969,6 +1013,86 @@
   compare("opCa", [["gd", 0.95, MUT], ["ada", 1, AMB]]);
   compare("opCr", [["gd", 0.95, MUT], ["ada", 0.1, IND], ["rms", 0.1, AMB]]);
   compare("opCd", [["gd", 0.95, MUT], ["rms", 0.3, IND], ["adam", 0.3, AMB]]);
+
+
+  /* ---------- Actividad 3: un scheduler en acción (tazón redondo con ruido de minibatch) ---------- */
+  (function () {
+    var KR = 0.25, E0 = 1.6, SIG = 0.32, NS = 150, ST = [-5, 1.5], NZ = [], sd = 255, i;
+    function rn() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
+    for (i = 0; i < NS; i++) { var u = rn() || 1e-9, v = rn(), r = Math.sqrt(-2 * Math.log(u)); NZ.push([SIG * r * Math.cos(2 * Math.PI * v), SIG * r * Math.sin(2 * Math.PI * v)]); }
+    function LR(w) { return 0.5 * KR * (w[0] * w[0] + w[1] * w[1]); }
+    function etaAt(name, t) {
+      if (name === "pow") return E0 / (1 + t / 12);
+      if (name === "exp") return E0 * Math.pow(0.1, t / 60);
+      if (name === "pw") return t < 40 ? E0 : (t < 90 ? E0 / 4 : E0 / 16);
+      if (name === "one") { var e0 = E0 / 10; return t <= 60 ? e0 + (E0 - e0) * t / 60 : (t <= 120 ? E0 - (E0 - e0) * (t - 60) / 60 : e0 * (1 - 0.97 * (t - 120) / 30)); }
+      return E0;
+    }
+    function sim(name) {
+      var w = ST.slice(), P = [w.slice()], E = [], H = [], drops = [], eta = E0, best = 1e9, t;
+      for (t = 0; t < NS; t++) {
+        var e = name === "perf" ? eta : etaAt(name, t);
+        E.push(e);
+        w = [w[0] - e * (KR * w[0] + NZ[t][0]), w[1] - e * (KR * w[1] + NZ[t][1])];
+        P.push(w.slice()); H.push(LR(w));
+        if (name === "perf" && (t + 1) % 10 === 0) { var m = 0; for (var j = t - 9; j <= t; j++) m += H[j] / 10; if (m > best) { eta *= 0.5; drops.push(t + 1); } best = Math.min(best, m); }
+      }
+      P.E = E; P.drops = drops; return P;
+    }
+    function base() {
+      var s = '<defs><clipPath id="clopX"><rect x="' + BX0 + '" y="' + BY0 + '" width="' + (BX1 - BX0) + '" height="' + (BY1 - BY0) + '"/></clipPath></defs><g clip-path="url(#clopX)">';
+      [0.05, 0.2, 0.5, 1, 1.8, 3, 4.5].forEach(function (l) { s += '<circle cx="' + BCX + '" cy="' + BCY + '" r="' + (Math.sqrt(2 * l / KR) * BU).toFixed(1) + '" style="fill:none;stroke:var(--indigo);stroke-width:1.3;opacity:.32"/>'; });
+      s += '</g>' + line(BX0 - 6, BY1 + 6, BX1, BY1 + 6, MUT, "Mut", 1.4) + line(BX0 - 6, BY1 + 6, BX0 - 6, BY0 - 4, MUT, "Mut", 1.4);
+      s += text(BX1, BY1 + 26, "peso w₁", "tk", "end", null, 13, 700) + vlabel(BX0 - 20, (BY0 + BY1) / 2, "peso w₀", 13);
+      s += '<circle cx="' + bx(0) + '" cy="' + by(0) + '" r="' + (0.5 * BU).toFixed(1) + '" style="fill:var(--teal-soft);fill-opacity:.55;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:4 3"/>' + diamond(bx(0), by(0), 4.5, TEA);
+      s += circ(bx(ST[0]), by(ST[1]), 7, COR, "var(--paper)", 2);
+      return s;
+    }
+    function mean10(P, it) { var a = Math.max(1, it - 9), m = 0, n = 0; for (var j = a; j <= it; j++) { m += LR(P[j]); n++; } return m / n; }
+    function shown(v) { return v >= 0.01 ? fmt(v, 2) : (v >= 0.0001 ? fmt(v, 4) : "≈ 0"); }
+    function etaChart(runs, it) {
+      var x0 = 44, x1 = 600, y0 = 92, y1 = 12, s = "";
+      function X(t) { return x0 + t / NS * (x1 - x0); } function Y(e) { return y0 - e / (E0 * 1.1) * (y0 - y1); }
+      s += line(x0, y0, x1, y0, MUT, null, 1.4) + line(x0, y0, x0, y1 - 4, MUT, null, 1.4);
+      s += text(x0 - 6, Y(E0) + 5, "η₀", "tk", "end", null, 13, 700) + text(x0 - 6, y0 + 4, "0", "tk", "end", null, 12);
+      [0, 50, 100, 150].forEach(function (t) { s += text(X(t), y0 + 17, String(t), "tk", "middle", null, 12); });
+      s += text(X(125), y0 + 17, "iteración", "tk", "middle", null, 12.5, 700) + text(x0 + 6, y1 + 2, "tasa de aprendizaje η", "tk", "start", null, 12.5, 700);
+      s += text(X(NS) - 4, Y(E0) - 6, "η fija", "tk", "end", MUT, 12.5, 700);
+      var E = runs[1].P.E, all = [], done = [], t;
+      for (t = 0; t < NS; t++) all.push([X(t), Y(E[t])]);
+      for (t = 0; t <= Math.min(it, NS - 1); t++) done.push([X(t), Y(E[t])]);
+      s += line(X(0), Y(E0), X(Math.min(it, NS)), Y(E0), MUT, null, 2.6) + line(X(Math.min(it, NS)), Y(E0), X(NS), Y(E0), MUT, null, 1.2, "4 4");
+      s += poly(all, AMB, 1.4, "4 4") + (done.length > 1 ? poly(done, AMB, 3) : "");
+      runs[1].P.drops.forEach(function (d) { if (d <= it) s += '<polygon points="' + X(d) + ',' + (Y(E[Math.min(d, NS - 1)]) - 6) + ' ' + (X(d) - 6) + ',' + (Y(E[Math.min(d, NS - 1)]) - 16) + ' ' + (X(d) + 6) + ',' + (Y(E[Math.min(d, NS - 1)]) - 16) + '" style="fill:var(--coral)"/>'; });
+      if (done.length) s += circ(done[done.length - 1][0], done[done.length - 1][1], 5, AMB, "var(--paper)", 1.5);
+      $("opXe").innerHTML = s;
+    }
+    race({
+      svg: "opX", btn: "opXP", it: "opXI", N: NS, dur: 70, selects: ["opXS"], base: base,
+      build: function () { return [{ P: sim("const"), col: MUT, r: 8, tail: 20 }, { P: sim($("opXS").value), col: AMB, r: 7, tail: 20 }]; },
+      after: function (runs, it) {
+        [0, 1].forEach(function (k) { var P = runs[k].P; $("opXL" + k).textContent = "L = " + shown(mean10(P, it)); $("opXE" + k).textContent = "η = " + fmt(P.E[Math.min(it, NS - 1)], 3); });
+        etaChart(runs, it);
+      }
+    });
+  })();
+
+  /* ---------- carrera final: los seis optimizadores ---------- */
+  (function () {
+    var L6 = [["gd", 0.95, MUT, null, 8], ["mom", 0.3, AMB, null, 6], ["nag", 0.3, AMB, "5 4", 6], ["ada", 1, IND, "5 4", 6], ["rms", 0.1, IND, null, 6], ["adam", 0.3, TEA, null, 7]];
+    race({
+      svg: "opT", btn: "opTP", it: "opTI", N: NMAX, dur: 55, selects: [],
+      build: function () { return L6.map(function (q) { return { P: runTo(q[0], q[1]), col: q[2], dash: q[3], r: q[4], nodots: true }; }); },
+      after: function (runs, it) {
+        var done = runs.filter(function (r) { return r.P.arr !== undefined && it >= r.P.arr; }).sort(function (a, b) { return a.P.arr - b.P.arr; });
+        runs.forEach(function (r, i) {
+          var k = done.indexOf(r), el = $("opTS" + i);
+          if (k >= 0) el.innerHTML = '<b style="color:var(--teal)">' + (k + 1) + '.º</b> <span style="color:var(--muted)">(iteración ' + r.P.arr + ')</span>';
+          else el.innerHTML = it >= NMAX ? '<b style="color:var(--coral)">no llega</b>' : '<span style="color:var(--muted)">en camino…</span>';
+        });
+      }
+    });
+  })();
 
   /* ---------- Por qué no basta: el camino del descenso por gradiente con su mejor η ---------- */
   (function () {
