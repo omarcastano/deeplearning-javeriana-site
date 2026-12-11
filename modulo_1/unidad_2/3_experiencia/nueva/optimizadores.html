@@ -353,12 +353,12 @@
         <div class="pg-bar" style="padding:8px 14px"><button type="button" class="rb play" id="opAP" aria-label="Entrenar">▶</button><div class="f"><span>Tasa \(\eta\)</span><select id="opAE" aria-label="Tasa de aprendizaje"><option value="0.1">0,1</option><option value="0.5" selected>0,5</option><option value="0.95">0,95</option><option value="1.05">1,05</option></select></div><div class="f" style="flex:.8"><span>Iteración</span><div class="ep" id="opAI" style="font-size:24px">0</div></div></div>
         <div class="kpi" style="padding:8px 16px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida \(L\) (en el mínimo vale 0)</div><div class="v" id="opAL" style="font-size:28px">–</div></div>
         <div class="col" style="gap:6px">
-          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>1.</b> Con \(\eta\) = 0,5: baja la pared de inmediato y luego <b>se arrastra</b> por el valle.</p>
-          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>2.</b> Con \(\eta\) = 0,1: más lento aún.</p>
-          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>3.</b> Con \(\eta\) = 0,95: avanza algo más rápido por el valle, pero en <b>zigzag</b> de pared a pared.</p>
-          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>4.</b> Con \(\eta\) = 1,05: el zigzag crece en cada iteración hasta salir de la gráfica: el descenso <b>diverge</b>.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>1.</b> \(\eta\) = 0,5: baja la pared y luego <b>se arrastra</b> por el valle.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>2.</b> \(\eta\) = 0,1: más lento aún.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>3.</b> \(\eta\) = 0,95: más rápido por el valle, pero en <b>zigzag</b>.</p>
+          <p class="txt" style="font-size:16px;line-height:1.4;margin:0"><b>4.</b> \(\eta\) = 1,05: el zigzag crece hasta salir de la gráfica: <b>diverge</b>.</p>
         </div>
-        <div class="card" style="padding:9px 18px"><p style="font-size:16px;color:var(--fg)"><b>Conclusión:</b> el valle plano pide un \(\eta\) grande y la pared empinada uno pequeño. Con un solo \(\eta\), el descenso por gradiente no puede darles gusto a los dos.</p></div>
+        <div class="card" style="padding:9px 18px"><p style="font-size:16px;color:var(--fg)"><b>Conclusión:</b> el valle plano pide un \(\eta\) grande y la pared, uno pequeño. Con un solo \(\eta\) no se puede con los dos.</p></div>
       </div>
       <div class="chartbox" style="padding:6px 12px 2px"><svg class="chart" id="opA" viewBox="0 0 620 300" role="img" aria-label="Descenso por gradiente en el tazón alargado"></svg>
         <p class="cap">Pérdida \(L = \tfrac12(0{,}02\,w_1^2 + 2\,w_0^2)\): la pared en \(w_0\) es 100 veces más empinada que el valle en \(w_1\).</p></div>
@@ -392,8 +392,8 @@
         <div class="eq" style="margin:0;padding:8px 20px 10px"><div class="lbl">Momentum, para cada peso</div>
           <div class="math" style="font-size:22px">\[ v \;\leftarrow\; \beta\,v - \eta\,\nabla_{w_1} L \qquad w_1 \;\leftarrow\; w_1 + v \]</div>
           <div class="note" style="font-size:16px">\(v\): la velocidad de \(w_1\); empieza en 0. \(\beta\): el <b>momentum</b>, un hiperparámetro entre 0 y 1 que dice cuánto se conserva de la velocidad anterior. Con \(\beta = 0\) queda el descenso por gradiente.</div></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">La idea</span><p style="font-size:16.5px">El gradiente ya no es el step: es una <b>aceleración</b>. Si apunta hacia el mismo lado en varias iteraciones, la velocidad crece y el step se hace más grande.</p></div>
-        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">La fricción</span><p style="font-size:16.5px">\(\beta\) cerca de 0 es mucha fricción (casi no hay memoria); cerca de 1, casi ninguna. El valor típico es \(\beta = 0{,}9\). <span style="color:var(--muted)">En el libro guía, \(v\) se llama \(m\); aquí usamos \(v\) porque \(m\) es el tamaño del batch.</span></p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-amber" style="margin-bottom:4px">La idea</span><p style="font-size:16px">El gradiente ya no es el step: es una <b>aceleración</b>. Si apunta al mismo lado varias iteraciones, la velocidad y el step crecen.</p></div>
+        <div class="card" style="padding:10px 18px"><span class="tag t-indigo" style="margin-bottom:4px">La fricción</span><p style="font-size:16px">\(\beta\) cerca de 0: mucha fricción (casi sin memoria); cerca de 1, casi ninguna. Típico: \(\beta = 0{,}9\). <span style="color:var(--muted)">En el libro, \(v\) se llama \(m\); aquí \(m\) es el tamaño del batch.</span></p></div>
       </div>
       <div class="chartbox" style="padding:6px 12px 2px">
         <svg class="chart" id="opMv" viewBox="0 0 560 330" role="img" aria-label="Con gradiente constante, el step de momentum crece hasta 10 veces el del descenso por gradiente"></svg>
