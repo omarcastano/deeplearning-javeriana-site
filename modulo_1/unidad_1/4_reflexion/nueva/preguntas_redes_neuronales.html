@@ -347,7 +347,6 @@
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="mq" data-q="1"></div>
-        <p class="txt xp"><b>Explora:</b> mueve \(w_1\), luego \(w_0\) y pon \(w_1 = 0\).</p>
         <div class="grid3" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Predicción</div><div class="v" id="n1Y" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente</div><div class="v" id="n1S" style="font-size:24px">–</div></div>
@@ -374,7 +373,6 @@
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="mq" data-q="2"></div>
-        <p class="txt xp"><b>Explora:</b> mueve los cuatro pesos y compara la salida con la recta equivalente.</p>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente equivalente</div><div class="v" id="n2S" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Sesgo equivalente</div><div class="v" id="n2C" style="font-size:24px">–</div></div>
@@ -401,7 +399,6 @@
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="mq" data-q="3"></div>
-        <p class="txt xp"><b>Explora:</b> con «Ninguna», mueve los pesos de salida; luego cambia a ReLU o tanh.</p>
         <div class="grid2" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Activación</div><div class="v" id="n3G" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">¿La salida es una recta?</div><div class="v" id="n3L" style="font-size:24px">–</div></div>
@@ -428,7 +425,6 @@
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="mq" data-q="4"></div>
-        <p class="txt xp"><b>Explora:</b> elige sigmoide, lleva \(z\) a un extremo y sube las capas; repite con ReLU.</p>
         <div class="grid3" style="gap:8px">
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">\(g(z)\)</div><div class="v" id="n4G" style="font-size:24px">–</div></div>
           <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pendiente \(g'(z)\)</div><div class="v" id="n4D" style="font-size:24px">–</div></div>
@@ -475,7 +471,6 @@
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
         <div class="mq" data-q="6"></div>
-        <p class="txt xp"><b>Explora:</b> pulsa «Animar», sigue el ciclo y cambia capas y neuronas.</p>
       </div>
       <div class="col" style="gap:10px">
         <div class="cycle" id="n6Cyc" style="grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr">
@@ -886,43 +881,43 @@
 (function () {
   /* cada opción: [texto, ¿correcta?, explicación]. */
   var QS = {
-    1: { q: "Una neurona con una entrada calcula \\(\\hat{y} = w_0 + w_1 x\\). Al mover \\(w_1\\) y \\(w_0\\) en la gráfica, ¿qué observas?", o: [
+    1: { q: "En la gráfica, mueve \\(w_1\\), luego \\(w_0\\), y por último pon \\(w_1 = 0\\). Con la neurona \\(\\hat{y} = w_0 + w_1 x\\), ¿qué observas?", o: [
       ["\\(w_1\\) desplaza la recta hacia arriba o abajo y \\(w_0\\) la inclina.", 0, "Es al revés: \\(w_0\\) es el valor de \\(\\hat{y}\\) cuando \\(x=0\\), por eso desplaza la recta; \\(w_1\\) multiplica a \\(x\\), por eso la inclina."],
       ["\\(w_1\\) inclina la recta (es su pendiente) y \\(w_0\\) la desplaza hacia arriba o abajo (es el corte con el eje).", 1, "Con una sola entrada y sin función de activación, la neurona es exactamente la recta de la regresión lineal: el peso es la pendiente y el sesgo \\(w_0\\) el corte con el eje."],
       ["Los dos solo cambian la inclinación; no hay diferencia entre un peso y el sesgo.", 0, "El sesgo no multiplica a ninguna entrada: con \\(w_1\\) en cero la recta queda horizontal en \\(w_0\\), no desaparece."],
       ["Si \\(w_1 = 0\\), la predicción sigue cambiando con \\(x\\).", 0, "Con \\(w_1 = 0\\) la salida es siempre \\(w_0\\), sin importar \\(x\\): una recta horizontal."]
     ]},
-    2: { q: "Una red tiene <b>10 capas y todas son lineales</b> (sin función de activación). Un compañero dice que, con tantos parámetros, ya puede ajustar curvas complejas. ¿Qué es cierto?", o: [
-      ["Sí: cada capa nueva le agrega una curva más a la salida.", 0, "Una capa lineal no agrega curvas: solo multiplica y suma."],
-      ["Sí, pero solo si cada capa tiene muchas neuronas.", 0, "El ancho no cambia nada: una suma de rectas sigue siendo una recta, tenga la capa 2 o 2000 neuronas."],
-      ["Sí, ajusta lo mismo que una red con activación, solo que entrena más lento.", 0, "No es cuestión de velocidad: sin activación la red no tiene la capacidad de formar curvas."],
-      ["No: al sustituir la salida de una capa en la siguiente queda otra función lineal, así que equivale a una sola recta (o plano).", 1, "Por ejemplo, \\(w^{[2]}(w^{[1]}x + b^{[1]}) + b^{[2]} = ax + c\\). Se ve en la gráfica: la recta verde punteada coincide siempre con la salida. Por eso necesitamos la activación."]
+    2: { q: "En la gráfica hay <b>dos neuronas lineales en fila</b>. Mueve los cuatro pesos y compara la salida \\(\\hat{y}\\) (índigo) con la recta verde punteada. ¿Qué observas y qué implica para una red de <b>10 capas lineales</b>?", o: [
+      ["\\(\\hat{y}\\) es una curva cuando los pesos son grandes; con 10 capas lineales se curvaría todavía más.", 0, "Mueve los pesos hasta los extremos: la salida sigue siendo una recta. Más capas lineales no agregan curvatura."],
+      ["\\(\\hat{y}\\) es una recta con dos capas, pero con 10 capas lineales ya se pueden ajustar curvas.", 0, "Si dos capas lineales dan una recta, diez también: se sustituye la salida de cada capa en la siguiente y siempre queda una función lineal."],
+      ["\\(\\hat{y}\\) es siempre una recta que coincide con la recta equivalente; con 10 capas lineales también sería una sola recta (o plano).", 1, "Por ejemplo, \\(w^{[2]}(w^{[1]}x + b^{[1]}) + b^{[2]} = ax + c\\): mira «Pendiente equivalente» y «Sesgo equivalente», que coinciden con la salida. Por eso necesitamos la función de activación."],
+      ["\\(\\hat{y}\\) es una recta, pero con 10 capas se pueden ajustar curvas porque hay más parámetros.", 0, "Tener más parámetros no basta: sin activación, todos se combinan en solo dos números, la pendiente y el sesgo equivalentes."]
     ]},
-    3: { q: "¿Qué cambia en una neurona al incluir una <b>función de activación</b> \\(g(z)\\), y por qué eso permite formar curvas?", o: [
+    3: { q: "En la gráfica, deja la activación en «Ninguna» y mueve los pesos de salida; luego cambia a ReLU o tanh y repite. ¿Qué cambia y por qué?", o: [
       ["La neurona calcula \\(g(w_0 + w_1 x_1 + \\dots)\\): como \\(g\\) no es lineal (ReLU, tanh…), cada neurona oculta aporta una curva y al combinarlas la red forma curvas.", 1, "Es lo que se ve en la gráfica: con «Ninguna» la salida es una recta; con ReLU o tanh el indicador cambia y la salida se curva. Por eso se aplica entre capas."],
       ["La activación agrega más parámetros a la neurona y por eso puede ajustar curvas.", 0, "La activación no tiene parámetros que aprender; lo que importa es que es no lineal."],
       ["La activación se usa solo en la última capa; las capas ocultas siguen siendo lineales.", 0, "Si las capas ocultas fueran lineales, toda la red seguiría siendo una recta. La activación debe aplicarse entre capas."],
       ["La activación escala las entradas al rango [0, 1] antes de entrar a la red.", 0, "Escalar las entradas es otro paso (normalización). La activación se aplica a la suma ponderada \\(z\\) de cada neurona."]
     ]},
-    4: { q: "Una red usa <b>sigmoide en todas sus capas ocultas</b> y aprende muy lento. ¿Cuál es la causa más probable y qué activación probarías primero?", o: [
+    4: { q: "En la gráfica, elige sigmoide, lleva \\(z\\) a un extremo y sube el número de capas; repite con ReLU. Una red con <b>sigmoide en todas sus capas ocultas</b> aprende muy lento: ¿cuál es la causa más probable y qué activación probarías primero?", o: [
       ["Tiene demasiados parámetros; hay que quitar capas y subir el learning rate hasta 10.", 0, "Un learning rate tan alto suele hacer que la loss explote. El indicador de la actividad apunta a otra causa."],
       ["La sigmoide devuelve valores negativos y el gradiente descendente no puede usarlos.", 0, "La sigmoide devuelve valores entre 0 y 1; el problema no es el signo."],
       ["Con valores grandes de \\(|z|\\) la sigmoide se satura: su pendiente \\(g'(z)\\) es casi 0 y, al multiplicarla capa tras capa en el backward, el gradiente casi desaparece. Probaría ReLU.", 1, "Fíjate en «Producto en las capas»: con sigmoide cae hacia 0 al subir las capas; con ReLU, la pendiente es 1 para \\(z>0\\) y no se achica."],
       ["El gradiente se hace enorme y la red se desborda; hay que bajar el learning rate.", 0, "La pendiente de la sigmoide es como máximo 0.25: multiplicada por muchas capas el gradiente se achica, no explota."]
     ]},
-    5: { q: "En el caso <b>c</b> (una especie entre 10) y en el <b>d</b> (varios objetos en una foto) la capa de salida tiene \\(C\\) neuronas. ¿Por qué no usan la misma activación?", o: [
+    5: { q: "Mira las filas <b>c</b> (una especie entre 10) y <b>d</b> (varios objetos en una foto) de la tabla: las dos tienen \\(C\\) neuronas de salida. ¿Por qué no usan la misma activación?", o: [
       ["Porque c usa sigmoide y d softmax: d tiene más clases posibles.", 0, "Es al revés, y el número de clases no es la razón."],
       ["Porque en c solo una clase es correcta (softmax: las probabilidades compiten y suman 1) y en d pueden ser verdaderas varias a la vez (una sigmoide por salida, independientes).", 1, "Con softmax, subir la probabilidad de una clase obliga a bajar las demás; en d eso no tiene sentido, porque una foto puede tener varios objetos."],
       ["No hay diferencia: ambos usan softmax y entropía cruzada.", 0, "En d las probabilidades no tienen por qué sumar 1; por eso se usa sigmoide con entropía cruzada binaria."],
       ["Porque c es un problema de regresión y d de clasificación.", 0, "Los dos son de clasificación (con \\(C\\) clases o etiquetas). Cambia que las clases sean excluyentes o no."]
     ]},
-    6: { q: "Se compara el entrenamiento de una <b>regresión lineal</b> con el de una <b>red profunda</b>. ¿Qué afirmación es correcta?", o: [
+    6: { q: "En la actividad, pulsa «Animar» y luego sube las capas ocultas y las neuronas: compara «Parámetros recta» con «Parámetros red». ¿Qué afirmación sobre el entrenamiento de una <b>red profunda</b> frente a una <b>regresión lineal</b> es correcta?", o: [
       ["En la red profunda el ciclo es el mismo (forward, loss, backward, step); cambia que hay muchos más parámetros, y el backward calcula el gradiente de la loss respecto a todos, de la salida hacia la entrada.", 1, "Fíjate en «Parámetros red» frente a «Parámetros recta»: el ciclo se repite igual, pero ahora el step mueve todos esos parámetros."],
       ["La red profunda no usa loss: solo calcula gradientes.", 0, "La loss es la que mide el error y de la que sale el gradiente; sin ella no habría qué minimizar."],
       ["El backward actualiza los parámetros usando el learning rate.", 0, "Eso lo hace el step. El backward solo calcula los gradientes."],
       ["El backward calcula la predicción \\(\\hat{y}\\) capa por capa.", 0, "Eso es el forward. El backward va en sentido contrario, de la salida hacia la entrada."]
     ]},
-    7: { q: "Los datos <b>no siguen una recta</b>. Entrenas con 0 y con 2 capas ocultas, y con minibatch \\(m=1\\) y \\(m=50\\). ¿Qué observas?", o: [
+    7: { q: "Los datos <b>no siguen una recta</b>. En el laboratorio, entrena con 0 y con 2 capas ocultas, y con minibatch \\(m=1\\) y \\(m=50\\). ¿Qué observas?", o: [
       ["Con 0 capas ocultas el ajuste es igual de bueno; el batch solo cambia el tiempo de cómputo.", 0, "Sin capas ocultas el modelo es una recta y no puede seguir la curva de los datos."],
       ["Con 0 capas ocultas queda una recta que no sigue los datos, y con 2 capas la curva sí los sigue; con \\(m=1\\) la curva de loss es más ruidosa que con \\(m=50\\).", 1, "Las capas ocultas (con activación) permiten curvas. Con \\(m=1\\) cada step usa un solo ejemplo, así que da más steps por época pero con un gradiente más ruidoso."],
       ["Con 2 capas ocultas el ajuste siempre empeora porque hay más parámetros.", 0, "Más capas con activación permiten seguir la curva; mira la loss de entrenamiento y la de test."],
