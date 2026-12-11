@@ -10,7 +10,17 @@
 <div class="separa_titulo"></div>
 <p class="btn_recurso" data-cambio="modificado" data-antes="Tabla comparativa"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Detectar el bosón de Higgs</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento, analizaremos el siguiente documento donde se nos presentan diversas situaciones que pueden presentarse al momento de entrenar una red neuronal profunda. Nuestra tarea es proponer, con base en lo aprendido en esta unidad, diferentes soluciones a cada una de dichas situaciones."><span class="subtitulo_conte"></span>En esta unidad estudiamos qué puede salir mal al entrenar una <strong>red neuronal profunda</strong> (subajuste, sobreajuste, gradientes que explotan o se desvanecen) y las herramientas para evitarlo: la función de activación y la inicialización de pesos, Batch Normalization, el recorte del gradiente, los optimizadores y el learning rate scheduler, la regularización L2, el dropout, la parada temprana y la lectura de los datos desde el disco. Ahora vamos a ponerlas <strong>todas juntas</strong> en una sola red, con un problema real.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento, analizaremos el siguiente documento donde se nos presentan diversas situaciones que pueden presentarse al momento de entrenar una red neuronal profunda. Nuestra tarea es proponer, con base en lo aprendido en esta unidad, diferentes soluciones a cada una de dichas situaciones."><span class="subtitulo_conte"></span>En esta unidad estudiamos qué puede salir mal al entrenar una <strong>red neuronal profunda</strong> (subajuste, sobreajuste, gradientes que explotan o se desvanecen) y las herramientas para evitarlo. Ahora vamos a ponerlas <strong>todas juntas</strong> en una sola red, con un problema real:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li>La lectura de los datos desde el disco.</li>
+<li>La función de activación y la inicialización de pesos.</li>
+<li>Batch Normalization.</li>
+<li>El recorte del gradiente.</li>
+<li>Los optimizadores y el learning rate scheduler.</li>
+<li>La regularización L2.</li>
+<li>El dropout.</li>
+<li>La parada temprana.</li>
+</ul>
 <p class="cuerpo_txt" data-cambio="nuevo"><strong>El problema en concreto.</strong> En un acelerador de partículas se hacen chocar protones a altísima velocidad. En unos pocos choques aparece el <strong>bosón de Higgs</strong>, que dura una fracción de segundo y se deshace en otras partículas; esas mismas partículas salen también de choques comunes. El detector no ve el bosón: solo mide lo que sale del choque. Trabajaremos con el conjunto <strong>HIGGS</strong> (Baldi, Sadowski y Whiteson, 2014), del repositorio de la Universidad de California en Irvine:</p>
 <ul class="items_curso" data-cambio="nuevo">
 <li><strong>Datos:</strong> 11 millones de choques simulados, cada uno descrito con 28 números: 21 medidas del detector (energía y dirección de las partículas que salen) y 7 masas que los físicos calcularon a partir de ellas.</li>
