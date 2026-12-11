@@ -7,66 +7,89 @@
 	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m2.css">
 </head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><p class="titulo_contenido">Evaluación<span class="icono_momento" id="evaluacion"></span></p>
 <div class="separa_titulo"></div>
-<p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Reconocimiento de Captcha</p>
+<p class="btn_recurso" data-cambio="modificado" data-antes="Reconocimiento de Captcha"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Clasificar imágenes satelitales</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Reconocimiento de Captcha”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Consolidación del aprendizaje”.">Finalmente, en los mismos grupos de trabajo de la Reflexión, resolveremos el problema que planteamos: <strong>leer el texto de un captcha</strong>. La red recibe una imagen en escala de grises de 50 × 200 píxeles y debe devolver los <strong>5 caracteres</strong> (letras minúsculas o dígitos) que contiene.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una vez completemos el script del momento anterior con la solución planteada, lo compartiremos a través de la actividad “Reconocimiento de Captcha”. Además, comentaremos nuestras principales conclusiones como una nueva entrada en el debate “Consolidación del aprendizaje”.">Finalmente, en grupos de tres personas, aplicaremos lo que hicimos en la Acción a un problema nuevo: <strong>clasificar imágenes satelitales</strong>. En el fondo es un problema de <strong>clasificación con 10 clases</strong>, como el de las flores, pero con otras imágenes: dada una imagen a color de 64 × 64 píxeles, la red debe decidir qué tipo de terreno muestra.</p>
 <ul class="items_curso" data-cambio="nuevo">
-<li><strong>Los datos:</strong> 1069 imágenes. El nombre de cada archivo es el texto del captcha (por ejemplo, <code>226md.png</code> contiene <code>226md</code>). El notebook ya separa 970 imágenes para entrenar y 99 para test.</li>
-<li><strong>Lo que debe producir la red:</strong> para cada una de las 5 posiciones, un valor por cada uno de los 36 símbolos posibles (26 letras y 10 dígitos). Es decir, una salida de forma <code>(batch, 5, 36)</code>.</li>
-<li><strong>Cómo se mide:</strong> con dos métricas sobre test, el accuracy por carácter (cuántos caracteres individuales acierta) y el accuracy por captcha (cuántos captchas acierta los 5 caracteres).</li>
+<li><strong>Los datos:</strong> el conjunto EuroSAT, con 27 000 imágenes de 64 × 64 píxeles, a color, tomadas por un satélite.</li>
+<li><strong>Lo que debe clasificar la red:</strong> cada imagen en una de 10 clases: cultivo anual, bosque, vegetación herbácea, carretera, zona industrial, pastizal, cultivo permanente, zona residencial, río y mar o lago.</li>
+<li><strong>Con qué se compara:</strong> un modelo sin capas ocultas, que ve cada imagen como una lista de píxeles, clasifica bien el 39 % de las imágenes de test. Nuestra red debe superarlo con claridad.</li>
 </ul>
-<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_1/5_accion/nueva/5_Script3_M2_U1_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="El botón apuntaba al notebook de la Acción del curso anterior (Keras).">Actividad: Reconocimiento de Captcha</a>
-<p class="cuerpo_txt" data-cambio="nuevo">Se hacen <strong>dos entregas</strong>, ambas del grupo:</p>
+<p class="cuerpo_txt" data-cambio="nuevo">Usamos como guía el notebook de la Acción: allí armamos la red con Flowers102; aquí cambian los datos y sigue el mismo procedimiento.</p>
+<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_1/6_evaluacion/nueva/Script2M2U1_eurosat_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="Reconocimiento de Captcha (actividad en el LMS)">Actividad: Clasificar imágenes satelitales</a>
+<p class="cuerpo_txt" data-cambio="nuevo">El notebook debe tener los 6 numerales, ejecutados, con sus resultados y con cada decisión justificada en una celda de texto. Es <strong>una sola red convolucional propia</strong> y debe aplicar <strong>todo lo que aprendimos</strong>:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li>La lectura de las imágenes con un <code>Dataset</code> y un <code>DataLoader</code>.</li>
+<li>Capas convolucionales y de pooling.</li>
+<li>La función de activación y la inicialización de pesos.</li>
+<li>Batch Normalization.</li>
+<li>El dropout.</li>
+<li>El data augmentation.</li>
+<li>El optimizador con regularización L2 y el gradient clipping.</li>
+<li>El learning rate scheduler y el early stopping.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo">Además, esa red se compara con un modelo pretrained de Hugging Face. Qué se espera en cada numeral (entre paréntesis, la etapa de la Acción que sirve de guía):</p>
 <ol class="items_curso" data-cambio="nuevo">
-<li><strong>La hipótesis:</strong> el documento que ya enviaron en la Reflexión, en la actividad “Hipótesis”. No se vuelve a entregar; se califica aquí.</li>
-<li><strong>El notebook:</strong> el de la Acción, completo y ejecutado, en formato <code>.ipynb</code> y con todas las salidas a la vista (una captura o un PDF del notebook no se aceptan), subido en la actividad “Reconocimiento de Captcha”. Un solo envío por grupo, con los nombres de todos los integrantes en la primera celda.</li>
+<li><strong>División y normalización</strong> (Etapa 1):
+<ul>
+<li>Separar las imágenes en entrenamiento (70 %), validación (15 %) y test (15 %) con <code>random_split</code> y la semilla 42.</li>
+<li>Calcular la media y la desviación de cada canal de color solo con el entrenamiento y por minibatches.</li>
+<li>Mostrar el tamaño de cada conjunto, la media y la desviación, y cuántas imágenes de cada clase hay en el entrenamiento.</li>
+</ul></li>
+<li><strong><code>Dataset</code> y <code>DataLoader</code>, con data augmentation</strong> (Etapa 1):
+<ul>
+<li>Un <code>Dataset</code> que aplique una transformación a cada subconjunto.</li>
+<li>Data augmentation solo en entrenamiento (al menos un volteo y otra transformación al azar); validación y test solo se convierten a tensor y se normalizan.</li>
+<li>Un <code>DataLoader</code> por conjunto.</li>
+<li>Mostrar las formas de un batch y una misma imagen transformada 6 veces.</li>
+</ul></li>
+<li><strong>La red convolucional</strong> (Etapa 2):
+<ul>
+<li>Bloques convolucionales con Batch Normalization, ReLU con su inicialización y pooling.</li>
+<li>Dropout.</li>
+<li>Una capa de salida con 10 neuronas, sin softmax.</li>
+<li>Mostrar la red, la forma de su salida (<code>(batch, 10)</code>) y su número de parámetros.</li>
+</ul></li>
+<li><strong>El entrenamiento</strong> (Etapa 3), en una clase con:
+<ul>
+<li>Optimizador con regularización L2 (<code>weight_decay</code>).</li>
+<li>Gradient clipping.</li>
+<li>Learning rate scheduler.</li>
+<li>Early stopping.</li>
+<li>Mostrar las curvas de loss y accuracy, las de <code>lr</code> y <code>grad_norm</code>, y la época en que se detuvo.</li>
+</ul></li>
+<li><strong>Diagnóstico, ajuste y test</strong> (Etapa 4):
+<ul>
+<li>Leer las curvas: underfitting, overfitting o ajuste adecuado, con la justificación.</li>
+<li>Hacer un ajuste justificado y volver a entrenar.</li>
+<li>Escoger la mejor red con validación y medir en test, una sola vez, con un accuracy de al menos 85 %.</li>
+<li>Mostrar 10 imágenes mal clasificadas.</li>
+</ul></li>
+<li><strong>Comparación con un modelo de Hugging Face</strong> (Etapa 5):
+<ul>
+<li>Cargar <code>microsoft/resnet-50</code>, congelarlo y conectarle un clasificador de 10 salidas.</li>
+<li>Preparar las imágenes con 224 × 224 y la media y la desviación del procesador del modelo.</li>
+<li>Entrenar con la misma clase del numeral 4 y medir en test, una sola vez, con un accuracy de al menos 90 %.</li>
+<li>Mostrar la tabla de comparación (parámetros que se entrenan, épocas, tiempo y accuracy en test) y escribir las conclusiones.</li>
+</ul></li>
 </ol>
-<p class="cuerpo_txt" data-cambio="nuevo">Qué debe tener el notebook (entre paréntesis, la etapa del notebook donde va):</p>
-<ol class="items_curso" data-cambio="nuevo">
-<li><strong>La red</strong> (Etapa 2):
-<ul>
-<li>Las celdas <code>TODO</code> completas: el <code>__init__</code> y el <code>forward</code> de <code>CaptchaNet</code>, sin <code>NotImplementedError</code>.</li>
-<li>Entrada <code>(batch, 1, 50, 200)</code> y salida <code>(batch, 5, 36)</code> con <em>logits</em>, sin <code>softmax</code>.</li>
-<li>Solo lo visto en el curso: capas convolucionales, pooling, capas lineales, funciones de activación y herramientas de la unidad como <code>Dropout</code> o <code>BatchNorm</code>.</li>
-<li>La red de la hipótesis. Si cambió, se explica por qué en la respuesta 3 del análisis.</li>
-</ul></li>
-<li><strong>El entrenamiento</strong> (Etapa 3):
-<ul>
-<li>La celda de entrenamiento ejecutada, con la salida de todas las épocas a la vista.</li>
-<li>Pueden cambiar <code>epochs</code> y <code>lr</code>. No se modifican la carga de los datos ni la clase <code>Trainer</code>.</li>
-</ul></li>
-<li><strong>Los resultados</strong> (Etapa 4):
-<ul>
-<li>Las curvas de loss y de accuracy (por carácter y por captcha).</li>
-<li>Los 6 ejemplos de test con el texto real y la predicción.</li>
-</ul></li>
-<li><strong>El análisis</strong> (final del notebook):
-<ul>
-<li>Respuesta a cada una de las 4 preguntas, en una celda de texto debajo de la pregunta.</li>
-<li>Cada respuesta usa los números de su propia ejecución y las capas de su propia red.</li>
-</ul></li>
-</ol>
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para acceder a la actividad “Reconocimiento de Captcha” y al debate “Consolidación de aprendizaje”, hacer clic en los enlaces al LMS.">Para entregar el notebook, sube el archivo en la actividad “<strong>Reconocimiento de Captcha</strong>”: haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957458" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></p>
+<p class="cuerpo_txt" data-cambio="nuevo">Los grupos son de <strong>tres personas</strong> y se conforman en la plataforma desde la ventana “<strong>Grupos</strong>”.</p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para acceder a la actividad “Reconocimiento de Captcha” y al debate “Consolidación de aprendizaje”, hacer clic en los enlaces al LMS.">Para entregar, sube el notebook ejecutado, con todas las salidas a la vista (<code>.ipynb</code>; una captura o un PDF no se aceptan), en la actividad “<strong>Clasificar imágenes satelitales</strong>”: haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=dropbox&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957458" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup> Un solo envío por grupo, con los nombres de todos los integrantes en la primera celda del notebook.</p>
 </div>
 <p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-paperclip"></i></span>Entregable</p>
 <div id="recurso_2" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="nuevo">La nota es la suma de los porcentajes de esta lista. Cada criterio se cumple o no se cumple: no hay puntos parciales dentro de un criterio.</p>
+<p class="cuerpo_txt" data-cambio="nuevo">Cada numeral vale el porcentaje de la lista si cumple <strong>todo</strong> lo que se pide en él, y no suma si le falta algo. La nota es la suma de los porcentajes.</p>
 <ul class="items_curso" data-cambio="modificado" data-antes="Implementación del modelo de reconocimiento de Captchas - 70 %; Formulación de la hipótesis - 15 %; Participación en el debate - 15 %.">
-<li>Implementación del modelo de reconocimiento de Captchas - <strong>85%</strong>
+<li>Implementación de la red para clasificar imágenes satelitales - <strong>100%</strong>
 <ul>
-<li><strong>La red (30 %):</strong> las celdas <code>TODO</code> están completas, la salida tiene forma <code>(batch, 5, 36)</code> sin <code>softmax</code> y usa solo lo visto en el curso.</li>
-<li><strong>El entrenamiento y los resultados a la vista (15 %):</strong> la celda de entrenamiento está ejecutada, y se ven las curvas y los 6 ejemplos de predicción.</li>
-<li><strong>El desempeño en test (20 %):</strong> accuracy por carácter de al menos 75 % y accuracy por captcha de al menos 20 %, en la última época del entrenamiento mostrado.</li>
-<li><strong>El análisis (20 %):</strong> 5 % por cada una de las 4 preguntas contestada con los números y las capas de su propia ejecución.</li>
+<li><strong>1. División y normalización (10 %).</strong></li>
+<li><strong>2. <code>Dataset</code> y <code>DataLoader</code>, con data augmentation (15 %).</strong></li>
+<li><strong>3. La red convolucional (15 %).</strong></li>
+<li><strong>4. El entrenamiento (20 %).</strong></li>
+<li><strong>5. Diagnóstico, ajuste y test (20 %):</strong> accuracy de test de la red propia de al menos 85 %.</li>
+<li><strong>6. Comparación con un modelo de Hugging Face (20 %):</strong> accuracy de test del modelo de Hugging Face de al menos 90 %.</li>
 </ul>
 Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-957466" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
-<li>Formulación de la hipótesis - <strong>15%</strong>
-<ul>
-<li><strong>Los datos (5 %):</strong> dice qué es cada muestra y su etiqueta, cuántas muestras se necesitan y cómo se preparan las imágenes.</li>
-<li><strong>La red (5 %):</strong> elige un tipo de red de las vistas en el curso y explica por qué es adecuada para imágenes.</li>
-<li><strong>La configuración (5 %):</strong> describe las capas, cómo la red entrega las 5 respuestas de 36 posibilidades (la forma de la salida) y qué función de loss usa.</li>
-</ul>
-Para visualizar la lista de chequeo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=rubric&amp;rCode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-1007118" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></li>
 </ul>
 </div>
 

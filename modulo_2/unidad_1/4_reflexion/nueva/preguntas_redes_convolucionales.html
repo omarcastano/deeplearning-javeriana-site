@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas sobre redes convolucionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root {
+    --bg: #EFEADF;
+    --paper: #FFFDF8;
+    --paper-2: #F3EEE2;
+    --fg: #1A1D3B;
+    --muted: #4F5380;
+    --line: rgba(26, 29, 59, .13);
+    --grid: rgba(26, 29, 59, .09);
+    --axis: #7A7EA6;
+    --indigo: #3A47B5;
+    --teal: #0B8570;
+    --amber: #B86A00;
+    --coral: #C03F32;
+    --teal-soft: #D3F0E8;
+    --amber-soft: #F8E5C2;
+    --coral-soft: #F8D9D4;
+    --indigo-soft: #DDE0F7;
+    --shadow: 0 1px 2px rgba(26,29,59,.06), 0 8px 24px rgba(26,29,59,.07);
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #090B1C;
+    --paper: #151834;
+    --paper-2: #1C2043;
+    --fg: #F3EFE6;
+    --muted: #AEB4E2;
+    --line: rgba(243, 239, 230, .14);
+    --grid: rgba(243, 239, 230, .09);
+    --axis: #8B91C4;
+    --indigo: #8E9BFF;
+    --teal: #4FE3C8;
+    --amber: #FFB547;
+    --coral: #FF7F70;
+    --teal-soft: #103A36;
+    --amber-soft: #3A2B12;
+    --coral-soft: #3F1F23;
+    --indigo-soft: #22275A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--text); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+  /* escenario 16:9 escalado a la ventana */
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: 0 0; background: var(--bg); overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 50px 80px 70px; display: none; flex-direction: column;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide::before {            /* franja de color a la izquierda */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: linear-gradient(180deg, var(--teal), var(--indigo) 55%, var(--amber));
+  }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; color: var(--fg); }
+  p { margin: 0; }
+  .eyebrow {
+    font: 700 15px var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--amber);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 3px; border-radius: 2px; background: currentColor; }
+  h2 { font-size: 40px; line-height: 1.12; letter-spacing: -.01em; margin-bottom: 10px; }
+  .lead { font-size: 23px; line-height: 1.5; color: var(--muted); max-width: 900px; }
+  .lead b, .txt b { color: var(--fg); font-weight: 600; }
+  .txt { font-size: 21px; line-height: 1.55; color: var(--fg); }
+  .bd { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; min-height: 0; }
+  .row2.wide-l { grid-template-columns: 1.05fr 1fr; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .grow { flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .card h3 { font-size: 26px; margin-bottom: 8px; }
+  .card p { font-size: 19px; line-height: 1.5; color: var(--muted); }
+  .chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
+  .chartbox .cap { font-size: 16px; color: var(--muted); padding: 4px 10px 8px; line-height: 1.4; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .chart .gr { stroke: var(--grid); stroke-width: 1; }
+  .chart .ax { stroke: var(--axis); stroke-width: 1.6; }
+  .chart text { font-family: var(--text); }
+  .chart .tk { fill: var(--muted); font-size: 16px; font-weight: 500; }
+  .chart .lb { fill: var(--fg); font-size: 18px; font-weight: 500; }
+  .chart .lg { fill: var(--fg); font-size: 17px; font-weight: 500; }
+  .chart .an { fill: var(--fg); font-size: 18px; font-weight: 600; }
+  .chart .an-teal { fill: var(--teal); font-size: 18px; font-weight: 700; }
+  .chart .lgbg { fill: var(--paper); stroke: var(--line); }
+  .s-indigo { stroke: var(--indigo); } .s-teal { stroke: var(--teal); } .s-amber { stroke: var(--amber); }
+  .s-coral { stroke: var(--coral); } .s-muted { stroke: var(--axis); }
+  .f-indigo { fill: var(--indigo); } .f-teal { fill: var(--teal); } .f-amber { fill: var(--amber); } .f-coral { fill: var(--coral); }
+  .chart circle.f-teal, .chart circle.f-coral, .chart circle.f-amber { stroke: var(--paper); stroke-width: 2; }
+
+  /* ecuaciones */
+  .eq {
+    background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--indigo);
+    border-radius: 16px; padding: 14px 26px 16px; box-shadow: var(--shadow);
+  }
+  .eq .lbl { font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+  .eq .math { font-size: 27px; text-align: center; color: var(--fg); overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .eq .note { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+  .eq .note .katex { font-size: 1.05em; }
+  .katex { color: inherit; }
+  .katex-display { margin: .15em 0 !important; }
+  .defs3 { display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .defs3 div { padding: 11px 22px; font-size: 18px; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--line); }
+  .defs3 div:first-child { border-top: none; }
+  .defs3 b { font-family: var(--display); font-size: 21px; color: var(--fg); margin-right: 6px; }
+  .defs3 i { font-size: 15px; }
+  .hl-c { color: var(--coral); } .hl-t { color: var(--teal); } .hl-a { color: var(--amber); } .hl-i { color: var(--indigo); }
+  .tag {
+    display: inline-block; font: 700 14px var(--text); letter-spacing: .09em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .t-teal { background: var(--teal-soft); color: var(--teal); } .t-coral { background: var(--coral-soft); color: var(--coral); }
+  .t-amber { background: var(--amber-soft); color: var(--amber); } .t-indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* piezas específicas */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .big-num { font-family: var(--display); font-size: 54px; line-height: 1; font-weight: 600; }
+  sub { font-size: 0.6em; line-height: 0; vertical-align: -0.35em; }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 12px 22px; box-shadow: var(--shadow); }
+  .kpi .k { font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .kpi .v { font-family: var(--display); font-size: 36px; font-weight: 600; margin-top: 4px; line-height: 1.1; }
+  .kpi .s { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  /* portada */
+  .cover { justify-content: center; }
+  .cover h1 { font-size: 84px; line-height: 1.02; letter-spacing: -.02em; max-width: 700px; }
+  .cover h1 em { font-style: italic; color: var(--teal); font-weight: 500; }
+  .cover .lead { margin-top: 26px; max-width: 600px; font-size: 25px; }
+  .cover .meta { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cover .meta span { font: 600 16px var(--text); padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+  svg.chart.cover-art { position: absolute; right: 0; bottom: 0; width: 720px; height: auto; opacity: .95;
+    -webkit-mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); }
+
+  /* agenda */
+  .agenda { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 16px 24px; flex: 1; margin-bottom: 8px; }
+  .ag { display: flex; align-items: center; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow); }
+  .ag .n { font-family: var(--display); font-size: 44px; color: var(--amber); width: 38px; text-align: center; font-weight: 600; }
+  .ag b { display: block; font-size: 23px; font-weight: 600; margin-bottom: 2px; }
+  .ag span { font-size: 18px; color: var(--muted); }
+
+  /* idea central */
+  .big-idea { font-family: var(--display); font-size: 50px; line-height: 1.18; max-width: 1000px; font-weight: 500; }
+  .big-idea span { color: var(--teal); }
+  .steps-v { display: flex; gap: 14px; align-items: stretch; }
+  .steps-v .card { flex: 1; padding: 18px 22px; }
+  .steps-v .arrow { align-self: center; font-size: 28px; color: var(--amber); }
+
+  /* ciclo */
+  .cycle { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+  .cycle .link { align-self: center; text-align: center; font-size: 28px; color: var(--amber); }
+  .cycle .card { padding: 22px 20px; display: flex; flex-direction: column; }
+  .cycle .card p { margin-bottom: 14px; }
+  .cycle .n { font-family: var(--display); font-size: 46px; line-height: 1; color: var(--amber); display: block; margin-bottom: 8px; }
+  .loopback { width: 100%; height: 60px; display: block; margin-top: -6px; }
+  .loopback path { stroke: var(--teal); }
+  .loopback text { fill: var(--teal); font: 600 18px var(--text); }
+
+  /* lr */
+  .lrcard { padding: 16px 20px 18px; }
+  .lrcard .tag { margin-bottom: 8px; }
+  .lrcard h3 { font-size: 24px; margin-bottom: 6px; }
+  .lrcard p { font-size: 17px; }
+  .lrcard svg.chart { margin: 2px 0 8px; }
+
+  /* batches */
+  .blocks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .blocks div {
+    border-radius: 12px; padding: 16px 0 12px; text-align: center; background: var(--teal-soft); color: var(--teal);
+    border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  }
+  .blocks div:nth-child(even) { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 35%, transparent); }
+  .blocks b { display: block; font: 700 22px var(--text); }
+  .blocks small { font: 500 13px var(--text); opacity: .85; }
+  .epoch-br { height: 16px; border: 2px solid var(--amber); border-top: none; border-radius: 0 0 12px 12px; margin: 0 2px; }
+  .epoch-cap { text-align: center; font-size: 19px; color: var(--amber); font-weight: 600; margin-top: 8px; }
+  .def { border-left: 5px solid var(--amber); padding: 4px 0 4px 18px; }
+  .def h3 { font-size: 28px; margin-bottom: 6px; }
+  .def p { font-size: 19px; line-height: 1.45; color: var(--muted); }
+
+  /* tabla */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  th { text-align: left; font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 12px 22px; background: var(--paper-2); }
+  td { padding: 9px 22px; border-top: 1px solid var(--line); line-height: 1.35; color: var(--fg); }
+  td:first-child { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--amber); white-space: nowrap; width: 250px; }
+
+  /* preguntas */
+  .qs { display: grid; gap: 10px; counter-reset: q; padding: 0; margin: 0; list-style: none; }
+  .qs li {
+    counter-increment: q; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    padding: 12px 24px 12px 78px; position: relative; font-size: 21px; line-height: 1.45;
+  }
+  .qs details { margin-top: 8px; }
+  .qs summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 17px; }
+  .qs details p { font-size: 17px; margin-top: 6px; color: var(--muted); line-height: 1.45; }
+  .qs li::before { content: counter(q); position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-family: var(--display); font-size: 40px; color: var(--teal); font-weight: 600; }
+
+  .ctl { padding: 12px 20px; display: grid; gap: 8px; }
+  .ctl label { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; font: 600 20px var(--display); }
+  .ctl label small { font: 500 13px var(--text); color: var(--muted); display: block; }
+  .ctl output { font: 600 18px var(--text); text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .ctl input[type=range] { width: 100%; accent-color: var(--amber); height: 26px; }
+  .btns { display: flex; gap: 10px; margin-top: 2px; }
+  .btns button { flex: 1; font: 600 16px var(--text); padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); cursor: pointer; }
+  .btns button:hover { border-color: var(--amber); } .btns button.on { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btns button:focus-visible, .ctl input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  /* pie, controles */
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font: 500 14px var(--text); color: var(--muted); }
+  .foot .pg { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--teal), var(--indigo), var(--amber)); transition: width .35s ease; z-index: 5; }
+  .ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 50; opacity: .0; transition: opacity .25s; }
+  body:hover .ui, .ui:focus-within { opacity: 1; }
+  .ui button {
+    border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 999px; height: 38px; min-width: 38px;
+    padding: 0 14px; font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow);
+  }
+  .ui button:hover { border-color: var(--amber); }
+  .ui button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  /* animación de entrada */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.active .hd, .slide.active .bd > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .slide.active .bd > *:nth-child(2) { animation-delay: .07s; }
+    .slide.active .bd > *:nth-child(3) { animation-delay: .14s; }
+    .slide.active .bd > *:nth-child(4) { animation-delay: .21s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* impresión / PDF: una diapositiva por página */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: none; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
+    .slide .hd, .slide .bd > * { animation: none !important; }
+    .ui, .bar { display: none; }
+  }
+
+  /* laboratorio 2 */
+  .pg-bar { display: flex; gap: 16px; align-items: flex-end; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px 14px; }
+  .pg-bar .f { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .pg-bar .f > span { font: 600 13px var(--text); color: var(--muted); height: 20px; line-height: 20px; white-space: nowrap; }
+  .pg-bar select { width: 100%; height: 38px; font: 600 15px var(--text); padding: 5px 4px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); }
+  .pg-bar .rb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); font: 600 16px var(--text); cursor: pointer; padding: 0; }
+  .pg-bar .rb.play { background: var(--amber); color: #fff; border-color: var(--amber); width: 46px; height: 46px; }
+  .pg-bar .rb:hover { border-color: var(--amber); }
+  .pg-bar .ep { font: 600 26px var(--display); min-width: 74px; line-height: 1.1; }
+  .pg-mini { position: absolute; top: 0; display: flex; align-items: center; gap: 4px; font: 600 15px var(--text); color: var(--fg); }
+  .pg-mini button, .pg-lay button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); cursor: pointer; font: 700 15px var(--text); color: var(--fg); line-height: 1; padding: 0; }
+  .pg-mini button:hover, .pg-lay button:hover { border-color: var(--amber); }
+  .pg-lay { display: flex; align-items: center; gap: 6px; font: 600 15px var(--text); }
+  .pg-thumb { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--line); cursor: pointer; background: var(--paper); }
+  .pg-thumb.on { border-color: var(--amber); }
+  .pg-side label { font: 600 13px var(--text); color: var(--muted); display: block; }
+  .pg-side input[type=range] { width: 100%; accent-color: var(--amber); }
+  .pg-bar .ep input { width: 78px; height: 34px; font: 600 18px var(--text); padding: 2px 6px; border-radius: 9px; border: 2px solid var(--amber); background: var(--paper-2); color: var(--fg); vertical-align: middle; }
+  /* guía de preguntas */
+  .hint summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 16px; }
+  .hint p { font-size: 16px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+  .cycle .card.cs { transition: border-color .25s, box-shadow .25s, background .25s; }
+  .cycle .card.cs.hot { border-color: var(--amber); background: var(--amber-soft); }
+  .qz { width: 100%; font-size: 14px; background: transparent; border: none; box-shadow: none; border-radius: 0; }
+  .qz th { padding: 4px 6px; background: transparent; font-size: 12px; }
+  .qz td { padding: 6px; border-top: 1px solid var(--line); font-family: var(--text); font-size: 14px; font-weight: 500; color: var(--fg); width: auto; white-space: normal; vertical-align: middle; }
+  .qz td:first-child { font-family: var(--text); font-size: 14px; color: var(--fg); width: 30%; }
+  .qz td:first-child b { font-family: var(--display); color: var(--amber); font-size: 18px; margin-right: 4px; }
+  .qz select { width: 100%; font: 500 13px var(--text); padding: 5px 3px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); }
+  .qz select.ok { border-color: var(--teal); background: var(--teal-soft); }
+  .qz select.bad { border-color: var(--coral); background: var(--coral-soft); }
+  .runs { font-size: 14px; }
+  .runs th { padding: 5px 10px; font-size: 11px; }
+  .runs td { padding: 4px 10px; font-size: 14px; font-family: var(--text); font-weight: 500; color: var(--fg); width: auto; }
+  .runs td:first-child { font-family: var(--text); font-size: 14px; color: var(--fg); width: auto; }
+  /* preguntas de selección múltiple */
+  .mq { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 10px 14px 12px; }
+  .mq .q { font-size: 15.5px; line-height: 1.4; color: var(--fg); }
+  .mq .opt { display: flex; gap: 9px; align-items: flex-start; text-align: left; width: 100%; margin-top: 5px; padding: 5px 9px;
+    font: 500 13.5px/1.35 var(--text); color: var(--fg); background: var(--paper); border: 1.5px solid var(--line); border-radius: 11px; cursor: pointer; }
+  .mq .opt .l { flex: none; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); font: 700 12px var(--text); margin-top: 1px; }
+  .mq .opt:hover:not(:disabled) { border-color: var(--amber); }
+  .mq .opt:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .mq .opt.ok { border-color: var(--teal); background: var(--teal-soft); }
+  .mq .opt.ok .l { background: var(--teal); color: #fff; }
+  .mq .opt.bad { border-color: var(--coral); background: var(--coral-soft); }
+  .mq .opt.bad .l { background: var(--coral); color: #fff; }
+  .mq .opt:disabled { cursor: default; }
+  .mq.done .opt:not(.ok):not(.bad) { opacity: .5; }
+  .mq .fb { display: none; margin-top: 7px; padding: 6px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--fg); }
+  .mq .fb.ok { display: block; background: var(--teal-soft); border-left: 4px solid var(--teal); }
+  .mq .fb.bad { display: block; background: var(--coral-soft); border-left: 4px solid var(--coral); }
+  .xp { font-size: 14px !important; line-height: 1.4 !important; color: var(--muted); }
+</style>
+<body>
+<div id="stage">
+
+<section class="slide cover" data-title="Portada">
+  <div class="hd" style="position:relative">
+    <p class="eyebrow">Módulo 2 · Unidad 1 · Redes convolucionales · Reflexión · Momento individual</p>
+    <h1>Preguntas sobre <em>redes convolucionales</em></h1>
+    <p class="lead">Nueve preguntas de selección múltiple para repasar lo que viste en la Experiencia. Cada una trae una actividad para explorar antes de responder.</p>
+    <div class="meta"><span>Deep Learning</span><span>9 preguntas</span><span>Selección múltiple</span><span>Respuesta inmediata</span></div>
+  </div>
+</section>
+<section class="slide" data-title="Cómo responder">
+  <div class="hd"><p class="eyebrow">Antes de empezar</p><h2>Preguntas de profundización</h2>
+    <p class="lead" style="font-size:20px">Resuelve cada pregunta de forma individual. La actividad sirve para observar y la respuesta la eliges tú. Esta actividad no es calificable: está para que compruebes qué entendiste.</p></div>
+  <div class="bd">
+    <div class="grid3">
+      <div class="card"><span class="tag t-teal">1 · Lee</span><p style="font-size:18px">Cada diapositiva plantea una pregunta con cuatro opciones a la izquierda. Léela completa antes de tocar nada.</p></div>
+      <div class="card"><span class="tag t-amber">2 · Explora</span><p style="font-size:18px">A la derecha hay una actividad. Sigue las instrucciones de la pregunta y fíjate en qué cambia.</p></div>
+      <div class="card"><span class="tag t-indigo">3 · Elige</span><p style="font-size:18px">Marca la opción que creas correcta. Verás al instante si acertaste y por qué; si fallas, prueba con otra.</p></div>
+    </div>
+    <div class="card" style="padding:16px 24px"><p style="font-size:18px">Las preguntas siguen el orden de la unidad: <b>capas convolucionales</b> (1 a 3), <b>pooling y filtros</b> (4 y 5), <b>arquitecturas</b> (6), <b>transfer learning</b> (7), <b>data augmentation</b> (8) y <b>modelos de Hugging Face</b> (9). Las respuestas te servirán para tomar las decisiones de la red que construiremos en la Acción.</p></div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 1">
+  <div class="hd"><p class="eyebrow">Pregunta 1 de 9 · Capas convolucionales</p><h2>Una capa densa frente a una convolucional</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="1"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Capa densa (100 neuronas)</div><div class="v" id="q1D" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Convolucional (32 filtros 3×3)</div><div class="v" id="q1C" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Parámetros de cada capa (escala logarítmica) para la misma imagen de entrada.</div>
+          <svg class="chart" id="q1Svg" viewBox="0 0 520 240" role="img" aria-label="Parámetros de una capa densa y de una convolucional"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Imagen de entrada</span><select id="q1S"><option value="28|1" selected>28 × 28, 1 canal</option><option value="64|1">64 × 64, 1 canal</option><option value="224|3">224 × 224, 3 canales</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 2">
+  <div class="hd"><p class="eyebrow">Pregunta 2 de 9 · Capas convolucionales</p><h2>El tamaño de la salida</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="2"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Entrada</div><div class="v" id="q2I" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Salida \(o_h \times o_w\)</div><div class="v" id="q2O" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Una imagen cuadrada de lado \(H\) pasa por una capa convolucional. Los cuadrados están a escala.</div>
+          <svg class="chart" id="q2Svg" viewBox="0 0 520 240" role="img" aria-label="Tamaño de la entrada y de la salida"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>\(H\)</span><select id="q2H"><option value="28">28</option><option value="32" selected>32</option><option value="64">64</option><option value="224">224</option></select></div>
+            <div class="f"><span>Kernel</span><select id="q2K"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option></select></div>
+            <div class="f"><span>Padding</span><select id="q2P"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+            <div class="f"><span>Stride</span><select id="q2St"><option value="1" selected>1</option><option value="2">2</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 3">
+  <div class="hd"><p class="eyebrow">Pregunta 3 de 9 · Capas convolucionales</p><h2>Contar los parámetros de una capa</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="3"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pesos por filtro</div><div class="v" id="q3W" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Parámetros de la capa</div><div class="v" id="q3P" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Cada filtro tiene un peso por cada posición del kernel en cada canal de entrada, más un sesgo.</div>
+          <svg class="chart" id="q3Svg" viewBox="0 0 520 240" role="img" aria-label="Esquema de los filtros de una capa convolucional"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Canales de entrada</span><select id="q3C"><option value="1">1</option><option value="3">3</option><option value="16" selected>16</option><option value="32">32</option><option value="64">64</option></select></div>
+            <div class="f"><span>Filtros (canales de salida)</span><select id="q3O"><option value="16">16</option><option value="32" selected>32</option><option value="64">64</option></select></div>
+            <div class="f"><span>Kernel</span><select id="q3K"><option value="3" selected>3</option><option value="5">5</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 4">
+  <div class="hd"><p class="eyebrow">Pregunta 4 de 9 · Pooling</p><h2>Resumir un feature map</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="4"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Tamaño de la salida</div><div class="v" id="q4S" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Parámetros que se aprenden</div><div class="v" id="q4P" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Feature map de 4×4. Cada color marca una ventana; a la derecha, el valor que sale de ella.</div>
+          <svg class="chart" id="q4Svg" viewBox="0 0 520 240" role="img" aria-label="Operación de pooling sobre un mapa de 4 por 4"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Tipo</span><select id="q4T"><option value="max" selected>Máximo</option><option value="avg">Promedio</option></select></div>
+            <div class="f"><span>Ventana (y stride)</span><select id="q4W"><option value="2" selected>2 × 2</option><option value="4">4 × 4</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 5">
+  <div class="hd"><p class="eyebrow">Pregunta 5 de 9 · Filtros</p><h2>Qué detecta cada filtro</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="5"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Filtro</div><div class="v" id="q5N" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Respuesta máxima</div><div class="v" id="q5M" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Imagen de 8×8 con un cuadrado claro (izquierda) y su feature map de 6×6 (derecha). Índigo: respuesta positiva; coral: negativa.</div>
+          <svg class="chart" id="q5Svg" viewBox="0 0 520 240" role="img" aria-label="Imagen y feature map"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Filtro</span><select id="q5F"><option value="v" selected>Borde vertical</option><option value="h">Borde horizontal</option><option value="b">Promedio (desenfoque)</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 6">
+  <div class="hd"><p class="eyebrow">Pregunta 6 de 9 · Arquitecturas</p><h2>La conexión residual de ResNet</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="6"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Primera capa, sin conexión residual</div><div class="v" id="q6A" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Primera capa, camino directo</div><div class="v" id="q6B" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Tamaño del gradiente en cada bloque (escala logarítmica). Coral: red sin conexiones residuales. Verde: camino directo de la conexión residual.</div>
+          <svg class="chart" id="q6Svg" viewBox="0 0 520 240" role="img" aria-label="Gradiente por bloque con y sin conexión residual"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Bloques</span><select id="q6L"><option value="5">5</option><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></div>
+            <div class="f"><span>Factor por bloque</span><select id="q6F"><option value="0.5">0.5</option><option value="0.8" selected>0.8</option><option value="0.9">0.9</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 7">
+  <div class="hd"><p class="eyebrow">Pregunta 7 de 9 · Transfer learning</p><h2>Qué se congela y qué se entrena</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="7"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Parámetros que se entrenan</div><div class="v" id="q7T" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Parte del modelo</div><div class="v" id="q7Pc" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Parámetros de ResNet-50 pretrained por etapa. Verde: congelados. Coral: se entrenan. El clasificador nuevo tiene 102 salidas.</div>
+          <svg class="chart" id="q7Svg" viewBox="0 0 520 240" role="img" aria-label="Parámetros congelados y entrenables por etapa"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Se entrenan</span><select id="q7E"><option value="0" selected>Solo el clasificador</option><option value="1">Clasificador y etapa 4</option><option value="2">Clasificador y etapas 3 y 4</option><option value="3">Todo el modelo</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 8">
+  <div class="hd"><p class="eyebrow">Pregunta 8 de 9 · Data augmentation</p><h2>Alterar una imagen sin cambiar su etiqueta</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="8"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">La imagen se ve como un</div><div class="v" id="q8V" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Etiqueta original</div><div class="v" id="q8L" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Un dígito de entrenamiento con la etiqueta 6, después de la transformación elegida.</div>
+          <svg class="chart" id="q8Svg" viewBox="0 0 520 240" role="img" aria-label="Dígito 6 transformado"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Rotación (°)</span><select id="q8R"><option value="0" selected>0</option><option value="10">10</option><option value="30">30</option><option value="90">90</option><option value="180">180</option></select></div>
+            <div class="f"><span>Traslación (píxeles)</span><select id="q8T"><option value="0" selected>0</option><option value="2">2</option><option value="5">5</option></select></div>
+            <div class="f"><span>Brillo</span><select id="q8B"><option value="0.6">Oscuro</option><option value="1" selected>Normal</option><option value="1.4">Claro</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="Pregunta 9">
+  <div class="hd"><p class="eyebrow">Pregunta 9 de 9 · Hugging Face</p><h2>Usar un modelo pretrained del Hub</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="mq" data-q="9"></div>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Parámetros congelados</div><div class="v" id="q9F" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Parámetros que se entrenan</div><div class="v" id="q9T" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">ResNet-50 pretrained con un clasificador nuevo (capa lineal de 2048 entradas). Escala logarítmica.</div>
+          <svg class="chart" id="q9Svg" viewBox="0 0 520 240" role="img" aria-label="Parámetros congelados y entrenables"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Clases de tu problema</span><select id="q9N"><option value="10">10</option><option value="37">37</option><option value="102" selected>102</option><option value="1000">1000</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="foot"><span>Deep Learning · Módulo 2 · Unidad 1 · Preguntas sobre redes convolucionales</span><span class="pg" id="pg"></span></div>
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="ui">
+  <button id="bPrev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="bNext" type="button" aria-label="Diapositiva siguiente">→</button>
+  <button id="bFs" type="button" aria-label="Pantalla completa (F)">Pantalla</button>
+  <button id="bTheme" type="button" aria-label="Cambiar tema (T)">Tema</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var stage = document.getElementById("stage"), slides = [].slice.call(document.querySelectorAll(".slide"));
+  var pg = document.getElementById("pg"), bar = document.getElementById("bar"), cur = 0;
+  var root = document.documentElement;
+
+  try { var t = localStorage.getItem("deck-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = "scale(" + s + ") translate(-50%, -50%)";
+    stage.style.left = "50%"; stage.style.top = "50%";
+  }
+  function show(i, noHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); });
+    pg.textContent = (cur + 1) + " / " + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    document.querySelector(".foot").style.display = cur === 0 ? "none" : "flex";
+    if (!noHash) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  function go(d) { show(cur + d); }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (e.target && e.target.tagName === "INPUT" && k.indexOf("Arrow") === 0) return;
+    if (e.target && e.target.tagName === "BUTTON" && (k === " " || k === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(k) > -1) { e.preventDefault(); go(1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(k) > -1) { e.preventDefault(); go(-1); }
+    else if (k === "Home") show(0); else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") toggleFs(); else if (k === "t" || k === "T") toggleTheme();
+  });
+  stage.addEventListener("click", function (e) {
+    if (e.target.closest("a,button,input,summary,.noclick")) return;
+    var r = stage.getBoundingClientRect();
+    (e.clientX - r.left) / r.width < 0.25 ? go(-1) : go(1);
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+  function toggleFs() { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen && root.requestFullscreen(); }
+  function toggleTheme() {
+    var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", n); try { localStorage.setItem("deck-theme", n); } catch (e) {}
+  }
+  document.getElementById("bPrev").onclick = function (e) { e.stopPropagation(); go(-1); };
+  document.getElementById("bNext").onclick = function (e) { e.stopPropagation(); go(1); };
+  document.getElementById("bFs").onclick = toggleFs;
+  document.getElementById("bTheme").onclick = toggleTheme;
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", function () { var n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1, true); });
+
+  function typeset() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, { delimiters: [
+        { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }
+      ], throwOnError: false });
+    }
+  }
+
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+  window.addEventListener("load", typeset);
+  if (document.readyState === "complete") typeset();
+})();
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+  function sci(v) {
+    if (v === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    if (e >= -2 && e <= 3) return (Math.round(v * 1000) / 1000).toString();
+    var m = v / Math.pow(10, e);
+    return m.toFixed(1) + "·10" + sup(e);
+  }
+  function sup(n) { var d = "⁰¹²³⁴⁵⁶⁷⁸⁹", s = String(n), o = ""; for (var i = 0; i < s.length; i++) o += s[i] === "-" ? "⁻" : d[+s[i]]; return o; }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  /* ---- gráfico genérico ---- */
+  function Plot(id, W, H, ml, mr, mt, mb, xr, yr, xt, yt, ytl) {
+    var P = { id: id };
+    P.sx = function (v) { return ml + (v - xr[0]) / (xr[1] - xr[0]) * (W - ml - mr); };
+    P.sy = function (v) { return H - mb - (v - yr[0]) / (yr[1] - yr[0]) * (H - mt - mb); };
+    P.base = function (xlab, ylab) {
+      var s = '<defs><clipPath id="' + id + 'c"><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '"/></clipPath></defs>';
+      xt.forEach(function (v) { s += '<line class="gr" x1="' + P.sx(v) + '" y1="' + mt + '" x2="' + P.sx(v) + '" y2="' + (H - mb) + '"/><text class="tk" x="' + P.sx(v) + '" y="' + (H - mb + 18) + '" text-anchor="middle">' + v + '</text>'; });
+      yt.forEach(function (v, i) { s += '<line class="gr" x1="' + ml + '" y1="' + P.sy(v) + '" x2="' + (W - mr) + '" y2="' + P.sy(v) + '"/><text class="tk" x="' + (ml - 8) + '" y="' + (P.sy(v) + 5) + '" text-anchor="end">' + (ytl ? ytl[i] : v) + '</text>'; });
+      s += '<line class="ax" x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '"/><line class="ax" x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (H - mb) + '"/>';
+      if (xlab) s += '<text class="tk" x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end">' + xlab + '</text>';
+      if (ylab) s += '<text class="tk" x="' + (ml + 6) + '" y="' + (mt + 14) + '">' + ylab + '</text>';
+      return s;
+    };
+    P.line = function (xs, ys, cls, w, dash) {
+      var d = ""; for (var i = 0; i < xs.length; i++) d += (i ? "L" : "M") + P.sx(xs[i]).toFixed(1) + " " + P.sy(ys[i]).toFixed(1);
+      return '<path d="' + d + '" fill="none" class="' + cls + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + 'c)"/>';
+    };
+    P.vline = function (x, cls, dash) { return '<line x1="' + P.sx(x) + '" y1="' + mt + '" x2="' + P.sx(x) + '" y2="' + (H - mb) + '" class="' + cls + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
+    P.hline = function (y, cls, dash) { return '<line x1="' + ml + '" y1="' + P.sy(y) + '" x2="' + (W - mr) + '" y2="' + P.sy(y) + '" class="' + cls + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
+    P.set = function (inner) { $(id).innerHTML = inner; };
+    return P;
+  }
+  function legend(x, y, items) {
+    var s = '<rect class="lgbg" x="' + x + '" y="' + y + '" width="' + (items.length > 2 ? 170 : 150) + '" height="' + (items.length * 22 + 8) + '" rx="8"/>';
+    items.forEach(function (it, i) { s += '<line x1="' + (x + 10) + '" y1="' + (y + 16 + 22 * i) + '" x2="' + (x + 34) + '" y2="' + (y + 16 + 22 * i) + '" class="' + it[0] + '" stroke-width="4"/><text class="lg" x="' + (x + 42) + '" y="' + (y + 21 + 22 * i) + '" style="font-size:15px">' + it[1] + '</text>'; });
+    return s;
+  }
+  function onAll(ids, fn) { ids.forEach(function (id) { $(id).addEventListener("input", fn); $(id).addEventListener("change", fn); }); }
+
+  
+  function fmt(n) { return n.toLocaleString("es-CO"); }
+  function bars(svgId, items, lo, hi, labels) { /* items: [[valor, clase, etiqueta]] en escala log */
+    var W = 520, H = 240, ml = 30, mb = 46, mt = 14, bw = 90, gap = (W - ml - items.length * bw) / (items.length + 1), s = "", i;
+    for (i = lo; i <= hi; i++) { var y = H - mb - (i - lo) / (hi - lo) * (H - mb - mt);
+      s += '<line class="gr" x1="' + ml + '" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '"/><text class="tk" x="' + (ml - 6) + '" y="' + (y + 5) + '" text-anchor="end">10' + sup(i) + '</text>'; }
+    items.forEach(function (it, k) {
+      var x = ml + gap * (k + 1) + bw * k, v = Math.max(lo, Math.log10(Math.max(1, it[0]))), y = H - mb - (v - lo) / (hi - lo) * (H - mb - mt);
+      s += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + (H - mb - y) + '" rx="4" class="' + it[1] + '"/>';
+      s += '<text class="tk" x="' + (x + bw / 2) + '" y="' + (H - mb + 18) + '" text-anchor="middle">' + it[2] + '</text>';
+      if (it[3]) s += '<text class="tk" x="' + (x + bw / 2) + '" y="' + (H - mb + 34) + '" text-anchor="middle">' + it[3] + '</text>';
+    });
+    $(svgId).innerHTML = s;
+  }
+  function grid(x0, y0, cell, M, fill, txt) {
+    var s = "", r, c;
+    for (r = 0; r < M.length; r++) for (c = 0; c < M[0].length; c++) {
+      s += '<rect x="' + (x0 + c * cell) + '" y="' + (y0 + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="' + fill(M[r][c], r, c) + '" stroke="var(--line)"/>';
+      if (txt) s += '<text class="tk" x="' + (x0 + c * cell + cell / 2) + '" y="' + (y0 + r * cell + cell / 2 + 5) + '" text-anchor="middle" style="font-size:' + Math.min(15, cell / 2.2) + 'px">' + txt(M[r][c]) + '</text>';
+    }
+    return s;
+  }
+
+  /* ---- 1: densa frente a convolucional ---- */
+  (function () {
+    function draw() {
+      var p = $("q1S").value.split("|"), side = +p[0], ch = +p[1];
+      var dense = (side * side * ch + 1) * 100, conv = (3 * 3 * ch + 1) * 32;
+      bars("q1Svg", [[dense, "f-coral", "Densa", "100 neuronas"], [conv, "f-teal", "Convolucional", "32 filtros 3×3"]], 0, 8);
+      $("q1D").textContent = fmt(dense); $("q1C").textContent = fmt(conv);
+    }
+    onAll(["q1S"], draw); draw();
+  })();
+
+  /* ---- 2: tamaño de la salida ---- */
+  (function () {
+    function draw() {
+      var H = +$("q2H").value, k = +$("q2K").value, p = +$("q2P").value, st = +$("q2St").value;
+      var o = Math.floor((H + 2 * p - k) / st) + 1, ok = o >= 1, s = "";
+      var sc = 150 / 224, a = Math.max(8, H * sc), b = ok ? Math.max(8, o * sc) : 0;
+      s += '<rect x="' + (110 - a / 2) + '" y="' + (120 - a / 2) + '" width="' + a + '" height="' + a + '" class="f-indigo" opacity=".8"/>';
+      s += '<text class="tk" x="110" y="226" text-anchor="middle">entrada ' + H + '×' + H + '</text>';
+      s += '<text class="tk" x="260" y="115" text-anchor="middle" style="font-size:15px">kernel ' + k + '×' + k + '</text><text class="tk" x="260" y="135" text-anchor="middle" style="font-size:15px">padding ' + p + ', stride ' + st + '</text><path d="M205 150 L315 150" class="s-muted" stroke-width="2"/>';
+      if (ok) { s += '<rect x="' + (420 - b / 2) + '" y="' + (120 - b / 2) + '" width="' + b + '" height="' + b + '" class="f-teal" opacity=".85"/><text class="tk" x="420" y="226" text-anchor="middle">salida ' + o + '×' + o + '</text>'; }
+      else s += '<text class="tk" x="420" y="125" text-anchor="middle">no cabe el kernel</text>';
+      $("q2Svg").innerHTML = s;
+      $("q2I").textContent = H + " × " + H; $("q2O").textContent = ok ? o + " × " + o : "–";
+    }
+    onAll(["q2H", "q2K", "q2P", "q2St"], draw); draw();
+  })();
+
+  /* ---- 3: parámetros de una capa ---- */
+  (function () {
+    function draw() {
+      var c = +$("q3C").value, o = +$("q3O").value, k = +$("q3K").value, w = k * k * c, tot = (w + 1) * o, s = "", i;
+      for (i = Math.min(c, 4) - 1; i >= 0; i--) s += '<rect x="' + (40 + i * 14) + '" y="' + (50 + i * -10 + 30) + '" width="' + (k * 16) + '" height="' + (k * 16) + '" class="f-indigo" opacity="' + (.45 + .15 * (3 - i)) + '" stroke="var(--paper)"/>';
+      s += '<text class="tk" x="' + (40 + k * 8) + '" y="' + (50 + k * 16 + 52) + '" style="font-size:15px">un filtro: ' + k + '×' + k + '×' + c + ' pesos + 1 sesgo</text>';
+      s += '<text class="tk" x="290" y="86" style="font-size:16px">× ' + o + ' filtros</text>';
+      s += '<text class="tk" x="40" y="180" style="font-size:16px">(' + k + ' · ' + k + ' · ' + c + ' + 1) · ' + o + '</text>';
+      s += '<text class="tk" x="40" y="206" style="font-size:16px">= ' + fmt(w + 1) + ' · ' + o + ' = ' + fmt(tot) + '</text>';
+      $("q3Svg").innerHTML = s;
+      $("q3W").textContent = fmt(w) + " + 1"; $("q3P").textContent = fmt(tot);
+    }
+    onAll(["q3C", "q3O", "q3K"], draw); draw();
+  })();
+
+  /* ---- 4: pooling ---- */
+  (function () {
+    var M = [[1, 3, 2, 0], [4, 6, 1, 1], [0, 2, 9, 5], [3, 1, 4, 7]], COL = ["var(--indigo-soft)", "var(--amber-soft)", "var(--teal-soft)", "var(--coral-soft)"];
+    function draw() {
+      var typ = $("q4T").value, w = +$("q4W").value, n = 4 / w, O = [], r, c, i, j;
+      for (r = 0; r < n; r++) { O.push([]); for (c = 0; c < n; c++) {
+        var v = [], q = 0; for (i = 0; i < w; i++) for (j = 0; j < w; j++) { v.push(M[r * w + i][c * w + j]); q += v[v.length - 1]; }
+        O[r].push(typ === "max" ? Math.max.apply(null, v) : Math.round(q / v.length * 100) / 100); } }
+      var s = grid(30, 30, 46, M, function (v, r, c) { return COL[(Math.floor(r / w) * n + Math.floor(c / w)) % 4]; }, function (v) { return v; });
+      s += '<path d="M240 122 L290 122" class="s-muted" stroke-width="2"/><text class="tk" x="265" y="108" text-anchor="middle" style="font-size:14px">' + (typ === "max" ? "máximo" : "promedio") + '</text>';
+      var cell = n === 2 ? 60 : 90, ox = 330 + (n === 2 ? 0 : 20), oy = n === 2 ? 62 : 77;
+      s += grid(ox, oy, cell, O, function (v, r, c) { return COL[(r * n + c) % 4]; }, function (v) { return v; });
+      s += '<text class="tk" x="120" y="236" text-anchor="middle">entrada 4×4</text><text class="tk" x="' + (ox + cell * n / 2) + '" y="236" text-anchor="middle">salida ' + n + '×' + n + '</text>';
+      $("q4Svg").innerHTML = s;
+      $("q4S").textContent = n + " × " + n; $("q4P").textContent = "0";
+    }
+    onAll(["q4T", "q4W"], draw); draw();
+  })();
+
+  /* ---- 5: filtros ---- */
+  (function () {
+    var IMG = [], r, c;
+    for (r = 0; r < 8; r++) { IMG.push([]); for (c = 0; c < 8; c++) IMG[r].push(r >= 2 && r <= 5 && c >= 2 && c <= 5 ? 1 : 0); }
+    var K = { v: [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]], h: [[-1, -1, -1], [0, 0, 0], [1, 1, 1]], b: [[1 / 9, 1 / 9, 1 / 9], [1 / 9, 1 / 9, 1 / 9], [1 / 9, 1 / 9, 1 / 9]] };
+    var NAME = { v: "Borde vertical", h: "Borde horizontal", b: "Promedio" };
+    function draw() {
+      var f = $("q5F").value, k = K[f], O = [], mx = 0, i, j;
+      for (r = 0; r < 6; r++) { O.push([]); for (c = 0; c < 6; c++) { var z = 0; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) z += k[i][j] * IMG[r + i][c + j]; z = Math.round(z * 100) / 100; O[r].push(z); mx = Math.max(mx, Math.abs(z)); } }
+      var s = grid(20, 40, 24, IMG, function (v) { return v ? "var(--amber)" : "var(--paper-2)"; });
+      s += grid(20, 252 - 252 + 40, 0, [[0]], function () { return "none"; });
+      s += grid(60 + 8 * 24 + 40, 40 + 12, 28, O, function (v) { var a = Math.min(1, Math.abs(v) / 3); return v >= 0 ? "rgba(79,70,229," + a + ")" : "rgba(230,90,70," + a + ")"; }, function (v) { return v === 0 ? "" : (Math.round(v * 10) / 10); });
+      s += '<text class="tk" x="116" y="256" text-anchor="middle" style="font-size:14px">imagen 8×8</text><text class="tk" x="362" y="256" text-anchor="middle" style="font-size:14px">mapa 6×6</text>';
+      $("q5Svg").innerHTML = s.replace(/y="256"/g, 'y="262"');
+      $("q5N").textContent = NAME[f]; $("q5M").textContent = (Math.round(mx * 100) / 100);
+    }
+    onAll(["q5F"], draw); draw();
+  })();
+
+  /* ---- 6: conexión residual ---- */
+  (function () {
+    function draw() {
+      var L = +$("q6L").value, f = +$("q6F").value, i, g = [], plain = [];
+      for (i = 1; i <= L; i++) { plain.push(Math.pow(f, L - i)); }
+      var lg = plain.map(function (v) { return Math.log10(v); });
+      var lo = Math.min(-1, Math.floor(Math.min.apply(null, lg))), hi = 1;
+      var step = Math.max(1, Math.ceil((hi - lo) / 6)), yt = [], ytl = [];
+      for (i = lo; i <= hi; i += step) { yt.push(i); ytl.push("10" + sup(i)); }
+      var P = Plot("q6Svg", 520, 240, 58, 14, 12, 36, [0.4, L + 0.6], [lo, hi], L <= 10 ? [1, L] : [1, Math.round(L / 2), L], yt, ytl);
+      var s = P.base("bloque", ""), bw = Math.max(2, (520 - 72) / L * .7);
+      lg.forEach(function (v, k) {
+        var x = P.sx(k + 1), y0 = P.sy(0), y1 = P.sy(v);
+        s += '<rect x="' + (x - bw / 2) + '" y="' + Math.min(y0, y1) + '" width="' + bw + '" height="' + Math.max(1.5, Math.abs(y1 - y0)) + '" rx="2" class="f-coral"/>';
+      });
+      s += P.hline(0, "s-teal", "") ;
+      P.set(s);
+      $("q6A").textContent = sci(plain[0]); $("q6B").textContent = "1";
+    }
+    onAll(["q6L", "q6F"], draw); draw();
+  })();
+
+  /* ---- 7: qué se entrena ---- */
+  (function () {
+    var ST = [["stem", 9536], ["etapa 1", 215808], ["etapa 2", 1219584], ["etapa 3", 7098368], ["etapa 4", 14964736], ["clasificador", 2048 * 102 + 102]];
+    function draw() {
+      var e = +$("q7E").value, tr = [false, e >= 3, e >= 3, e >= 2, e >= 1, true], tot = 0, sum = 0, s = "", W = 460, x = 30, i;
+      ST.forEach(function (a, k) { sum += a[1]; if (tr[k]) tot += a[1]; });
+      var rows = ST.map(function (a, k) { return Math.max(2, Math.log10(a[1]) - 2); });
+      var maxr = Math.max.apply(null, rows);
+      ST.forEach(function (a, k) {
+        var y = 20 + k * 33, w = rows[k] / maxr * (W - 150);
+        s += '<text class="tk" x="' + x + '" y="' + (y + 17) + '">' + a[0] + '</text><rect x="' + (x + 100) + '" y="' + y + '" width="' + w + '" height="22" rx="4" class="' + (tr[k] ? "f-coral" : "f-teal") + '"/><text class="tk" x="' + (x + 106 + w) + '" y="' + (y + 17) + '" style="font-size:13px">' + fmt(a[1]) + '</text>';
+      });
+      s += '<text class="tk" x="30" y="232" style="font-size:13px">La longitud de cada barra está en escala logarítmica.</text>';
+      $("q7Svg").innerHTML = s;
+      $("q7T").textContent = fmt(tot); $("q7Pc").textContent = (Math.round(tot / sum * 1000) / 10) + " %";
+    }
+    onAll(["q7E"], draw); draw();
+  })();
+
+  /* ---- 8: data augmentation y etiqueta ---- */
+  (function () {
+    function draw() {
+      var a = +$("q8R").value, d = +$("q8T").value, br = +$("q8B").value;
+      var tf = 'translate(' + (360 + d * 6) + ' 150) rotate(' + a + ')';
+      var s = '<text x="130" y="206" text-anchor="middle" class="tk" style="font-size:14px">original</text><text x="' + (360 + d * 6) + '" y="228" text-anchor="middle" class="tk" style="font-size:14px">transformada</text>';
+      s += '<text x="130" y="170" text-anchor="middle" style="font:700 140px var(--display);fill:var(--indigo)">6</text>';
+      s += '<g transform="' + tf + '"><text x="0" y="50" text-anchor="middle" style="font:700 140px var(--display);fill:var(--indigo)" opacity="' + Math.min(1, br * .75) + '">6</text></g>';
+      s += '<path d="M215 110 L270 110" class="s-muted" stroke-width="2"/>';
+      $("q8Svg").innerHTML = s;
+      var v = a === 180 ? "9" : a === 90 ? "6 acostado" : "6";
+      $("q8V").textContent = v; $("q8L").textContent = "6";
+    }
+    onAll(["q8R", "q8T", "q8B"], draw); draw();
+  })();
+
+  /* ---- 9: modelo de Hugging Face ---- */
+  (function () {
+    function draw() {
+      var n = +$("q9N").value, tr = 2048 * n + n, fr = 23508032;
+      bars("q9Svg", [[fr, "f-teal", "Congelados", "red base"], [tr, "f-coral", "Se entrenan", "clasificador de " + n]], 0, 8);
+      $("q9F").textContent = fmt(fr); $("q9T").textContent = fmt(tr);
+    }
+    onAll(["q9N"], draw); draw();
+  })();
+})();
+</script>
+<script>
+(function () {
+  var QS = {
+    1: { q: "En la actividad, cambia el tamaño de la imagen y compara las dos capas. ¿Por qué la capa convolucional necesita muchos menos parámetros que una densa con la misma imagen?", o: [
+      ["Porque descarta la mayoría de los píxeles antes de procesarlos.", 0, "La convolución recorre toda la imagen: no descarta píxeles. El ahorro viene de otro lado."],
+      ["Porque cada filtro es pequeño y se usa en todas las posiciones de la imagen, así que sus pesos no dependen del tamaño de la entrada.", 1, "Mira cómo la capa densa crece con la imagen (cada neurona se conecta a todos los píxeles) y la convolucional se queda en cientos de parámetros: un filtro de 3×3 se reutiliza al recorrer la imagen."],
+      ["Porque las capas convolucionales no tienen sesgo.", 0, "Sí tienen sesgo (uno por filtro). Y aunque no lo tuvieran, el sesgo es una parte mínima de los parámetros."],
+      ["Porque tiene menos neuronas que la capa densa, sin importar la imagen.", 0, "No es cuestión de cuántas neuronas: cada neurona de la densa se conecta a todos los píxeles, por eso crece con la imagen; el filtro se comparte."]
+    ]},
+    2: { q: "Con \\(H = 32\\) y un kernel de 3, ¿qué padding y qué stride dejan la salida con el mismo alto y ancho que la entrada (32 × 32)? Pruébalo en la actividad.", o: [
+      ["Padding 0 y stride 1.", 0, "Sin padding el kernel no puede centrarse en los bordes y la salida se achica: queda de 30 × 30."],
+      ["Padding 1 y stride 1.", 1, "Con \\(o = \\lfloor (H + 2p - k)/s \\rfloor + 1 = \\lfloor (32 + 2 - 3)/1 \\rfloor + 1 = 32\\). El padding agrega un borde para que el kernel se pueda centrar en todos los píxeles."],
+      ["Padding 1 y stride 2.", 0, "Con stride 2 el kernel avanza de a dos píxeles y la salida se reduce a la mitad: queda de 16 × 16."],
+      ["Padding 2 y stride 1.", 0, "Con padding 2 el borde agregado es demasiado grande y la salida crece: queda de 34 × 34."]
+    ]},
+    3: { q: "Una capa <code>Conv2d</code> recibe 16 canales, entrega 32 y usa un kernel de 3×3. En la actividad, selecciona esa configuración. ¿Cuántos parámetros tiene (con sesgo)?", o: [
+      ["288 (3 · 3 · 32).", 0, "Así olvidas los canales de entrada: cada filtro tiene un peso por cada canal que recibe, no solo por cada posición del kernel."],
+      ["4 608 (3 · 3 · 16 · 32).", 0, "Casi: faltan los sesgos. Cada uno de los 32 filtros tiene además un sesgo."],
+      ["4 640 ((3 · 3 · 16 + 1) · 32).", 1, "Cada filtro tiene \\(3 \\cdot 3 \\cdot 16 = 144\\) pesos más un sesgo, es decir 145; y hay 32 filtros: \\(145 \\cdot 32 = 4\\,640\\)."],
+      ["1 536 (3 · 16 · 32).", 0, "El kernel es de 3×3, así que cada canal aporta \\(3 \\cdot 3 = 9\\) pesos, no 3."]
+    ]},
+    4: { q: "Con tipo «Máximo» y ventana 2 × 2, observa qué sale de cada ventana. ¿Qué hace <code>MaxPool2d(2)</code> sobre un feature map?", o: [
+      ["Se queda con el mayor valor de cada ventana de 2×2: el mapa reduce a la mitad su alto y su ancho, y la capa no tiene parámetros que aprender.", 1, "Del feature map de 4×4 salen 4 valores (6, 2, 3 y 9), uno por ventana. Al ser una operación fija (tomar el máximo), no hay pesos que entrenar."],
+      ["Calcula el promedio de cada ventana de 2×2 y tiene un peso por ventana.", 0, "Eso sería un pooling de promedio, y tampoco tiene pesos: es una operación fija. Cambia el tipo en la actividad y compara."],
+      ["Conserva el tamaño del mapa y suaviza sus valores.", 0, "El tamaño sí cambia: con una ventana de 2×2 y stride 2 el alto y el ancho se reducen a la mitad."],
+      ["Aprende qué píxeles son importantes y descarta el resto.", 0, "El pooling no aprende nada: aplica siempre la misma regla (el máximo). Quien aprende qué detectar son los filtros convolucionales."]
+    ]},
+    5: { q: "La imagen tiene un cuadrado claro sobre fondo oscuro. Prueba los tres filtros. ¿Cuál responde en los lados izquierdo y derecho del cuadrado, es decir, en sus <b>bordes verticales</b>?", o: [
+      ["El filtro de promedio, porque suaviza toda la imagen.", 0, "El promedio no detecta bordes: da valores intermedios cerca de ellos y deja el centro del cuadrado con valores altos. No distingue los lados."],
+      ["El filtro de borde horizontal.", 0, "Ese filtro responde cuando el brillo cambia de arriba hacia abajo: se activa en el lado superior e inferior del cuadrado, no en los costados."],
+      ["El filtro de borde vertical: resta lo que hay a su izquierda de lo que hay a su derecha, y por eso responde donde el brillo cambia en horizontal.", 1, "En el feature map las respuestas (índigo y coral) aparecen a los dos lados del cuadrado. En las zonas lisas, la resta da 0. Los filtros de una red convolucional se aprenden, pero muchos terminan siendo detectores de bordes como este."],
+      ["Los tres dan el mismo mapa, porque ven la misma imagen.", 0, "Cada filtro tiene pesos distintos y por eso destaca patrones distintos de la misma imagen. Cámbialos en la actividad y compara los feature maps."]
+    ]},
+    6: { q: "En la actividad, pon 50 bloques y factor 0.8. ¿Qué aporta la conexión residual de ResNet (la salida del bloque suma su propia entrada) para entrenar redes muy profundas?", o: [
+      ["Reduce el número de parámetros de la red.", 0, "La conexión residual es una suma y no agrega ni quita pesos. Lo que cambia es cómo viaja el gradiente."],
+      ["Reemplaza las capas convolucionales por pooling.", 0, "Las capas convolucionales siguen ahí. La conexión residual se suma a su salida."],
+      ["Da un camino directo por el que el gradiente llega a las primeras capas sin multiplicarse por el factor de cada bloque, así que no se desvanece.", 1, "En la actividad, sin conexión el gradiente de la primera capa cae a una fracción mínima del de la última (columnas coral); por el camino directo (línea verde) llega con tamaño 1. En una red real se suma también la contribución de los bloques."],
+      ["Permite que la red reciba imágenes de cualquier tamaño.", 0, "Eso no depende de las conexiones residuales. Estas ayudan a entrenar redes profundas, sin importar el tamaño de la imagen."]
+    ]},
+    7: { q: "Tienes unas 1 000 imágenes de flores y un ResNet-50 pretrained con ImageNet. Revisa en la actividad cuántos parámetros se entrenan según qué descongeles. ¿Qué estrategia es razonable al comenzar?", o: [
+      ["Entrenar todo el modelo desde cero, con pesos aleatorios.", 0, "Con 1 000 imágenes y millones de parámetros, la red memoriza. Justo para esto sirve aprovechar un modelo ya entrenado."],
+      ["Descongelar todo el modelo y entrenarlo con un learning rate alto.", 0, "Con pocos datos, entrenar 23 millones de parámetros a la vez tiende a overfitting, y un learning rate alto puede destruir lo que ya aprendió la red."],
+      ["Congelar la red base y entrenar solo el clasificador nuevo: son pocos parámetros (el clasificador de 102 clases tiene unos 209 mil) y las características que ya aprendió la red base (bordes, texturas) sirven para flores.", 1, "La red base aprendió con millones de imágenes a detectar bordes, texturas y formas. Si más adelante la red mejora poco y tienes más datos, puedes descongelar las últimas etapas con un learning rate pequeño."],
+      ["Congelar el clasificador y entrenar solo la etapa 1.", 0, "El clasificador es justo la parte nueva, que sí hay que entrenar. Las primeras etapas detectan bordes y texturas generales y son las últimas que conviene tocar."]
+    ]},
+    8: { q: "Quieres usar data augmentation para clasificar dígitos escritos a mano (0 al 9). Prueba rotaciones, traslaciones y brillos en la actividad. ¿Cuál de estas transformaciones puede cambiar la etiqueta y, por eso, no conviene?", o: [
+      ["Rotar el dígito unos 10°.", 0, "Una rotación pequeña es justo lo que pasa cuando la gente escribe un poco inclinado: la etiqueta se mantiene."],
+      ["Rotar el dígito 180°.", 1, "Un 6 rotado 180° se ve como un 9, pero seguiría con la etiqueta 6: la red aprendería datos incorrectos. En data augmentation, la transformación debe conservar la etiqueta."],
+      ["Trasladar el dígito unos pocos píxeles.", 0, "Mover un poco el dígito no cambia cuál es. Además enseña a la red que la posición exacta no importa."],
+      ["Cambiar un poco el brillo de la imagen.", 0, "Un cambio de brillo no altera la forma del dígito, así que la etiqueta se mantiene."]
+    ]},
+    9: { q: "Cargas ResNet-50 desde el Hub de Hugging Face para clasificar flores en 102 clases. Mira en la actividad cuántos parámetros se entrenan. ¿Qué se hace?", o: [
+      ["Se usa el modelo tal como llega: ya sabe clasificar imágenes.", 0, "Llega entrenado con las 1 000 clases de ImageNet. Para clasificar 102 tipos de flores hace falta una capa de salida nueva."],
+      ["Se carga el modelo con su procesador de imágenes, se congela la red base y se agrega un clasificador nuevo de 102 salidas que es lo único que se entrena.", 1, "El procesador aplica el mismo redimensionado y normalización con los que se entrenó el modelo. Del total, los 23,5 millones de parámetros de la red base quedan congelados y se entrenan unos 209 mil del clasificador."],
+      ["Se normalizan las imágenes con la media y la desviación del nuevo dataset, sin usar el procesador del modelo.", 0, "El modelo espera las imágenes preparadas como en su entrenamiento. Si cambias la normalización, sus características dejan de ser confiables."],
+      ["Se descarta el modelo y se entrena una red igual con pesos aleatorios.", 0, "Se perdería lo aprendido con ImageNet, que es lo que hace útil al modelo con pocas imágenes."]
+    ]}
+  };
+  var LET = "ABCD";
+  [].forEach.call(document.querySelectorAll(".mq"), function (box) {
+    var d = QS[box.dataset.q], h = '<p class="q">' + d.q + '</p>';
+    d.o.forEach(function (o, i) { h += '<button type="button" class="opt" data-i="' + i + '"><span class="l">' + LET[i] + '</span><span>' + o[0] + '</span></button>'; });
+    box.innerHTML = h + '<div class="fb" role="status" aria-live="polite"></div>';
+    var fb = box.querySelector(".fb");
+    [].forEach.call(box.querySelectorAll(".opt"), function (b) {
+      b.addEventListener("click", function () {
+        var o = d.o[+b.dataset.i];
+        if (o[1]) {
+          b.classList.add("ok"); box.classList.add("done");
+          [].forEach.call(box.querySelectorAll(".opt"), function (x) { x.disabled = true; });
+          fb.className = "fb ok"; fb.innerHTML = "<b>✔ Correcto.</b> " + o[2];
+        } else {
+          b.classList.add("bad"); b.disabled = true;
+          fb.className = "fb bad"; fb.innerHTML = "<b>✘ Todavía no.</b> " + o[2] + " Prueba con otra opción.";
+        }
+        if (window.renderMathInElement) renderMathInElement(box, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false });
+      });
+    });
+  });
+  function tex() { if (window.renderMathInElement) [].forEach.call(document.querySelectorAll(".mq"), function (b) {
+    renderMathInElement(b, { delimiters: [{ left: "\\(", right: "\\)", display: false }], throwOnError: false }); }); }
+  window.addEventListener("load", tex); if (document.readyState === "complete") tex();
+})();
+</script>
+</body>
+</html>

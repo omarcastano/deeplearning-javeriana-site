@@ -7,10 +7,23 @@
 	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m2.css">
 </head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><p class="titulo_contenido">Acción<span class="icono_momento" id="accion"></span></p>
 <div class="separa_titulo"></div>
-<p class="btn_recurso"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Actividad: Reconocimiento de Captcha</p>
+<p class="btn_recurso" data-cambio="modificado" data-antes="Actividad: Reconocimiento de Captcha"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Una red convolucional con Flowers102</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento se nos propone el siguiente script, el cual contiene una base de datos que puede ser empleada para la identificación de Captchas en imágenes. Este script está incompleto, es nuestra labor completarlo con la solución que definimos en el momento anterior (Momento de reflexión)."><span class="subtitulo_conte"></span>Para este momento se nos propone el siguiente notebook en <strong>PyTorch</strong>, que ya incluye la carga de los datos, el entrenamiento y la visualización de resultados. Está incompleto a propósito: nuestra labor es <strong>definir la red convolucional</strong> con la solución que planteamos en la Reflexión (busquen las celdas marcadas con <code>TODO</code>), entrenarla y analizar sus resultados.</p>
-<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_1/5_accion/nueva/5_Script3_M2_U1_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="El botón tenía el mismo texto, pero abría el notebook 5_Script3_M2_U1.ipynb (Keras).">Actividad: Reconocimiento de Captcha</a></div>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento se nos propone el siguiente script, el cual contiene una base de datos que puede ser empleada para la identificación de Captchas en imágenes. Este script está incompleto, es nuestra labor completarlo con la solución que definimos en el momento anterior (Momento de reflexión)."><span class="subtitulo_conte"></span>En este momento ejecutaremos, de forma individual, el notebook que encontraremos a continuación. Podemos utilizar <strong>jupyter notebook o Google colaboratory</strong>; se recomienda el uso de Google colaboratory con GPU. En la Experiencia reconocimos gatos y perros reutilizando un modelo pretrained. Ahora clasificamos <strong>flores de 102 especies</strong> con solo 10 imágenes de entrenamiento por especie, y armamos <strong>una sola red convolucional propia</strong> que aplica <strong>todo lo que hemos estudiado</strong>:</p>
+<ul class="items_curso" data-cambio="nuevo">
+<li>La lectura de las imágenes desde el disco con un <code>Dataset</code> y un <code>DataLoader</code>.</li>
+<li>Capas convolucionales y de pooling.</li>
+<li>La función de activación y la inicialización de pesos.</li>
+<li>Batch Normalization.</li>
+<li>El dropout.</li>
+<li>El data augmentation.</li>
+<li>El optimizador con regularización L2 y el gradient clipping.</li>
+<li>El learning rate scheduler y el early stopping.</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="nuevo">Al final comparamos esa red con un modelo <strong>ResNet-50 pretrained de Hugging Face</strong>, entrenado con la misma clase. Es un <strong>ejemplo guiado</strong>: el notebook trae el código ya escrito y, en cada etapa, dice qué se decide y por qué. No se entrega nada: sirve de referencia para la Evaluación, donde aplicaremos lo mismo a otro problema.</p>
+<a href="https://github.com/omarcastano/deeplearning-javeriana-site/blob/main/modulo_2/unidad_1/5_accion/nueva/Script1M2U1_flores_pytorch.ipynb" target="_blank" class="btn_03" rel="noopener" data-cambio="modificado" data-antes="Actividad: Reconocimiento de Captcha">Una red convolucional con Flowers102</a>
+<p class="nota" data-cambio="nuevo"><a class="btn_nota"><span class="icono_nota"><i class="fa-solid fa-thumbtack"></i></span>Nota</a>Usemos <strong>Google Colaboratory con GPU</strong> (<em>Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU</em>). Los datos de Flowers102 se descargan solos al ejecutar el notebook (unos 330 MB).</p>
+</div>
 
 <!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
 <style>
