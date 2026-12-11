@@ -470,7 +470,7 @@
 
 <section class="slide" data-title="Contra el overfitting">
   <div class="hd"><p class="eyebrow">Etapa 2 · Underfitting y overfitting</p><h2>Qué hacer contra el overfitting</h2>
-    <p class="lead" style="font-size:20px">Una causa frecuente del overfitting: <b>muchos parámetros y pocos datos</b>. Al modelo le sobra flexibilidad para memorizar el ruido. La salida es <b>impedir que memorice</b>; estas técnicas se estudian en detalle en el libro guía.</p></div>
+    <p class="lead" style="font-size:20px">Una causa frecuente del overfitting: <b>muchos parámetros y pocos datos</b>. Al modelo le sobra flexibilidad para memorizar el ruido. La salida es <b>impedir que memorice</b>. Dos de estas técnicas, la regularización L2 y el dropout, se ven en las dos diapositivas que siguen.</p></div>
   <div class="bd">
     <div class="grid2" style="gap:16px 20px">
       <div class="card" style="padding:12px 20px"><span class="tag t-teal" style="margin-bottom:6px">Regularización</span>
@@ -484,6 +484,68 @@
     </div>
     <div class="card" style="padding:12px 22px"><span class="tag t-coral" style="margin-bottom:6px">Cuidado: todo depende de los datos</span>
       <p style="font-size:18px"><b>Conseguir más datos</b> suele ser lo que más ayuda: el ruido no se repite de una muestra a otra y el patrón sí, así que al modelo le conviene aprender el patrón. Si no hay más datos, la red debe ser proporcional a los que hay.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Regularización L2">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Underfitting y overfitting</p><h2>Regularización L2: castigar los pesos grandes</h2>
+    <p class="lead" style="font-size:20px">Para pasar por cada punto, el modelo usa <b>pesos enormes</b>. L2 <b>castiga su tamaño</b>.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:start;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:10px 20px"><p style="font-size:17px;text-align:center;color:var(--fg)">\( L_{\text{total}} = L_{\text{datos}} + \tfrac{\lambda}{2}\sum w^2 \)</p>
+          <p style="font-size:16px;margin-top:4px">Para bajar la loss total, el modelo tiene que acertar <b>y</b> mantener los pesos pequeños, y los pesos pequeños dibujan curvas suaves. El número \(\lambda\) dice cuánto pesa el castigo: con \(\lambda = 0\) no hay regularización; con un \(\lambda\) muy grande, el modelo cae en underfitting.</p></div>
+        <div class="card" style="padding:10px 20px"><p style="font-size:16px;color:var(--fg)"><b>Actividad:</b> un modelo con 10 parámetros y solo 14 muestras de entrenamiento. Busca el \(\lambda\) con la menor loss de validación.</p>
+          <p style="font-size:16px;margin-top:4px;color:var(--muted)">1. Empieza con \(\lambda = 0\).<br>2. Sube \(\lambda\) paso a paso y mira la curva, la validación y el tamaño de los pesos.</p></div>
+        <div class="card" style="padding:10px 20px"><span class="tag" id="drL2Tag" style="margin-bottom:6px"></span><p style="font-size:16px" id="drL2Txt"></p></div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:8px 14px 4px"><div class="cap">Curva del modelo (rojo), patrón (punteado), muestras de entrenamiento (azul) y de validación (verde).</div>
+          <svg class="chart" id="drL2Svg" viewBox="0 0 520 236" role="img" aria-label="Ajuste del modelo según lambda"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>\(\lambda\) (peso del castigo)</span><select id="drL2Sel"><option value="0">0 (sin regularización)</option><option value="0.0001">0,0001</option><option value="0.001">0,001</option><option value="0.01">0,01</option><option value="0.1">0,1</option><option value="1">1</option><option value="10">10</option></select></div>
+          </div>
+        </div>
+        <div class="grid3" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Loss de entrenamiento</div><div class="v" id="drL2Tr" style="font-size:24px;color:var(--indigo)">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Loss de validación</div><div class="v" id="drL2Va" style="font-size:24px;color:var(--teal)">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pesos \(\sum w^2\)</div><div class="v" id="drL2W" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Dropout">
+  <div class="hd"><p class="eyebrow">Etapa 2 · Underfitting y overfitting</p><h2>Dropout: apagar neuronas al azar</h2>
+    <p class="lead" style="font-size:20px">En cada step se <b>apaga al azar una fracción \(p\)</b> de las neuronas ocultas.</p></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:start;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:10px 20px"><p style="font-size:16px">Cada step entrena una red distinta y más pequeña, así que ninguna neurona puede apoyarse en que sus vecinas estén para recordar muestras concretas: la red reparte lo que aprende entre muchas neuronas. Las neuronas que quedan se multiplican por \(1/(1-p)\) para que la escala de la salida no cambie.</p>
+          <p style="font-size:16px;margin-top:6px"><b>Al predecir se usan todas las neuronas.</b> Por eso en PyTorch el dropout actúa solo en modo entrenamiento.</p></div>
+        <div class="card" style="padding:10px 20px"><p style="font-size:16px;color:var(--fg)"><b>Actividad:</b> una red con dos capas ocultas de 6 neuronas.</p>
+          <p style="font-size:16px;margin-top:4px;color:var(--muted)">1. Con \(p = 0{,}3\), pulsa «Otro step» varias veces.<br>2. Cambia a «Predicción».<br>3. Sube \(p\) a 0,8: ¿qué tanto queda de la red?</p></div>
+        <div class="card" style="padding:10px 20px"><span class="tag t-amber" style="margin-bottom:6px">Cuidado al leer las losses</span><p style="font-size:16px">Si la loss de entrenamiento se mide <b>durante</b> el entrenamiento (con neuronas apagadas), puede salir más alta que la de validación, medida con la red completa.</p></div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:8px 14px 4px"><div class="cap">Neuronas grises: apagadas en este step.</div>
+          <svg class="chart" id="drDoSvg" viewBox="0 0 520 226" role="img" aria-label="Red con neuronas apagadas por dropout"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Proporción \(p\)</span><select id="drDoP"><option>0.1</option><option selected>0.3</option><option>0.5</option><option>0.8</option></select></div>
+            <div class="f"><span>Modo</span><select id="drDoM"><option value="train">Entrenamiento</option><option value="eval">Predicción</option></select></div>
+            <button type="button" class="rb play" id="drDoNew" style="width:auto;border-radius:12px;padding:0 14px;font-size:15px">Otro step</button>
+          </div>
+        </div>
+        <div class="grid3" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Neuronas ocultas activas</div><div class="v" id="drDoN" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Modo en PyTorch</div><div class="v" id="drDoMo" style="font-size:20px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Las activas se multiplican por</div><div class="v" id="drDoK" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -506,7 +568,7 @@
     <div class="agenda" style="gap:12px 24px;grid-template-columns:1fr">
       <div class="ag"><span class="n">1</span><div><b>Medir el aprendizaje</b><span>Se separan entrenamiento, validación y test. Cada época se dibujan las losses de entrenamiento y de validación; el test se usa una sola vez, al final.</span></div></div>
       <div class="ag"><span class="n">2</span><div><b>Underfitting y overfitting</b><span>Underfitting: modelo demasiado simple, las dos losses altas. Overfitting: memoriza el ruido (muchos parámetros y pocos datos), la de entrenamiento baja y la de validación sube.</span></div></div>
-      <div class="ag"><span class="n">3</span><div><b>Diagnóstico</b><span>Las curvas de loss delatan cada problema. El libro guía estudia en detalle las soluciones contra el overfitting: regularización, dropout y early stopping.</span></div></div>
+      <div class="ag"><span class="n">3</span><div><b>Diagnóstico</b><span>Las curvas de loss delatan cada problema. Contra el overfitting: más datos, regularización L2 (castiga los pesos grandes), dropout (apaga neuronas al azar al entrenar) y early stopping.</span></div></div>
     </div>
   </div>
 </section>
@@ -763,6 +825,91 @@
   /* ---------- curvas de loss de los tres casos ---------- */
   lossChart("drLc0", 0); lossChart("drLc1", 1); lossChart("drLc2", 2);
 
+  /* ---------- regularización L2: polinomio de grado 9 con castigo λ ---------- */
+  (function () {
+    var D = 9;
+    function feats(x) { var t = 2 * x - 1, r = [], k; for (k = 0; k <= D; k++) r.push(Math.pow(t, k)); return r; }
+    function solve(A, b) {
+      var n = b.length, i, j, k, m, p, t, tb, xx = [], sm;
+      for (i = 0; i < n; i++) {
+        p = i; for (j = i + 1; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[p][i])) p = j;
+        t = A[i]; A[i] = A[p]; A[p] = t; tb = b[i]; b[i] = b[p]; b[p] = tb;
+        for (j = i + 1; j < n; j++) { m = A[j][i] / A[i][i]; for (k = i; k < n; k++) A[j][k] -= m * A[i][k]; b[j] -= m * b[i]; }
+      }
+      for (i = n - 1; i >= 0; i--) { sm = b[i]; for (j = i + 1; j < n; j++) sm -= A[i][j] * xx[j]; xx[i] = sm / A[i][i]; }
+      return xx;
+    }
+    function fitL2(lam) {
+      var X = xs.map(feats), n = D + 1, A = [], b = [], i, j, k, s;
+      for (i = 0; i < n; i++) {
+        A.push([]); b.push(0);
+        for (j = 0; j < n; j++) { s = 0; for (k = 0; k < X.length; k++) s += X[k][i] * X[k][j]; A[i].push(s + (i > 0 && i === j ? lam : 0) + (i === j ? 1e-10 : 0)); }
+        for (k = 0; k < X.length; k++) b[i] += X[k][i] * ys[k];
+      }
+      return solve(A, b);
+    }
+    function pred(w, x) { var F = feats(x), p = 0, k; for (k = 0; k < F.length; k++) p += w[k] * F[k]; return p; }
+    function mse(w, x, y) { var s = 0; x.forEach(function (v, i) { var d = pred(w, v) - y[i]; s += d * d; }); return s / x.length; }
+    function sci(v) {
+      if (v < 1000) return fmt(v, v < 10 ? 2 : 1);
+      var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e), sup = "⁰¹²³⁴⁵⁶⁷⁸⁹", es = String(e), o = "", i;
+      for (i = 0; i < es.length; i++) o += sup[+es[i]];
+      return fmt(m, 1) + "·10" + o;
+    }
+    var sel = $("drL2Sel");
+    function draw() {
+      var lam = +sel.value, w = fitL2(lam), s = "", x0 = 52, y0 = 206, W = 450, H = 184, k, sw = 0, pts = [], ygl = [-2, -1, 0, 1, 2];
+      function X(v) { return x0 + v * W; } function Y(v) { return y0 - (Math.max(-2.2, Math.min(2.2, v)) + 2) / 4 * H; }
+      ygl.forEach(function (g) { s += line(x0, Y(g), x0 + W, Y(g), MUT, null, 1, null, 0.35) + text(x0 - 8, Y(g) + 5, String(g), "tk", "end", null, 14); });
+      s += line(x0, y0, x0 + W, y0, MUT, null, 1.6) + line(x0, y0 - H, x0, y0, MUT, null, 1.6);
+      s += text(x0 + W / 2, y0 + 24, "x (entrada)", "tk", "middle", null, 14);
+      var pat = []; for (k = 0; k <= 100; k++) pat.push([X(k / 100), Y(f(k / 100))]);
+      s += poly(pat, MUT, 2.2, "6 5");
+      xv.forEach(function (v, i) { s += circ(X(v), Y(yv[i]), 4, TEA, "var(--paper)", 1).replace("/>", ' opacity=".6"/>'); });
+      xs.forEach(function (v, i) { s += circ(X(v), Y(ys[i]), 5.5, IND, "var(--paper)", 1.5); });
+      for (k = 0; k <= 160; k++) pts.push([X(k / 160), Y(pred(w, k / 160))]);
+      s += poly(pts, COR, 3.5);
+      $("drL2Svg").innerHTML = s;
+      for (k = 1; k < w.length; k++) sw += w[k] * w[k];
+      $("drL2Tr").textContent = fmt(mse(w, xs, ys), 3); $("drL2Va").textContent = fmt(mse(w, xv, yv), 3); $("drL2W").textContent = sci(sw);
+      var tag = $("drL2Tag"), tx = $("drL2Txt");
+      if (lam === 0) { tag.className = "tag t-coral"; tag.textContent = "Overfitting"; tx.innerHTML = "Sin castigo, el modelo usa <b>pesos enormes</b> para pasar casi por cada punto azul: entrenamiento muy bajo y validación alta."; }
+      else if (lam <= 0.1) { tag.className = "tag t-teal"; tag.textContent = "La regularización funciona"; tx.innerHTML = "Los pesos se <b>encogen</b> y la curva se suaviza: la loss de entrenamiento sube un poco, pero la de <b>validación baja</b>."; }
+      else { tag.className = "tag t-amber"; tag.textContent = "Demasiado castigo: underfitting"; tx.innerHTML = "Los pesos quedan casi en 0 y la curva se aplana: las dos losses vuelven a subir."; }
+    }
+    sel.addEventListener("change", draw); draw();
+  })();
+
+  /* ---------- dropout: red con neuronas apagadas ---------- */
+  (function () {
+    var mask = [], seedD = 21;
+    function rd() { seedD = (seedD * 16807) % 2147483647; return (seedD - 1) / 2147483646; }
+    function newMask() { var p = +$("drDoP").value, i; mask = []; for (i = 0; i < 12; i++) mask.push(rd() >= p); if (!mask.some(Boolean)) mask[0] = true; }
+    function draw() {
+      var ev = $("drDoM").value === "eval", p = +$("drDoP").value, L = [4, 6, 6, 1], xx = [60, 190, 320, 450], H = 226, pos = [], i, j, l, act = 0, s = "";
+      L.forEach(function (n, li) { pos.push([]); for (i = 0; i < n; i++) pos[li].push([xx[li], 100 + (i - (n - 1) / 2) * 31]); });
+      function on(li, k) { if (li === 0 || li === 3 || ev) return true; return mask[(li - 1) * 6 + k]; }
+      for (l = 0; l < 3; l++) for (i = 0; i < L[l]; i++) for (j = 0; j < L[l + 1]; j++) {
+        var a = on(l, i) && on(l + 1, j);
+        s += line(pos[l][i][0], pos[l][i][1], pos[l + 1][j][0], pos[l + 1][j][1], a ? IND : MUT, null, a ? 1.4 : 0.6, null, a ? 0.55 : 0.2);
+      }
+      for (l = 0; l < 4; l++) for (i = 0; i < L[l]; i++) {
+        var o = on(l, i); if ((l === 1 || l === 2) && o) act++;
+        s += o ? circ(pos[l][i][0], pos[l][i][1], 12, l === 0 ? TEA : l === 3 ? AMB : IND, "var(--paper)", 2)
+               : '<circle cx="' + pos[l][i][0] + '" cy="' + pos[l][i][1] + '" r="12" style="fill:var(--paper-2);stroke:var(--axis);stroke-width:1.5;stroke-dasharray:3 2"/>';
+      }
+      ["entradas", "oculta 1", "oculta 2", "salida"].forEach(function (t, li) { s += text(xx[li], H - 6, t, "tk", "middle", null, 14); });
+      $("drDoSvg").innerHTML = s;
+      $("drDoN").textContent = act + " de 12";
+      $("drDoMo").textContent = ev ? "net.eval()" : "net.train()";
+      $("drDoK").textContent = ev ? "1 (no cambia)" : "×" + fmt(1 / (1 - p), 2);
+      $("drDoNew").disabled = ev;
+    }
+    $("drDoNew").addEventListener("click", function () { newMask(); draw(); });
+    $("drDoP").addEventListener("change", function () { newMask(); draw(); });
+    $("drDoM").addEventListener("change", draw);
+    newMask(); draw();
+  })();
 })();
 </script>
 
