@@ -10,11 +10,30 @@
 <p class="cuerpo_txt" data-cambio="modificado" data-antes="En esta primera unidad se estudiarán la definición, las componentes y principales aplicaciones de una red neuronal profunda. Al finalizar esta unidad estaremos en la capacidad de construir, entrenar y aplicar una red neuronal en su forma más básica, a decir, una red neuronal totalmente conectada (fully connected)."><span class="subtitulo_conte">Introducción</span>Del aprendizaje de máquina tradicional ya conocemos la idea de ajustar un modelo, como una regresión lineal, para que prediga a partir de datos. Una <strong>red neuronal</strong> sigue siendo un modelo de aprendizaje supervisado, pero con una diferencia: en lugar de una sola función, combina muchas <strong>neuronas</strong> (cada una es, en esencia, una regresión lineal seguida de una función de activación) organizadas en capas, y así puede aprender relaciones complejas, como reconocer una prenda en una imagen, sin que tengamos que diseñar a mano las características de entrada. En esta unidad partiremos de lo que ya sabemos, la regresión lineal, la loss y el gradiente descendente, para ver de qué se compone una red neuronal profunda y cómo se entrena. Al finalizar estaremos en la capacidad de <strong>construir, entrenar y evaluar una red neuronal en su forma más básica</strong>, la red totalmente conectada (fully connected), usando PyTorch.</p>
 <p class="cuerpo_txt" data-cambio="nuevo"><span class="subtitulo_conte">¿Cómo está organizada la unidad?</span>Avanzaremos en cinco momentos:</p>
 <ul class="cuerpo_txt" data-cambio="nuevo">
-<li><strong>Contexto:</strong> por qué el aprendizaje profundo ha tenido tanto éxito, con la lectura del libro guía y un video de aplicaciones.</li>
-<li><strong>Experiencia:</strong> repasamos la regresión lineal (loss, parámetros, gradiente descendente) y, a partir de ella, construimos la idea de neurona, capa, función de activación y red profunda.</li>
+<li><strong>Contexto:</strong> por qué el aprendizaje profundo ha tenido tanto éxito.
+<ul>
+<li>Lectura del libro guía (capítulos 4, 9 y 10).</li>
+<li>Video con aplicaciones del aprendizaje profundo.</li>
+</ul></li>
+<li><strong>Experiencia:</strong> de la regresión lineal a la red neuronal.
+<ul>
+<li>Repaso de la regresión lineal: loss, parámetros, gradiente descendente, batch, minibatch, step y época.</li>
+<li>Neurona, capa y red profunda: por qué apilar capas lineales no basta y cuál es la utilidad de la función de activación.</li>
+<li>Parámetros e hiperparámetros.</li>
+<li>Entrenamiento de redes en un recurso interactivo.</li>
+</ul></li>
 <li><strong>Reflexión:</strong> preguntas interactivas para consolidar lo aprendido (sin nota).</li>
-<li><strong>Acción:</strong> en un notebook de PyTorch entrenamos una red para clasificar dígitos escritos a mano (MNIST) y la mejoramos.</li>
-<li><strong>Evaluación:</strong> entrega individual en la que diseñamos y ajustamos una red para clasificar prendas de ropa (Fashion-MNIST) y estudiamos el efecto del learning rate.</li>
+<li><strong>Acción:</strong> notebook de PyTorch con MNIST (dígitos escritos a mano).
+<ul>
+<li>Entrenamos una red de 3 capas.</li>
+<li>La mejoramos con más capas hasta superar el 90 % de accuracy en test.</li>
+<li>Graficamos las curvas de loss y accuracy.</li>
+</ul></li>
+<li><strong>Evaluación:</strong> entrega individual con Fashion-MNIST (prendas de ropa).
+<ul>
+<li>Diseñamos la red y buscamos hiperparámetros: capas, neuronas y funciones de activación.</li>
+<li>Estudiamos el efecto del learning rate.</li>
+</ul></li>
 </ul>
 <p class="cuerpo_txt" data-cambio="modificado" data-antes="Comprender los conceptos básicos del aprendizaje profundo aplicado al aprendizaje supervisado a través del estudio de su definición, componentes y principales aplicaciones para construir, entrenar y aplicar una red neuronal en su forma más básica."><span class="subtitulo_conte">Objetivo</span>Comprender los conceptos básicos del aprendizaje profundo aplicado al aprendizaje supervisado (definición, componentes y principales aplicaciones) para construir, entrenar y evaluar una red neuronal totalmente conectada en PyTorch.</p>
 </div>
