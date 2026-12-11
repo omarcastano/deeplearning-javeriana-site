@@ -8,35 +8,12 @@
 </head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;">
 <p class="titulo_contenido">Reflexión<span class="icono_momento" id="reflexion"></span></p>
 <div class="separa_titulo"></div>
-<p class="btn_recurso" data-cambio="modificado" data-antes="Tabla comparativa"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Detectar el bosón de Higgs</p>
+<p class="btn_recurso" data-cambio="modificado" data-antes="Tabla comparativa"><span class="num_recurso"><i class="fa-solid fa-marker"></i></span>Preguntas de profundización</p>
 <div id="recurso_1" class="contenedor_recurso">
-<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento, analizaremos el siguiente documento donde se nos presentan diversas situaciones que pueden presentarse al momento de entrenar una red neuronal profunda. Nuestra tarea es proponer, con base en lo aprendido en esta unidad, diferentes soluciones a cada una de dichas situaciones."><span class="subtitulo_conte"></span>En esta unidad estudiamos qué puede salir mal al entrenar una <strong>red neuronal profunda</strong> (subajuste, sobreajuste, gradientes que explotan o se desvanecen) y las herramientas para evitarlo. Ahora vamos a ponerlas <strong>todas juntas</strong> en una sola red, con un problema real:</p>
-<ul class="items_curso" data-cambio="nuevo">
-<li>La lectura de los datos desde el disco.</li>
-<li>La función de activación y la inicialización de pesos.</li>
-<li>Batch Normalization.</li>
-<li>El recorte del gradiente.</li>
-<li>Los optimizadores y el learning rate scheduler.</li>
-<li>La regularización L2.</li>
-<li>El dropout.</li>
-<li>La parada temprana.</li>
-</ul>
-<p class="cuerpo_txt" data-cambio="nuevo"><strong>El problema en concreto.</strong> En un acelerador de partículas se hacen chocar protones a altísima velocidad. En unos pocos choques aparece el <strong>bosón de Higgs</strong>, que dura una fracción de segundo y se deshace en otras partículas; esas mismas partículas salen también de choques comunes. El detector no ve el bosón: solo mide lo que sale del choque. Trabajaremos con el conjunto <strong>HIGGS</strong> (Baldi, Sadowski y Whiteson, 2014), del repositorio de la Universidad de California en Irvine:</p>
-<ul class="items_curso" data-cambio="nuevo">
-<li><strong>Datos:</strong> 11 millones de choques simulados, cada uno descrito con 28 números: 21 medidas del detector (energía y dirección de las partículas que salen) y 7 masas que los físicos calcularon a partir de ellas.</li>
-<li><strong>Lo que hay que entregar:</strong> para cada choque, si es <strong>señal</strong> (hubo un bosón de Higgs) o <strong>fondo</strong> (un choque común).</li>
-<li><strong>Punto de comparación:</strong> una regresión logística (una red sin capas ocultas) acierta el 63.9 % de los choques de test. Una buena red profunda debe superarla con claridad.</li>
-</ul>
-<p class="cuerpo_txt" data-cambio="nuevo">Dos cosas hacen distinto este problema. Es <strong>grande</strong>: el archivo comprimido pesa 2.8 GB y, como texto, unos 8 GB, así que no se carga completo en la memoria, sino que se lee desde el disco. Y la diferencia entre señal y fondo es <strong>sutil</strong>: ninguna variable sola la decide, por eso hace falta una red con varias capas, y con varias capas aparecen todos los problemas que estudiamos en la unidad.</p>
-<p class="cuerpo_txt" data-cambio="nuevo"><strong>Su tarea.</strong> En los grupos de trabajo, redacten un documento con una <strong>hipótesis</strong>: la red que construirían para este problema y cómo la entrenarían, con <strong>cada decisión justificada</strong> con lo visto en la unidad. Todavía no se trata de programar, sino de decidir y justificar. La red debe usar <strong>todas</strong> las herramientas de la unidad; para ello, respondan estas tres preguntas:</p>
-<ol class="items_curso" data-cambio="nuevo">
-<li><strong>¿Cómo llegan los datos a la red?</strong> ¿Cómo guardarían en el disco los 11 millones de choques para poder leer cualquiera de ellos sin cargar el archivo completo? ¿Cómo calcularían la media y la desviación para normalizar, si no pueden tener todos los datos en la memoria a la vez, y con qué conjunto? ¿Qué tamaño de batch usarían, y cuántos batches tendría una época?</li>
-<li><strong>¿Qué red usamos y cómo hacemos que aprenda?</strong> ¿Cuántas capas ocultas y cuántas neuronas por capa? ¿Qué función de activación y qué inicialización de pesos, y por qué van juntas? ¿Dónde pondrían Batch Normalization? ¿Con qué valor recortarían el gradiente? ¿Qué optimizador, con qué tasa de aprendizaje y con qué learning rate scheduler?</li>
-<li><strong>¿Cómo evitamos que aprenda poco o que memorice?</strong> ¿Qué valor de regularización L2 y qué proporción de dropout usarían, y dónde va el dropout? ¿Con qué paciencia harían la parada temprana? ¿Qué esperan ver en las curvas de entrenamiento y de validación? Con 10 millones de choques de entrenamiento, ¿esperan más riesgo de subajuste o de sobreajuste, y por qué? ¿Qué accuracy de test esperan alcanzar?</li>
-</ol>
-<p class="cuerpo_txt" data-cambio="nuevo"><strong>Condición:</strong> usen únicamente lo que hemos visto en el curso (no se aceptan otras arquitecturas ni técnicas). La hipótesis que planteen aquí es la que implementarán en la Acción.</p>
-<p class="cuerpo_txt" data-cambio="nuevo">Esta actividad y las de la Acción y la Evaluación se realizan en <strong>grupos de tres personas</strong>. Los grupos se conforman en la plataforma desde la ventana “<strong>Grupos</strong>”. Con este equipo de trabajo continuarás desarrollando las actividades restantes de la asignatura, por esto se recomienda que el registro del grupo se haga de forma adecuada.<br><br>Para registrarte en tu grupo, haz clic <a href="/d2l/common/dialogs/quickLink/quickLink.d2l?ou=334242&amp;type=groupTypeSelfEnrollment&amp;rcode=3DD214ED-5CEF-4D53-8AAA-879627930DB4-953643" target="_blank" rel="noopener">aquí.</a><sup style="color:#c00;font-weight:bold" title="Este enlace solo funciona dentro del LMS">&nbsp;[⚠ solo LMS]</sup></p>
-<p class="cuerpo_txt" data-cambio="nuevo">El documento que contiene la propuesta debe ser entregado a través de la actividad “<strong>Hipótesis</strong>”.<sup style="color:#c00;font-weight:bold" title="La actividad aún no existe en el LMS">&nbsp;[⚠ crear la actividad en el LMS]</sup></p>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Para este momento, analizaremos el siguiente documento donde se nos presentan diversas situaciones que pueden presentarse al momento de entrenar una red neuronal profunda. Nuestra tarea es proponer, con base en lo aprendido en esta unidad, diferentes soluciones a cada una de dichas situaciones."><span class="subtitulo_conte"></span>Ahora que hemos revisado el contenido presentado en el momento anterior sobre lo que puede salir mal al entrenar una <strong>red neuronal profunda</strong> y las herramientas para evitarlo, debemos resolver, de forma individual, las siguientes preguntas, que se presentan en una presentación interactiva:</p>
+<div class="container" style="max-width:960px" data-cambio="modificado" data-antes="Botón «Tabla comparativa»: un documento de Word con situaciones de entrenamiento (curvas de pérdida) para proponer soluciones a cada una."><iframe width="800" height="450" src="preguntas_entrenar_redes_profundas.html" frameborder="0" class="video" allowfullscreen="allowfullscreen"></iframe></div>
+<br><br>
+<p class="nota" data-cambio="modificado" data-antes="Esta actividad no debes entregarla en este momento, sin embargo, las propuestas que crees a partir de este análisis serán un insumo para la actividad “Bitácora de resultados”, del momento Evaluación."><a class="btn_nota"><span class="icono_nota"><i class="fa-solid fa-thumbtack"></i></span>Nota</a><strong>Esta actividad no representa una entrega y por lo tanto no es calificable.</strong> Sin embargo, realizarla te ayudará a consolidar los aprendizajes que has construido hasta este momento, y las respuestas te servirán para tomar las decisiones de la red que construiremos en la Acción.</p>
 </div>
 
 <style>

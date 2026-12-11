@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas sobre cómo entrenar redes profundas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root {
+    --bg: #EFEADF;
+    --paper: #FFFDF8;
+    --paper-2: #F3EEE2;
+    --fg: #1A1D3B;
+    --muted: #4F5380;
+    --line: rgba(26, 29, 59, .13);
+    --grid: rgba(26, 29, 59, .09);
+    --axis: #7A7EA6;
+    --indigo: #3A47B5;
+    --teal: #0B8570;
+    --amber: #B86A00;
+    --coral: #C03F32;
+    --teal-soft: #D3F0E8;
+    --amber-soft: #F8E5C2;
+    --coral-soft: #F8D9D4;
+    --indigo-soft: #DDE0F7;
+    --shadow: 0 1px 2px rgba(26,29,59,.06), 0 8px 24px rgba(26,29,59,.07);
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #090B1C;
+    --paper: #151834;
+    --paper-2: #1C2043;
+    --fg: #F3EFE6;
+    --muted: #AEB4E2;
+    --line: rgba(243, 239, 230, .14);
+    --grid: rgba(243, 239, 230, .09);
+    --axis: #8B91C4;
+    --indigo: #8E9BFF;
+    --teal: #4FE3C8;
+    --amber: #FFB547;
+    --coral: #FF7F70;
+    --teal-soft: #103A36;
+    --amber-soft: #3A2B12;
+    --coral-soft: #3F1F23;
+    --indigo-soft: #22275A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--text); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+  /* escenario 16:9 escalado a la ventana */
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: 0 0; background: var(--bg); overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 50px 80px 70px; display: none; flex-direction: column;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide::before {            /* franja de color a la izquierda */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: linear-gradient(180deg, var(--teal), var(--indigo) 55%, var(--amber));
+  }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; color: var(--fg); }
+  p { margin: 0; }
+  .eyebrow {
+    font: 700 15px var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--amber);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 3px; border-radius: 2px; background: currentColor; }
+  h2 { font-size: 40px; line-height: 1.12; letter-spacing: -.01em; margin-bottom: 10px; }
+  .lead { font-size: 23px; line-height: 1.5; color: var(--muted); max-width: 900px; }
+  .lead b, .txt b { color: var(--fg); font-weight: 600; }
+  .txt { font-size: 21px; line-height: 1.55; color: var(--fg); }
+  .bd { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; min-height: 0; }
+  .row2.wide-l { grid-template-columns: 1.05fr 1fr; }
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .grow { flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .card h3 { font-size: 26px; margin-bottom: 8px; }
+  .card p { font-size: 19px; line-height: 1.5; color: var(--muted); }
+  .chartbox { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
+  .chartbox .cap { font-size: 16px; color: var(--muted); padding: 4px 10px 8px; line-height: 1.4; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .chart .gr { stroke: var(--grid); stroke-width: 1; }
+  .chart .ax { stroke: var(--axis); stroke-width: 1.6; }
+  .chart text { font-family: var(--text); }
+  .chart .tk { fill: var(--muted); font-size: 16px; font-weight: 500; }
+  .chart .lb { fill: var(--fg); font-size: 18px; font-weight: 500; }
+  .chart .lg { fill: var(--fg); font-size: 17px; font-weight: 500; }
+  .chart .an { fill: var(--fg); font-size: 18px; font-weight: 600; }
+  .chart .an-teal { fill: var(--teal); font-size: 18px; font-weight: 700; }
+  .chart .lgbg { fill: var(--paper); stroke: var(--line); }
+  .s-indigo { stroke: var(--indigo); } .s-teal { stroke: var(--teal); } .s-amber { stroke: var(--amber); }
+  .s-coral { stroke: var(--coral); } .s-muted { stroke: var(--axis); }
+  .f-indigo { fill: var(--indigo); } .f-teal { fill: var(--teal); } .f-amber { fill: var(--amber); } .f-coral { fill: var(--coral); }
+  .chart circle.f-teal, .chart circle.f-coral, .chart circle.f-amber { stroke: var(--paper); stroke-width: 2; }
+
+  /* ecuaciones */
+  .eq {
+    background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--indigo);
+    border-radius: 16px; padding: 14px 26px 16px; box-shadow: var(--shadow);
+  }
+  .eq .lbl { font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+  .eq .math { font-size: 27px; text-align: center; color: var(--fg); overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .eq .note { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+  .eq .note .katex { font-size: 1.05em; }
+  .katex { color: inherit; }
+  .katex-display { margin: .15em 0 !important; }
+  .defs3 { display: grid; gap: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .defs3 div { padding: 11px 22px; font-size: 18px; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--line); }
+  .defs3 div:first-child { border-top: none; }
+  .defs3 b { font-family: var(--display); font-size: 21px; color: var(--fg); margin-right: 6px; }
+  .defs3 i { font-size: 15px; }
+  .hl-c { color: var(--coral); } .hl-t { color: var(--teal); } .hl-a { color: var(--amber); } .hl-i { color: var(--indigo); }
+  .tag {
+    display: inline-block; font: 700 14px var(--text); letter-spacing: .09em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .t-teal { background: var(--teal-soft); color: var(--teal); } .t-coral { background: var(--coral-soft); color: var(--coral); }
+  .t-amber { background: var(--amber-soft); color: var(--amber); } .t-indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* piezas específicas */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .big-num { font-family: var(--display); font-size: 54px; line-height: 1; font-weight: 600; }
+  sub { font-size: 0.6em; line-height: 0; vertical-align: -0.35em; }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 12px 22px; box-shadow: var(--shadow); }
+  .kpi .k { font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .kpi .v { font-family: var(--display); font-size: 36px; font-weight: 600; margin-top: 4px; line-height: 1.1; }
+  .kpi .s { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  /* portada */
+  .cover { justify-content: center; }
+  .cover h1 { font-size: 84px; line-height: 1.02; letter-spacing: -.02em; max-width: 700px; }
+  .cover h1 em { font-style: italic; color: var(--teal); font-weight: 500; }
+  .cover .lead { margin-top: 26px; max-width: 600px; font-size: 25px; }
+  .cover .meta { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cover .meta span { font: 600 16px var(--text); padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
+  svg.chart.cover-art { position: absolute; right: 0; bottom: 0; width: 720px; height: auto; opacity: .95;
+    -webkit-mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side at 60% 62%, #000 45%, transparent 100%); }
+
+  /* agenda */
+  .agenda { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 16px 24px; flex: 1; margin-bottom: 8px; }
+  .ag { display: flex; align-items: center; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow); }
+  .ag .n { font-family: var(--display); font-size: 44px; color: var(--amber); width: 38px; text-align: center; font-weight: 600; }
+  .ag b { display: block; font-size: 23px; font-weight: 600; margin-bottom: 2px; }
+  .ag span { font-size: 18px; color: var(--muted); }
+
+  /* idea central */
+  .big-idea { font-family: var(--display); font-size: 50px; line-height: 1.18; max-width: 1000px; font-weight: 500; }
+  .big-idea span { color: var(--teal); }
+  .steps-v { display: flex; gap: 14px; align-items: stretch; }
+  .steps-v .card { flex: 1; padding: 18px 22px; }
+  .steps-v .arrow { align-self: center; font-size: 28px; color: var(--amber); }
+
+  /* ciclo */
+  .cycle { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+  .cycle .link { align-self: center; text-align: center; font-size: 28px; color: var(--amber); }
+  .cycle .card { padding: 22px 20px; display: flex; flex-direction: column; }
+  .cycle .card p { margin-bottom: 14px; }
+  .cycle .n { font-family: var(--display); font-size: 46px; line-height: 1; color: var(--amber); display: block; margin-bottom: 8px; }
+  .loopback { width: 100%; height: 60px; display: block; margin-top: -6px; }
+  .loopback path { stroke: var(--teal); }
+  .loopback text { fill: var(--teal); font: 600 18px var(--text); }
+
+  /* lr */
+  .lrcard { padding: 16px 20px 18px; }
+  .lrcard .tag { margin-bottom: 8px; }
+  .lrcard h3 { font-size: 24px; margin-bottom: 6px; }
+  .lrcard p { font-size: 17px; }
+  .lrcard svg.chart { margin: 2px 0 8px; }
+
+  /* batches */
+  .blocks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .blocks div {
+    border-radius: 12px; padding: 16px 0 12px; text-align: center; background: var(--teal-soft); color: var(--teal);
+    border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  }
+  .blocks div:nth-child(even) { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 35%, transparent); }
+  .blocks b { display: block; font: 700 22px var(--text); }
+  .blocks small { font: 500 13px var(--text); opacity: .85; }
+  .epoch-br { height: 16px; border: 2px solid var(--amber); border-top: none; border-radius: 0 0 12px 12px; margin: 0 2px; }
+  .epoch-cap { text-align: center; font-size: 19px; color: var(--amber); font-weight: 600; margin-top: 8px; }
+  .def { border-left: 5px solid var(--amber); padding: 4px 0 4px 18px; }
+  .def h3 { font-size: 28px; margin-bottom: 6px; }
+  .def p { font-size: 19px; line-height: 1.45; color: var(--muted); }
+
+  /* tabla */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  th { text-align: left; font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 12px 22px; background: var(--paper-2); }
+  td { padding: 9px 22px; border-top: 1px solid var(--line); line-height: 1.35; color: var(--fg); }
+  td:first-child { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--amber); white-space: nowrap; width: 250px; }
+
+  /* preguntas */
+  .qs { display: grid; gap: 10px; counter-reset: q; padding: 0; margin: 0; list-style: none; }
+  .qs li {
+    counter-increment: q; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    padding: 12px 24px 12px 78px; position: relative; font-size: 21px; line-height: 1.45;
+  }
+  .qs details { margin-top: 8px; }
+  .qs summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 17px; }
+  .qs details p { font-size: 17px; margin-top: 6px; color: var(--muted); line-height: 1.45; }
+  .qs li::before { content: counter(q); position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-family: var(--display); font-size: 40px; color: var(--teal); font-weight: 600; }
+
+  .ctl { padding: 12px 20px; display: grid; gap: 8px; }
+  .ctl label { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; font: 600 20px var(--display); }
+  .ctl label small { font: 500 13px var(--text); color: var(--muted); display: block; }
+  .ctl output { font: 600 18px var(--text); text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .ctl input[type=range] { width: 100%; accent-color: var(--amber); height: 26px; }
+  .btns { display: flex; gap: 10px; margin-top: 2px; }
+  .btns button { flex: 1; font: 600 16px var(--text); padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); cursor: pointer; }
+  .btns button:hover { border-color: var(--amber); } .btns button.on { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btns button:focus-visible, .ctl input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  /* pie, controles */
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font: 500 14px var(--text); color: var(--muted); }
+  .foot .pg { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--teal), var(--indigo), var(--amber)); transition: width .35s ease; z-index: 5; }
+  .ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 50; opacity: .0; transition: opacity .25s; }
+  body:hover .ui, .ui:focus-within { opacity: 1; }
+  .ui button {
+    border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 999px; height: 38px; min-width: 38px;
+    padding: 0 14px; font: 600 14px var(--text); cursor: pointer; box-shadow: var(--shadow);
+  }
+  .ui button:hover { border-color: var(--amber); }
+  .ui button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  /* animación de entrada */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.active .hd, .slide.active .bd > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .slide.active .bd > *:nth-child(2) { animation-delay: .07s; }
+    .slide.active .bd > *:nth-child(3) { animation-delay: .14s; }
+    .slide.active .bd > *:nth-child(4) { animation-delay: .21s; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* impresión / PDF: una diapositiva por página */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: none; }
+    #stage { position: static; transform: none !important; width: 1280px; height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
+    .slide .hd, .slide .bd > * { animation: none !important; }
+    .ui, .bar { display: none; }
+  }
+
+  /* laboratorio 2 */
+  .pg-bar { display: flex; gap: 16px; align-items: flex-end; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px 14px; }
+  .pg-bar .f { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .pg-bar .f > span { font: 600 13px var(--text); color: var(--muted); height: 20px; line-height: 20px; white-space: nowrap; }
+  .pg-bar select { width: 100%; height: 38px; font: 600 15px var(--text); padding: 5px 4px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); }
+  .pg-bar .rb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); font: 600 16px var(--text); cursor: pointer; padding: 0; }
+  .pg-bar .rb.play { background: var(--amber); color: #fff; border-color: var(--amber); width: 46px; height: 46px; }
+  .pg-bar .rb:hover { border-color: var(--amber); }
+  .pg-bar .ep { font: 600 26px var(--display); min-width: 74px; line-height: 1.1; }
+  .pg-mini { position: absolute; top: 0; display: flex; align-items: center; gap: 4px; font: 600 15px var(--text); color: var(--fg); }
+  .pg-mini button, .pg-lay button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); cursor: pointer; font: 700 15px var(--text); color: var(--fg); line-height: 1; padding: 0; }
+  .pg-mini button:hover, .pg-lay button:hover { border-color: var(--amber); }
+  .pg-lay { display: flex; align-items: center; gap: 6px; font: 600 15px var(--text); }
+  .pg-thumb { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--line); cursor: pointer; background: var(--paper); }
+  .pg-thumb.on { border-color: var(--amber); }
+  .pg-side label { font: 600 13px var(--text); color: var(--muted); display: block; }
+  .pg-side input[type=range] { width: 100%; accent-color: var(--amber); }
+  .pg-bar .ep input { width: 78px; height: 34px; font: 600 18px var(--text); padding: 2px 6px; border-radius: 9px; border: 2px solid var(--amber); background: var(--paper-2); color: var(--fg); vertical-align: middle; }
+  /* guía de preguntas */
+  .hint summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 16px; }
+  .hint p { font-size: 16px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+  .cycle .card.cs { transition: border-color .25s, box-shadow .25s, background .25s; }
+  .cycle .card.cs.hot { border-color: var(--amber); background: var(--amber-soft); }
+  .qz { width: 100%; font-size: 14px; background: transparent; border: none; box-shadow: none; border-radius: 0; }
+  .qz th { padding: 4px 6px; background: transparent; font-size: 12px; }
+  .qz td { padding: 6px; border-top: 1px solid var(--line); font-family: var(--text); font-size: 14px; font-weight: 500; color: var(--fg); width: auto; white-space: normal; vertical-align: middle; }
+  .qz td:first-child { font-family: var(--text); font-size: 14px; color: var(--fg); width: 30%; }
+  .qz td:first-child b { font-family: var(--display); color: var(--amber); font-size: 18px; margin-right: 4px; }
+  .qz select { width: 100%; font: 500 13px var(--text); padding: 5px 3px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper-2); color: var(--fg); }
+  .qz select.ok { border-color: var(--teal); background: var(--teal-soft); }
+  .qz select.bad { border-color: var(--coral); background: var(--coral-soft); }
+  .runs { font-size: 14px; }
+  .runs th { padding: 5px 10px; font-size: 11px; }
+  .runs td { padding: 4px 10px; font-size: 14px; font-family: var(--text); font-weight: 500; color: var(--fg); width: auto; }
+  .runs td:first-child { font-family: var(--text); font-size: 14px; color: var(--fg); width: auto; }
+</style>
+<body>
+<div id="stage">
+
+<section class="slide cover" data-title="Portada">
+  <div class="hd" style="position:relative">
+    <p class="eyebrow">Unidad 2 · Reflexión · Momento individual</p>
+    <h1>Preguntas sobre cómo <em>entrenar redes profundas</em></h1>
+    <p class="lead">Nueve preguntas para pensar con lo que ya viste. Cada una trae una actividad para explorar antes de responder.</p>
+    <div class="meta"><span>Deep Learning</span><span>9 preguntas</span><span>Actividades interactivas</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cómo responder">
+  <div class="hd"><p class="eyebrow">Antes de empezar</p><h2>Preguntas de profundización</h2>
+    <p class="lead" style="font-size:20px">Resuelve cada ítem de forma individual. La actividad sirve para observar; la respuesta la construyes tú, con tus palabras.</p></div>
+  <div class="bd">
+    <div class="grid3">
+      <div class="card"><span class="tag t-teal">1 · Lee</span><p style="font-size:18px">Cada diapositiva plantea una pregunta a la izquierda. Léela completa antes de tocar nada.</p></div>
+      <div class="card"><span class="tag t-amber">2 · Explora</span><p style="font-size:18px">A la derecha hay una actividad. Sigue las instrucciones de «Prueba» y anota qué ves cambiar.</p></div>
+      <div class="card"><span class="tag t-indigo">3 · Responde</span><p style="font-size:18px">Formula tu respuesta con tus palabras. Si te atascas, abre «Pista».</p></div>
+    </div>
+    <div class="card" style="padding:16px 24px"><p style="font-size:18px">Las preguntas siguen el orden de la unidad: <b>subajuste y sobreajuste</b> (1), <b>gradientes inestables</b> y cómo evitarlos (2 a 5), <b>optimizadores y learning rate schedulers</b> (6 y 7) y <b>regularización</b> (8 y 9).</p></div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="slide" data-title="Pregunta 1">
+  <div class="hd"><p class="eyebrow">Pregunta 1 de 9 · Subajuste y sobreajuste</p><h2>Leer las curvas de pérdida</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Tres redes se entrenaron con los mismos datos. Para cada una, di si hay <b>subajuste</b>, <b>ajuste adecuado</b> o <b>sobreajuste</b>, y <b>qué cambiarías</b> en la red o en el entrenamiento. ¿Por qué la curva que decide es la de <b>validación</b> y no la de entrenamiento?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Mira las curvas de la red A, B y C. 2. Escoge un diagnóstico para cada una. 3. Lee qué te dice el color.</p>
+        <details class="hint"><summary>Pista</summary><p>Fíjate en dos cosas: qué tan alta queda la pérdida de entrenamiento, y qué tan lejos queda la de validación. ¿En cuál la validación empieza a subir mientras el entrenamiento sigue bajando?</p></details>
+        <div class="card" style="padding:6px 14px">
+          <table class="qz"><thead><tr><th>Red</th><th>Diagnóstico</th></tr></thead><tbody>
+            <tr><td><b>A</b></td><td><select data-ok="sub" id="q1sA"><option value="">Escoge…</option><option value="sub">Subajuste</option><option value="ok">Ajuste adecuado</option><option value="sobre">Sobreajuste</option></select></td></tr>
+            <tr><td><b>B</b></td><td><select data-ok="sobre" id="q1sB"><option value="">Escoge…</option><option value="sub">Subajuste</option><option value="ok">Ajuste adecuado</option><option value="sobre">Sobreajuste</option></select></td></tr>
+            <tr><td><b>C</b></td><td><select data-ok="ok" id="q1sC"><option value="">Escoge…</option><option value="sub">Subajuste</option><option value="ok">Ajuste adecuado</option><option value="sobre">Sobreajuste</option></select></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="btns" id="q1Btns"><button type="button" data-k="A" class="on">Red A</button><button type="button" data-k="B">Red B</button><button type="button" data-k="C">Red C</button></div>
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Pérdida por época. Índigo: entrenamiento. Coral: validación.</div>
+          <svg class="chart" id="q1Svg" viewBox="0 0 520 300" role="img" aria-label="Curvas de pérdida de entrenamiento y validación"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Pregunta 2">
+  <div class="hd"><p class="eyebrow">Pregunta 2 de 9 · Gradientes inestables</p><h2>El gradiente pasa de capa en capa</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">En backpropagation, el gradiente viaja de la última capa hacia la primera y en cada capa se multiplica por un factor. Explica por qué, en una red con <b>muchas capas</b>, el gradiente de las primeras capas puede <b>desvanecerse</b> o <b>explotar</b> aunque el de la última sea normal. ¿Qué le pasa al <b>aprendizaje</b> de esas capas en cada caso?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con factor 0.8, sube las capas de 5 a 30. 2. Repite con factor 1.2. 3. Pon el factor en 1.0.</p>
+        <details class="hint"><summary>Pista</summary><p>Con 30 capas, el gradiente de la primera capa es el de la última multiplicado 29 veces por el factor. ¿Cuánto es \(0.8^{29}\)? ¿Y \(1.2^{29}\)? Recuerda que el paso de cada peso es \(\eta\) por su gradiente.</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Gradiente en la última capa</div><div class="v" style="font-size:24px">1</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Gradiente en la primera capa</div><div class="v" id="q2G" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Tamaño del gradiente en cada capa (escala logarítmica). La línea punteada marca el tamaño en la última capa.</div>
+          <svg class="chart" id="q2Svg" viewBox="0 0 520 250" role="img" aria-label="Tamaño del gradiente por capa"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Número de capas</span><select id="q2L"><option>5</option><option selected>10</option><option>20</option><option>30</option><option>50</option></select></div>
+            <div class="f"><span>Factor por capa</span><select id="q2F"><option>0.5</option><option selected>0.8</option><option>1.0</option><option>1.2</option><option>1.5</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Pregunta 3">
+  <div class="hd"><p class="eyebrow">Pregunta 3 de 9 · Activación e inicialización</p><h2>Cada activación con su inicialización</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">Una red tiene 10 capas de 100 neuronas. ¿Por qué con pesos iniciales \(\mathcal{N}(0,1)\) la <b>sigmoide se satura</b>? ¿Qué inicialización conviene con la <b>sigmoide o tanh</b> y cuál con <b>ReLU</b>, y <b>por qué</b> la inicialización debe escogerse junto con la activación?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Sigmoide con \(\mathcal{N}(0,1)\): mira la saturación. 2. Tanh con Glorot. 3. ReLU con Glorot y luego con He.</p>
+        <details class="hint"><summary>Pista</summary><p>Cada neurona suma 100 términos \(w_i x_i\): si cada peso tiene desviación 1, la suma \(z\) es enorme. Glorot y He reducen la desviación de los pesos según el número de entradas; ReLU apaga la mitad de las neuronas, y He lo compensa con el doble de varianza.</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Desviación de \(z\) en la capa 10</div><div class="v" id="q3S" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Neuronas saturadas</div><div class="v" id="q3Sat" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Desviación estándar de \(z\) (lo que entra a la activación) en cada capa, para 200 entradas al azar. Verde: se mantiene; coral: crece o se apaga.</div>
+          <svg class="chart" id="q3Svg" viewBox="0 0 520 240" role="img" aria-label="Desviación de la señal por capa"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Activación</span><select id="q3A"><option value="sig">Sigmoide</option><option value="tanh">Tanh</option><option value="relu">ReLU</option></select></div>
+            <div class="f"><span>Inicialización</span><select id="q3I"><option value="n1">Normal(0, 1)</option><option value="glorot">Glorot</option><option value="he">He</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Pregunta 4">
+  <div class="hd"><p class="eyebrow">Pregunta 4 de 9 · Batch Normalization</p><h2>Normalizar dentro de la red</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Qué hace <b>Batch Normalization</b> con las salidas de una capa en cada batch, y para qué sirven \(\gamma\) y \(\beta\)? ¿Por qué la capa lineal que va antes no necesita sesgo? Al <b>predecir</b> una sola muestra no hay batch: ¿qué media y qué desviación usa entonces?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Pulsa «Otro batch» varias veces. 2. Cambia el corrimiento: ¿cambia la fila de abajo? 3. Cambia \(\gamma\) y \(\beta\).</p>
+        <details class="hint"><summary>Pista</summary><p>Tras normalizar, cada valor queda como \(\hat{z} = (z-\mu_B)/\sigma_B\) y luego \(\gamma\hat{z}+\beta\). Si a todos los \(z\) se les suma lo mismo, ¿cambia \(\hat{z}\)? Durante el entrenamiento, BN lleva un promedio de las medias y desviaciones de los batches.</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Antes: media · desviación</div><div class="v" id="q4B" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Después: media · desviación</div><div class="v" id="q4A" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Salida \(z\) de una neurona para las 8 muestras de un batch. Arriba: antes de Batch Normalization. Abajo: después.</div>
+          <svg class="chart" id="q4Svg" viewBox="0 0 520 220" role="img" aria-label="Valores de un batch antes y después de Batch Normalization"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Corrimiento</span><select id="q4Sh"><option>-6</option><option>-3</option><option selected>4</option><option>8</option></select></div>
+            <div class="f"><span>\(\gamma\)</span><select id="q4G"><option>0.5</option><option selected>1</option><option>2</option></select></div>
+            <div class="f"><span>\(\beta\)</span><select id="q4Be"><option>-2</option><option selected>0</option><option>2</option></select></div>
+            <button type="button" class="rb play" id="q4New" style="width:auto;border-radius:12px;padding:0 14px;font-size:15px">Otro batch</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Pregunta 5">
+  <div class="hd"><p class="eyebrow">Pregunta 5 de 9 · Recorte del gradiente</p><h2>Recortar por valor o por norma</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Qué problema resuelve <b>recortar el gradiente</b>? Recortar <b>por valor</b> y <b>por norma</b>, ¿en qué se diferencian? ¿Cuál conserva la <b>dirección</b> del gradiente, y por qué eso importa para el paso que dan los pesos?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con \(g=(3,\,1)\) y umbral 1, compara los dos recortes. 2. Pon \(g=(0.5,\,0.3)\): ¿se recorta algo? 3. Prueba otro gradiente.</p>
+        <details class="hint"><summary>Pista</summary><p>Por valor, cada componente se corta por separado a \([-u,\,u]\). Por norma, si \(\lVert g\rVert &gt; u\), todo el vector se multiplica por \(u/\lVert g\rVert\). Mira el ángulo de cada flecha.</p></details>
+        <div class="grid3" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Norma original</div><div class="v" id="q5N" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Giro por valor</div><div class="v" id="q5V" style="font-size:22px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Giro por norma</div><div class="v" id="q5Nn" style="font-size:22px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Gris: gradiente original. Ámbar: recortado por valor. Verde: recortado por norma. El cuadro y el círculo marcan el umbral \(u\).</div>
+          <svg class="chart" id="q5Svg" viewBox="0 0 520 250" role="img" aria-label="Gradiente original y recortado"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>\(g_1\)</span><input type="number" id="q5G1" value="3" step="0.5" min="-10" max="10" style="height:38px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);font:600 15px var(--text);padding:0 8px"></div>
+            <div class="f"><span>\(g_2\)</span><input type="number" id="q5G2" value="1" step="0.5" min="-10" max="10" style="height:38px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);font:600 15px var(--text);padding:0 8px"></div>
+            <div class="f"><span>Umbral \(u\)</span><select id="q5U"><option>0.5</option><option selected>1</option><option>2</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Pregunta 6">
+  <div class="hd"><p class="eyebrow">Pregunta 6 de 9 · Optimizadores</p><h2>Bajar por un valle alargado</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">En un valle alargado, ¿por qué el <b>descenso por gradiente</b> avanza muy lento con una tasa pequeña y se dispara apenas la tasa crece un poco? ¿Qué cambia <b>momentum</b> y qué cambia <b>Adam</b> en la forma de dar cada paso? ¿Por qué Adam suele ser una buena primera opción?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Descenso por gradiente con \(\eta\) = 0.01, 0.09 y 0.11. 2. Momentum con esas mismas tasas. 3. Adam con \(\eta\) = 0.3 y 1.</p>
+        <details class="hint"><summary>Pista</summary><p>El valle es mucho más empinado de arriba abajo que de izquierda a derecha. Momentum acumula los pasos: los que van y vuelven se cancelan y los que van en la misma dirección se suman. Adam además ajusta el paso de cada peso según el tamaño de su gradiente.</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pasos hasta el mínimo</div><div class="v" id="q6N" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Pérdida tras 100 pasos</div><div class="v" id="q6L" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Curvas de nivel de la pérdida \(L = \tfrac12(w_1^2 + 20\,w_2^2)\) y los primeros 100 pasos. El mínimo está en el centro.</div>
+          <svg class="chart" id="q6Svg" viewBox="0 0 520 240" role="img" aria-label="Trayectoria del optimizador en un valle alargado"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Optimizador</span><select id="q6O"><option value="gd">Descenso por gradiente</option><option value="mom">Momentum (β = 0.9)</option><option value="adam">Adam</option></select></div>
+            <div class="f"><span>Tasa \(\eta\)</span><select id="q6E"><option selected>0.01</option><option>0.03</option><option>0.09</option><option>0.11</option><option>0.3</option><option>1</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Pregunta 7">
+  <div class="hd"><p class="eyebrow">Pregunta 7 de 9 · Learning rate schedulers</p><h2>Que la tasa cambie al entrenar</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Por qué conviene una tasa de aprendizaje <b>grande al principio</b> y <b>pequeña al final</b>? Compara el scheduler <b>exponencial</b> con el <b>por desempeño</b>: ¿de qué depende en cada uno que \(\eta\) baje? ¿Qué hace distinto al <b>1cycle</b>?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Escoge cada scheduler y mira cómo cambia \(\eta\). 2. En «Por desempeño», mira cuándo baja \(\eta\) frente a la pérdida de validación. 3. Cambia la paciencia.</p>
+        <details class="hint"><summary>Pista</summary><p>Con \(\eta\) grande se avanza rápido, pero cerca del mínimo los pasos lo saltan. El exponencial baja \(\eta\) según la época, pase lo que pase; el por desempeño solo cuando la pérdida de validación deja de mejorar durante varias épocas.</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">\(\eta\) en la época 1</div><div class="v" id="q7A" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">\(\eta\) en la época 40</div><div class="v" id="q7B" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Ámbar: \(\eta\) en cada época. Coral (solo en «Por desempeño»): pérdida de validación, en otra escala.</div>
+          <svg class="chart" id="q7Svg" viewBox="0 0 520 240" role="img" aria-label="Tasa de aprendizaje por época según el scheduler"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Scheduler</span><select id="q7S"><option value="const">Sin scheduler (tasa fija)</option><option value="pow">Por potencia</option><option value="exp" selected>Exponencial</option><option value="step">Constante por tramos</option><option value="perf">Por desempeño</option><option value="one">1cycle</option></select></div>
+            <div class="f"><span>Paciencia (por desempeño)</span><select id="q7P"><option>2</option><option selected>3</option><option>5</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Pregunta 8">
+  <div class="hd"><p class="eyebrow">Pregunta 8 de 9 · Regularización</p><h2>Dropout y regularización L2</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Por qué apagar neuronas al azar en cada step ayuda contra el <b>sobreajuste</b>? ¿Qué pasa con el dropout al <b>predecir</b>? Con dropout, la accuracy de entrenamiento puede quedar <b>por debajo</b> de la de validación: ¿por qué? Y la <b>regularización L2</b>, ¿qué castiga y qué tipo de red prefiere?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con \(p=0.5\), pulsa «Otro step» varias veces. 2. Cambia a «Predicción». 3. Sube \(p\) a 0.8.</p>
+        <details class="hint"><summary>Pista</summary><p>En cada step se entrena una red distinta, más pequeña. Ninguna neurona puede contar con que su vecina esté. La accuracy de entrenamiento se mide mientras se entrena, con neuronas apagadas; la de validación, con la red completa. L2 suma a la pérdida \(\lambda\sum w^2\).</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Neuronas ocultas activas</div><div class="v" id="q8N" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Modo</div><div class="v" id="q8M" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Red con dos capas ocultas de 6 neuronas. Las neuronas grises están apagadas en este step.</div>
+          <svg class="chart" id="q8Svg" viewBox="0 0 520 240" role="img" aria-label="Red con neuronas apagadas por dropout"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Proporción de dropout \(p\)</span><select id="q8P"><option>0.1</option><option>0.2</option><option selected>0.5</option><option>0.8</option></select></div>
+            <div class="f"><span>Modo</span><select id="q8Mo"><option value="train">Entrenamiento</option><option value="eval">Predicción</option></select></div>
+            <button type="button" class="rb play" id="q8New" style="width:auto;border-radius:12px;padding:0 14px;font-size:15px">Otro step</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Pregunta 9">
+  <div class="hd"><p class="eyebrow">Pregunta 9 de 9 · Regularización</p><h2>Parada temprana</h2></div>
+  <div class="bd noclick">
+    <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
+      <div class="col" style="gap:10px;justify-content:flex-start">
+        <div class="card" style="padding:12px 20px"><p style="font-size:18px;line-height:1.45;color:var(--fg)">¿Cómo decide la <b>parada temprana</b> cuándo detener el entrenamiento, y qué <b>pesos</b> conserva al final? ¿Qué pasa si la <b>paciencia</b> es muy pequeña o muy grande? ¿Por qué se vigila la pérdida de <b>validación</b> y no la de test?</p></div>
+        <p class="txt" style="font-size:16px;line-height:1.4"><b>Prueba:</b> 1. Con paciencia 1, mira dónde para. 2. Sube la paciencia a 5 y a 10. 3. Compara la época en que para con la de los pesos que conserva.</p>
+        <details class="hint"><summary>Pista</summary><p>La pérdida de validación sube y baja un poco de una época a otra. Con paciencia 1, una sola época mala detiene todo. El conjunto de test se usa una sola vez, al final, para medir la red escogida.</p></details>
+        <div class="grid2" style="gap:8px">
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Se detiene en la época</div><div class="v" id="q9S" style="font-size:24px">–</div></div>
+          <div class="kpi" style="padding:6px 12px"><div class="k" style="text-transform:none;letter-spacing:0;font-size:14px">Conserva los pesos de la época</div><div class="v" id="q9B" style="font-size:24px">–</div></div>
+        </div>
+      </div>
+      <div class="col" style="gap:10px">
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Índigo: pérdida de entrenamiento. Coral: validación. Verde: mejor época. Línea punteada: donde se detiene.</div>
+          <svg class="chart" id="q9Svg" viewBox="0 0 520 250" role="img" aria-label="Curvas de pérdida con parada temprana"></svg></div>
+        <div class="card" style="padding:8px 18px">
+          <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
+            <div class="f"><span>Paciencia (épocas sin mejorar)</span><select id="q9P"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><span>Deep Learning · Unidad 2 · Preguntas sobre cómo entrenar redes profundas</span><span class="pg" id="pg"></span></div>
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="ui">
+  <button id="bPrev" type="button" aria-label="Diapositiva anterior">←</button>
+  <button id="bNext" type="button" aria-label="Diapositiva siguiente">→</button>
+  <button id="bFs" type="button" aria-label="Pantalla completa (F)">Pantalla</button>
+  <button id="bTheme" type="button" aria-label="Cambiar tema (T)">Tema</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var stage = document.getElementById("stage"), slides = [].slice.call(document.querySelectorAll(".slide"));
+  var pg = document.getElementById("pg"), bar = document.getElementById("bar"), cur = 0;
+  var root = document.documentElement;
+
+  try { var t = localStorage.getItem("deck-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = "scale(" + s + ") translate(-50%, -50%)";
+    stage.style.left = "50%"; stage.style.top = "50%";
+  }
+  function show(i, noHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); });
+    pg.textContent = (cur + 1) + " / " + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    document.querySelector(".foot").style.display = cur === 0 ? "none" : "flex";
+    if (!noHash) history.replaceState(null, "", "#" + (cur + 1));
+  }
+  function go(d) { show(cur + d); }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (e.target && e.target.tagName === "INPUT" && k.indexOf("Arrow") === 0) return;
+    if (e.target && e.target.tagName === "BUTTON" && (k === " " || k === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(k) > -1) { e.preventDefault(); go(1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(k) > -1) { e.preventDefault(); go(-1); }
+    else if (k === "Home") show(0); else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") toggleFs(); else if (k === "t" || k === "T") toggleTheme();
+  });
+  stage.addEventListener("click", function (e) {
+    if (e.target.closest("a,button,input,summary,.noclick")) return;
+    var r = stage.getBoundingClientRect();
+    (e.clientX - r.left) / r.width < 0.25 ? go(-1) : go(1);
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+  function toggleFs() { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen && root.requestFullscreen(); }
+  function toggleTheme() {
+    var n = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", n); try { localStorage.setItem("deck-theme", n); } catch (e) {}
+  }
+  document.getElementById("bPrev").onclick = function (e) { e.stopPropagation(); go(-1); };
+  document.getElementById("bNext").onclick = function (e) { e.stopPropagation(); go(1); };
+  document.getElementById("bFs").onclick = toggleFs;
+  document.getElementById("bTheme").onclick = toggleTheme;
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", function () { var n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1, true); });
+
+  function typeset() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, { delimiters: [
+        { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }
+      ], throwOnError: false });
+    }
+  }
+
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+  window.addEventListener("load", typeset);
+  if (document.readyState === "complete") typeset();
+})();
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+  function sci(v) {
+    if (v === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    if (e >= -2 && e <= 3) return (Math.round(v * 1000) / 1000).toString();
+    var m = v / Math.pow(10, e);
+    return m.toFixed(1) + "·10" + sup(e);
+  }
+  function sup(n) { var d = "⁰¹²³⁴⁵⁶⁷⁸⁹", s = String(n), o = ""; for (var i = 0; i < s.length; i++) o += s[i] === "-" ? "⁻" : d[+s[i]]; return o; }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  /* ---- gráfico genérico ---- */
+  function Plot(id, W, H, ml, mr, mt, mb, xr, yr, xt, yt, ytl) {
+    var P = { id: id };
+    P.sx = function (v) { return ml + (v - xr[0]) / (xr[1] - xr[0]) * (W - ml - mr); };
+    P.sy = function (v) { return H - mb - (v - yr[0]) / (yr[1] - yr[0]) * (H - mt - mb); };
+    P.base = function (xlab, ylab) {
+      var s = '<defs><clipPath id="' + id + 'c"><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '"/></clipPath></defs>';
+      xt.forEach(function (v) { s += '<line class="gr" x1="' + P.sx(v) + '" y1="' + mt + '" x2="' + P.sx(v) + '" y2="' + (H - mb) + '"/><text class="tk" x="' + P.sx(v) + '" y="' + (H - mb + 18) + '" text-anchor="middle">' + v + '</text>'; });
+      yt.forEach(function (v, i) { s += '<line class="gr" x1="' + ml + '" y1="' + P.sy(v) + '" x2="' + (W - mr) + '" y2="' + P.sy(v) + '"/><text class="tk" x="' + (ml - 8) + '" y="' + (P.sy(v) + 5) + '" text-anchor="end">' + (ytl ? ytl[i] : v) + '</text>'; });
+      s += '<line class="ax" x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '"/><line class="ax" x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (H - mb) + '"/>';
+      if (xlab) s += '<text class="tk" x="' + (W - mr) + '" y="' + (H - 4) + '" text-anchor="end">' + xlab + '</text>';
+      if (ylab) s += '<text class="tk" x="' + (ml + 6) + '" y="' + (mt + 14) + '">' + ylab + '</text>';
+      return s;
+    };
+    P.line = function (xs, ys, cls, w, dash) {
+      var d = ""; for (var i = 0; i < xs.length; i++) d += (i ? "L" : "M") + P.sx(xs[i]).toFixed(1) + " " + P.sy(ys[i]).toFixed(1);
+      return '<path d="' + d + '" fill="none" class="' + cls + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + 'c)"/>';
+    };
+    P.vline = function (x, cls, dash) { return '<line x1="' + P.sx(x) + '" y1="' + mt + '" x2="' + P.sx(x) + '" y2="' + (H - mb) + '" class="' + cls + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
+    P.hline = function (y, cls, dash) { return '<line x1="' + ml + '" y1="' + P.sy(y) + '" x2="' + (W - mr) + '" y2="' + P.sy(y) + '" class="' + cls + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
+    P.set = function (inner) { $(id).innerHTML = inner; };
+    return P;
+  }
+  function legend(x, y, items) {
+    var s = '<rect class="lgbg" x="' + x + '" y="' + y + '" width="' + (items.length > 2 ? 170 : 150) + '" height="' + (items.length * 22 + 8) + '" rx="8"/>';
+    items.forEach(function (it, i) { s += '<line x1="' + (x + 10) + '" y1="' + (y + 16 + 22 * i) + '" x2="' + (x + 34) + '" y2="' + (y + 16 + 22 * i) + '" class="' + it[0] + '" stroke-width="4"/><text class="lg" x="' + (x + 42) + '" y="' + (y + 21 + 22 * i) + '" style="font-size:15px">' + it[1] + '</text>'; });
+    return s;
+  }
+  function onAll(ids, fn) { ids.forEach(function (id) { $(id).addEventListener("input", fn); $(id).addEventListener("change", fn); }); }
+
+  /* ---- 1: curvas ---- */
+  (function () {
+    var E = [], i; for (i = 1; i <= 40; i++) E.push(i);
+    var noise = rng(7), nz = E.map(function () { return (noise() - .5) * .03; });
+    var C = {
+      A: [E.map(function (e) { return .82 + .3 * Math.exp(-e / 4); }), E.map(function (e, k) { return .87 + .3 * Math.exp(-e / 4) + nz[k]; })],
+      B: [E.map(function (e) { return .04 + .95 * Math.exp(-e / 7); }), E.map(function (e, k) { return .36 + .7 * Math.exp(-e / 5) + .012 * Math.max(0, e - 11) + nz[k]; })],
+      C: [E.map(function (e) { return .2 + .85 * Math.exp(-e / 6); }), E.map(function (e, k) { return .25 + .85 * Math.exp(-e / 6) + nz[k]; })]
+    };
+    var P = Plot("q1Svg", 520, 300, 48, 14, 12, 36, [0, 40], [0, 1.25], [0, 10, 20, 30, 40], [0, .25, .5, .75, 1, 1.25]);
+    var cur = "A";
+    function draw() {
+      P.set(P.base("época", "pérdida") + P.line(E, C[cur][0], "s-indigo", 3.5) + P.line(E, C[cur][1], "s-coral", 3.5) +
+        legend(350, 20, [["s-indigo", "Entrenamiento"], ["s-coral", "Validación"]]));
+    }
+    [].forEach.call($("q1Btns").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () { cur = b.getAttribute("data-k"); [].forEach.call($("q1Btns").children, function (c) { c.classList.toggle("on", c === b); }); draw(); });
+    });
+    ["q1sA", "q1sB", "q1sC"].forEach(function (id) {
+      $(id).addEventListener("change", function () { var s = $(id); s.classList.toggle("ok", s.value === s.getAttribute("data-ok")); s.classList.toggle("bad", s.value !== "" && s.value !== s.getAttribute("data-ok")); });
+    });
+    draw();
+  })();
+
+  /* ---- 2: gradiente por capa ---- */
+  (function () {
+    function draw() {
+      var L = +$("q2L").value, f = +$("q2F").value, i, g = [];
+      for (i = 1; i <= L; i++) g.push(Math.pow(f, L - i));
+      var lg = g.map(function (v) { return Math.log10(v); });
+      var lo = Math.min(-1, Math.floor(Math.min.apply(null, lg))), hi = Math.max(1, Math.ceil(Math.max.apply(null, lg)));
+      var step = Math.max(1, Math.ceil((hi - lo) / 6)), yt = [], ytl = [];
+      for (i = lo; i <= hi; i += step) { yt.push(i); ytl.push("10" + sup(i)); }
+      var xt = L <= 10 ? [1, L] : [1, Math.round(L / 2), L];
+      var P = Plot("q2Svg", 520, 250, 58, 14, 12, 36, [0.4, L + 0.6], [lo, hi], xt, yt, ytl);
+      var s = P.base("capa", ""), bw = Math.max(2, (520 - 72) / L * .7);
+      lg.forEach(function (v, k) {
+        var x = P.sx(k + 1), y0 = P.sy(0), y1 = P.sy(v), bad = Math.abs(v) > 1;
+        s += '<rect x="' + (x - bw / 2) + '" y="' + Math.min(y0, y1) + '" width="' + bw + '" height="' + Math.max(1.5, Math.abs(y1 - y0)) + '" rx="2" class="' + (bad ? "f-coral" : "f-teal") + '"/>';
+      });
+      s += P.hline(0, "s-muted", "5 4");
+      P.set(s);
+      $("q2G").textContent = sci(g[0]);
+    }
+    onAll(["q2L", "q2F"], draw); draw();
+  })();
+
+  /* ---- 3: activación e inicialización ---- */
+  (function () {
+    var N = 100, S = 200, LAY = 10;
+    function act(a, z) { return a === "sig" ? 1 / (1 + Math.exp(-z)) : a === "tanh" ? Math.tanh(z) : Math.max(0, z); }
+    function draw() {
+      var a = $("q3A").value, ini = $("q3I").value, r = rng(11), i, j, k, l;
+      var sd = ini === "n1" ? 1 : ini === "glorot" ? Math.sqrt(2 / (N + N)) : Math.sqrt(2 / N);
+      var X = []; for (i = 0; i < S; i++) { X.push([]); for (j = 0; j < N; j++) X[i].push(gauss(r)); }
+      var stds = [], sat = 0;
+      for (l = 0; l < LAY; l++) {
+        var W = []; for (j = 0; j < N; j++) { W.push([]); for (k = 0; k < N; k++) W[j].push(gauss(r) * sd); }
+        var Z = [], s1 = 0, s2 = 0, ns = 0, Y = [];
+        for (i = 0; i < S; i++) {
+          var row = [];
+          for (j = 0; j < N; j++) { var z = 0, w = W[j], x = X[i]; for (k = 0; k < N; k++) z += w[k] * x[k]; s1 += z; s2 += z * z; row.push(act(a, z)); if (Math.abs(z) > (a === "sig" ? 4 : 2.5)) ns++; }
+          Y.push(row);
+        }
+        var m = s1 / (S * N); stds.push(Math.sqrt(Math.max(1e-300, s2 / (S * N) - m * m)));
+        if (l === LAY - 1) sat = ns / (S * N);
+        X = Y;
+      }
+      var lg = stds.map(function (v) { return Math.max(-8, Math.min(12, Math.log10(v))); });
+      var lo = Math.min(-2, Math.floor(Math.min.apply(null, lg))), hi = Math.max(2, Math.ceil(Math.max.apply(null, lg)));
+      var step = Math.max(1, Math.ceil((hi - lo) / 6)), yt = [], ytl = [];
+      for (i = lo; i <= hi; i += step) { yt.push(i); ytl.push("10" + sup(i)); }
+      var P = Plot("q3Svg", 520, 240, 58, 14, 12, 36, [0.4, 10.6], [lo, hi], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yt, ytl);
+      var s = P.base("capa", "desviación de z"), bw = 30;
+      lg.forEach(function (v, kk) {
+        var x = P.sx(kk + 1), y0 = P.sy(0), y1 = P.sy(v), ok = Math.abs(v) < 1 && (a === "relu" || stds[kk] < 3);
+        s += '<rect x="' + (x - bw / 2) + '" y="' + Math.min(y0, y1) + '" width="' + bw + '" height="' + Math.max(1.5, Math.abs(y1 - y0)) + '" rx="3" class="' + (ok ? "f-teal" : "f-coral") + '"/>';
+      });
+      s += P.hline(0, "s-muted", "5 4");
+      P.set(s);
+      $("q3S").textContent = sci(stds[LAY - 1]);
+      $("q3Sat").textContent = a === "relu" ? "no se satura" : Math.round(sat * 100) + " %";
+    }
+    onAll(["q3A", "q3I"], draw); draw();
+  })();
+
+  /* ---- 4: Batch Normalization ---- */
+  (function () {
+    var seed = 3, base = [];
+    function newBatch() { var r = rng(seed++); base = []; for (var i = 0; i < 8; i++) base.push(gauss(r) * 1.6); }
+    function stats(v) { var m = v.reduce(function (a, b) { return a + b; }, 0) / v.length, s = Math.sqrt(v.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / v.length); return [m, s]; }
+    function draw() {
+      var sh = +$("q4Sh").value, g = +$("q4G").value, be = +$("q4Be").value;
+      var z = base.map(function (v) { return v + sh; }), st = stats(z);
+      var y = z.map(function (v) { return g * (v - st[0]) / Math.sqrt(st[1] * st[1] + 1e-5) + be; }), sy = stats(y);
+      var P = Plot("q4Svg", 520, 220, 20, 20, 10, 30, [-12, 12], [0, 2], [-12, -8, -4, 0, 4, 8, 12], []);
+      var s = P.base("", "");
+      s += '<line class="gr" x1="20" y1="' + P.sy(1.5) + '" x2="500" y2="' + P.sy(1.5) + '"/><line class="gr" x1="20" y1="' + P.sy(.5) + '" x2="500" y2="' + P.sy(.5) + '"/>';
+      s += '<text class="tk" x="24" y="' + (P.sy(1.5) - 22) + '">antes: z</text><text class="tk" x="24" y="' + (P.sy(.5) - 22) + '">después: γ ẑ + β</text>';
+      z.forEach(function (v) { s += '<circle class="f-indigo" cx="' + P.sx(v) + '" cy="' + P.sy(1.5) + '" r="8" opacity=".8"/>'; });
+      y.forEach(function (v) { s += '<circle class="f-teal" cx="' + P.sx(v) + '" cy="' + P.sy(.5) + '" r="8" opacity=".8"/>'; });
+      s += '<line x1="' + P.sx(st[0]) + '" y1="' + (P.sy(1.5) - 16) + '" x2="' + P.sx(st[0]) + '" y2="' + (P.sy(1.5) + 16) + '" class="s-amber" stroke-width="3"/>';
+      s += '<line x1="' + P.sx(sy[0]) + '" y1="' + (P.sy(.5) - 16) + '" x2="' + P.sx(sy[0]) + '" y2="' + (P.sy(.5) + 16) + '" class="s-amber" stroke-width="3"/>';
+      P.set(s);
+      $("q4B").textContent = f2(st[0]) + " · " + f2(st[1]);
+      $("q4A").textContent = f2(sy[0]) + " · " + f2(sy[1]);
+    }
+    $("q4New").addEventListener("click", function () { newBatch(); draw(); });
+    onAll(["q4Sh", "q4G", "q4Be"], draw); newBatch(); draw();
+  })();
+
+  /* ---- 5: recorte del gradiente ---- */
+  (function () {
+    function ang(a, b) { return Math.atan2(a[1], a[0]); }
+    function deg(a, b) { var d = Math.abs(ang(a) - ang(b)) * 180 / Math.PI; if (d > 180) d = 360 - d; return Math.round(d) + "°"; }
+    function draw() {
+      var g = [+$("q5G1").value || 0, +$("q5G2").value || 0], u = +$("q5U").value;
+      var n = Math.hypot(g[0], g[1]);
+      var gv = g.map(function (v) { return Math.max(-u, Math.min(u, v)); });
+      var gn = n > u ? g.map(function (v) { return v * u / n; }) : g.slice();
+      var R = Math.max(Math.abs(g[0]), Math.abs(g[1]), u) * 1.15, H = 250, W = 520, cx = W / 2, cy = H / 2, sc = (H / 2 - 14) / R;
+      function X(v) { return cx + v * sc; } function Y(v) { return cy - v * sc; }
+      function arrow(v, cls, w) {
+        var x2 = X(v[0]), y2 = Y(v[1]), a = Math.atan2(y2 - cy, x2 - cx), L = Math.hypot(x2 - cx, y2 - cy), h = Math.min(12, L * .45);
+        if (L < 1) return "";
+        return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2 + '" y2="' + y2 + '" class="' + cls + '" stroke-width="' + w + '" stroke-linecap="round"/>' +
+          '<path d="M' + x2 + ' ' + y2 + 'L' + (x2 - h * Math.cos(a - .45)) + ' ' + (y2 - h * Math.sin(a - .45)) + 'L' + (x2 - h * Math.cos(a + .45)) + ' ' + (y2 - h * Math.sin(a + .45)) + 'Z" class="' + cls.replace("s-", "f-") + '"/>';
+      }
+      var s = '<line class="gr" x1="0" y1="' + cy + '" x2="' + W + '" y2="' + cy + '"/><line class="gr" x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + H + '"/>';
+      s += '<rect x="' + X(-u) + '" y="' + Y(u) + '" width="' + 2 * u * sc + '" height="' + 2 * u * sc + '" fill="none" class="s-amber" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + u * sc + '" fill="none" class="s-teal" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      s += arrow(g, "s-muted", 3) + arrow(gv, "s-amber", 4) + arrow(gn, "s-teal", 4);
+      s += '<text class="tk" x="' + (W - 6) + '" y="' + (cy - 6) + '" text-anchor="end">g₁</text><text class="tk" x="' + (cx + 6) + '" y="16">g₂</text>';
+      $("q5Svg").innerHTML = s;
+      $("q5N").textContent = f2(n);
+      $("q5V").textContent = n === 0 ? "–" : deg(g, gv);
+      $("q5Nn").textContent = n === 0 ? "–" : deg(g, gn);
+    }
+    onAll(["q5G1", "q5G2", "q5U"], draw); draw();
+  })();
+
+  /* ---- 6: optimizadores ---- */
+  (function () {
+    var STEPS = 100;
+    function run(o, eta) {
+      var x = -9, y = 2, vx = 0, vy = 0, mx = 0, my = 0, sx = 0, sy = 0, pts = [[x, y]], hit = null, t;
+      for (t = 1; t <= STEPS; t++) {
+        var gx = x, gy = 20 * y;
+        if (o === "gd") { x -= eta * gx; y -= eta * gy; }
+        else if (o === "mom") { vx = .9 * vx + gx; vy = .9 * vy + gy; x -= eta * vx; y -= eta * vy; }
+        else {
+          mx = .9 * mx + .1 * gx; my = .9 * my + .1 * gy; sx = .999 * sx + .001 * gx * gx; sy = .999 * sy + .001 * gy * gy;
+          x -= eta * (mx / (1 - Math.pow(.9, t))) / (Math.sqrt(sx / (1 - Math.pow(.999, t))) + 1e-8);
+          y -= eta * (my / (1 - Math.pow(.9, t))) / (Math.sqrt(sy / (1 - Math.pow(.999, t))) + 1e-8);
+        }
+        pts.push([x, y]);
+        var L = .5 * (x * x + 20 * y * y);
+        if (hit === null && L < .01) hit = t;
+        if (!isFinite(L) || L > 1e8) break;
+      }
+      return { pts: pts, hit: hit, L: .5 * (x * x + 20 * y * y) };
+    }
+    function draw() {
+      var o = $("q6O").value, eta = +$("q6E").value, r = run(o, eta);
+      var P = Plot("q6Svg", 520, 240, 34, 10, 8, 40, [-10, 10], [-3.2, 3.2], [-10, -5, 0, 5, 10], [-3, 0, 3]);
+      var s = P.base("w₁", "w₂"), c;
+      [0.5, 2, 8, 20, 45, 80].forEach(function (Lv) {
+        var a = Math.sqrt(2 * Lv), b = Math.sqrt(2 * Lv / 20);
+        s += '<ellipse cx="' + P.sx(0) + '" cy="' + P.sy(0) + '" rx="' + (P.sx(a) - P.sx(0)) + '" ry="' + (P.sy(0) - P.sy(b)) + '" fill="none" class="s-muted" stroke-width="1" opacity=".55" clip-path="url(#q6Svgc)"/>';
+      });
+      var xs = r.pts.map(function (p) { return p[0]; }), ys = r.pts.map(function (p) { return p[1]; });
+      s += P.line(xs, ys, "s-amber", 2.2);
+      r.pts.forEach(function (p, i) { if (i % 2 === 0 && Math.abs(p[0]) < 11 && Math.abs(p[1]) < 4) s += '<circle cx="' + P.sx(p[0]) + '" cy="' + P.sy(p[1]) + '" r="2.6" class="f-amber"/>'; });
+      s += '<circle cx="' + P.sx(-9) + '" cy="' + P.sy(2) + '" r="6" class="f-indigo"/><circle cx="' + P.sx(0) + '" cy="' + P.sy(0) + '" r="6" class="f-teal"/>';
+      P.set(s);
+      var div = !isFinite(r.L) || r.L > 1e6;
+      $("q6N").textContent = div ? "diverge" : r.hit === null ? "más de 100" : r.hit;
+      $("q6L").textContent = div ? "∞" : sci(r.L);
+    }
+    onAll(["q6O", "q6E"], draw); draw();
+  })();
+
+  /* ---- 7: learning rate schedulers ---- */
+  (function () {
+    var T = 40, E0 = .01;
+    function sched(k, pat) {
+      var eta = [], val = [], t;
+      if (k === "perf") {
+        var r = rng(5), l = 1.2, best = 1e9, bad = 0, e = E0;
+        for (t = 1; t <= T; t++) {
+          eta.push(e);
+          var target = .2 + 20 * e;
+          l = l + .35 * (target - l) + (r() - .5) * .03; val.push(l);
+          if (l < best * (1 - 1e-2)) { best = l; bad = 0; } else { bad++; if (bad > pat) { e *= .5; bad = 0; } }
+        }
+        return [eta, val];
+      }
+      for (t = 1; t <= T; t++) {
+        var x = t - 1;
+        eta.push(k === "const" ? E0 : k === "pow" ? E0 / (1 + x / 5) : k === "exp" ? E0 * Math.pow(.1, x / 20) :
+          k === "step" ? (x < 15 ? E0 : x < 30 ? E0 / 2 : E0 / 10) :
+          (x <= 18 ? E0 / 10 + (E0 - E0 / 10) * x / 18 : x <= 36 ? E0 - (E0 - E0 / 10) * (x - 18) / 18 : E0 / 10 - (E0 / 10 - E0 / 1000) * (x - 36) / 3));
+      }
+      return [eta, null];
+    }
+    function draw() {
+      var k = $("q7S").value, r = sched(k, +$("q7P").value), E = [], t;
+      for (t = 1; t <= T; t++) E.push(t);
+      var P = Plot("q7Svg", 520, 240, 62, 14, 12, 36, [0, 40], [0, .0105], [0, 10, 20, 30, 40], [0, .0025, .005, .0075, .01]);
+      var s = P.base("época", "");
+      if (r[1]) {
+        var Q = Plot("q7Svg", 520, 240, 62, 14, 12, 36, [0, 40], [0, 1.25], [], []);
+        s += Q.line(E, r[1], "s-coral", 2.5);
+        for (t = 1; t < T; t++) if (r[0][t] < r[0][t - 1]) s += P.vline(t + 1, "s-muted", "4 4");
+      }
+      s += P.line(E, r[0], "s-amber", 4);
+      P.set(s);
+      $("q7A").textContent = sci(r[0][0]); $("q7B").textContent = sci(r[0][T - 1]);
+      $("q7P").disabled = k !== "perf";
+    }
+    onAll(["q7S", "q7P"], draw); draw();
+  })();
+
+  /* ---- 8: dropout ---- */
+  (function () {
+    var seed = 21, mask = [];
+    function newMask() { var r = rng(seed++), p = +$("q8P").value; mask = []; for (var i = 0; i < 12; i++) mask.push(r() >= p); if (!mask.some(Boolean)) mask[0] = true; }
+    function draw() {
+      var ev = $("q8Mo").value === "eval", L = [4, 6, 6, 1], xs = [70, 200, 330, 450], W = 520, H = 240, pos = [], i, j, k = 0;
+      L.forEach(function (n, l) { pos.push([]); for (i = 0; i < n; i++) pos[l].push([xs[l], H / 2 + (i - (n - 1) / 2) * 34]); });
+      function on(l, i) { if (l === 0 || l === 3 || ev) return true; return mask[(l - 1) * 6 + i]; }
+      var s = "";
+      for (var l = 0; l < 3; l++) for (i = 0; i < L[l]; i++) for (j = 0; j < L[l + 1]; j++) {
+        var a = on(l, i) && on(l + 1, j);
+        s += '<line x1="' + pos[l][i][0] + '" y1="' + pos[l][i][1] + '" x2="' + pos[l + 1][j][0] + '" y2="' + pos[l + 1][j][1] + '" class="' + (a ? "s-indigo" : "s-muted") + '" stroke-width="' + (a ? 1.4 : .6) + '" opacity="' + (a ? .55 : .18) + '"/>';
+      }
+      var act = 0;
+      for (l = 0; l < 4; l++) for (i = 0; i < L[l]; i++) {
+        var o = on(l, i); if ((l === 1 || l === 2) && o) act++;
+        s += '<circle cx="' + pos[l][i][0] + '" cy="' + pos[l][i][1] + '" r="12" class="' + (o ? (l === 0 ? "f-teal" : l === 3 ? "f-amber" : "f-indigo") : "") + '" ' + (o ? "" : 'fill="var(--paper-2)" stroke="var(--axis)" stroke-dasharray="3 2"') + '/>';
+      }
+      ["entradas", "oculta 1", "oculta 2", "salida"].forEach(function (t, l) { s += '<text class="tk" x="' + xs[l] + '" y="' + (H - 4) + '" text-anchor="middle">' + t + '</text>'; });
+      $("q8Svg").innerHTML = s;
+      $("q8N").textContent = act + " de 12";
+      $("q8M").textContent = ev ? "net.eval()" : "net.train()";
+      $("q8New").disabled = ev;
+    }
+    $("q8New").addEventListener("click", function () { newMask(); draw(); });
+    $("q8P").addEventListener("change", function () { newMask(); draw(); });
+    $("q8Mo").addEventListener("change", draw);
+    newMask(); draw();
+  })();
+
+  /* ---- 9: parada temprana ---- */
+  (function () {
+    var E = [], T = 40, t, r = rng(9), tr = [], va = [];
+    for (t = 1; t <= T; t++) {
+      E.push(t); tr.push(.08 + .9 * Math.exp(-t / 7));
+      va.push(.33 + .7 * Math.exp(-t / 5) + .0009 * Math.pow(Math.max(0, t - 13), 2) + (r() - .5) * .06);
+    }
+    function draw() {
+      var pat = +$("q9P").value, best = 1e9, bi = 0, stop = T;
+      for (t = 0; t < T; t++) { if (va[t] < best) { best = va[t]; bi = t; } else if (t - bi >= pat) { stop = t + 1; break; } }
+      var P = Plot("q9Svg", 520, 250, 48, 14, 12, 36, [0, 40], [0, 1.1], [0, 10, 20, 30, 40], [0, .25, .5, .75, 1]);
+      var s = P.base("época", "pérdida");
+      s += P.line(E.slice(stop), tr.slice(stop), "s-indigo", 2, "3 5") + P.line(E.slice(stop), va.slice(stop), "s-coral", 2, "3 5");
+      s += P.line(E.slice(0, stop), tr.slice(0, stop), "s-indigo", 3.5) + P.line(E.slice(0, stop), va.slice(0, stop), "s-coral", 3.5);
+      s += P.vline(stop, "s-muted", "6 4");
+      s += '<circle cx="' + P.sx(bi + 1) + '" cy="' + P.sy(va[bi]) + '" r="8" class="f-teal"/>';
+      s += legend(340, 20, [["s-indigo", "Entrenamiento"], ["s-coral", "Validación"]]);
+      P.set(s);
+      $("q9S").textContent = stop; $("q9B").textContent = bi + 1;
+    }
+    onAll(["q9P"], draw); draw();
+  })();
+})();
+</script>
+</body>
+</html>
