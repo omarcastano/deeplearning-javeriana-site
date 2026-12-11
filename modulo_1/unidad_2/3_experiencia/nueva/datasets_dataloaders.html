@@ -335,7 +335,7 @@
 
 <section class="slide" data-title="Dónde estaban las muestras">
   <div class="hd"><p class="eyebrow">Etapa 1 · Lo que ya sabemos</p><h2>¿Dónde estaban guardadas las muestras?</h2>
-    <p class="lead" style="font-size:20px">En los notebooks de la Unidad 1 ya usamos un <b>DataLoader</b>, pero de una forma particular: antes de entrenar, <b>todas</b> las muestras se cargaban en un tensor, en la memoria. El DataLoader solo iba sacando de ahí los batches.</p></div>
+    <p class="lead" style="font-size:20px">En la Acción de la Unidad 1 (MNIST) ya usamos un <b>DataLoader</b>, con <code>batch_size</code> y <code>shuffle</code>, pero de una forma particular: antes de entrenar, <b>todas</b> las muestras se cargaban en un tensor, en la memoria. El DataLoader solo iba sacando de ahí los batches.</p></div>
   <div class="bd">
     <div class="chartbox" style="padding:10px 16px">
       <svg class="chart" id="ddU1" viewBox="0 0 1080 150" role="img" aria-label="En la Unidad 1 todas las muestras se cargaban en memoria y el DataLoader sacaba de ahí los batches"></svg>
@@ -494,7 +494,7 @@
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.86fr 1.14fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:8px;justify-content:flex-start">
-        <p class="lead" style="font-size:18px;line-height:1.4">El <b>DataLoader</b> recibe un Dataset y lo recorre. En cada época repite estos pasos:</p>
+        <p class="lead" style="font-size:18px;line-height:1.4">Lo nuevo del <b>DataLoader</b> es <b>de dónde</b> saca las muestras: se las pide al Dataset. En cada época:</p>
         <div class="defs3" style="font-size:16px">
           <div><b>1. Mezcla</b> el orden de las \(N\) muestras, si se pide <code>shuffle=True</code>.</div>
           <div><b>2. Pide</b> al Dataset las \(m\) muestras siguientes, una por una (<code>ds[i]</code>).</div>
@@ -599,8 +599,6 @@
         <details><summary>Ver respuesta</summary><p>Casi nada: en memoria solo están el índice (que crece un poco) y un batch de \(m\) muestras. Lo que crece es el espacio en el disco y el número de steps por época.</p></details></li>
       <li style="font-size:19px;padding-top:9px;padding-bottom:9px">¿Qué método del Dataset se ejecuta al escribir <code>train_ds[7]</code>, y qué archivos abre?
         <details><summary>Ver respuesta</summary><p><code>__getitem__(7)</code>. Busca la fila 7 del índice y abre <b>solo</b> ese archivo; devuelve \((x_7, y_7)\).</p></details></li>
-      <li style="font-size:19px;padding-top:9px;padding-bottom:9px">Con \(N = 1000\) muestras y \(m = 32\), ¿cuántos steps tiene una época y cuántas muestras tiene el último batch?
-        <details><summary>Ver respuesta</summary><p>\(\lceil 1000/32 \rceil = 32\) steps. Los primeros 31 batches suman 992 muestras, así que el último tiene 8.</p></details></li>
       <li style="font-size:19px;padding-top:9px;padding-bottom:9px">¿Qué hace el Dataset y qué hace el DataLoader?
         <details><summary>Ver respuesta</summary><p>El Dataset sabe cuántas muestras hay y cómo leer <b>una</b> desde el disco. El DataLoader mezcla el orden, le pide \(m\) muestras y las junta en un <b>batch</b>.</p></details></li>
       <li style="font-size:19px;padding-top:9px;padding-bottom:9px">Si leer un batch tarda mucho menos que entrenar con él, ¿sirve subir <code>num_workers</code>?
