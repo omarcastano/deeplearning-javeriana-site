@@ -438,7 +438,7 @@
 
 <!-- 5 -->
 <section class="slide" data-title="Pregunta 5">
-  <div class="hd"><p class="eyebrow">Pregunta 5 de 9 · Recorte del gradiente</p><h2>Recortar por valor o por norma</h2></div>
+  <div class="hd"><p class="eyebrow">Pregunta 5 de 9 · Gradient clipping</p><h2>Clipping por valor o por norma</h2></div>
   <div class="bd noclick">
     <div class="row2 grow" style="grid-template-columns:.95fr 1.05fr;align-items:stretch;gap:22px">
       <div class="col" style="gap:10px;justify-content:flex-start">
@@ -450,8 +450,8 @@
         </div>
       </div>
       <div class="col" style="gap:10px">
-        <div class="chartbox" style="padding:10px 14px"><div class="cap">Gris: gradiente original. Ámbar: recortado por valor. Verde: recortado por norma. El cuadro y el círculo marcan el umbral \(u\).</div>
-          <svg class="chart" id="q5Svg" viewBox="0 0 520 250" role="img" aria-label="Gradiente original y recortado"></svg></div>
+        <div class="chartbox" style="padding:10px 14px"><div class="cap">Gris: gradiente original. Ámbar: clipping por valor. Verde: clipping por norma. El cuadro y el círculo marcan el umbral \(u\).</div>
+          <svg class="chart" id="q5Svg" viewBox="0 0 520 250" role="img" aria-label="Gradiente original y con clipping"></svg></div>
         <div class="card" style="padding:8px 18px">
           <div class="pg-bar" style="box-shadow:none;border:none;padding:0;gap:12px">
             <div class="f"><span>\(g_1\)</span><input type="number" id="q5G1" value="3" step="0.5" min="-10" max="10" style="height:38px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);color:var(--fg);font:600 15px var(--text);padding:0 8px"></div>
@@ -805,7 +805,7 @@
     onAll(["q4Sh", "q4G", "q4Be"], draw); newBatch(); draw();
   })();
 
-  /* ---- 5: recorte del gradiente ---- */
+  /* ---- 5: gradient clipping ---- */
   (function () {
     function ang(a, b) { return Math.atan2(a[1], a[0]); }
     function deg(a, b) { var d = Math.abs(ang(a) - ang(b)) * 180 / Math.PI; if (d > 180) d = 360 - d; return Math.round(d) + "°"; }
@@ -998,11 +998,11 @@
       ["Al predecir una sola muestra, calcula la media y la desviación de esa muestra.", 0, "Con una muestra no hay batch (la desviación sería 0). Usa el promedio de medias y desviaciones que fue guardando durante el entrenamiento."],
       ["Resta la media del batch y divide por su desviación (por eso el corrimiento no afecta a la fila de abajo); luego \\(\\gamma\\) y \\(\\beta\\) dejan que la red escoja la escala y el centro. Por eso la capa lineal anterior no necesita sesgo.", 1, "Después de normalizar queda media cercana a 0 y desviación cercana a 1 (con \\(\\gamma=1\\), \\(\\beta=0\\)); el sesgo de la capa anterior se cancelaría al restar la media, y \\(\\beta\\) cumple ese papel."]
     ]},
-    5: { q: "En la actividad, con \\(g=(3,\\,1)\\) y umbral 1 compara los dos recortes (mira «Giro por valor» y «Giro por norma»); luego pon \\(g=(0.5,\\,0.3)\\). ¿Qué afirmación es correcta?", o: [
+    5: { q: "En la actividad, con \\(g=(3,\\,1)\\) y umbral 1 compara los dos tipos de clipping (mira «Giro por valor» y «Giro por norma»); luego pon \\(g=(0.5,\\,0.3)\\). ¿Qué afirmación es correcta?", o: [
       ["Por norma, cada componente se corta por separado y la dirección cambia; por valor se conserva.", 0, "Es al revés: por valor se corta cada componente y la dirección puede cambiar; por norma todo el vector se reduce igual."],
-      ["Recortar sirve cuando el gradiente se desvanece, para hacerlo más grande.", 0, "Recortar solo achica los gradientes que pasan el umbral; sirve contra los que explotan."],
-      ["Por valor se corta cada componente a \\([-u,\\,u]\\) y la dirección puede cambiar (aquí gira unos 27°); por norma se multiplica todo el vector por \\(u/\\lVert g\\rVert\\) y conserva la dirección (0°). Con \\(g=(0.5,\\,0.3)\\) no se recorta nada.", 1, "Conservar la dirección importa porque el step de los pesos sigue yendo hacia donde baja la loss, solo que más corto. Si la norma no pasa el umbral, no hay nada que recortar."],
-      ["Los dos recortes dan siempre el mismo vector.", 0, "Con \\(g=(3,\\,1)\\) dan vectores distintos: por valor queda (1, 1) y por norma queda en la dirección original."]
+      ["El clipping sirve cuando el gradiente se desvanece, para hacerlo más grande.", 0, "El clipping solo achica los gradientes que pasan el umbral; sirve contra los que explotan."],
+      ["Por valor se corta cada componente a \\([-u,\\,u]\\) y la dirección puede cambiar (aquí gira unos 27°); por norma se multiplica todo el vector por \\(u/\\lVert g\\rVert\\) y conserva la dirección (0°). Con \\(g=(0.5,\\,0.3)\\) el clipping no cambia nada.", 1, "Conservar la dirección importa porque el step de los pesos sigue yendo hacia donde baja la loss, solo que más corto. Si la norma no pasa el umbral, no hay nada que limitar."],
+      ["Los dos tipos de clipping dan siempre el mismo vector.", 0, "Con \\(g=(3,\\,1)\\) dan vectores distintos: por valor queda (1, 1) y por norma queda en la dirección original."]
     ]},
     6: { q: "En la actividad prueba descenso por gradiente con \\(\\eta\\) = 0.01 y 0.11, momentum con \\(\\eta\\) = 0.01, y Adam con 0.01 y 0.3. ¿Qué afirmación es correcta?", o: [
       ["Con descenso por gradiente, 0.01 no llega al mínimo en 100 pasos y 0.11 diverge; momentum con 0.01 sí llega (en unos 58 pasos) porque acumula los pasos: los que rebotan se cancelan y los que apuntan igual se suman. Adam ajusta el step de cada peso según su gradiente.", 1, "En un valle alargado, el gradiente es grande en la dirección empinada y pequeño en la larga: un \\(\\eta\\) alto rebota de lado a lado y uno bajo avanza muy lento. Adam necesita aquí un \\(\\eta\\) mayor (con 0.01 no llega en 100 pasos, con 0.3 sí)."],

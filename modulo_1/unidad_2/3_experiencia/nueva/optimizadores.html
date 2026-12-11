@@ -297,7 +297,7 @@
 
 <section class="slide" data-title="Ruta">
   <div class="hd"><p class="eyebrow">Ruta de la sesión</p><h2>Cinco etapas: del descenso por gradiente a Adam</h2>
-    <p class="lead" style="font-size:19px">En la Parte 2 vimos cómo hacer que el gradiente llegue con un buen tamaño a todas las capas: pesos iniciales, activación, Batch Normalization y recorte. Todo eso también acelera el entrenamiento. Falta otra pieza: el <b>optimizador</b>, el algoritmo que usa el gradiente para mover los pesos en cada step. Cada optimizador se compara con el descenso por gradiente: qué le falla, qué aporta y por qué llega antes. Cada etapa responde una pregunta.</p></div>
+    <p class="lead" style="font-size:19px">En la Parte 2 vimos cómo hacer que el gradiente llegue con un buen tamaño a todas las capas: pesos iniciales, activación, Batch Normalization y gradient clipping. Todo eso también acelera el entrenamiento. Falta otra pieza: el <b>optimizador</b>, el algoritmo que usa el gradiente para mover los pesos en cada step. Cada optimizador se compara con el descenso por gradiente: qué le falla, qué aporta y por qué llega antes. Cada etapa responde una pregunta.</p></div>
   <div class="bd">
     <div class="agenda" style="gap:8px 24px;grid-template-columns:1fr">
       <div class="ag" style="padding:8px 20px"><span class="n">1</span><div><b>El problema</b><span>¿Por qué el descenso por gradiente puede ser lento y no basta?</span></div></div>
