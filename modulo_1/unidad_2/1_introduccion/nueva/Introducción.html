@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducción · M1 U2</title>
+	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m1.css">
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><div class="presentacion_curso">
+<p class="titulo_contenido">Buenas prácticas para la <br>construcción de modelos de aprendizaje profundo</p>
+<div class="separa_titulo"></div>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Una de las características particulares de las redes neuronales es que su funcionamiento depende en gran medida del correcto ajuste de sus componentes; así, es necesario estudiar prácticas que permitan ajustar dichas componentes de forma adecuada. Al finalizar esta unidad estaremos en la capacidad de <strong>implementar metodologías que les permitan a las redes neuronales obtener resultados favorables de forma sistemática.</strong>"><span class="subtitulo_conte">Introducción</span>En la unidad anterior construimos una red neuronal y la entrenamos con descenso por gradiente. Pero que el entrenamiento termine no garantiza que la red funcione bien: lo que buscamos es que acierte con <strong>datos que nunca vio</strong>. En la práctica una red puede aprender muy poco (underfitting), memorizar los datos de entrenamiento en lugar de aprender el patrón (overfitting) o, si tiene muchas capas, dejar de aprender porque el gradiente explota o se desvanece. Además, entrenarla puede ser lento y los datos reales muchas veces no caben en la memoria. En esta unidad aprenderemos a reconocer cada problema en las curvas de loss y a corregirlo con las herramientas del libro guía: funciones de activación e inicialización de pesos, Batch Normalization, recorte del gradiente, optimizadores y learning rate schedulers, regularización, dropout y early stopping. Al finalizar estaremos en la capacidad de <strong>implementar metodologías que le permitan a una red profunda obtener resultados favorables de forma sistemática</strong>, usando PyTorch.</p>
+<p class="cuerpo_txt" data-cambio="nuevo"><span class="subtitulo_conte">¿Cómo está organizada la unidad?</span>Avanzaremos en cinco momentos:</p>
+<ul class="cuerpo_txt" data-cambio="nuevo">
+<li><strong>Contexto:</strong> qué puede salir mal al entrenar una red.
+<ul>
+<li>Lectura del libro guía (capítulo 11, <em>Training Deep Neural Networks</em>).</li>
+<li>Presentación sencilla con los cuatro problemas: underfitting, overfitting y gradientes que explotan o se desvanecen.</li>
+</ul></li>
+<li><strong>Experiencia:</strong> cómo reconocer cada problema y cómo enfrentarlo.
+<ul>
+<li>Underfitting y overfitting: curvas de loss de entrenamiento y validación, más datos, regularización, dropout y early stopping.</li>
+<li>Gradientes inestables: funciones de activación, inicialización de pesos, Batch Normalization y recorte del gradiente.</li>
+<li>Optimizadores más rápidos (momentum, Nesterov, AdaGrad, RMSProp y Adam) y learning rate schedulers.</li>
+<li>Datos desde disco: un Dataset propio para entrenar sin cargar todo en la memoria.</li>
+<li>Presentaciones interactivas y un notebook de PyTorch por tema.</li>
+</ul></li>
+<li><strong>Reflexión:</strong> preguntas interactivas, cada una con una actividad para explorar, para consolidar lo aprendido (sin nota).</li>
+<li><strong>Acción:</strong> notebook de PyTorch para detectar el bosón de Higgs a partir de choques de partículas.
+<ul>
+<li>Trabajamos con 11 millones de choques simulados, leídos desde el disco.</li>
+<li>Reunimos en una sola red todas las técnicas de la unidad, justificando cada decisión.</li>
+<li>Comparamos el accuracy de test con el de una regresión logística.</li>
+</ul></li>
+<li><strong>Evaluación:</strong> entrega del notebook de la Acción, ejecutado y con la justificación de cada decisión.
+<ul>
+<li>Comentamos las principales conclusiones en el debate «Consolidación del aprendizaje».</li>
+</ul></li>
+</ul>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Comprender los procesos que potencian el funcionamiento de las redes neuronales profundas a través del ajuste de sus componentes para obtener resultados favorables de forma sistemática."><span class="subtitulo_conte">Objetivo</span>Comprender los procesos que potencian el funcionamiento de las redes neuronales profundas (reconocer el underfitting, el overfitting y los gradientes inestables, y corregirlos) a través del ajuste de sus componentes para obtener resultados favorables de forma sistemática en PyTorch.</p>
+</div>
+<div class="contenedor_fecha">
+<div class="icono_fecha" style="text-align: center;"></div>
+<div class="f_inicio" style="text-align: center;">
+<p class="fechas_contenido"><span>Fecha de inicio</span><span>28 de abril</span></p>
+</div>
+<div class="f_fin">
+<p class="fechas_contenido" style="text-align: center;"><span>Fecha de finalización</span><span>11 de mayo</span></p>
+</div>
+</div><!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
+<style>
+body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}
+body.rev [data-cambio=nuevo]{--c:#1a9b6b} body.rev [data-cambio=modificado]{--c:#d98a00}
+body.rev .rev-b{position:absolute;top:-13px;right:-6px;z-index:5;font:700 11px/1 verdana,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--c);border:0;border-radius:10px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.rev .rev-b::after{content:" ▾"}
+body.rev .rev-p{display:none;position:absolute;top:10px;right:-6px;z-index:6;width:min(420px,90vw);max-height:260px;overflow:auto;background:#fffdf5;color:#222;border:2px solid var(--c);border-radius:8px;padding:10px 12px;font:13px/1.45 verdana,sans-serif;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+body.rev .rev-p b{display:block;margin-bottom:4px;color:var(--c)} body.rev .rev-p.on{display:block}
+#rev-t{display:none}
+body.rev-ok #rev-t{display:block;position:fixed;top:10px;left:10px;z-index:9;font:700 12px verdana,sans-serif;background:#2f2f2f;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+body:not(.rev) .rev-b,body:not(.rev) .rev-p{display:none!important}
+</style>
+<button id="rev-t" type="button">Ocultar marcas de cambios</button>
+<script>
+(function(){
+  if(!/[?&]revision=1/.test(location.search))return;
+  var b=document.body; b.classList.add("rev","rev-ok");
+  document.querySelectorAll("[data-cambio]").forEach(function(el){
+    var nuevo=el.getAttribute("data-cambio")==="nuevo", antes=el.getAttribute("data-antes");
+    var bt=document.createElement("button"); bt.type="button"; bt.className="rev-b";
+    bt.textContent=nuevo?"Nuevo":"Modificado";
+    var p=document.createElement("div"); p.className="rev-p";
+    p.innerHTML=nuevo?"<b>Nuevo</b>Este texto no estaba en la versión anterior."
+                     :"<b>Modificado. Antes decía:</b>"+(antes||"");
+    bt.onclick=function(e){e.preventDefault();e.stopPropagation();p.classList.toggle("on");};
+    el.appendChild(bt); el.appendChild(p);
+  });
+  var t=document.getElementById("rev-t");
+  t.onclick=function(){var on=b.classList.toggle("rev");t.textContent=on?"Ocultar marcas de cambios":"Mostrar marcas de cambios";};
+})();
+</script>
+</body></html>
