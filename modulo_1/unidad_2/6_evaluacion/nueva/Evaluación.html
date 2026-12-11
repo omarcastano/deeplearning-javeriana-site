@@ -33,7 +33,7 @@
 <ol class="items_curso" data-cambio="modificado" data-antes="1. Indicar los elementos que tuvimos en cuenta para verificar que el modelo inicial se encuentra en sobreajuste. 2. Modificar el modelo inicial con el fin de minimizar el impacto del sobreajuste y reportar los resultados obtenidos en términos de la función de pérdida. En particular debemos experimentar las siguientes variaciones: modelo inicial sin ninguna modificación; modelo inicial añadiendo regularización L2; modelo inicial añadiendo dropout; modelo que combine ambas estrategias de regularización.">
 <li><strong>Del archivo comprimido a un <code>memmap</code></strong> (Etapa 1.1):
 <ul>
-<li>Convertir los datos por partes, sin tenerlos completos en la memoria.</li>
+<li>Convertir los datos por partes, sin tenerlos completos en la memoria, a archivos <code>memmap</code>: arreglos de NumPy guardados en el disco, de los que solo se leen las filas que se piden.</li>
 <li>Mostrar el tamaño de los archivos y las formas de <code>X</code> y <code>y</code>.</li>
 </ul></li>
 <li><strong>División y normalización</strong> (Etapa 1.2):
