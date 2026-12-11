@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducción · M2 U1</title>
+	<link rel="stylesheet" href="../../../../archivos_web/css/estilos_contenidos_local_m2.css">
+</head><body style="font-family: verdana, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px;"><div class="presentacion_curso">
+<p class="titulo_contenido">Redes neuronales<br>convolucionales</p>
+<div class="separa_titulo"></div>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="En esta unidad comprenderemos los principales conceptos de las redes neuronales convolucionales y cómo este tipo de arquitecturas ha favorecido la evolución del área de visión por computador. Al finalizar esta unidad estaremos en la capacidad de elegir la arquitectura más adecuada para la solución de un problema específico de visión por computador."><span class="subtitulo_conte">Introducción</span>En el Módulo 1 trabajamos con imágenes, como los dígitos de MNIST y las prendas de Fashion-MNIST, pero una red totalmente conectada las recibe como una lista larga de píxeles: no sabe qué píxeles son vecinos y necesita muchísimos parámetros. Las <strong>redes neuronales convolucionales</strong> resuelven esto con capas que recorren la imagen con filtros pequeños (capas convolucionales) y la resumen (capas de pooling), así reutilizan los mismos pesos en toda la imagen y detectan patrones como bordes y formas. En esta unidad veremos cómo funcionan estas capas y cómo se entrena una red convolucional en PyTorch, conoceremos redes famosas como AlexNet, VGG, GoogLeNet y ResNet, y aprenderemos a reutilizarlas con <strong>transfer learning</strong> y a ampliar nuestros datos con <strong>data augmentation</strong> cuando tenemos pocos datos y poco cómputo. Al finalizar estaremos en la capacidad de <strong>elegir, construir y entrenar la red convolucional más adecuada para un problema de visión por computador</strong>, usando PyTorch.</p>
+<p class="cuerpo_txt" data-cambio="nuevo"><span class="subtitulo_conte">¿Cómo está organizada la unidad?</span>Avanzaremos en cinco momentos:</p>
+<ul class="cuerpo_txt" data-cambio="nuevo">
+<li><strong>Contexto:</strong> por qué se desarrollaron las redes convolucionales.
+<ul>
+<li>Video con las motivaciones para su desarrollo.</li>
+</ul></li>
+<li><strong>Experiencia:</strong> cómo funciona una red convolucional y cómo reutilizar una ya entrenada.
+<ul>
+<li>Capas convolucionales y capas de pooling, en una presentación interactiva y un notebook de PyTorch con gatos y perros.</li>
+<li>Arquitecturas conocidas (AlexNet, VGG, GoogLeNet y ResNet) y transfer learning.</li>
+<li>Data augmentation y transfer learning en notebooks de PyTorch.</li>
+<li>Hugging Face: dónde conseguir modelos pretrained y cómo usar uno (ResNet-50) con gatos y perros.</li>
+</ul></li>
+<li><strong>Reflexión:</strong> propuesta, en grupo, de cómo resolver el reconocimiento de captchas (una imagen con 5 caracteres).</li>
+<li><strong>Acción:</strong> notebook de PyTorch con el reconocimiento de captchas.
+<ul>
+<li>Completamos las celdas marcadas con <code>TODO</code> definiendo la red convolucional de la hipótesis.</li>
+<li>La entrenamos y analizamos sus resultados.</li>
+</ul></li>
+<li><strong>Evaluación:</strong> entrega del notebook de la Acción y participación en el debate «Consolidación del aprendizaje».</li>
+</ul>
+<p class="cuerpo_txt" data-cambio="modificado" data-antes="Implementar arquitecturas de aprendizaje profundo a través del estudio de las redes convolucionales, con sus principales variaciones, para la solución de problemas de visión por computador."><span class="subtitulo_conte">Objetivo</span>Implementar arquitecturas de aprendizaje profundo a través del estudio de las redes convolucionales, con sus principales variaciones (transfer learning y data augmentation), para la solución de problemas de visión por computador en PyTorch.</p>
+</div>
+<div class="contenedor_fecha">
+<div class="icono_fecha" style="text-align: center;"></div>
+<div class="f_inicio" style="text-align: center;">
+<p class="fechas_contenido"><span>Fecha de inicio</span><span>12 de mayo</span></p>
+</div>
+<div class="f_fin">
+<p class="fechas_contenido" style="text-align: center;"><span>Fecha de finalización</span><span>1 de junio</span></p>
+</div>
+</div><!-- Modo revisión: solo se activa con ?revision=1 (lo agrega index.html al abrir la versión nueva). Marca lo que cambió frente a la versión anterior. -->
+<style>
+body.rev [data-cambio]{position:relative;outline:2px dashed var(--c,#2f6fdb);outline-offset:6px;border-radius:4px}
+body.rev [data-cambio=nuevo]{--c:#1a9b6b} body.rev [data-cambio=modificado]{--c:#d98a00}
+body.rev .rev-b{position:absolute;top:-13px;right:-6px;z-index:5;font:700 11px/1 verdana,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--c);border:0;border-radius:10px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.rev .rev-b::after{content:" ▾"}
+body.rev .rev-p{display:none;position:absolute;top:10px;right:-6px;z-index:6;width:min(420px,90vw);max-height:260px;overflow:auto;background:#fffdf5;color:#222;border:2px solid var(--c);border-radius:8px;padding:10px 12px;font:13px/1.45 verdana,sans-serif;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+body.rev .rev-p b{display:block;margin-bottom:4px;color:var(--c)} body.rev .rev-p.on{display:block}
+#rev-t{display:none}
+body.rev-ok #rev-t{display:block;position:fixed;top:10px;left:10px;z-index:9;font:700 12px verdana,sans-serif;background:#2f2f2f;color:#fff;border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+body:not(.rev) .rev-b,body:not(.rev) .rev-p{display:none!important}
+</style>
+<button id="rev-t" type="button">Ocultar marcas de cambios</button>
+<script>
+(function(){
+  if(!/[?&]revision=1/.test(location.search))return;
+  var b=document.body; b.classList.add("rev","rev-ok");
+  document.querySelectorAll("[data-cambio]").forEach(function(el){
+    var nuevo=el.getAttribute("data-cambio")==="nuevo", antes=el.getAttribute("data-antes");
+    var bt=document.createElement("button"); bt.type="button"; bt.className="rev-b";
+    bt.textContent=nuevo?"Nuevo":"Modificado";
+    var p=document.createElement("div"); p.className="rev-p";
+    p.innerHTML=nuevo?"<b>Nuevo</b>Este texto no estaba en la versión anterior."
+                     :"<b>Modificado. Antes decía:</b>"+(antes||"");
+    bt.onclick=function(e){e.preventDefault();e.stopPropagation();p.classList.toggle("on");};
+    el.appendChild(bt); el.appendChild(p);
+  });
+  var t=document.getElementById("rev-t");
+  t.onclick=function(){var on=b.classList.toggle("rev");t.textContent=on?"Ocultar marcas de cambios":"Mostrar marcas de cambios";};
+})();
+</script>
+</body></html>
