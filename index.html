@@ -135,7 +135,7 @@
     </details>
   </div>
   <!-- CAMBIOS-GENERALES:INICIO -->
-  <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch, y un glosario único</span></summary>
+  <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch, un glosario único y notebooks con formato común</span></summary>
     <div class="mod-body">
 <div class="bloque">
   <h3>1. Cambiar de TensorFlow (y Keras) a PyTorch</h3>
@@ -206,6 +206,21 @@
     <li><strong>Encabezados</strong> de las presentaciones con el mismo formato: «Módulo N · Unidad M · nombre de la unidad · sección». Antes, las de M2 U1 decían «Unidad 1 · Componentes fundamentales» (el nombre de M1 U1) y la de preguntas de M1 U1 decía «Experiencia 3», aunque está en la Reflexión.</li>
   </ul>
   <p class="nota">Los valores de <code>data-antes</code> (lo que decía la versión anterior) y las carpetas <code>anterior/</code> no se tocaron. <code>scripts/verificar_terminologia.py</code> avisa en cada commit si reaparece un término viejo.</p>
+</div>
+<div class="bloque">
+  <h3>3. Notebooks con un formato común</h3>
+  <p class="resumen">Los notebooks de la versión nueva son de dos tipos y cada tipo abre y cierra siempre igual, para que el estudiante sepa desde el inicio qué hará y qué se espera de él.</p>
+  <h4>Notebooks de aprendizaje (Experiencia, y la guía de la Acción de M1 U1)</h4>
+  <ul class="razones">
+    <li><strong>Al inicio:</strong> una tabla «Etapas y qué vas a aprender» con cada etapa, qué se hace en ella y qué se aprende, y el aviso de que el notebook no se entrega ni se califica.</li>
+    <li><strong>Al final:</strong> siempre un <strong>Resumen</strong> de lo aprendido (antes algunos no lo tenían: el repaso de regresión lineal sí; el de la CNN básica, los de RNN, LSTM y GRU y el de arquitecturas, no) y, si hay ejercicios, una sección «Ejercicios (opcionales)» con la nota de que no se entregan ni se califican.</li>
+    <li>Las etapas de los notebooks de configuración de redes profundas y de optimizadores, que estaban numeradas como secciones, se llaman ahora «Etapa N», como en los demás.</li>
+  </ul>
+  <h4>Notebooks evaluativos y actividades (Acción y Evaluación)</h4>
+  <ul class="razones">
+    <li><strong>Al inicio:</strong> «Qué deben resolver, qué deben hacer y qué se revisa»: tabla con los puntos a resolver (y en qué etapa), lo que hay que hacer y los criterios con que se revisa. La Evaluación de M1 U1 se entrega y se evalúa; las actividades de la Acción (Higgs, captchas y bicicletas) son de práctica y no se califican.</li>
+    <li><strong>Al final:</strong> sin resumen y sin ejercicios adicionales: termina en lo último que pide el enunciado.</li>
+  </ul>
 </div>
     </div>
   </details>
