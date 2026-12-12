@@ -137,7 +137,7 @@
     </details>
   </div>
   <!-- CAMBIOS-GENERALES:INICIO -->
-  <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch, un glosario único y notebooks con formato común</span></summary>
+  <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch, glosario único, notebooks con formato común, libro guía, presentaciones interactivas y un mismo esquema de Reflexión, Acción y Evaluación</span></summary>
     <div class="mod-body">
 <div class="bloque">
   <h3>1. Cambiar de TensorFlow (y Keras) a PyTorch</h3>
@@ -148,7 +148,7 @@
     <li><strong>La investigación ya usa PyTorch.</strong> En 2026, cerca del 85 % de los artículos usan PyTorch y cerca del 15 %, TensorFlow.</li>
     <li><strong>La comunidad y la industria lo adoptaron.</strong> PyTorch tiene más descargas y más modelos publicados (ver tabla).</li>
     <li><strong>TensorFlow pierde soporte.</strong> Hugging Face quitó TensorFlow de su librería en la versión 5.0 (enero de 2026). Google enfoca TensorFlow en seguridad y errores, y pone su trabajo de IA generativa en JAX y PyTorch.</li>
-    <li><strong>Empresas grandes trabajan con PyTorch.</strong> OpenAI, Meta, Anthropic, Tesla y Hugging Face trabajan exclusivamente con PyTorch.</li>
+    <li><strong>Empresas grandes trabajan con PyTorch.</strong> OpenAI, Meta, Tesla y Hugging Face usan PyTorch como base de buena parte de su trabajo.</li>
   </ul>
 
   <h4>Artículos de investigación (2018 a 2026)</h4>
@@ -201,28 +201,63 @@
 
   <h4>Qué se unificó</h4>
   <ul class="razones">
-    <li><strong>Términos en inglés</strong> donde la traducción sonaba rara: backpropagation, forward pass, backward pass, step, learning rate, loss, accuracy, test, dataset, overfitting y underfitting, early stopping, data augmentation, transfer learning, pretrained, fine-tuning, padding, feature map, flatten, gate (forget, input, output, update y reset gate) y time step. Antes se mezclaban con «pérdida», «exactitud», «prueba», «base de datos», «sobreajuste», «compuerta», «aplanar», «tasa de aprendizaje», etc.</li>
+    <li><strong>Términos en inglés</strong> donde la traducción sonaba rara: backpropagation, forward pass, backward pass, step, learning rate, loss, accuracy, test, dataset, overfitting y underfitting, early stopping, data augmentation, transfer learning, pretrained, fine-tuning, padding, feature map, flatten, gate (forget, input, output, update y reset gate), time step, batch y minibatch, learning rate scheduler, gradient clipping, dropout, batch normalization, stride, pooling y kernel. Antes se mezclaban con «pérdida», «exactitud», «prueba», «base de datos», «sobreajuste», «compuerta», «aplanar», «tasa de aprendizaje», «lote», «minilote», «parada temprana», «recorte del gradiente», etc.</li>
     <li><strong>Términos en español</strong>: época, descenso por gradiente, muestra (en vez de «ejemplo» o «instancia»), neurona (en vez de «unidad»), peso, parámetro y sesgo. SGD es el descenso por gradiente con minibatches; con un dato a la vez, «SGD puro».</li>
-    <li><strong>Notación</strong>: sesgo w<sub>0</sub> (el repaso de regresión lineal usaba b), pesos w (transfer learning usaba θ), gradiente ∇<sub>w</sub>L, capa con [l] (las RNN usaban (ℓ)), horizonte T<sub>y</sub> (antes H, que es el alto de la imagen), y n<sub>capas</sub>, n, n<sub>clases</sub> para contar capas, neuronas y clases (la presentación de CNN usaba L, M y S).</li>
-    <li><strong>Trato</strong>: nosotros al explicar, tú en las instrucciones individuales y ustedes en las tareas de grupo; se quitó el «usted» de la Evaluación de M1 U1, y el notebook del captcha (tarea de grupo) pasó de tú a ustedes.</li>
+    <li><strong>Notación</strong>: sesgo w<sub>0</sub> (el repaso de regresión lineal usaba b), pesos w (transfer learning usaba θ), gradiente ∇<sub>w</sub>L, capa con [l] (las RNN usaban (ℓ)), horizonte T<sub>y</sub> (antes H, que es el alto de la imagen), y n<sub>capas</sub>, n, n<sub>clases</sub> para contar capas, neuronas y clases (la presentación de CNN usaba L, M y S). También quedaron fijos η para el learning rate, N para las muestras, m para el tamaño del minibatch, d para las variables de entrada, H, W y C para el alto, el ancho y los canales de una imagen (salida o<sub>h</sub>, o<sub>w</sub>) y K, f, s y p para los filtros, su tamaño, el stride y el padding.</li>
+    <li><strong>Trato</strong>: nosotros al explicar, tú en las instrucciones individuales y ustedes en las tareas de grupo; se quitó el «usted» de la Evaluación de M1 U1 (individual, en tú) y los notebooks de las Evaluaciones en grupo (M1 U2, M2 U1 y M2 U2) hablan de ustedes («qué deben resolver»).</li>
     <li><strong>Encabezados</strong> de las presentaciones con el mismo formato: «Módulo N · Unidad M · nombre de la unidad · sección». Antes, las de M2 U1 decían «Unidad 1 · Componentes fundamentales» (el nombre de M1 U1) y la de preguntas de M1 U1 decía «Experiencia 3», aunque está en la Reflexión.</li>
   </ul>
-  <p class="nota">Los valores de <code>data-antes</code> (lo que decía la versión anterior) y las carpetas <code>anterior/</code> no se tocaron. <code>scripts/verificar_terminologia.py</code> avisa en cada commit si reaparece un término viejo.</p>
+  <p class="nota">Quedan dos puntos por decidir, anotados en <code>GLOSARIO.md</code>: «paso» como forma corta de time step en M2 U2 y el separador decimal (coma en el texto, punto en el código). Los valores de <code>data-antes</code> (lo que decía la versión anterior) y las carpetas <code>anterior/</code> no se tocaron. <code>scripts/verificar_terminologia.py</code> avisa en cada commit si reaparece un término viejo.</p>
 </div>
 <div class="bloque">
   <h3>3. Notebooks con un formato común</h3>
   <p class="resumen">Los notebooks de la versión nueva son de dos tipos y cada tipo abre y cierra siempre igual, para que el estudiante sepa desde el inicio qué hará y qué se espera de él.</p>
-  <h4>Notebooks de aprendizaje (Experiencia, y la guía de la Acción de M1 U1)</h4>
+  <h4>Notebooks de aprendizaje (Experiencia, Acción y Material Complementario)</h4>
   <ul class="razones">
     <li><strong>Al inicio:</strong> una tabla «Etapas y qué vas a aprender» con cada etapa, qué se hace en ella y qué se aprende, y el aviso de que el notebook no se entrega ni se califica.</li>
     <li><strong>Al final:</strong> siempre un <strong>Resumen</strong> de lo aprendido (antes algunos no lo tenían: el repaso de regresión lineal sí; el de la CNN básica, los de RNN, LSTM y GRU y el de arquitecturas, no) y, si hay ejercicios, una sección «Ejercicios (opcionales)» con la nota de que no se entregan ni se califican.</li>
     <li>Las etapas de los notebooks de configuración de redes profundas y de optimizadores, que estaban numeradas como secciones, se llaman ahora «Etapa N», como en los demás.</li>
+    <li><strong>El entrenamiento va en una clase</strong> (con métodos como <code>train_epoch</code>, <code>evaluate</code> y <code>fit</code>) y el texto explica solo lo nuevo de cada notebook; lo que ya se vio queda en código con comentarios breves. La excepción es el repaso de regresión lineal, que arma el ciclo paso a paso.</li>
+    <li><strong>Cada notebook es independiente:</strong> descarga sus datos por su cuenta y se puede ejecutar en Jupyter o en Google Colaboratory.</li>
   </ul>
-  <h4>Notebooks evaluativos y actividades (Acción y Evaluación)</h4>
+  <h4>Notebooks evaluativos (Evaluación)</h4>
   <ul class="razones">
-    <li><strong>Al inicio:</strong> «Qué deben resolver, qué deben hacer y qué se revisa»: tabla con los puntos a resolver (y en qué etapa), lo que hay que hacer y los criterios con que se revisa. La Evaluación de M1 U1 se entrega y se evalúa; las actividades de la Acción (Higgs, captchas y bicicletas) son de práctica y no se califican.</li>
-    <li><strong>Al final:</strong> sin resumen y sin ejercicios adicionales: termina en lo último que pide el enunciado.</li>
+    <li><strong>Al inicio:</strong> «Qué deben resolver, qué deben hacer y qué se revisa» (en la Evaluación de M1 U1, que es individual, «qué debes…»): tabla con los puntos a resolver (y en qué etapa), lo que hay que hacer y los criterios con que se revisa. Las Evaluaciones se entregan y se califican; las de M1 U2, M2 U1 y M2 U2 son en grupos de tres personas.</li>
+    <li><strong>Al final:</strong> sin resumen y sin ejercicios adicionales: termina en lo último que pide el enunciado y en la sección «Validación con IA» (ver «Uso de IA», al inicio de esta página).</li>
   </ul>
+</div>
+<div class="bloque">
+  <h3>4. Un solo libro guía: Géron, edición con PyTorch</h3>
+  <p class="resumen">La lectura de cada unidad pasa a un solo libro: <em>Hands-On Machine Learning with Scikit-Learn and PyTorch</em>, de Aurélien Géron.</p>
+  <ul class="razones">
+    <li><strong>Antes:</strong> M1 U1 leía a Chollet (<em>Deep Learning with Python</em>), y M1 U2, M2 U1 y M2 U2 usaban la edición de Géron con Keras y TensorFlow (y, en M2 U2, a Murphy), con pasos para entrar por EBSCO.</li>
+    <li><strong>Ahora:</strong> la lectura obligatoria está en el Contexto de cada unidad: capítulo 4 (Linear Regression y Gradient Descent) y capítulos 9 y 10 en M1 U1, capítulo 11 en M1 U2, capítulo 12 en M2 U1 y capítulo 13 en M2 U2. En la Experiencia, cada presentación cita las secciones del libro como lectura complementaria, sin botón.</li>
+  </ul>
+</div>
+<div class="bloque">
+  <h3>5. Presentaciones interactivas propias en lugar de Genially y videos</h3>
+  <p class="resumen">Los Genially y varios videos de YouTube se reemplazan por 13 presentaciones HTML con actividades para explorar, y cada una va con su notebook.</p>
+  <ul class="razones">
+    <li><strong>Qué sale:</strong> los Genially de regresión lineal y funciones de activación (M1 U1), de dificultades de las redes (M1 U2), de convolución (M2 U1) y de redes recurrentes (M2 U2), y los videos sobre regularización (M1 U2) y motivaciones de las redes recurrentes (M2 U2). Se conservan los videos de aplicaciones (M1 U1) y de motivaciones de las convolucionales (M2 U1).</li>
+    <li><strong>Qué entra:</strong> 2 presentaciones en M1 U1, 4 en M1 U2, 3 en M2 U1 y 4 en M2 U2, y en las cuatro unidades una presentación de preguntas para la Reflexión.</li>
+    <li><strong>Temas nuevos:</strong> introducción al backpropagation (M1 U1); optimizadores, learning rate schedulers y datos desde disco (M1 U2); Hugging Face y data augmentation como práctica propia (M2 U1); la LSTM y la GRU con sus gates y las cuatro arquitecturas, centradas en pronóstico de series de tiempo (M2 U2).</li>
+    <li><strong>Temas que salen:</strong> las GANs (M2 U1) y la capa Attention y el Transformer para traducción (M2 U2).</li>
+  </ul>
+</div>
+<div class="bloque">
+  <h3>6. Reflexión, Acción y Evaluación con el mismo esquema en las cuatro unidades</h3>
+  <p class="resumen">Cada unidad cierra igual: primero se consolida con preguntas, luego se hace un ejemplo guiado y al final se aplica lo mismo a un problema nuevo.</p>
+  <ul class="razones">
+    <li><strong>Reflexión:</strong> antes, una lista de preguntas abiertas (M1 U1), una tabla comparativa (M1 U2) o una hipótesis en grupo (M2 U1 y M2 U2); ahora, preguntas de selección múltiple en una presentación interactiva (7 en M1 U1 y 9 en cada una de las otras unidades), con retroalimentación inmediata. No se entrega ni se califica.</li>
+    <li><strong>Acción:</strong> es individual y no se entrega. En M1 U1, la red inicial de dígitos y su mejora; en M1 U2, M2 U1 y M2 U2, un ejemplo guiado con una sola red que aplica todo lo de la unidad (MNIST, Flowers102 y alquileres de bicicletas); en esas tres, antes eran scripts incompletos o una comparación de optimizadores, en grupo. Es la referencia para resolver la Evaluación.</li>
+    <li><strong>Evaluación:</strong> el mismo procedimiento de la Acción con un problema nuevo: Fashion-MNIST (M1 U1, individual), el bosón de Higgs (M1 U2), imágenes satelitales EuroSAT (M2 U1) y contaminación del aire de Pekín (M2 U2), estas tres en grupos de tres personas y con seis numerales. Se entrega el notebook ejecutado y vale el 100 %.</li>
+    <li><strong>Qué sale:</strong> los debates «Consolidación del aprendizaje», los foros con nota y los documentos de hipótesis y bitácora. En M1 U2, M2 U1 y M2 U2 la nota se repartía antes entre la implementación (70 %) y la hipótesis, el foro o el debate.</li>
+    <li><strong>Uso de IA:</strong> cada Evaluación lleva el bloque «Uso de IA generativa» y su notebook termina en «Validación con IA» (ver «Uso de IA», al inicio de esta página).</li>
+  </ul>
+</div>
+<div class="bloque">
+  <h3>7. Material Complementario en PyTorch</h3>
+  <p class="resumen">De los 9 notebooks de Keras, 6 pasan a PyTorch y 3 se quitan porque ya se explican en las unidades (early stopping, dropout con búsqueda de hiperparámetros y carga de datos masivos). El de modelos secuenciales queda solo con la red bidireccional. Cada uno conserva su versión anterior; ver el apartado «Material Complementario», después del Módulo 2.</p>
 </div>
     </div>
   </details>
