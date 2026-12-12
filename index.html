@@ -147,7 +147,7 @@
   <ul class="razones">
     <li><strong>La investigación ya usa PyTorch.</strong> En 2026, cerca del 85 % de los artículos usan PyTorch y cerca del 15 %, TensorFlow.</li>
     <li><strong>La comunidad y la industria lo adoptaron.</strong> PyTorch tiene más descargas y más modelos publicados (ver tabla).</li>
-    <li><strong>TensorFlow pierde soporte.</strong> Hugging Face quitó TensorFlow de su librería en la versión 5.0 (enero de 2026). Google enfoca TensorFlow en seguridad y errores, y pone su trabajo de IA generativa en JAX y PyTorch.</li>
+    <li><strong>TensorFlow pierde soporte.</strong> Hugging Face dejó a PyTorch como único backend de su librería Transformers desde la versión 5 y retiró el soporte de TensorFlow y Flax. Google enfoca TensorFlow en seguridad y errores, y pone su trabajo de IA generativa en JAX y PyTorch.</li>
     <li><strong>Empresas grandes trabajan con PyTorch.</strong> OpenAI, Meta, Tesla y Hugging Face usan PyTorch como base de buena parte de su trabajo.</li>
   </ul>
 
@@ -252,11 +252,21 @@
     <li><strong>Acción:</strong> es individual y no se entrega. En M1 U1, la red inicial de dígitos y su mejora; en M1 U2, M2 U1 y M2 U2, un ejemplo guiado con una sola red que aplica todo lo de la unidad (MNIST, Flowers102 y alquileres de bicicletas); en esas tres, antes eran scripts incompletos o una comparación de optimizadores, en grupo. Es la referencia para resolver la Evaluación.</li>
     <li><strong>Evaluación:</strong> el mismo procedimiento de la Acción con un problema nuevo: Fashion-MNIST (M1 U1, individual), el bosón de Higgs (M1 U2), imágenes satelitales EuroSAT (M2 U1) y contaminación del aire de Pekín (M2 U2), estas tres en grupos de tres personas y con seis numerales. Se entrega el notebook ejecutado y vale el 100 %.</li>
     <li><strong>Qué sale:</strong> los debates «Consolidación del aprendizaje», los foros con nota y los documentos de hipótesis y bitácora. En M1 U2, M2 U1 y M2 U2 la nota se repartía antes entre la implementación (70 %) y la hipótesis, el foro o el debate.</li>
-    <li><strong>Uso de IA:</strong> cada Evaluación lleva el bloque «Uso de IA generativa» y su notebook termina en «Validación con IA» (ver «Uso de IA», al inicio de esta página).</li>
+    <li><strong>Uso de IA:</strong> cada Evaluación incluye la validación con IA (ver el punto 7).</li>
   </ul>
 </div>
 <div class="bloque">
-  <h3>7. Material Complementario en PyTorch</h3>
+  <h3>7. Uso responsable de la IA en las Evaluaciones</h3>
+  <p class="resumen">Los estudiantes primero resuelven por su cuenta y después contrastan con una IA de su preferencia (Claude, Gemini, ChatGPT u otra) para validar, no para resolver; y documentan cómo la usaron. Se refiere al uso de los estudiantes, no al del docente.</p>
+  <ul class="razones">
+    <li><strong>Enfoque:</strong> resolver sin IA, contrastar con una IA que <em>revise</em> la solución (errores, decisiones discutibles y alternativas), verificar cada respuesta con el código, las curvas o el libro, y decidir y justificar.</li>
+    <li><strong>Dónde está:</strong> las cuatro Evaluaciones nuevas (M1 U1, M1 U2, M2 U1 y M2 U2) traen en la página el bloque «Uso de IA generativa» y, al final del notebook, la sección «Validación con IA»: IA usada, qué se le pidió, qué respondió, comparación, decisión por numeral y una declaración de uso (quien no usó IA, lo declara).</li>
+    <li><strong>Cómo se califica:</strong> es parte de la entrega y no cambia los porcentajes. Se revisa que el estudiante entienda y pueda justificar cada decisión, no que la IA le dé la razón.</li>
+    <li>La explicación para quien revisa está en «Uso de IA», al inicio de esta página, y en cada Evaluación el cambio aparece como «Uso de IA generativa (nuevo)».</li>
+  </ul>
+</div>
+<div class="bloque">
+  <h3>8. Material Complementario en PyTorch</h3>
   <p class="resumen">De los 9 notebooks de Keras, 6 pasan a PyTorch y 3 se quitan porque ya se explican en las unidades (early stopping, dropout con búsqueda de hiperparámetros y carga de datos masivos). El de modelos secuenciales queda solo con la red bidireccional. Cada uno conserva su versión anterior; ver el apartado «Material Complementario», después del Módulo 2.</p>
 </div>
     </div>
