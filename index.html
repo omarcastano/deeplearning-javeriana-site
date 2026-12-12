@@ -102,7 +102,21 @@
   <div class="propuesta">
     <p><strong>Esta es la propuesta de modificación del curso.</strong></p>
     <p>Todas las secciones están listas, <strong>menos el Módulo 1, Unidad 2</strong>, que sigue en iteración.</p>
-    <p class="ia-nota"><strong>Sobre el uso de IA en este curso.</strong> Se refiere al uso que harán los <strong>estudiantes</strong> al desarrollar sus actividades de Evaluación: deben usar la IA de forma <strong>responsable</strong> y <strong>documentar cómo la usaron</strong>. El enfoque: primero resuelven por su cuenta y después contrastan su solución con la IA de su preferencia (Claude, Gemini, ChatGPT u otra) para validarla. Detalle en «Cambios generales», punto 4.</p>
+    <details class="guia" id="uso-ia" open><summary>Uso de IA: cómo la usan los estudiantes en las Evaluaciones</summary>
+      <p class="guia-in"><strong>Para quien revisa la propuesta, dos puntos:</strong></p>
+      <ul>
+        <li><strong>Qué significa «uso de IA»:</strong> el estudiante usa la IA de manera <strong>responsable</strong> y <strong>documenta cómo la usó</strong>.</li>
+        <li><strong>A quién se refiere:</strong> al uso que harán los <strong>estudiantes</strong> al desarrollar sus actividades (no al uso que hizo el docente para preparar el material).</li>
+      </ul>
+      <p class="guia-in"><strong>Enfoque: aprender por uno mismo y luego validar con una IA.</strong> Lo más responsable es que la IA no reemplace el aprendizaje, sino que lo revise:</p>
+      <ol>
+        <li><strong>Resolver sin IA.</strong> El estudiante (o el grupo) resuelve cada punto por su cuenta, con la guía de la Acción y el libro.</li>
+        <li><strong>Contrastar con una IA.</strong> Le muestra su solución a la IA de su preferencia (Claude, Gemini, ChatGPT u otra) y le pide que la <em>revise</em>: errores, decisiones discutibles y alternativas. No le pide que la resuelva.</li>
+        <li><strong>Verificar.</strong> La IA puede equivocarse: cada respuesta se comprueba con el código, las curvas o el libro antes de cambiar algo.</li>
+        <li><strong>Decidir y justificar.</strong> Se anota en qué coincidían, en qué diferían y qué se decidió y por qué.</li>
+      </ol>
+      <p class="guia-in"><strong>Cómo se documenta y dónde está:</strong> las cuatro Evaluaciones nuevas (M1 U1, M1 U2, M2 U1 y M2 U2) traen en la página el bloque «Uso de IA generativa» y, al final del notebook, la sección «Validación con IA»: IA usada, qué se le pidió, qué respondió, comparación, decisión por numeral y una declaración de uso (quien no usó IA, lo declara). Es parte de la entrega y no cambia los porcentajes. Lo que se revisa no es que la IA dé la razón, sino que el estudiante entienda y pueda justificar cada decisión. En cada sección, el cambio aparece como «Uso de IA generativa (nuevo)».</p>
+    </details>
     <details class="guia" open><summary>Cómo recorrer este documento (guía rápida)</summary>
       <p class="guia-in">Esta página es el <strong>índice de la propuesta</strong>: para cada sección del curso muestra la versión actual del LMS y la versión nueva, y lista qué cambió. Se recorre así:</p>
       <ol>
@@ -123,7 +137,7 @@
     </details>
   </div>
   <!-- CAMBIOS-GENERALES:INICIO -->
-  <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch, un glosario único, notebooks con formato común y uso responsable de la IA en las evaluaciones</span></summary>
+  <details class="mod" id="cambios-generales"><summary><span class="tri">▶</span><span class="t">Cambios generales: de TensorFlow (y Keras) a PyTorch, un glosario único y notebooks con formato común</span></summary>
     <div class="mod-body">
 <div class="bloque">
   <h3>1. Cambiar de TensorFlow (y Keras) a PyTorch</h3>
@@ -209,29 +223,6 @@
     <li><strong>Al inicio:</strong> «Qué deben resolver, qué deben hacer y qué se revisa»: tabla con los puntos a resolver (y en qué etapa), lo que hay que hacer y los criterios con que se revisa. La Evaluación de M1 U1 se entrega y se evalúa; las actividades de la Acción (Higgs, captchas y bicicletas) son de práctica y no se califican.</li>
     <li><strong>Al final:</strong> sin resumen y sin ejercicios adicionales: termina en lo último que pide el enunciado.</li>
   </ul>
-</div>
-<div class="bloque">
-  <h3>4. Uso responsable de la IA generativa en las evaluaciones: primero resolver, después validar</h3>
-  <p class="resumen">Cada Evaluación pide al estudiante que use IA generativa para <strong>validar</strong> su trabajo, no para hacerlo. Esto aclara dos puntos para quien revise la propuesta:</p>
-  <ul class="razones">
-    <li><strong>Qué significa «uso de IA».</strong> El estudiante usa la IA de manera <strong>responsable</strong> y <strong>documenta cómo la usó</strong>.</li>
-    <li><strong>A quién se refiere.</strong> Al uso que harán los <strong>estudiantes</strong> al desarrollar sus actividades (no al uso que hizo el docente para preparar el material).</li>
-  </ul>
-  <h4>El enfoque: aprender por uno mismo y luego validar</h4>
-  <ul class="razones">
-    <li><strong>1. Resolver sin IA.</strong> El estudiante (o el grupo) resuelve cada punto por su cuenta, con la guía de la Acción y el libro. Así aprende de verdad.</li>
-    <li><strong>2. Contrastar con una IA.</strong> Después le muestra su solución a la IA de su preferencia (Claude, Gemini, ChatGPT u otra) y le pide que la <em>revise</em>: errores, decisiones discutibles y alternativas. No le pide que la resuelva.</li>
-    <li><strong>3. Verificar.</strong> La IA puede equivocarse; cada respuesta se comprueba con el código, las curvas o el libro antes de cambiar algo.</li>
-    <li><strong>4. Decidir y justificar.</strong> Se anota en qué coincidían, en qué diferían y qué se decidió y por qué.</li>
-  </ul>
-  <h4>Cómo se documenta</h4>
-  <ul class="razones">
-    <li>Todos los notebooks de Evaluación terminan con la sección <strong>«Validación con IA»</strong>: IA usada, qué se le pidió, qué respondió, comparación, decisión por numeral y una declaración de uso. Quien no usó IA lo declara.</li>
-    <li>La sección es parte de la entrega: sin ella, la entrega queda incompleta. No cambian los porcentajes de las listas de chequeo.</li>
-    <li>Lo que se revisa no es que la IA dé la razón, sino que el estudiante entienda y pueda justificar cada decisión.</li>
-  </ul>
-  <h4>Dónde está</h4>
-  <p class="nota">Las cuatro Evaluaciones nuevas (M1 U1, M1 U2, M2 U1 y M2 U2): página y notebook. En cada sección, el cambio aparece como «Uso de IA generativa (nuevo)».</p>
 </div>
     </div>
   </details>
